@@ -1,0 +1,113 @@
+﻿@model Pros.RSM.Business.Models.ViewModels.CustomerReceiptModel
+
+@if (Model.TripReceipts.Count > 0)
+{
+    <table id="dvAdvances" class="table w-100 no-border-bottom no-margin-bottom">
+        <thead>
+            <tr>
+                <td colspan="6">
+                    <div class="switch-check my-2 float-right">
+                       
+                        @Html.CheckBoxFor(m => m.IsDeductionAutomatic, new { @class = "switch-input", @onchange = "CustomerAccount.EnableDisableCheckbox($('#dvAdvances'))", @data_automatic = true })
+                        <div class="switch-label redgreen" data-on="@UIResources.Automatic" data-off="@UIResources.Manual"></div>
+                        <div class="switch-handle"></div>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <th>@UIResources.WorkNumber</th>
+                <th>@UIResources.Date</th>
+                <th>@UIResources.DueAmount</th>
+                <th>@UIResources.Discount</th>
+                <th>@UIResources.Amount</th>
+                <th>
+
+                    <div class="custom-control custom-checkbox text-center">
+                        @Html.CheckBox("chkSelectAll", new { @class = "custom-control-input", onchange = "CustomerAccount.CheckUncheckAllCheckBox(true);" })
+                        <label class="custom-control-label" for="chkSelectAll"></label>
+                    </div>
+                </th>
+            </tr>
+        </thead>
+        <tbody data-repeater-list>
+            @for (var i = 0; i < Model.TripReceipts.Count; i++)
+            {
+
+                <tr data-repeater-item>
+
+                    <td>
+                        @Html.TextBoxFor(m => m.TripReceipts[i].TripNumber, new { @class = "input-control form-control form-control-sm", @readonly = true })
+                        @Html.HiddenFor(m => m.TripReceipts[i].RowKey)
+                        @Html.HiddenFor(m => m.TripReceipts[i].TripKey)
+                        @Html.HiddenFor(m => m.TripReceipts[i].IsOpening)
+                    </td>
+                    <td>
+                        @Html.TextBoxFor(m => m.TripReceipts[i].TripDate, "{0:dd/MM/yyyy}", new { @class = "input-control form-control form-control-sm", @disabled = true, @data_input_type = "date", @data_inputmask = "'alias': 'dd/mm/yyyy'" })
+                    </td>
+                    <td>
+                        @Html.TextBoxFor(m => m.TripReceipts[i].DueAmount, "{0:G29}", new { @class = "input-control form-control form-control-sm", @readonly = true })
+                        <span class="form-control-error-text">
+                            @Html.ValidationMessageFor(m => m.TripReceipts[i].DueAmount)
+                        </span>
+
+                    </td>
+                    <td>
+                        @Html.TextBoxFor(m => m.TripReceipts[i].Discount, "{0:G29}", new { @class = "input-control form-control form-control-sm", @oninput = "CustomerAccount.PreventDiscountExcess(this);", @onchange = "CustomerAccount.PreventDiscountExcess(this)" })
+                        <span class="form-control-error-text">
+                            @Html.ValidationMessageFor(m => m.TripReceipts[i].Discount)
+                        </span>
+
+                    </td>
+                    <td>
+                        @Html.TextBoxFor(m => m.TripReceipts[i].AmountReceived, "{0:G29}", new { @class = "input-control form-control form-control-sm", @readonly = true })
+                        <span class="form-control-error-text">
+                            @Html.ValidationMessageFor(m => m.TripReceipts[i].AmountReceived)
+                        </span>
+
+                    </td>
+                    <td>
+                        <div class="custom-control custom-checkbox text-center">
+                            @Html.CheckBoxFor(m => m.TripReceipts[i].IsSelected, new { @class = "custom-control-input", onchange = "CustomerAccount.CheckUncheckAllCheckBox();" })
+                            <label class="custom-control-label" for="@("TripReceipts_"+i.ToString()+"__IsSelected")"></label>
+                        </div>
+                    </td>
+                </tr>
+
+            }
+        </tbody>
+        <tfoot>
+            <tr>
+
+                <td colspan="2"></td>
+                <td>
+                    @Html.TextBox("txtTotalDueAmount", String.Format("{0:G29}", Model.TripReceipts.Select(x => x.DueAmount ?? 0).DefaultIfEmpty().Sum()), new { @class = "input-control form-control form-control-sm", @readonly = true })
+
+                </td>
+                <td></td>
+                <td>
+                    @Html.TextBoxFor(m => m.CustomerOldBalance, new { @class = "input-control form-control form-control-sm", @readonly = true })
+
+
+                </td>
+                <td></td>
+            </tr>
+        </tfoot>
+    </table>
+}
+<div id="dvAdvanceDetails">
+
+    @if (Model.CustomerRepayments.Count > 0)
+    {
+        @for (var i = 0; i < Model.CustomerRepayments.Count; i++)
+        {
+            <div data-repeater-item>
+
+                @Html.HiddenFor(m => m.CustomerRepayments[i].RowKey)
+                @Html.HiddenFor(m => m.CustomerRepayments[i].AdvanceKey)
+                @Html.HiddenFor(m => m.CustomerRepayments[i].AmountReceived)
+                @Html.HiddenFor(m => m.CustomerRepayments[i].DueAmount)
+            </div>
+        }
+
+    }
+</div>

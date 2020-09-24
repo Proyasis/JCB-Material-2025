@@ -1,0 +1,99 @@
+﻿@model Pros.RSM.Business.Models.ViewModels.VehicleSubTypeModel
+@using Pros.RSM.Business.Models.ViewModels
+
+<div class="modal-header">
+    <button type="button" class="modal-close" data-dismiss="modal" aria-label="Close"><i class="fa fa-close"></i></button>
+    <h4 class="modal-title" id="myModalLabel">@UIResources.AddEdit @UIResources.VehicleType</h4>
+</div>
+@using (Html.BeginForm("AddEditVehicleSubType", "VehicleSubType", FormMethod.Post, htmlAttributes: new { @id = "frmVehiclesubType" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.RowKey)
+    @Html.ValidationSummary(true)
+    <input type="hidden" id="hdnFillCourse" value="@Url.Action("FillCourse", "MemberPlanDetails")" />
+    <div class="modal-body">
+        <div class="form-master">
+            <div class="paddingNone">
+                <span class="ValidateDataMsg"> @Html.ValidationMessage("error_msg")  </span>
+            </div>
+
+            <div class="form-row">
+
+                <div class="col-sm-4 col-6">
+                    <div class="form-group">
+
+                        @Html.LabelFor(m => m.VehicleTypeKey, htmlAttributes: new { @class = "form-label" })<div class="required-icon"><div class="text">*</div></div>
+                        @Html.DropDownListFor(m => m.VehicleTypeKey, new SelectList(Model.VehicleTypes, "RowKey", "Text"), UIResources.Select + UIResources.BlankSpace + UIResources.VehicleType, new { @class = "form-control input-control ", @data_live_search = "true" })
+
+                        <span class="form-control-error-text">
+                            @Html.ValidationMessageFor(m => m.VehicleTypeKey)
+                        </span>
+                    </div>
+                </div>
+
+
+                <div class="col-sm-4 col-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.VehicleSubTypeName, htmlAttributes: new { @class = "form-label" })
+                        <div class="required-icon"><div class="text">*</div></div>
+                        @Html.TextBoxFor(m => m.VehicleSubTypeName, new { @class = "input-control form-control form-control-sm", @InputFor = "lblVehicleSubTypeName" })
+                        <span class="form-control-error-text">
+                            @Html.ValidationMessageFor(m => m.VehicleSubTypeName)
+                        </span>
+                    </div>
+                </div>
+
+
+                <div class="col-lg-4 col-6 text-lg-center">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.IsActive, new { @class = "form-label" })
+
+                        <div class="switch-check my-2">
+                            @Html.CheckBoxFor(m => m.IsActive, new { @class = "switch-input" })
+                            <div class="switch-label redgreen" data-on="@UIResources.Active" data-off="@UIResources.Deactive"></div>
+                            <div class="switch-handle"></div>
+                        </div>
+                        <span class="form-control-error-text">
+                            @Html.ValidationMessageFor(m => m.IsActive)
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+    <div class="modal-footer justify-content-start">
+        <div class="form-group">
+            <button type="submit" id="btnSave" class="btn btn-sm btn-success mx-1"><i class="fa fa-save"></i> @UIResources.Save</button>
+            <button type="button" data-dismiss="modal" class="btn btn-sm btn-danger mx-1"><i class="fa fa-close"></i>@UIResources.Cancel</button>
+
+        </div>
+    </div>
+
+}
+
+<script>
+    $(document).ready(function () {
+        AppCommon.FormatSelect2();
+
+
+
+
+
+        $("#VehicleTypeKey").closest("div").on('hide.bs.dropdown', function () {
+            var obj = {};
+            obj.VehiceTypeKey = $("#vehicleTypeKey").val()
+
+
+            AppCommon.BindDropDownbyId(obj, $("#hdnFillCourse").val(), $("#CourseKey"), Resources.Course, "POST")
+
+        });
+
+
+    });
+</script>
+
+
+
+

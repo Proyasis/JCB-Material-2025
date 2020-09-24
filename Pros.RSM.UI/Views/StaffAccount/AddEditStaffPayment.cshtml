@@ -1,0 +1,146 @@
+﻿@model Pros.RSM.Business.Models.ViewModels.StaffPaymentModel
+
+<div class="modal-header">
+    <button type="button" class="modal-close" data-dismiss="modal" aria-label="Close"><i class="fa fa-close"></i></button>
+    <h4 class="modal-title" id="myModalLabel">@UIResources.AddEdit @UIResources.Payment</h4>
+</div>
+@using (Html.BeginForm("AddEditStaffPayment", "StaffAccount", FormMethod.Post, htmlAttributes: new { @id = "frmStaffPayment" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.RowKey)
+    @Html.HiddenFor(m => m.StaffKey)
+    @Html.ValidationSummary(true)
+
+    <div class="modal-body">
+        <div class="form-master">
+            <div class="paddingNone">
+                <span class="ValidateDataMsg"> @Html.ValidationMessage("error_msg")  </span>
+            </div>
+            <div class="form-row">
+                <div class="col-sm-4 col-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.PaymentDate, htmlAttributes: new { @class = "form-label" })
+                        <div class="required-icon"><div class="text">*</div></div>
+                        @Html.TextBoxFor(m => m.PaymentDate, "{0:dd/MM/yyyy}", new { @class = "form-control border-radius datetimepicker", @data_input_type = "date", @data_inputmask = "'alias': 'dd/mm/yyyy'" })
+                        <span class="form-control-error-text">
+                            @Html.ValidationMessageFor(m => m.PaymentDate)
+                        </span>
+                    </div>
+                </div>
+                <div class="col-sm-4 col-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.AmountPaid, htmlAttributes: new { @class = "form-label" })
+                        <div class="required-icon"><div class="text">*</div></div>
+                        @Html.TextBoxFor(m => m.AmountPaid, "{0:G29}", new { @class = "input-control form-control form-control-sm", @oninput = "StaffAccount.CalculateRepaymentTotal($('#dvAdvances'))", @onchange = "StaffAccount.CalculateRepaymentTotal($('#dvAdvances'))", @data_amount = true })
+                        <span class="form-control-error-text">
+                            @Html.ValidationMessageFor(m => m.AmountPaid)
+                        </span>
+                    </div>
+                </div>
+
+                <div class="col-sm-4 col-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Remarks, htmlAttributes: new { @class = "form-label" })
+                        @Html.TextAreaFor(m => m.Remarks, new { @class = "input-control form-control form-control-sm", @InputFor = "lblRemarks" })
+
+                    </div>
+                </div>
+
+
+            </div>
+            @if (Model.StaffPayments.Count > 0)
+            {
+                <h6 class="m-0"><strong>@UIResources.Salary</strong></h6>
+                <hr class="my-2">
+
+                <table id="dvAdvances" class="table w-100 no-border-bottom no-margin-bottom">
+                    <thead>
+                        <tr>
+                            <th class="w-25">@UIResources.Type</th>
+                            <th>@UIResources.Date</th>
+                            <th>@UIResources.DueAmount</th>
+                            <th>@UIResources.Amount</th>
+
+                            <th>
+                                <div class="switch-check my-2">
+                                    @Html.CheckBoxFor(m => m.IsAdvanceAutomatic, new { @class = "switch-input", @onchange = "StaffAccount.EnableDisableCheckbox($('#dvAdvances'))", @data_automatic = true })
+                                    <div class="switch-label redgreen" data-on="@UIResources.Automatic" data-off="@UIResources.Manual"></div>
+                                    <div class="switch-handle"></div>
+                                </div>
+
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody data-repeater-list>
+                        @for (var i = 0; i < Model.StaffPayments.Count; i++)
+                        {
+                            if (Model.StaffPayments[i].RowKey != 0 || (Model.StaffPayments[i].DueAmount ?? 0) > 0)
+                            {
+                                <tr data-repeater-item>
+                                    <td>
+                                        @Html.LabelForModel(Model.StaffPayments[i].StaffTransactionTypeName, new { @class = "input-control form-control form-control-sm" })
+                                        @Html.HiddenFor(m => m.StaffPayments[i].RowKey)
+                                        @Html.HiddenFor(m => m.StaffPayments[i].StaffAdvanceKey)
+                                        @Html.HiddenFor(m => m.StaffPayments[i].StaffTransactionTypeKey)
+                                        @Html.HiddenFor(m => m.StaffPayments[i].StaffTransactionTypeName)
+                                    </td>
+                                    <td>
+                                        @Html.TextBoxFor(m => m.StaffPayments[i].PaymentDate, "{0:dd/MM/yyyy}", new { @class = "input-control form-control form-control-sm", @disabled = true, @data_input_type = "date", @data_inputmask = "'alias': 'dd/mm/yyyy'" })
+                                    </td>
+                                    <td>
+                                        @Html.TextBoxFor(m => m.StaffPayments[i].DueAmount, "{0:G29}", new { @class = "input-control form-control form-control-sm", @readonly = true })
+                                        <span class="form-control-error-text">
+                                            @Html.ValidationMessageFor(m => m.StaffPayments[i].DueAmount)
+                                        </span>
+
+                                    </td>
+                                    <td>
+                                        @Html.TextBoxFor(m => m.StaffPayments[i].AmountReceived, "{0:G29}", new { @class = "input-control form-control form-control-sm", @readonly = true })
+                                        <span class="form-control-error-text">
+                                            @Html.ValidationMessageFor(m => m.StaffPayments[i].AmountReceived)
+                                        </span>
+
+                                    </td>
+                                    <td>
+                                        <div class="custom-control custom-checkbox text-center">
+                                            <input type="checkbox" class="custom-control-input" id="chkSelected[@i]" name="Selected" checked="@((Model.StaffPayments[i].AmountReceived ?? 0) > 0)" onchange="StaffAccount.EnableDisableCheckbox($('#dvAdvances'))">
+                                            <label class="custom-control-label" for="chkSelected[@i]"></label>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                    <tfoot>
+                        <tr>
+
+                            <td colspan="2"></td>
+                            <td>
+                                @Html.TextBox("txtTotalDueAmount", String.Format("{0:G29}", Model.StaffPayments.Select(x => x.DueAmount ?? 0).DefaultIfEmpty().Sum()), new { @class = "input-control form-control form-control-sm", @readonly = true })
+
+                            </td>
+                            <td>
+                                @Html.TextBox("txtTotalPaidAmount", "", new { @class = "input-control form-control form-control-sm", @readonly = true })
+
+
+                            </td>
+                            <td></td>
+                        </tr>
+                    </tfoot>
+                </table>
+            }
+
+        </div>
+    </div>
+    <div class="modal-footer justify-content-start">
+        <div class="form-group">
+            <button type="submit" id="btnSave" class="btn btn-sm btn-success mx-1"><i class="fa fa-save"></i> @UIResources.Save</button>
+            <button type="button" data-dismiss="modal" class="btn btn-sm btn-danger mx-1"><i class="fa fa-close"></i>@UIResources.Cancel</button>
+
+        </div>
+    </div>
+
+}
+
+
+

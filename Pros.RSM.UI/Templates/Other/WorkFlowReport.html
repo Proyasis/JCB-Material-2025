@@ -1,0 +1,68 @@
+﻿<table class="account table-bordered papers" border="0" cellspacing="0" cellpadding="0">
+
+    <thead>
+        <tr>
+            <th class="red-margin">Date</th>
+            <th class="text-left">Customer</th>
+            <th class="text-left">Driver</th>
+            <th class="text-left">Cleaner</th>
+            <th class="text-left">Start</th>
+            <th class="text-left">Hours</th>
+            <th class="text-left">End</th>
+            <th class="text-left">Amount</th>
+        </tr>
+        
+    </thead>
+    <tbody>
+
+
+
+        {{#WorkFlows}}
+        <tr>
+            {{#if EndDate}}
+            <td class="align-top red-margin" rowspan="{{RowSpan}}">
+                <strong>{{dateformat EndDate 'DD/MM/YYYY'}}</strong>
+
+            </td>
+            {{/if}}
+            <td class="text-left">
+                {{{CustomerName}}}
+            </td>
+            <td class="text-left">
+                {{{SiteName}}}
+            </td>
+            <td class="text-left">
+                {{{DriverName}}}
+            </td>
+            <td class="text-left">
+                {{{CleanerName}}}
+            </td>
+            <td class="text-left">
+                {{G29 MeterStart}}
+            </td>
+            <td class="text-left">
+                {{G29 RentUnit}}
+            </td>
+            <td class="text-left">
+                {{G29 MeterEnd}}
+            </td>
+            <td class="text-left">
+                {{G29 RentTotal}}
+            </td>
+
+        </tr>
+        {{/WorkFlows}}
+
+
+    </tbody>
+    <tfoot>
+        <tr>
+            <th class="red-margin"></th>
+            <th class="text-left" colspan="5">Total</th>
+            <th class="text-right">{{G29 TotalRentUnit}}</th>
+            <th class="text-right"></th>
+            <th class="text-right">{{G29 TotalRent}}</th>
+        </tr>
+       
+    </tfoot>
+</table>

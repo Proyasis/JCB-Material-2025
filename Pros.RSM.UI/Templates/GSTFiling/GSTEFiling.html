@@ -1,0 +1,177 @@
+﻿
+    <table id="ledgerTable" class="table table-bordered papers">
+
+
+        <thead>
+            <tr>
+                <th class="col-sm-1">
+                    Invoice Number
+                </th>
+                <th class="col-sm-1">
+                    Invoice Date
+                </th>
+                <th class="col-sm-1">
+                    Customer
+                </th>
+                <th class="col-sm-1">
+                    GSTIN Number
+                </th>
+                <th class="col-sm-1">
+                    HSN Code
+                </th>
+                <th class="col-sm-1">
+                    Quantity
+                </th>
+                <th class="col-sm-1">
+                    Rate
+                </th>
+                <th class="col-sm-1">
+                    Taxable Amount
+                </th>
+                <th class="col-sm-1" colspan="2">
+                    SGST
+                </th>
+                <th class="col-sm-1" colspan="2">
+                    CGST
+                </th>
+                <th class="col-sm-1" colspan="2">
+                    IGST
+                </th>
+                <th class="col-sm-1">
+                    Net Amount
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            {{#InvoiceTypes}}
+            {{#if InvoiceType}}
+            <tr><td colspan="15" class="w3-sand"><strong>{{InvoiceType}}</strong></td></tr>
+            {{/if}}
+            {{#InvoiceDetails}}
+            <tr>
+                <td>
+                    {{InvoiceNumber}}
+                </td>
+                <td>
+                    {{dateformat InvoiceDate 'DD/MM/YYYY'}}
+                </td>
+                <td>
+                    {{{CustomerName}}}
+                </td>
+                <td>
+                    {{GSTINNumber}}
+                </td>
+                <td>
+                    {{HSNCode}}
+                </td>
+                <td>
+                    {{G29 Quantity}}
+                </td>
+                <td>
+                    {{G29 Rate}}
+                </td>
+                <td>
+                    {{G29 Total}}
+                </td>
+                <td style="width: 55px">
+                    {{#if SGSTAmount}}
+                    {{G29 SGSTPer}}%
+                    {{/if}}
+
+                </td>
+                <td>
+                    {{#if SGSTAmount}}
+                    {{G29 SGSTAmount}}
+                    {{/if}}
+                </td>
+                <td style="width: 55px">
+                    {{#if CGSTAmount}}
+                    {{G29 CGSTPer}}%
+                    {{/if}}
+                </td>
+                <td>
+                    {{#if CGSTAmount}}
+                    {{G29 CGSTAmount}}
+                    {{/if}}
+
+                </td>
+                <td style="width: 55px">
+
+                    {{#if IGSTAmount}}
+                    {{G29 IGSTPer}}%
+                    {{/if}}
+                </td>
+                <td>
+                    {{#if IGSTAmount}}
+                    {{G29 IGSTAmount}}
+                    {{/if}}
+
+                </td>
+                <td>
+                    {{G29 NetAmount}}
+                </td>
+            </tr>
+
+            {{/InvoiceDetails}}
+            {{/InvoiceTypes}}
+
+
+        </tbody>
+        <tfoot>
+            <tr class="ledgerTotal">
+                <td>
+                </td>
+                <td>
+                </td>
+                <td>
+                </td>
+                <td>
+                </td>
+                <td>
+                </td>
+                <td>
+                    {{sumsub InvoiceTypes 'InvoiceDetails' 'Quantity'}}
+                </td>
+                <td>
+                    {{sumsub InvoiceTypes 'InvoiceDetails' 'Rate'}}
+                </td>
+                <td>
+                    {{sumsub InvoiceTypes 'InvoiceDetails' 'Total'}}
+                </td>
+                <td style="width: 55px">
+                </td>
+                <td>
+                   
+                    {{sumsub InvoiceTypes 'InvoiceDetails' 'SGSTAmount'}}
+                   
+                </td>
+                <td style="width: 55px">
+                </td>
+                <td>
+                   
+                    {{sumsub InvoiceTypes 'InvoiceDetails' 'CGSTAmount'}}
+                    
+
+                </td>
+                <td style="width: 55px">
+                </td>
+                <td>
+                   
+                    {{sumsub InvoiceTypes 'InvoiceDetails' 'IGSTAmount'}}
+                   
+
+                </td>
+                <td>
+                    {{sumsub InvoiceTypes 'InvoiceDetails' 'NetAmount'}}
+                </td>
+            </tr>
+        </tfoot>
+    </table>
+    <style>
+        #ledgerTable .ledgerSubHead td {
+            background-color: #0e7dab;
+            color: white;
+            font-size: 14px;
+        }
+    </style>
+

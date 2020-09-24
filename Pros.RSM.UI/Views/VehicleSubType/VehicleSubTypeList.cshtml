@@ -1,0 +1,102 @@
+﻿@model Pros.RSM.Business.Models.ViewModels.VehicleSubTypeModel
+
+
+<input type="hidden" id="hdnGetAllVehicleSubType" value="@Url.Action("GetAllVehicleSubType", "VehicleSubType")" />
+<input type="hidden" id="hdnGetSelectedVehicleSubTypes" value="@Url.Action("GetSelectedVehicleSubTypes", "VehicleSubType")" />
+<input type="hidden" id="hdnDeleteVehicleSubType" value="@Url.Action("DeleteVehicleSubType", "VehicleSubType")" />
+<input type="hidden" id="hdnAddEditVehicleSubType" value="@Url.Action("AddEditVehicleSubType", "VehicleSubType")" />
+<header class="section-header">
+    <div class="row justify-content-between px-1">
+        <div class="col-sm-6 col-12">
+            <div class="tbl">
+                <div class="tbl-row">
+                    <div class="tbl-cell">
+                        <h3>@UIResources.VehicleSubType</h3>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 text-right">
+            <button type="button" id="addEditVehicleSubType" data-href="@Url.Action("AddEditVehicleSubType", "VehicleSubType")" onclick="VehicleSubType.EditPopup(this)" class="btn btn-success btn-sm "><i class="fa fa-plus-square-o"></i> <span>@UIResources.New @UIResources.BlankSpace @UIResources.VehicleSubType</span></button>
+        </div>
+    </div>
+</header>
+<section class="section-content mx-sm-3 mx-0">
+    <div class="GridBody">
+
+        <div class="grid-nav-bar form-row justify-content-between">
+            <div class="col-lg-3 col-6">
+                <div class="form-group">
+                    @Html.Label(" ", UIResources.Search + UIResources.BlankSpace + UIResources.VehicleSubType, htmlAttributes: new { @id = "lblsearch", @class = "form-label" })
+                    <div class="form-group">
+                        <input id="txtsearch" type="text" name="focus" class="form-control" placeholder="@UIResources.Search@UIResources.BlankSpace@UIResources.VehicleSubType" /> @* Change Search TextBox Placeholder*@
+                        <span id="iconSpan" class="iconSpan"><i class="fa fa-times-circle" aria-hidden="true"></i></span>
+                    </div>
+                </div>
+            </div>
+
+                <div class="col-lg-3 col-6">
+                    <div class="form-group">
+
+                        @Html.LabelFor(m => m.VehicleTypeKey, htmlAttributes: new { @id = "lblVehicleTypeKey", @class = "form-label" })<div class="required-icon"><div class="text">*</div></div>
+                        @Html.DropDownListFor(m => m.VehicleTypeKey, new SelectList(Model.VehicleTypes, "RowKey", "Text"), UIResources.Select + UIResources.BlankSpace + UIResources.VehicleType, new { @id = "VehicleTypeKey", @class = "form-control input-control " })
+
+
+                    </div>
+
+                </div>
+                <div class="col-6">
+                    <button type="button" class="btn btn-info btn-sm float-right" onclick='VehiceSubType.GetAllVehiceSubType()'>
+                        <i class="fa fa-refresh"></i> @UIResources.Refresh
+                    </button>
+                </div>
+
+            </div>
+
+        <div class="table-wrapper">
+            <div class="jqGrid_wrapper overflow-auto">
+                <table id="grid"></table>
+                <div id="pager"></div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+@section devscripts{
+    <script src="~/modules/VehicleSubType.js"></script>
+
+
+}
+@section scripts{
+
+    <script>
+        $(document).ready(function () {
+
+            AppCommon.FormatMultiSelect();
+            $("#txtsearch").on("input", function () {
+                VehicleSubType.GetAllVehicleSubType();
+            });
+            $("#txtsearch").on("keyup", function () {
+                VehicleSubType.GetAllVehicleSubType();
+            });
+            $("#iconSpan").click(function () {
+                $('#txtsearch').val('');
+                VehicleSubType.GetAllVehicleSubType();
+            });
+
+            $("#VehicleTypeKey").change(function () {
+                
+                VehicleSubType.GetAllVehicleSubType();
+            });
+            $("#VehicleSubTypeKey").change(function () {
+                VehicleSubType.GetAllVehicleSubType();
+            });
+          VehicleSubType.GetAllVehicleSubType();
+
+          
+        });
+    </script>
+}
+

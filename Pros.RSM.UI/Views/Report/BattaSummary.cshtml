@@ -1,0 +1,142 @@
+﻿@model Pros.RSM.Business.Models.ViewModels.TripModel
+@using Pros.RSM.Business.Models.ViewModels
+
+<input type="hidden" id="hdnGetBattaSummary" value="@Url.Action("GetBattaSummary", "Report")" />
+<header class="section-header">
+    <div class="row justify-content-between px-1">
+        <div class="col-sm-6 col-12">
+            <div class="tbl">
+                <div class="tbl-row">
+                    <div class="tbl-cell">
+                        <h3>@UIResources.BattaSummary</h3>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+<section class="section-content mx-sm-3 mx-0">
+    <div class="GridBody">
+
+        <div class="grid-nav-bar form-row justify-content-between">
+            <div class="col-lg-2 col-sm-3 col-6">
+                <div class="form-group">
+                    @Html.LabelFor(m => m.FromDate, htmlAttributes: new { @class = "form-label" })
+                    @Html.TextBoxFor(m => m.FromDate, "{0:dd/MM/yyyy}", new { @class = "form-control border-radius datetimepicker", @data_input_type = "date", @data_inputmask = "'alias': 'dd/mm/yyyy'", @readonly = "true" })
+                    <span class="form-control-error-text">
+                        @Html.ValidationMessageFor(m => m.FromDate)
+                    </span>
+                </div>
+            </div>
+            <div class="col-lg-2 col-sm-3 col-6">
+                <div class="form-group">
+                    @Html.LabelFor(m => m.ToDate, htmlAttributes: new { @class = "form-label" })
+                    @Html.TextBoxFor(m => m.ToDate, "{0:dd/MM/yyyy}", new { @class = "form-control border-radius datetimepicker", @data_input_type = "date", @data_inputmask = "'alias': 'dd/mm/yyyy'", @readonly = "true" })
+                    <span class="form-control-error-text">
+                        @Html.ValidationMessageFor(m => m.ToDate)
+                    </span>
+                </div>
+            </div>
+
+            <div class="col-lg-2 col-sm-3 col-6">
+                <div class="form-group">
+                    @Html.LabelForModel(UIResources.Customer, htmlAttributes: new { @class = "form-label" })
+                    @Html.DropDownList("CustomerKey", new SelectList(ViewBag.Customers, "RowKey", "Text"), UIResources.Select + UIResources.BlankSpace + UIResources.Customer, new { @class = "input-control form-control form-control-sm" })
+
+                </div>
+            </div>
+            @if (!(new List<short> { DbConstants.Designation.Driver, DbConstants.Designation.Operator, DbConstants.Designation.Cleaner }).Contains(DbConstants.User.DesignationKey))
+            {
+                <div class="col-lg-2 col-sm-3 col-6">
+                    <div class="form-group">
+
+                        @Html.LabelForModel(UIResources.Staff, htmlAttributes: new { @class = "form-label" })
+                        @Html.DropDownList("StaffKey", new SelectList(ViewBag.Employees, "RowKey", "Text"), UIResources.Select + UIResources.BlankSpace + UIResources.Staff, new { @class = "input-control form-control form-control-sm" })
+
+
+                    </div>
+
+                </div>
+            }
+            else
+            {
+                @Html.Hidden("StaffKey", DbConstants.User.StaffKey)
+            }
+            <div class="col-lg-2 col-sm-3 col-6">
+                <div class="form-group">
+                    <div class="button-group float-right export-buttons">
+                        <button id="btnPrint" type="button" data-type="P" class="btn btn-primary btn-sm"><i class="fa fa-print btn-blue" aria-hidden="true"></i></button>
+                        <button id="btnExport" type="button" data-type="E" class="btn btn-success btn-sm"><i class="fa fa-file-excel-o fa-align-right" aria-hidden="true"></i></button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="table-wrapper">
+            <div class="jqGrid_wrapper overflow-auto">
+                <table id="grid"></table>
+                <div id="pager"></div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+@section devscripts{
+    <script src="~/modules/Report.js" asp-append-version="true"></script>
+
+
+}
+@section scripts{
+
+    <script>
+        $(document).ready(function () {
+
+            // AppCommon.
+            AppCommon.FormatDateInput();
+            $("#CustomerKey,#StaffKey,#FromDate,#ToDate").change(function () {
+                Report.GetBattaSummary();
+            });
+            Report.GetBattaSummary();
+
+
+
+
+       //Export To Excel
+        var obj = { ContainerId: $("#grid") };
+        $("#btnExport,#btnPrint").on("click", function ()
+        {
+            SetExportData(obj)
+            AppCommon.ExportPrintAjax(obj, $(this).data("type"));
+        });
+
+    });
+    function SetExportData(obj)
+    {
+
+
+        obj.Title = '@UIResources.BattaSummary' + ($("#StaffKey").find("option:selected").text() ? ' - ' + $("#StaffKey").find("option:selected").text() : "");
+        obj.SubTitle = $("#FromDate").val() === $("#ToDate").val() ? $("#FromDate").val() : (!$("#FromDate").val() ? "Up to " + $("#ToDate").val() : $("#FromDate").val() + " - " + $("#ToDate").val());
+        obj.FileName = (obj.Title + (obj.SubTitle ? ("_" + obj.SubTitle) : "")).replace(/-/g, '_');
+        obj.ajaxUrl = $("#hdnGetBattaSummary").val();
+        obj.ajaxType = "Get";
+        obj.ajaxData = {
+            CustomerKey: $('#CustomerKey').val(),
+            StaffKey: $('#StaffKey').val(),
+            sidx: 'StaffName',
+            sord: 'asc',
+            page: 0,
+            rows: 0
+
+        }
+        obj.ajaxData.FromDate = $("#FromDate").val();
+        obj.ajaxData.ToDate = $("#ToDate").val();
+        obj.ajaxData.FromDate = (obj.FromDate && moment(obj.FromDate.toUpperCase(), ["DD/MM/YYYY"]).isValid() ? moment(obj.FromDate.toUpperCase(), ["DD/MM/YYYY"]).format("YYYY-MM-DD") : obj.FromDate);
+        obj.ajaxData.ToDate = (obj.ToDate && moment(obj.ToDate.toUpperCase(), ["DD/MM/YYYY"]).isValid() ? moment(obj.ToDate.toUpperCase(), ["DD/MM/YYYY"]).format("YYYY-MM-DD") : obj.ToDate);
+
+    }
+    </script>
+}
+

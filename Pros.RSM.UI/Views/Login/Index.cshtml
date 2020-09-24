@@ -1,0 +1,60 @@
+﻿@model Pros.RSM.Business.Models.ViewModels.LoginModel
+@{
+    Layout = "~/Views/Shared/_LoginLayout.cshtml";
+}
+@using Pros.RSM.Business.Models.ViewModels;
+<div class="page-center">
+    <div class="page-center-in">
+        <div class="container-fluid">
+            @using (Html.BeginForm("Login", "Login", FormMethod.Post, new { @class = "sign-box" }))
+            {
+                @Html.HiddenFor(m => m.UserPrincipalData.TokenString)
+                <div class="sign-avatar">
+                    <img src="~/img/avatar-sign.png" alt="">
+                </div>
+                <header class="sign-title">@UIResources.Login</header>
+                <div class="form-group">
+                    @Html.TextBoxFor(m => m.LoginUserName, new { @class = "form-control border-radius login-control", @placeholder = UIResources.UserName })
+                    <span class="form-control-error-text"> @Html.ValidationMessageFor(m => m.LoginUserName)</span>
+                </div>
+                <div class="form-group">
+                    @Html.TextBoxFor(m => m.LoginPassword, new { @class = "form-control border-radius login-control", @placeholder = UIResources.Password, @type = "password" })
+                    <span class="form-control-error-text">  @Html.ValidationMessageFor(m => m.LoginPassword)</span>
+                </div>
+                @*<div class="form-group">
+                        <div class="checkbox float-left">
+                            <input type="checkbox" id="signed-in" />
+                            <label for="signed-in">Keep me signed in</label>
+                        </div>
+                        <div class="float-right reset">
+                            <a href="reset-password.html">Reset Password</a>
+                        </div>
+                    </div>*@
+                <button type="submit" class="btn btn-light btn-rounded">@UIResources.Login</button>
+                @*<p class="sign-note">@HRSuiteUIResources.ForgotPassword@HRSuiteUIResources.BlankSpace@HRSuiteUIResources.QuostionMark@Html.ActionLink(HRSuiteUIResources.ForgotPassword, "ForgotPassword", "Login")</p>*@
+                <br />
+                <span class="form-error-text">@Model.Message</span>
+            }
+        </div>
+
+    </div>
+</div>
+@section scripts{
+    <script>
+        $(document).ready(function () {
+            if ('@AppSettings.Mode' == '@DbConstants.AppMode.Live') {
+                var userdata = @Html.Raw(Json.Serialize(Model.UserPrincipalData));
+                if (userdata && userdata.TokenString) {
+                    localStorage.setItem("token", userdata.TokenString.toString());
+                }
+                token = localStorage.getItem("token");
+                if(token)
+                    $("[name*=TokenString]").val(token);
+                else
+                    window.location.href = '@Url.Action("Activation","Login")';
+            }
+
+        })
+
+    </script>
+}

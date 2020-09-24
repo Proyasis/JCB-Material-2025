@@ -1,0 +1,390 @@
+﻿var Report = (function () {
+
+    var getDaybook = function () {
+        $("#dvDaybook").mLoading();
+        var obj = {};
+        obj.RowKey = $("#RowKey").val();
+        obj.FromDate = $("#FromDate").val();
+        obj.ToDate = $("#ToDate").val();
+        obj.FromDate = (obj.FromDate && moment(obj.FromDate.toUpperCase(), ["DD/MM/YYYY"]).isValid() ? moment(obj.FromDate.toUpperCase(), ["DD/MM/YYYY"]).format("YYYY-MM-DD") : obj.FromDate);
+        obj.ToDate = (obj.ToDate && moment(obj.ToDate.toUpperCase(), ["DD/MM/YYYY"]).isValid() ? moment(obj.ToDate.toUpperCase(), ["DD/MM/YYYY"]).format("YYYY-MM-DD") : obj.ToDate);
+        obj.PeriodOnly = $("#chkPeriodOnly").prop("checked");
+        AjaxHelper.ajaxAsync("POST", $("#hdnGetDaybook").val(), { model: obj }, function () {
+            var response = this;
+            $("#dvDaybook").html(response);
+            Report.CalculateDaybookBalance();
+
+        });
+
+    }
+    var showHideFromDate = function () {
+        //var periodOnly = $("#chkPeriodOnly[type=checkbox]")[0].checked;
+        //if (!$("#FromDate").val() || !periodOnly) {
+        //    $("#FromDate").val($("#ToDate").val());
+        //}
+    }
+    var getIncomeStatement = function () {
+        $("#dvIncomeStatement").mLoading();
+        var Type = $("#tab-incomestatement li a[data-toggle=tab].active").data("val");
+        var obj = {};
+        if (Type == 1) {
+            obj.CustomerKey = $("#CustomerKey").val();
+            obj.EmployeeKey = $("#EmployeeKey").val();
+        }
+        obj.VehicleKey = $("#VehicleKey").val();
+        obj.FromDate = $("#FromDate").val();
+        obj.ToDate = $("#ToDate").val();
+        obj.FromDate = (obj.FromDate && moment(obj.FromDate.toUpperCase(), ["DD/MM/YYYY"]).isValid() ? moment(obj.FromDate.toUpperCase(), ["DD/MM/YYYY"]).format("YYYY-MM-DD") : obj.FromDate);
+        obj.ToDate = (obj.ToDate && moment(obj.ToDate.toUpperCase(), ["DD/MM/YYYY"]).isValid() ? moment(obj.ToDate.toUpperCase(), ["DD/MM/YYYY"]).format("YYYY-MM-DD") : obj.ToDate);
+        if (Type == 1) {
+            AjaxHelper.ajaxAsync("GET", $("#hdnGetIncomeStatement").val(), obj, function () {
+                var response = this;
+                $("#dvIncomeStatement").html(response)
+            });
+        } else {
+            AjaxHelper.ajaxAsync("GET", $("#hdnGetVehicleSummary").val(), obj, function () {
+                $("#dvIncomeStatement").html("");
+                var response = this;
+                if (response.length > 0) {
+                    response = response.filter(function (item) {
+                        return item.VehicleKey
+                    });
+                    var result = {
+                        IncomeStatements: $.extend(true, [], response)
+                    };
+                    var ExpenseTypes = [];
+                    result.ExpenseTypes = result.IncomeStatements.map(function (item) {
+                        if (ExpenseTypes.indexOf(item.ExpenseTypeKey) == -1) {
+                            ExpenseTypes.push(item.ExpenseTypeKey)
+                            var Total = result.IncomeStatements.filter(function (totalitem) {
+                                return totalitem.ExpenseTypeKey == item.ExpenseTypeKey;
+                            }).reduce(function (sum, totalitem) {
+                                return sum + totalitem.Amount
+                            }, 0);
+                            return { key: item.ExpenseTypeKey, value: item.ExpenseTypeName, Total: Math.abs(Total) }
+                        } else
+                            return null;
+                    }).filter(function (item) {
+                        return item;
+                    }).sort(function (a, b) { return a.key - b.key });;
+                    result.ClosingBalance = result.IncomeStatements.reduce(function (sum, item) {
+                        return sum + item.Amount
+                    }, 0);
+                    result.ClosingText = result.ClosingBalance >= 0 ? "Profit" : "Loss";
+                    result.ClosingClassName = result.ClosingBalance >= 0 ? "w3-text-green" : "w3-text-red";
+                    result.ClosingBalance = Math.abs(result.ClosingBalance);
+                    result.ColSpan = result.ExpenseTypes.length;
+                    result.IncomeStatements = result.IncomeStatements.map(function (item, i) {
+                        item["ExpenseTypes"] = [];
+                        if (i == 0 || !moment(response[i].ExpenseDate).isSame(moment(response[i - 1].ExpenseDate), "day"))
+                            item.RowSpan = result.IncomeStatements.filter(function (filteritem) {
+                                return moment(item.ExpenseDate).isSame(moment(filteritem.ExpenseDate), "day")
+                            }).length;
+                        else
+                            item.ExpenseDate = null;
+
+
+                        $(result.ExpenseTypes).each(function (i, _this) {
+                            var value = null;
+                            if (_this.key == item.ExpenseTypeKey)
+                                value = Math.abs(item.Amount)
+
+                            item["ExpenseTypes"].push(value);
+                        });
+
+                        return item;
+                    });
+                    var url = $("#hdnVehicleSummaryPath").val() + "?no-cache=" + new Date().getTime();
+                    $.ajax({
+                        type: 'GET',
+                        crossDomain: true,
+                        url: url,
+                        success: function (response) {
+
+                            AppCommon.HandleBarHelpers();
+                            var template = Handlebars.compile(response);
+                            html = template(result);
+                            $("#dvIncomeStatement").html(html)
+
+                        },
+                        error: function (xhr) {
+
+                        },
+                        complete: function () {
+                        }
+                    })
+                } else {
+                    $("#dvIncomeStatement").mLoading("destroy");
+                }
+
+            });
+        }
+
+    }
+    var getGSTFiling = function () {
+        $("#dvGSTFiling").mLoading();
+        var obj = {};
+        obj.GSTType = $("#tab-gstfiling li a[data-toggle=tab].active").data("val");
+        ExpenseDate = $("#ExpenseDate").val();
+        obj.Month = (ExpenseDate && moment(ExpenseDate.toUpperCase(), ["MMM YYYY"]).isValid() ? moment(ExpenseDate.toUpperCase(), ["MMM YYYY"]).format("M") : ExpenseDate);
+        obj.Year = (ExpenseDate && moment(ExpenseDate.toUpperCase(), ["MMM YYYY"]).isValid() ? moment(ExpenseDate.toUpperCase(), ["MMM YYYY"]).format("YYYY") : ExpenseDate);
+
+        $.ajax({
+            type: "Get",
+            url: $("#hdnGetGSTFiling").val(),
+            datatype: "json",
+            data: obj,
+            success: function (result) {
+                var xmlDoc = $.parseXML(result);
+                result = AppCommon.Xml2Json(xmlDoc)
+                result = result.GSTEFiling;
+
+                var url = $("#hdnGSTEFilingPath").val();
+                if (obj.GSTType == DbConstants.GSTFilingType.GSTR1) {
+                    url = $("#hdnGSTR1Path").val();
+                }
+                else if (obj.GSTType == DbConstants.GSTFilingType.KeralaFloodCess) {
+                    url = $("#hdnFloodCessPath").val();
+                }
+                url = url + "?no-cache=" + new Date().getTime();
+                $.ajax({
+                    type: 'GET',
+                    crossDomain: true,
+                    url: url,
+                    success: function (response) {
+
+                        AppCommon.HandleBarHelpers();
+                        var template = Handlebars.compile(response);
+                        html = template(result);
+                        $("#dvGSTFiling").html(html);
+
+
+                    },
+                    error: function (xhr) {
+
+                    },
+                    complete: function () {
+
+                    }
+                })
+
+            }
+
+
+        });
+
+    }
+    var calculateDaybookBalance = function () {
+        var groups = $("[data-group]").toArray();
+        $("[data-balance]").each(function () {
+            var debitTotal = $("[data-debit-total]", this).data("debit-total");
+            debitTotal = parseFloat(debitTotal) ? parseFloat(debitTotal) : 0;
+            var creditTotal = $("[data-credit-total]", this).data("credit-total");
+            creditTotal = parseFloat(creditTotal) ? parseFloat(creditTotal) : 0;
+            var totalDataSet = this.dataset;
+            var totalData = creditTotal - debitTotal;
+            var openingData = $(this).prevAll("[data-opening]")[0].dataset;
+            var OpeingBalance = openingData && parseFloat(openingData.opening) ? parseFloat(openingData.opening) : 0;
+
+            if (OpeingBalance >= 0) {
+                creditTotal = creditTotal + Math.abs(OpeingBalance);
+            } else {
+                debitTotal = debitTotal + Math.abs(OpeingBalance);
+            }
+            var TotalBalance = totalData && parseFloat(totalData) ? parseFloat(totalData) : 0;
+
+            $("[data-credit-total]", this).html(AppCommon.RoundTo(creditTotal, GlobalResources.RoundToDecimalPoint));
+            $("[data-debit-total]", this).html(AppCommon.RoundTo(debitTotal, GlobalResources.RoundToDecimalPoint));
+
+
+            var currentClosing = groups.filter(function (item) {
+                var itemData = item.dataset;
+                return itemData.group == totalDataSet.group && itemData.closing;
+            })[0];
+            var nextOpening = groups.filter(function (item) {
+                var itemData = item.dataset;
+                return itemData.group == totalDataSet.group && itemData.opening;
+            })[0];
+            //var netClosing = groups.filter(function (item) {
+            //    var itemData = item.dataset;
+            //    return itemData.group == totalData.group && itemData.netbalance;
+            //})[0];
+            //var staffBatta = groups.filter(function (item) {
+            //    var itemData = item.dataset;
+            //    return itemData.group == totalData.group && itemData.batta;
+            //})[0];
+            //var staffHand = groups.filter(function (item) {
+            //    var itemData = item.dataset;
+            //    return itemData.group == totalData.group && itemData.hand;
+            //})[0];
+
+            //var staffBattaAmount = staffBatta ? staffBatta.dataset.batta : 0;
+            //staffBattaAmount = parseFloat(staffBattaAmount) ? parseFloat(staffBattaAmount) : 0;
+            //var staffHandAmount = staffHand ? staffHand.dataset.hand : 0;
+            //staffHandAmount = parseFloat(staffHandAmount) ? -parseFloat(staffHandAmount) : 0;
+
+
+
+
+            var closingBalance = OpeingBalance + TotalBalance;
+            if (currentClosing) {
+                $(currentClosing).attr("data-closing", closingBalance);
+                if (closingBalance < 0) {
+                    $("[data-credit]", currentClosing).html(Math.abs(closingBalance));
+                } else {
+                    $("[data-debit]", currentClosing).html(Math.abs(closingBalance));
+                }
+            }
+            if (nextOpening) {
+                $(nextOpening).attr("data-opening", closingBalance);
+                if (closingBalance < 0) {
+                    $("[data-debit]", nextOpening).html(Math.abs(closingBalance));
+                } else {
+                    $("[data-credit]", nextOpening).html(Math.abs(closingBalance));
+                    ;
+                }
+            }
+
+        });
+    }
+    var getBattaSummary = function () {
+
+        $("#grid").jqGrid('setGridParam', { datatype: 'json' }).trigger('reloadGrid');
+        $("#grid").jqGrid({
+            url: $("#hdnGetBattaSummary").val(),
+            datatype: 'json',
+            mtype: 'GET',
+            postData: {
+                CustomerKey: function () {
+                    return $('#CustomerKey').val();
+                },
+                StaffKey: function () {
+                    return $('#StaffKey').val();
+                },
+                FromDate: function () {
+                    var FromDate = $("#FromDate").val();
+                    FromDate = (FromDate && moment(FromDate.toUpperCase(), ["DD/MM/YYYY"]).isValid() ? moment(FromDate.toUpperCase(), ["DD/MM/YYYY"]).format("YYYY-MM-DD") : FromDate);
+                    return FromDate
+
+
+                },
+                ToDate: function () {
+                    var ToDate = $("#ToDate").val();
+
+                    ToDate = (ToDate && moment(ToDate.toUpperCase(), ["DD/MM/YYYY"]).isValid() ? moment(ToDate.toUpperCase(), ["DD/MM/YYYY"]).format("YYYY-MM-DD") : ToDate);
+                    return ToDate
+                }
+            },
+            colNames: [Resources.RowKey, Resources.Staff, Resources.Customer, Resources.Date, Resources.Site,
+            Resources.Amount, Resources.PaidAmount],
+            colModel: [
+                { key: true, hidden: true, name: 'DriverKey', index: 'DriverKey', editable: true },
+                { key: false, name: 'DriverName', index: 'DriverName', editable: true, cellEdit: true, sortable: true, resizable: false },
+                { key: false, name: 'CustomerName', index: 'CustomerName', editable: true, cellEdit: true, sortable: true, resizable: false },
+                { key: false, name: 'TripDate', index: 'TripDate', editable: true, cellEdit: true, sortable: true, resizable: false, formatter: 'date', formatoptions: { newformat: 'd/m/Y' } },
+                { key: false, name: 'SiteName', index: 'SiteName', editable: true, cellEdit: true, sortable: true, resizable: false },
+                { key: false, name: 'TotalAmount', index: 'TotalAmount', editable: true, cellEdit: true, sortable: true, resizable: false },
+                { key: false, name: 'AmountReceived', index: 'AmountReceived', editable: true, cellEdit: true, sortable: true, resizable: false },
+
+
+            ],
+            gridview: true,
+            autoencode: true,
+            pager: jQuery('#pager'),
+            rowNum: 10,
+            rowList: [5, 10, 15, 20],
+            autowidth: true,
+            height: '100%',
+            viewrecords: true,
+            footerrow: true,
+            userDataOnFooter: true,
+            emptyrecords: Resources.NoRecordsToDisplay,
+            jsonReader: {
+                root: "rows",
+                page: "page",
+                total: "total",
+                records: "records",
+                userdata: "userData",
+                repeatitems: false,
+                Id: "0"
+            },
+            multiselect: false,
+            loadonce: false,
+            ignoreCase: true,
+            altRows: true,
+            sortname: 'StaffName',
+            sortorder: 'asc',
+            altclass: 'jqgrid-altrow',
+
+        })
+    }
+    var getWorkFlowReport = function () {
+        $("#dvWorkFlow").mLoading();
+        var obj = {};
+        obj.VehicleKey = $("#VehicleKey").val();
+        obj.FromDate = $("#FromDate").val();
+        obj.ToDate = $("#ToDate").val();
+        obj.FromDate = (obj.FromDate && moment(obj.FromDate.toUpperCase(), ["DD/MM/YYYY"]).isValid() ? moment(obj.FromDate.toUpperCase(), ["DD/MM/YYYY"]).format("YYYY-MM-DD") : obj.FromDate);
+        obj.ToDate = (obj.ToDate && moment(obj.ToDate.toUpperCase(), ["DD/MM/YYYY"]).isValid() ? moment(obj.ToDate.toUpperCase(), ["DD/MM/YYYY"]).format("YYYY-MM-DD") : obj.ToDate);
+        AjaxHelper.ajaxAsync("GET", $("#hdnGetVehicleSummary").val(), obj, function () {
+            $("#dvWorkFlow").html("");
+            var response = this;
+            if (response.length > 0) {
+                var result = {
+                    WorkFlows: $.extend(true, [], response)
+                };
+                result.TotalRentUnit = result.WorkFlows.reduce(function (sum, item) {
+                    return sum + item.RentUnit
+                }, 0);
+                result.TotalRent = result.WorkFlows.reduce(function (sum, item) {
+                    return sum + item.RentTotal
+                }, 0);
+                result.WorkFlows = result.WorkFlows.map(function (item, i) {
+                    if (i == 0 || !moment(response[i].EndDate).isSame(moment(response[i - 1].EndDate), "day"))
+                        item.RowSpan = result.WorkFlows.filter(function (filteritem) {
+                            return moment(item.EndDate).isSame(moment(filteritem.EndDate), "day")
+                        }).length;
+                    else
+                        item.EndDate = null;
+
+
+
+                    return item;
+                });
+                var url = $("#hdnWorkFlowReportPath").val() + "?no-cache=" + new Date().getTime();
+                $.ajax({
+                    type: 'GET',
+                    crossDomain: true,
+                    url: url,
+                    success: function (response) {
+
+                        AppCommon.HandleBarHelpers();
+                        var template = Handlebars.compile(response);
+                        html = template(result);
+                        $("#dvWorkFlow").html(html)
+
+                    },
+                    error: function (xhr) {
+
+                    },
+                    complete: function () {
+                    }
+                })
+            } else {
+                $("#dvWorkFlow").mLoading("destroy");
+            }
+
+        });
+
+    }
+
+    return {
+        GetDaybook: getDaybook,
+        ShowHideFromDate: showHideFromDate,
+        GetIncomeStatement: getIncomeStatement,
+        GetGSTFiling: getGSTFiling,
+        CalculateDaybookBalance: calculateDaybookBalance,
+        GetBattaSummary: getBattaSummary,
+        GetWorkFlowReport: getWorkFlowReport
+    }
+}());

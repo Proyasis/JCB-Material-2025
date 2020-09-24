@@ -1,0 +1,158 @@
+﻿@model Pros.RSM.Business.Models.ViewModels.StaffUserPermissionViewModel
+@using Pros.RSM.Business.Models.ViewModels
+
+
+<input type="hidden" id="hdnGetDesignationPermissionById" value="@Url.Action("GetDesignationPermissionById", "Designation", new { id = Model.DesignationKey })" />
+<input type="hidden" id="hdnAddEditDesignationPermission" value="@Url.Action("AddEditDesignationPermission", "Designation", new { id = "" })" />
+
+
+<header class="section-header">
+    <div class="row justify-content-between px-1">
+        <div class="col-12">
+            <div class="tbl">
+                <div class="tbl-row  px-1">
+                    <div class="tbl-cell">
+                        <h3>@UIResources.AddEdit @UIResources.BlankSpace @UIResources.Permission</h3>
+                        <ol class="breadcrumb breadcrumb-simple mb-2 float-sm-right">
+                            <li><a href="#" onclick="location.href='@Url.Action("DesignationList","Designation")' ">@UIResources.Designation</a></li>
+                            <li class="active">>@UIResources.AddEdit @UIResources.BlankSpace  @UIResources.Permission</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<section class="section-content mx-sm-3 mx-0">
+
+    <div class="form-master">
+
+
+        @using (Html.BeginForm("AddEditDesignationPermission", "Designation", FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+            @Html.HiddenFor(m => m.DesignationKey)
+            @Html.ValidationSummary(true)
+            <div class="form-row">
+                <div class="col-12">
+                    <span class="ValidateDataMsg"> @Html.ValidationMessage("error_msg")  </span>
+                </div>
+            </div>
+
+            <fieldset class="form-row">
+                <legend class="col-12">@UIResources.MenuAccesses</legend>
+
+                <div class="col-12">
+                    <div id="dvUserPermission" class="jstree-inline">
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th class="text-center">
+
+                                        <div class="custom-control custom-checkbox">
+                                            <input type="checkbox" class="custom-control-input" id="ChkAll" name="ChkAll" onclick="$('[data-action]').prop('checked',this.checked)" />
+                                            <label class="custom-control-label d-block" for="ChkAll"></label>
+                                        </div>
+                                    </th>
+                                    <th class="w-50">
+                                        @UIResources.Menu
+                                    </th>
+                                    @foreach (var item in Model.Actions)
+                                    {
+                                        <th class="text-center">
+                                            @item.Text
+                                            <div class="custom-control custom-checkbox">
+
+                                                <input type="checkbox" class="custom-control-input" id="@("ChkAllAction"+item.RowKey.ToString())" name="@("ChkAllAction"+item.RowKey.ToString())" onclick="$('[data-action=@item.RowKey]').prop('checked',this.checked)" />
+
+                                                <label class="custom-control-label d-block" for="@("ChkAllAction"+item.RowKey.ToString())"></label>
+                                            </div>
+                                        </th>
+                                    }
+
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @{
+                                    UserPermissionViewModel UserPermission;
+                                    int i = 0;
+                                }
+                                @foreach (var MenuItem in Model.Menus)
+                                {
+                                    <tr>
+                                        <td>
+                                            <div class="custom-control custom-checkbox">
+                                                <input type="checkbox" class="custom-control-input" id="@("ChkAllMenu"+MenuItem.RowKey.ToString())" name="@("ChkAllMenu"+MenuItem.RowKey.ToString())" onclick="$('[data-menu=@MenuItem.RowKey]').prop('checked',this.checked)" />
+                                                <label class="custom-control-label d-block" for="@("ChkAllMenu"+MenuItem.RowKey.ToString())"></label>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            @MenuItem.Text
+                                        </td>
+                                        @foreach (var ActionItem in Model.Actions)
+                                        {
+                                            {
+                                                UserPermission = Model.UserPermissions.Where(row => row.MenuKey == MenuItem.RowKey && row.ActionKey == ActionItem.RowKey).FirstOrDefault();
+                                            }
+                                            if (UserPermission != null)
+                                            {
+
+                                                <td>
+                                                    <div class="custom-control custom-checkbox">
+                                                        @Html.CheckBox("UserPermissions[" + i.ToString() + "].IsActive", (UserPermission.IsActive ?? false), new { @data_menu = UserPermission.MenuKey, @data_action = UserPermission.ActionKey, @class = "custom-control-input" })
+                                                        <label class="custom-control-label d-block" for="UserPermissions_@i.ToString()__IsActive"></label>
+                                                    </div>
+                                                    @Html.Hidden("UserPermissions[" + i.ToString() + "].RowKey", UserPermission.RowKey)
+
+                                                    @Html.Hidden("UserPermissions[" + i.ToString() + "].MenuKey", UserPermission.MenuKey)
+
+                                                    @Html.Hidden("UserPermissions[" + i.ToString() + "].ActionKey", UserPermission.ActionKey)
+
+                                                </td>
+                                                {
+                                                    i++;
+                                                }
+                                            }
+                                            else
+                                            {
+                                                <td></td>
+                                            }
+
+                                        }
+
+                                    </tr>
+                                }
+                            </tbody>
+
+                        </table>
+
+                    </div>
+                </div>
+
+            </fieldset>
+
+            <div class="form-row mt-1">
+                <div class="col-12">
+                    <button type="submit" id="btnSave" class="btn btn-sm btn-success mx-1"><i class="fa fa-save"></i> @UIResources.Save</button>
+                </div>
+            </div>
+
+        }
+    </div>
+</section>
+@section devscripts{
+    <script src="~/modules/StaffDetails.js" asp-append-version="true"></script>
+
+}
+@section scripts{
+
+
+    <script>
+        $(document).ready(function () {
+
+        });
+
+    </script>
+}
+

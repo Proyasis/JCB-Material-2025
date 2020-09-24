@@ -1,0 +1,167 @@
+﻿@model List<Pros.RSM.Business.Models.ViewModels.StaffSalaryModel>
+<table class="account" border="0" cellspacing="0" cellpadding="0">
+    @{
+        DateTime? lastDate = null;
+    }
+    <thead>
+        <tr>
+            <th class="red-margin">Date</th>
+            <th class="text-left">Description</th>
+            <th class="text-right">
+                <i class="glyphicon glyphicon-arrow-up w3-text-red"></i>  Debit
+
+            </th>
+            <th class="text-right">
+                <i class="glyphicon glyphicon-arrow-down w3-text-green"></i>  Credit
+
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+
+
+        <tr class="w3-sand">
+            <td class="red-margin"></td>
+            <td class="text-left">
+                Opening Balance
+            </td>
+
+            <td class="unit text-right w3-text-blue">
+                @if (Convert.ToDecimal(ViewBag.OpeningBalance) < 0)
+                {
+                    @string.Format("{0:G29}", Math.Abs(Convert.ToDecimal(ViewBag.OpeningBalance)))
+                }
+
+
+
+            </td>
+            <td class="unit text-right w3-text-blue">
+                @if (Convert.ToDecimal(ViewBag.OpeningBalance) >= 0)
+                {
+                    @string.Format("{0:G29}", Math.Abs(Convert.ToDecimal(ViewBag.OpeningBalance)))
+                }
+
+            </td>
+        </tr>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+                @if (lastDate == null || lastDate.Value.Date != item.PaymentDate.Value.Date)
+                {
+                    lastDate = item.PaymentDate;
+                    <td class="red-margin" rowspan="@Model.Where(row=>row.PaymentDate!=null&&item.PaymentDate!=null&&row.PaymentDate.Value.Date==item.PaymentDate.Value.Date).Count()">
+                        <strong>@item.PaymentDate.Value.ToString("dd MMM yyyy")</strong>
+
+                    </td>
+                }
+
+                <td class="text-left" data-details="@item.OtherDetails">
+                    @item.Remarks
+
+                    @*@if (item.RowKey > 0)
+                        {
+                            <span class="float-right">
+                                @if ((item.TotalAmount ?? 0) > 0)
+                                {
+                                    <i class="fa fa-pencil text-primary mx-1 d-print-none" onclick="StaffAccount.StaffReceiptPopup(@item.RowKey,0)"></i>
+                                    <i class="fa fa-trash text-danger d-print-none" onclick="deleteStaffReceipt(@item.RowKey)"></i>
+                                }
+                                else
+                                {
+                                    <i class="fa fa-pencil text-primary mx-1 d-print-none" onclick="StaffAccount.StaffPaymentPopup(@item.RowKey,0)"></i>
+                                    <i class="fa fa-trash text-danger d-print-none" onclick="deleteStaffPayment(@item.RowKey)"></i>
+                                }
+                            </span>
+                        }*@
+                </td>
+                @if (item.CashFlowTypeKey == 2)
+                {
+                    <td class="unit text-right w3-text-red">
+
+                        @string.Format("{0:G29}", Math.Abs(item.TotalAmount ?? 0))
+                    </td>
+                }
+                else
+                {
+                    <td class=""></td>
+
+                }
+                @if (item.CashFlowTypeKey == 1)
+                {
+                    <td class="unit text-right w3-text-green">
+
+                        @string.Format("{0:G29}", Math.Abs(item.TotalAmount ?? 0))
+                    </td>
+                }
+                else
+                {
+                    <td class=""></td>
+
+                }
+
+
+            </tr>
+        }
+        <tr>
+            <td class="red-margin"></td>
+            <td class="text-left">
+                <strong>Total</strong>
+            </td>
+            <td class="unit text-right blue-doule-border">
+
+                <strong>
+                    @string.Format("{0:G29}", Math.Abs(Model.Where(row => row.CashFlowTypeKey == 2).Select(row => (row.TotalAmount ?? 0)).DefaultIfEmpty().Sum() + Math.Abs((Convert.ToDecimal(ViewBag.OpeningBalance) < 0 ? Convert.ToDecimal(ViewBag.OpeningBalance) : 0))))
+                </strong>
+
+
+            </td>
+            <td class="unit text-right blue-doule-border">
+                <strong>
+                    @string.Format("{0:G29}", Math.Abs(Model.Where(row => row.CashFlowTypeKey == 1 && (row.BattaPaid ?? 0) == 0).Select(row => row.TotalAmount ?? 0).DefaultIfEmpty().Sum() + Math.Abs((Convert.ToDecimal(ViewBag.OpeningBalance) > 0 ? Convert.ToDecimal(ViewBag.OpeningBalance) : 0))))
+                </strong>
+
+
+            </td>
+
+        </tr>
+        <tr class="w3-pale-blue">
+            <td class="red-margin"></td>
+            <td class="text-left">
+                Batta Collected
+            </td>
+            <td class="unit text-right w3-text-blue" colspan="2">
+
+                <strong>
+                    @string.Format("{0:G29}", Math.Abs(Model.Where(row => row.CashFlowTypeKey == 1 && (row.BattaPaid ?? 0) > 0).Select(row => row.BattaPaid ?? 0).DefaultIfEmpty().Sum()))
+
+                </strong>
+            </td>
+        </tr>
+        <tr class="w3-sand">
+            <td class="red-margin"></td>
+            <td class="text-left">
+                Closing Balance
+            </td>
+            <td class="unit text-right w3-text-blue" colspan="2">
+
+                <strong>
+                    @if (Convert.ToDecimal(ViewBag.ClosingBalance) < 0)
+                    {
+                        @(string.Format("{0:G29}", Math.Abs(Convert.ToDecimal(ViewBag.ClosingBalance))) + " (" + UIResources.ToReceive + ")")
+                    }
+                    else if (Convert.ToDecimal(ViewBag.ClosingBalance) > 0)
+                    {
+                        @(string.Format("{0:G29}", Math.Abs(Convert.ToDecimal(ViewBag.ClosingBalance))) + " (" + UIResources.ToPay + ")")
+                    }
+                    else
+                    {
+                        @(string.Format("{0:G29}", Math.Abs(Convert.ToDecimal(ViewBag.ClosingBalance))))
+                    }
+                </strong>
+            </td>
+        </tr>
+
+    </tbody>
+
+</table>

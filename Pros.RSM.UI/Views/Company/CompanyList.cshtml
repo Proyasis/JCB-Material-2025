@@ -1,0 +1,92 @@
+﻿@model Pros.RSM.Business.Models.ViewModels.CompanyModel
+
+
+<input type="hidden" id="hdnGetAllCompany" value="@Url.Action("GetAllCompany", "Company")" />
+<input type="hidden" id="hdnGetSelectedCompanys" value="@Url.Action("GetSelectedCompanys", "Company")" />
+<input type="hidden" id="hdnDeleteCompany" value="@Url.Action("DeleteCompany", "Company")" />
+<input type="hidden" id="hdnAddEditCompany" value="@Url.Action("AddEditCompany", "Company")" />
+<input type="hidden" id="hdnAddEditActivation" value="@Url.Action("AddEditActivation", "Company")" />
+<header class="section-header">
+    <div class="row justify-content-between px-1">
+        <div class="col-sm-6 col-12">
+            <div class="tbl">
+                <div class="tbl-row">
+                    <div class="tbl-cell">
+                        <h3>@UIResources.Company</h3>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 text-right">
+            <button type="button" id="addEditCompany" data-href="@Url.Action("AddEditCompany", "Company")" onclick="Company.EditPopup(this)" class="btn btn-success btn-sm "><i class="fa fa-plus-square-o"></i> <span>@UIResources.AddNew @UIResources.BlankSpace @UIResources.Company</span></button>
+        </div>
+    </div>
+</header>
+<section class="section-content mx-sm-3 mx-0">
+    <div class="GridBody">
+
+        <div class="grid-nav-bar form-row justify-content-between">
+            <div class="col-lg-3 col-6">
+                <div class="form-group">
+
+                    @Html.Label(" ", UIResources.Search + UIResources.BlankSpace + UIResources.Company, htmlAttributes: new { @id = "lblsearch", @class = "form-label" })
+                    <div class="form-group">
+                        <input id="txtsearch" type="text" name="focus" class="form-control" placeholder="@UIResources.Search@UIResources.BlankSpace@UIResources.Company" /> @* Change Search TextBox Placeholder*@
+                        <span id="iconSpan" class="iconSpan"><i class="fa fa-times-circle" aria-hidden="true"></i></span>
+                    </div>
+
+                </div>
+            </div>
+            <div class="col-6">
+                <button type="button" class="btn btn-info btn-sm float-right" onclick='Company.GetAllCompany()'>
+                    <i class="fa fa-refresh"></i> @UIResources.Refresh
+                </button>
+            </div>
+
+        </div>
+
+        <div class="table-wrapper">
+            <div class="jqGrid_wrapper overflow-auto">
+                <table id="grid"></table>
+                <div id="pager"></div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+@section devscripts{
+    <script src="~/modules/Company.js" asp-append-version="true" asp-append-version="true"></script>
+
+
+}
+@section scripts{
+
+    <script>
+        $(document).ready(function () {
+
+
+            $("#txtsearch").on("input", function () {
+                Company.GetAllCompany();
+            });
+            $("#txtsearch").on("keyup", function () {
+                Company.GetAllCompany();
+            });
+            $("#iconSpan").click(function () {
+                $('#txtsearch').val('');
+                Company.GetAllCompany();
+            });
+
+            $("#CompanyTypeKey").change(function () {
+
+                Company.GetAllCompany();
+            });
+
+            Company.GetAllCompany();
+
+
+        });
+    </script>
+}
+

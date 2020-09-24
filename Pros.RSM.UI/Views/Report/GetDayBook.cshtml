@@ -1,0 +1,247 @@
+﻿@model List<Pros.RSM.Business.Models.ViewModels.ExpenseModel>
+<table class="account table-bordered papers" border="0" cellspacing="0" cellpadding="0">
+    @{
+        DateTime? lastDate = null;
+        int i = 0;
+    }
+    <thead>
+        <tr>
+            <th class="red-margin">Date</th>
+            <th class="text-left">Description</th>
+            <th class="text-right">
+                <i class="glyphicon glyphicon-arrow-up w3-text-red"></i>  Debit
+
+            </th>
+            <th class="text-right">
+                <i class="glyphicon glyphicon-arrow-down w3-text-green"></i>  Credit
+
+            </th>
+
+        </tr>
+    </thead>
+    <tbody>
+
+
+        <tr class="w3-sand" data-opening="@Convert.ToDecimal(ViewBag.OpeningBalance)">
+            <td class="red-margin"></td>
+            <td class="text-left">
+                <strong>   Opening Balance</strong>
+            </td>
+            <td class="unit text-right w3-text-blue">
+                @if (Convert.ToDecimal(ViewBag.OpeningBalance) < 0)
+                {
+                    @string.Format("{0:G29}", Math.Abs(Convert.ToDecimal(ViewBag.OpeningBalance)))
+                }
+
+
+
+            </td>
+            <td class="unit text-right w3-text-blue">
+                @if (Convert.ToDecimal(ViewBag.OpeningBalance) >= 0)
+                {
+                    @string.Format("{0:G29}", Math.Abs(Convert.ToDecimal(ViewBag.OpeningBalance)))
+                }
+
+            </td>
+
+        </tr>
+        @foreach (var item in Model)
+        {
+            @if (lastDate != null && lastDate.Value.Date != item.ExpenseDate.Value.Date)
+            {
+                if (Model.Where(row => row.ExpenseDate.Value.Date == lastDate.Value.Date && (row.Amount ?? 0) != 0 && row.DisplayOrder == 0).Any())
+                {
+                    <tr class="w3-sand" data-group="@item.ExpenseDate.Value.ToString("ddMMyyyy")" data-hand="@Model.Where(row => row.ExpenseDate.Value.Date == lastDate.Value.Date && (row.Amount ?? 0) != 0 && row.DisplayOrder == 0).Select(row => row.Amount ?? 0).DefaultIfEmpty().Sum()">
+                        <td class="red-margin"></td>
+                        <td class="text-left">
+                            <strong>Staff Hand</strong>
+                        </td>
+                        <td class="unit text-right w3-text-blue" data-debit></td>
+                        <td class="unit text-right w3-text-blue" data-credit>@string.Format("{0:G29}", Math.Abs(Model.Where(row => row.ExpenseDate.Value.Date == lastDate.Value.Date && (row.Amount ?? 0) != 0 && row.DisplayOrder == 0).Select(row => row.Amount ?? 0).DefaultIfEmpty().Sum()))</td>
+                    </tr>
+                }
+                if (Model.Where(row => row.ExpenseDate.Value.Date == lastDate.Value.Date && (row.StaffBatta ?? 0) > 0).Any())
+                {
+                    <tr class="w3-sand" data-group="@item.ExpenseDate.Value.ToString("ddMMyyyy")" data-batta="@Model.Where(row => row.ExpenseDate.Value.Date == lastDate.Value.Date && (row.StaffBatta ?? 0) >= 0).Select(row => row.StaffBatta ?? 0).DefaultIfEmpty().Sum()">
+                        <td class="red-margin"></td>
+                        <td class="text-left">
+                            <strong>Staff Batta</strong>
+                        </td>
+                        <td class="unit text-right w3-text-blue" data-debit>@string.Format("{0:G29}", Math.Abs(Model.Where(row => row.ExpenseDate.Value.Date == lastDate.Value.Date && (row.StaffBatta ?? 0) >= 0).Select(row => row.StaffBatta ?? 0).DefaultIfEmpty().Sum()))</td>
+                        <td class="unit text-right w3-text-blue" data-credit></td>
+                    </tr>
+                }
+
+                <tr data-group="@item.ExpenseDate.Value.ToString("ddMMyyyy")" data-balance="">
+                    <td class="red-margin"></td>
+                    <td class="text-left">
+                        <strong>Total</strong>
+                    </td>
+                    <td class="unit text-right blue-doule-border">
+
+                        <strong data-debit-total="@string.Format("{0:G29}", Math.Abs(Model.Where(row => row.ExpenseDate.Value.Date == lastDate.Value.Date&&(row.Amount??0)<0).Select(row =>(row.Amount??0)).DefaultIfEmpty().Sum()-Model.Where(row => row.ExpenseDate.Value.Date == lastDate.Value.Date && (row.StaffBatta ?? 0) >= 0).Select(row => row.StaffBatta ?? 0).DefaultIfEmpty().Sum()))">
+                        </strong>
+
+
+                    </td>
+                    <td class="unit text-right blue-doule-border">
+                        <strong data-credit-total="@string.Format("{0:G29}", Math.Abs(Model.Where(row => row.ExpenseDate.Value.Date == lastDate.Value.Date&&(row.Amount ?? 0)>0).Select(row => (row.Amount ?? 0)).DefaultIfEmpty().Sum()))">
+
+                        </strong>
+
+
+                    </td>
+
+                </tr>
+
+
+                <tr class="w3-sand" data-group="@item.ExpenseDate.Value.ToString("ddMMyyyy")" data-closing="0">
+                    <td class="red-margin"></td>
+                    <td class="text-left">
+                        <strong>   Closing Balance</strong>
+                    </td>
+                    <td class="unit text-right w3-text-blue" data-debit></td>
+                    <td class="unit text-right w3-text-blue" data-credit></td>
+                </tr>
+
+            }
+            @if (lastDate != null && lastDate.Value.Date != item.ExpenseDate.Value.Date)
+            {
+
+                <tr class="w3-sand" data-group="@item.ExpenseDate.Value.ToString("ddMMyyyy")" data-opening="0">
+                    <td class="red-margin"></td>
+                    <td class="text-left">
+                        <strong>Opening Balance</strong>
+                    </td>
+                    <td class="unit text-right w3-text-blue" data-debit></td>
+                    <td class="unit text-right w3-text-blue" data-credit></td>
+                </tr>
+            }
+            @if ((item.Amount ?? 0) != 0)
+            {
+                <tr data-order="@item.DisplayOrder">
+                    @if (lastDate == null || lastDate.Value.Date != item.ExpenseDate.Value.Date)
+                    {
+                        lastDate = item.ExpenseDate;
+                        <td class="align-top red-margin" rowspan="@Model.Where(row =>(row.Amount ?? 0) != 0 && row.ExpenseDate != null && item.ExpenseDate != null && row.ExpenseDate.Value.Date == item.ExpenseDate.Value.Date).Count()">
+                            <strong> @item.ExpenseDate.Value.ToString("dd MMM yyyy")</strong>
+                        </td>
+                    }
+
+                    <td class="text-left">
+                        <strong>  @item.ExpenseTypeName</strong>
+                        <span class="d-block">@(item.ExpenseTypeKey == 1 ? "From :" : "By :") @item.SpentByStaffName</span>
+                        @if (item.CreatedBy != null)
+                        {
+                            <span class="d-block">@(item.ExpenseTypeKey == 1 ? "CollectedBy :" : "Added By :") @item.CreatedBy</span>
+                        }
+                        <span class="d-block">@item.Remarks</span>
+
+                    </td>
+                    @if (item.ExpenseTypeKey == 2)
+                    {
+                        <td class="unit text-right w3-text-red">
+
+                            @string.Format("{0:G29}", Math.Abs(item.Amount ?? 0))
+                        </td>
+                    }
+                    else
+                    {
+                        <td class=""></td>
+
+                    }
+                    @if (item.ExpenseTypeKey == 1)
+                    {
+                        <td class="unit text-right w3-text-green">
+
+                            @string.Format("{0:G29}", Math.Abs(item.Amount ?? 0))
+                        </td>
+                    }
+                    else
+                    {
+                        <td class=""></td>
+
+                    }
+                </tr>
+            }
+            @if (i == Model.Count - 1)
+            {
+                if (Model.Where(row => row.ExpenseDate.Value.Date == lastDate.Value.Date && (row.Amount ?? 0) != 0 && row.DisplayOrder == 0).Any())
+                {
+                    <tr class="w3-sand" data-group="@item.ExpenseDate.Value.AddDays(1).ToString("ddMMyyyy")" data-hand="@Model.Where(row => row.ExpenseDate.Value.Date == lastDate.Value.Date && (row.Amount ?? 0) != 0 && row.DisplayOrder == 0).Select(row => row.Amount ?? 0).DefaultIfEmpty().Sum()">
+                        <td class="red-margin"></td>
+                        <td class="text-left">
+                            <strong>Staff Hand</strong>
+                        </td>
+                        <td class="unit text-right w3-text-blue" data-debit></td>
+                        <td class="unit text-right w3-text-blue" data-credit>@string.Format("{0:G29}", Math.Abs(Model.Where(row => row.ExpenseDate.Value.Date == lastDate.Value.Date && (row.Amount ?? 0) != 0 && row.DisplayOrder == 0).Select(row => row.Amount ?? 0).DefaultIfEmpty().Sum()))</td>
+                    </tr>
+                }
+                if (Model.Where(row => row.ExpenseDate.Value.Date == lastDate.Value.Date && (row.StaffBatta ?? 0) > 0).Any())
+                {
+                    <tr class="w3-sand" data-group="@item.ExpenseDate.Value.AddDays(1).ToString("ddMMyyyy")" data-batta="@Model.Where(row => row.ExpenseDate.Value.Date == lastDate.Value.Date && (row.StaffBatta ?? 0) >= 0).Select(row => row.StaffBatta ?? 0).DefaultIfEmpty().Sum()">
+                        <td class="red-margin"></td>
+                        <td class="text-left">
+                            <strong>Staff Batta</strong>
+                        </td>
+                        <td class="unit text-right w3-text-blue" data-debit>@string.Format("{0:G29}", Math.Abs(Model.Where(row => row.ExpenseDate.Value.Date == lastDate.Value.Date && (row.StaffBatta ?? 0) >= 0).Select(row => row.StaffBatta ?? 0).DefaultIfEmpty().Sum()))</td>
+                        <td class="unit text-right w3-text-blue" data-credit></td>
+                    </tr>
+                }
+
+                <tr data-group="@item.ExpenseDate.Value.AddDays(1).ToString("ddMMyyyy")" data-balance="">
+                    <td class="red-margin"></td>
+                    <td class="text-left">
+                        <strong>Total</strong>
+                    </td>
+                    <td class="unit text-right blue-doule-border">
+
+                        <strong data-debit-total="@string.Format("{0:G29}", Math.Abs(Model.Where(row => row.ExpenseDate.Value.Date == lastDate.Value.Date&&(row.Amount??0)<0).Select(row =>(row.Amount??0)).DefaultIfEmpty().Sum()-Model.Where(row => row.ExpenseDate.Value.Date == lastDate.Value.Date && (row.StaffBatta ?? 0) >= 0).Select(row => row.StaffBatta ?? 0).DefaultIfEmpty().Sum()))">
+                        </strong>
+
+
+                    </td>
+                    <td class="unit text-right blue-doule-border">
+                        <strong data-credit-total=" @string.Format("{0:G29}", Math.Abs(Model.Where(row => row.ExpenseDate.Value.Date == lastDate.Value.Date&& (row.Amount ?? 0) >= 0).Select(row => (row.Amount ?? 0)).DefaultIfEmpty().Sum()))">
+
+                        </strong>
+
+
+                    </td>
+
+                </tr>
+
+
+            }
+            {
+                i++;
+            }
+
+        }
+        <tr class="w3-sand">
+            <td class="red-margin"></td>
+            <td class="text-left">
+                <strong>   Closing Balance</strong>
+            </td>
+            <td class="unit text-right w3-text-blue">
+                @if (Convert.ToDecimal(ViewBag.ClosingBalance) >= 0)
+                {
+                    @string.Format("{0:G29}", Math.Abs(Convert.ToDecimal(ViewBag.ClosingBalance)))
+                }
+
+
+
+            </td>
+            <td class="unit text-right w3-text-blue">
+                @if (Convert.ToDecimal(ViewBag.ClosingBalance) < 0)
+                {
+                    @string.Format("{0:G29}", Math.Abs(Convert.ToDecimal(ViewBag.ClosingBalance)))
+                }
+
+            </td>
+
+        </tr>
+
+    </tbody>
+
+</table>

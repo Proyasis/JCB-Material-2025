@@ -1,0 +1,49 @@
+﻿using Pros.RSM.Business.Models.ViewModels;
+using System.Collections.Generic;
+
+namespace Pros.RSM.Business.Interfaces
+{
+    public interface ISelectListService
+    {
+        List<SelectListModel> FillVehicle();
+        List<SelectListModel> FillReadingVehicle();
+        List<SelectListModel> FillVehicleTypes();
+        List<SelectListModel> FillVehicleById(short VehicleTypeKey);
+        List<SelectListModel> FillStaffById(byte DesignationKey);
+        List<SelectListModel> FillDrivers();
+        List<SelectListModel> FillCleaners();
+        List<SelectListModel> FillCustomerTypes();
+        List<SelectListModel> FillCustomers();
+        List<SelectListModel> FillB2BCustomers();
+        List<SelectListModel> FillCustomerById(byte CustomerTypeKey);
+        CustomerModel FillCustomerDetailById(long CustomerKey);
+        List<CustomerModel> FillCustomersByText(string text);
+        decimal FillCustomerBalanceById(long CustomerKey);
+        List<SelectListModel> FillSiteById(long CustomerKey);
+        SiteModel FillSiteDetailById(long SiteKey);
+        List<SelectListModel> FillTripStatus(byte TripStatusKey);
+        List<RentTypeModel> FillRentTypes();
+        List<SelectListModel> FillTaxRateTypes();
+        List<SelectListModel> FillExpenseTypes();
+        List<SelectListModel> FillStaffs();
+        List<StaffDetailModel> FillSalaryStaffs();
+        List<SelectListModel> FillStaffsBySalaryType(byte SalaryTypeKey);
+        decimal FillStaffBalanceById(int StaffKey);
+        List<SelectListModel> FillBloodGroups();
+        List<SelectListModel> FillStates();
+        List<SelectListModel> FillLocations();
+        List<SelectListModel> FillDesignations();
+        List<SelectListModel> FillOtherCharges();
+        List<WageTypeModel> FillWageTypes();
+        List<SelectListModel> FillSalaryTypes();
+        List<SelectListModel> FillOtherAmountTypes();
+        TripModel FillGSTDetails();
+        List<SelectListModel> FillInvoiceTripById(long CustomerKey);
+        List<SelectListModel> FillTripById(long CustomerKey);
+
+        List<SelectListModel> FillPaymentTypes();
+        List<SelectListModel> FillBattaTypes();
+
+
+    }
+}

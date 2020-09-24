@@ -1,0 +1,54 @@
+CompanyKey :6, UserKey :26, Menu Code:CUSTACC,  Action Code : A,  Message: The INSERT statement conflicted with the FOREIGN KEY constraint "FK_CustomerReceipt_Customer". The conflict occurred in database "RSM", table "dbo.Customer", column 'RowKey'.
+The statement has been terminated.
+CompanyKey :6, UserKey :26, Menu Code:CUSTACC,  Action Code : A,  Message: The INSERT statement conflicted with the FOREIGN KEY constraint "FK_CustomerReceipt_Customer". The conflict occurred in database "RSM", table "dbo.Customer", column 'RowKey'.
+The statement has been terminated.
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+CompanyKey :1, UserKey :1, Menu Code:DLCL,  Action Code : V,  Message: Invalid column name 'DailyCollectionKey'.
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+ok

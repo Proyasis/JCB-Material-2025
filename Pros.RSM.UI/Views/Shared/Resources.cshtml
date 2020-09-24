@@ -1,0 +1,18 @@
+﻿
+@using Pros.RSM.Business.Models.ViewModels
+<script>
+        var GlobalResources = {
+            UserKey:@DbConstants.User.UserKey,
+            StaffKey:'@DbConstants.User.StaffKey',
+            CompanyKey:'@DbConstants.User.CompanyKey',
+            BranchKey:@DbConstants.User.BranchKey,
+            FullPath:'@string.Format("{0}://{1}{2}{3}", Context.Request.Scheme, Context.Request.Host,Context.Request.PathBase, Url.Content("~"))',
+            RoundToDecimalPoint: 2,       
+        };
+</script>
+
+
+<script type="text/javascript" src="@Url.Action("Resources", "Shared")"></script>
+<script type="text/javascript" src="@Url.Action("DbConstants", "Shared")"></script>
+<script type="text/javascript" src="@Url.Action("UrlConstants", "Shared")"></script>
+

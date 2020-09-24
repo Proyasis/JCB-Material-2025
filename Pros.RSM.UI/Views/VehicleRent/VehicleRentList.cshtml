@@ -1,0 +1,99 @@
+﻿@model Pros.RSM.Business.Models.ViewModels.VehicleRentModel
+
+
+
+<input type="hidden" id="hdnGetAllVehicleRent" value="@Url.Action("GetAllVehicleRent", "VehicleRent")" />
+<input type="hidden" id="hdnFillVehicleRent" value="@Url.Action("FillVehicleRent", "SelectList")" />
+<input type="hidden" id="hdnDeleteVehicleRent" value="@Url.Action("DeleteVehicleRent", "VehicleRent")" />
+<input type="hidden" id="hdnAddEditVehicleRent" value="@Url.Action("AddEditVehicleRent", "VehicleRent")" />
+<header class="section-header">
+    <div class="row justify-content-between px-1">
+        <div class="col-sm-6 col-12">
+            <div class="tbl">
+                <div class="tbl-row">
+                    <div class="tbl-cell">
+                        <h3>@UIResources.VehicleRent</h3>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 text-right">
+            <a id="addEditVehicleRent" href="@Url.Action("AddEditVehicleRent", "VehicleRent")" class="btn btn-success btn-sm "><i class="fa fa-plus-square-o"></i> <span>@UIResources.AddNew @UIResources.BlankSpace @UIResources.VehicleRent</span></a>
+        </div>
+    </div>
+</header>
+<section class="section-content mx-sm-3 mx-0">
+    <div class="GridBody">
+
+        <div class="grid-nav-bar form-row justify-content-between">
+            <div class="col-lg-3 col-6">
+                <div class="form-group">
+
+                    @Html.LabelFor(m => m.CustomerKey, htmlAttributes: new { @class = "form-label" })<div class="required-icon"><div class="text">*</div></div>
+                    @Html.DropDownListFor(m => m.CustomerKey, new SelectList(Model.Customers, "RowKey", "Text"), UIResources.Select + UIResources.BlankSpace + UIResources.Customer, new { @class = "form-control input-control selectpicker ", @data_live_search = "true" })
+
+
+                </div>
+
+            </div>
+            <div class="col-lg-3 col-6">
+                <div class="form-group">
+
+                    @Html.LabelFor(m => m.VehicleTypeKey, htmlAttributes: new { @class = "form-label" })<div class="required-icon"><div class="text">*</div></div>
+                    @Html.DropDownListFor(m => m.VehicleTypeKey, new SelectList(Model.VehicleTypes, "RowKey", "Text"), UIResources.Select + UIResources.BlankSpace + UIResources.VehicleType, new { @class = "form-control input-control selectpicker ", @data_live_search = "true" })
+
+
+                </div>
+
+            </div>
+            <div class="col-lg-3 col-6">
+                <div class="form-group">
+
+                    @Html.LabelFor(m => m.VehicleKey, htmlAttributes: new { @class = "form-label" })<div class="required-icon"><div class="text">*</div></div>
+                    @Html.DropDownListFor(m => m.VehicleKey, new SelectList(Model.Vehicles, "RowKey", "Text"), UIResources.Select + UIResources.BlankSpace + UIResources.Vehicle, new { @class = "form-control input-control selectpicker ", @data_live_search = "true" })
+
+
+                </div>
+
+            </div>
+
+
+            <div class="col-3">
+                <button type="button" class="btn btn-info btn-sm float-right" onclick='VehicleRent.GetAllVehicleRent()'>
+                    <i class="fa fa-refresh"></i> @UIResources.Refresh
+                </button>
+            </div>
+
+
+        </div>
+
+        <div class="table-wrapper">
+            <div class="jqGrid_wrapper overflow-auto">
+                <table id="grid"></table>
+                <div id="pager"></div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+@section devscripts{
+    <script src="~/modules/VehicleRent.js" asp-append-version="true"></script>
+
+
+}
+@section scripts{
+
+    <script>
+        $(document).ready(function () {
+
+            $("#VehicleKey,#VehicleTypeKey,#CustomerKey").on("change", function () {
+                VehicleRent.GetAllVehicleRent();
+            });
+            VehicleRent.GetAllVehicleRent();
+
+        });
+    </script>
+}
+

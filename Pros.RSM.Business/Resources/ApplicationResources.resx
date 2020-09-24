@@ -1,0 +1,590 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="BlankSpace" xml:space="preserve">
+    <value> </value>
+  </data>
+  <data name="CantDeleteCustomer" xml:space="preserve">
+    <value>You can't delete this Customer . Because it is tagged to users.</value>
+  </data>
+  <data name="CantDeleteCustomerType" xml:space="preserve">
+    <value>You can't delete this Customer Type. Because it is tagged to users.</value>
+  </data>
+  <data name="CantDeleteDesignation" xml:space="preserve">
+    <value>You can't delete this Designation. Because it is tagged to users.</value>
+  </data>
+  <data name="CantDeleteExpense" xml:space="preserve">
+    <value>You can't delete this Expense. Because it is tagged to users.</value>
+  </data>
+  <data name="CantDeleteExpenseType" xml:space="preserve">
+    <value>You can't delete this Expense Type. Because it is tagged to users.</value>
+  </data>
+  <data name="CantDeleteLocation" xml:space="preserve">
+    <value>You can't delete this Location. Because it is tagged to users.</value>
+  </data>
+  <data name="CantDeleteRoot" xml:space="preserve">
+    <value>You can't delete this Root. Because it is tagged to users.</value>
+  </data>
+  <data name="CantDeleteRootAmountManagement" xml:space="preserve">
+    <value>You can't delete this Root amount management. Because it is tagged to users.</value>
+  </data>
+  <data name="CantDeleteSite" xml:space="preserve">
+    <value>You can't delete this Site . Because it is tagged to users.</value>
+  </data>
+  <data name="CantDeleteTrip" xml:space="preserve">
+    <value>You can't delete this Trip. Because it is tagged to users.</value>
+  </data>
+  <data name="CantDeleteStaff" xml:space="preserve">
+    <value>You can't delete this Staff . Because it is tagged to users.</value>
+  </data>
+  <data name="CantDeleteVehicle" xml:space="preserve">
+    <value>You can't delete this Vehicle. Because it is tagged to users.</value>
+  </data>
+  <data name="CantDeleteVehicleSubType" xml:space="preserve">
+    <value>You can't delete this Vehicle Sub-Type. Because it is tagged to users.</value>
+  </data>
+  <data name="CantDeleteVehicleType" xml:space="preserve">
+    <value>You can't delete this Vehicle Type. Because it is tagged to users.</value>
+    <comment>Vehicle Type</comment>
+  </data>
+  <data name="ErrorCustomerExists" xml:space="preserve">
+    <value>Customer already exists</value>
+  </data>
+  <data name="ErrorCustomerNameExists" xml:space="preserve">
+    <value>Customer Name already exists</value>
+  </data>
+  <data name="ErrorCustomerTypeExists" xml:space="preserve">
+    <value>Customer Type already exists</value>
+  </data>
+  <data name="ErrorCustomerTypeNameExists" xml:space="preserve">
+    <value>Customer Type Name already exists</value>
+  </data>
+  <data name="ErrorDesignationExists" xml:space="preserve">
+    <value>Designation already exists</value>
+  </data>
+  <data name="ErrorDesignationNameExists" xml:space="preserve">
+    <value>Designation  Name already exists</value>
+  </data>
+  <data name="ErrorExpenseExists" xml:space="preserve">
+    <value>Expense already exists</value>
+  </data>
+  <data name="ErrorExpenseNameExists" xml:space="preserve">
+    <value>Expense Name already exists</value>
+  </data>
+  <data name="ErrorExpenseTypeExists" xml:space="preserve">
+    <value>Expense Type already exists</value>
+  </data>
+  <data name="ErrorExpenseTypeNameExists" xml:space="preserve">
+    <value>Expense Type Name already exists</value>
+  </data>
+  <data name="ErrorLocationExists" xml:space="preserve">
+    <value>Location already exists</value>
+  </data>
+  <data name="ErrorRentTypeExists" xml:space="preserve">
+    <value>Rent Type already exists</value>
+  </data>
+  <data name="ErrorRootExists" xml:space="preserve">
+    <value>Root already exists</value>
+  </data>
+  <data name="ErrorSiteExists" xml:space="preserve">
+    <value>Site already exists</value>
+  </data>
+  <data name="ErrorSiteNameExists" xml:space="preserve">
+    <value>SiteName already exists</value>
+  </data>
+  <data name="ErrorStaffExists" xml:space="preserve">
+    <value>Staff already exists</value>
+  </data>
+  <data name="ErrorStaffNameExists" xml:space="preserve">
+    <value>Staff already exists</value>
+  </data>
+  <data name="ErrorUserNotActive" xml:space="preserve">
+    <value>User not Active. Please Contact Admin</value>
+  </data>
+  <data name="ErrorVehicleExists" xml:space="preserve">
+    <value>Vehicle already exists</value>
+  </data>
+  <data name="ErrorVehicleNameExists" xml:space="preserve">
+    <value>Vehicle Name already exists</value>
+  </data>
+  <data name="ErrorVehicleSubTypeExists" xml:space="preserve">
+    <value>Vehicle Sub Type already exists</value>
+  </data>
+  <data name="ErrorVehicleSubTypeNameExists" xml:space="preserve">
+    <value>Vehicle Sub Type Name  already exists</value>
+  </data>
+  <data name="ErrorVehicleTypeExists" xml:space="preserve">
+    <value>Vehicle Type already exists</value>
+    <comment>Vehicle Type</comment>
+  </data>
+  <data name="ErrorVehicleTypeNameExists" xml:space="preserve">
+    <value>Vehicle Type already exists</value>
+  </data>
+  <data name="FailedToChangePassword" xml:space="preserve">
+    <value>Failed to change password</value>
+  </data>
+  <data name="FailedToDeleteCustomer" xml:space="preserve">
+    <value>Failed to delete the Customer .Please contact administrator</value>
+  </data>
+  <data name="FailedToDeleteCustomerType" xml:space="preserve">
+    <value>Failed to delete the Customer Type.Please contact administrator</value>
+  </data>
+  <data name="FailedToDeleteDesignation" xml:space="preserve">
+    <value>Failed to delete the Designation. Please contact administrator</value>
+  </data>
+  <data name="FailedToDeleteExpense" xml:space="preserve">
+    <value>Failed to delete the Expense.Please contact administrator</value>
+  </data>
+  <data name="FailedToDeleteExpenseType" xml:space="preserve">
+    <value>Failed to delete the Expense Type.Please contact administrator</value>
+  </data>
+  <data name="FailedToDeleteLocation" xml:space="preserve">
+    <value>Failed to delete the Location.Please contact administrator</value>
+  </data>
+  <data name="FailedToDeleteRoot" xml:space="preserve">
+    <value>Failed to delete the Root.Please contact administrator</value>
+  </data>
+  <data name="FailedToDeleteRootAmountManagement" xml:space="preserve">
+    <value>Failed to delete the Root amount management. Please contact administrator</value>
+  </data>
+  <data name="FailedToDeleteSite" xml:space="preserve">
+    <value>Failed to delete the Site.Please contact administrator</value>
+  </data>
+  <data name="FailedToDeleteTrip" xml:space="preserve">
+    <value>Failed to delete the Trip.Please contact administrator</value>
+  </data>
+  <data name="FailedToDeleteStaff" xml:space="preserve">
+    <value>Failed to delete the Staff .Please contact administrator</value>
+  </data>
+  <data name="FailedToDeleteVehicle" xml:space="preserve">
+    <value>Failed to delete the Vehicle. Please contact administrator</value>
+  </data>
+  <data name="FailedToDeleteVehicleSubType" xml:space="preserve">
+    <value>Failed to delete the Vehicle Sub-Type.Please contact administrator</value>
+  </data>
+  <data name="FailedToDeleteVehicleType" xml:space="preserve">
+    <value>Failed to delete the VehicleType.Please contact administrator</value>
+    <comment>Vehicle Type</comment>
+  </data>
+  <data name="FailedToLoginPleaseContactAdmin" xml:space="preserve">
+    <value>Failed to Login. Please Contact Admin</value>
+  </data>
+  <data name="FailedToSaveCustomer" xml:space="preserve">
+    <value>Failed to save Customer. Please contact administrator</value>
+  </data>
+  <data name="FailedToSaveCustomerType" xml:space="preserve">
+    <value>Failed to save Customer Type. Please contact administrator</value>
+  </data>
+  <data name="FailedToSaveDesignation" xml:space="preserve">
+    <value>Failed to save Designation. Please contact administrator</value>
+  </data>
+  <data name="FailedToSaveExpense" xml:space="preserve">
+    <value>Failed to save Expense. Please contact administrator</value>
+  </data>
+  <data name="FailedToSaveExpenseType" xml:space="preserve">
+    <value>Failed to save Expense Type.Please contact administrator</value>
+  </data>
+  <data name="FailedToSaveLocation" xml:space="preserve">
+    <value>Failed to save Location.Please contact administrator</value>
+  </data>
+  <data name="FailedToSaveOrder" xml:space="preserve">
+    <value>Failed to save Order.Please contact administrator</value>
+  </data>
+  <data name="FailedToSaveRentType" xml:space="preserve">
+    <value>Failed to save Rent Type. Please contact administrator</value>
+  </data>
+  <data name="FailedToSaveRoot" xml:space="preserve">
+    <value>Failed to save Root.Please contact administrator</value>
+  </data>
+  <data name="FailedToSaveSite" xml:space="preserve">
+    <value>Failed to save Site. Please contact administrator</value>
+  </data>
+  <data name="FailedToSaveStaff" xml:space="preserve">
+    <value>Failed to save Staff. Please contact administrator</value>
+  </data>
+  <data name="FailedToSaveStaffDetails" xml:space="preserve">
+    <value>Failed to save Staff Details .Please contact administrator</value>
+  </data>
+  <data name="FailedToSaveTrip" xml:space="preserve">
+    <value>Failed to save Trip. Please contact administrator</value>
+  </data>
+  <data name="FailedToSaveVehicle" xml:space="preserve">
+    <value>Failed to save Vehicle. Please contact administrator</value>
+  </data>
+  <data name="FailedToSaveVehicleSubType" xml:space="preserve">
+    <value>Failed to save Vehicle Sub-Type. Please contact administrator</value>
+  </data>
+  <data name="FailedToSaveVehicleType" xml:space="preserve">
+    <value>Failed to save Vehicle Type. Please contact administrator</value>
+    <comment>Vehicle Type</comment>
+  </data>
+  <data name="ForeignKeyError" xml:space="preserve">
+    <value>The DELETE statement conflicted with the REFERENCE constraint</value>
+  </data>
+  <data name="InvalidLogin" xml:space="preserve">
+    <value>Invalid User Name – Password combination</value>
+  </data>
+  <data name="LoginFailed" xml:space="preserve">
+    <value>Login Failed. Please Contact Admin</value>
+  </data>
+  <data name="NotExists" xml:space="preserve">
+    <value>Not Exists</value>
+  </data>
+  <data name="Success" xml:space="preserve">
+    <value>Success</value>
+  </data>
+  <data name="FailedToSaveStaffUserPermission" xml:space="preserve">
+    <value>Failed to save User Permission. Please contact administrator</value>
+  </data>
+  <data name="CantDeleteVehicleRent" xml:space="preserve">
+    <value>You can't delete this Vehicle Rent . Because it is tagged to users.</value>
+  </data>
+  <data name="FailedToDeleteVehicleRent" xml:space="preserve">
+    <value>Failed to delete the Vehicle Rent. Please contact administrator</value>
+  </data>
+  <data name="FailedToSaveVehicleRent" xml:space="preserve">
+    <value>Failed to save Vehicle Rent .Please contact administrator</value>
+  </data>
+  <data name="CantDeleteRentType" xml:space="preserve">
+    <value>You can't delete this Rent Type. Because it is tagged to users.</value>
+  </data>
+  <data name="FailedToDeleteRentType" xml:space="preserve">
+    <value>Failed to delete the Rent Type.Please contact administrator</value>
+  </data>
+  <data name="CantDeleteOtherCharge" xml:space="preserve">
+    <value>You can't delete this Other Charge. Because it is tagged to users.</value>
+    <comment>Other Charge</comment>
+  </data>
+  <data name="ErrorOtherChargeExists" xml:space="preserve">
+    <value>Other Charge already exists</value>
+    <comment>Other Charge</comment>
+  </data>
+  <data name="FailedToDeleteOtherCharge" xml:space="preserve">
+    <value>Failed to delete the Other Charge.Please contact administrator</value>
+    <comment>Other Charge</comment>
+  </data>
+  <data name="FailedToSaveOtherCharge" xml:space="preserve">
+    <value>Failed to save Other Charge. Please contact administrator</value>
+    <comment>Other Charge</comment>
+  </data>
+  <data name="CantDeleteCustomerPayment" xml:space="preserve">
+    <value>You can't delete this Customer Payment. Because it is tagged to users.</value>
+    <comment>Customer Payment</comment>
+  </data>
+  <data name="CantDeleteCustomerReceipt" xml:space="preserve">
+    <value>You can't delete this Customer Receipt. Because it is tagged to users.</value>
+    <comment>Customer Receipt</comment>
+  </data>
+  <data name="CantDeleteStaffPayment" xml:space="preserve">
+    <value>You can't delete this Staff Payment. Because it is tagged to users.</value>
+    <comment>Staff Payment</comment>
+  </data>
+  <data name="CantDeleteStaffReceipt" xml:space="preserve">
+    <value>You can't delete this Staff Receipt. Because it is tagged to users.</value>
+    <comment>Staff Receipt</comment>
+  </data>
+  <data name="FailedToDeleteCustomerPayment" xml:space="preserve">
+    <value>Failed to delete the Customer Payment.Please contact administrator</value>
+    <comment>Customer Payment</comment>
+  </data>
+  <data name="FailedToDeleteCustomerReceipt" xml:space="preserve">
+    <value>Failed to delete the Customer Receipt.Please contact administrator</value>
+    <comment>Customer Receipt</comment>
+  </data>
+  <data name="FailedToDeleteStaffPayment" xml:space="preserve">
+    <value>Failed to delete the Staff Payment.Please contact administrator</value>
+    <comment>Staff Payment</comment>
+  </data>
+  <data name="FailedToDeleteStaffReceipt" xml:space="preserve">
+    <value>Failed to delete the Staff Receipt.Please contact administrator</value>
+    <comment>Staff Receipt</comment>
+  </data>
+  <data name="FailedToSaveCustomerPayment" xml:space="preserve">
+    <value>Failed to save Customer Receipt. Please contact administrator</value>
+    <comment>Customer Payment</comment>
+  </data>
+  <data name="FailedToSaveCustomerReceipt" xml:space="preserve">
+    <value>Failed to save Customer Receipt. Please contact administrator</value>
+    <comment>Customer Receipt</comment>
+  </data>
+  <data name="FailedToSaveStaffPayment" xml:space="preserve">
+    <value>Failed to save Staff Receipt. Please contact administrator</value>
+    <comment>Staff Payment</comment>
+  </data>
+  <data name="FailedToSaveStaffReceipt" xml:space="preserve">
+    <value>Failed to save Staff Receipt. Please contact administrator</value>
+    <comment>Staff Receipt</comment>
+  </data>
+  <data name="CantDeleteStaffSalary" xml:space="preserve">
+    <value>You can't delete this Staff Salary. Because it is tagged to users.</value>
+    <comment>Staff Salary</comment>
+  </data>
+  <data name="CantDeleteStaffWage" xml:space="preserve">
+    <value>You can't delete this Staff Wage. Because it is tagged to users.</value>
+    <comment>Staff Wage</comment>
+  </data>
+  <data name="FailedToDeleteStaffSalary" xml:space="preserve">
+    <value>Failed to delete the Staff Salary.Please contact administrator</value>
+    <comment>Staff Salary</comment>
+  </data>
+  <data name="FailedToDeleteStaffWage" xml:space="preserve">
+    <value>Failed to delete the Staff Wage.Please contact administrator</value>
+    <comment>Staff Wage</comment>
+  </data>
+  <data name="FailedToSaveStaffSalary" xml:space="preserve">
+    <value>Failed to save Staff Salary. Please contact administrator</value>
+    <comment>Staff Salary</comment>
+  </data>
+  <data name="FailedToSaveStaffWage" xml:space="preserve">
+    <value>Failed to save Staff Wage. Please contact administrator</value>
+    <comment>Staff Wage</comment>
+  </data>
+  <data name="CantDeleteWageType" xml:space="preserve">
+    <value>You can't delete this Wage Type. Because it is tagged to users.</value>
+    <comment>Wage Type</comment>
+  </data>
+  <data name="FailedToDeleteWageType" xml:space="preserve">
+    <value>Failed to delete the Wage Type.Please contact administrator</value>
+    <comment>Wage Type</comment>
+  </data>
+  <data name="FailedToSaveWageType" xml:space="preserve">
+    <value>Failed to save Wage Type. Please contact administrator</value>
+    <comment>Wage Type</comment>
+  </data>
+  <data name="CantDeleteStaffOther" xml:space="preserve">
+    <value>You can't delete this Other Amount. Because it is tagged to users.</value>
+    <comment>Other Amount</comment>
+  </data>
+  <data name="CantDeleteStaffWageDetail" xml:space="preserve">
+    <value>You can't delete this Wage Detail. Because it is tagged to users.</value>
+    <comment>Staff Wage</comment>
+  </data>
+  <data name="FailedToDeleteStaffOther" xml:space="preserve">
+    <value>Failed to delete the Other Amount.Please contact administrator</value>
+    <comment>Other Amount</comment>
+  </data>
+  <data name="FailedToDeleteStaffWageDetail" xml:space="preserve">
+    <value>Failed to delete the Wage Detail.Please contact administrator</value>
+    <comment>Staff Wage</comment>
+  </data>
+  <data name="CantDeleteOtherAmountType" xml:space="preserve">
+    <value>You can't delete this Other Amount  Type. Because it is tagged to users.</value>
+    <comment>Other Amount Type</comment>
+  </data>
+  <data name="ErrorOtherAmountTypeExists" xml:space="preserve">
+    <value>Other Amount Type already exists</value>
+    <comment>Other Amount Type</comment>
+  </data>
+  <data name="ErrorSalaryMonthExists" xml:space="preserve">
+    <value>Salary in this date is already exists</value>
+  </data>
+  <data name="ErrorWageDateExists" xml:space="preserve">
+    <value>Wage in this date is already exists</value>
+  </data>
+  <data name="FailedToDeleteOtherAmountType" xml:space="preserve">
+    <value>Failed to delete the Other Amount Type.Please contact administrator</value>
+    <comment>Other Amount Type</comment>
+  </data>
+  <data name="FailedToSaveOtherAmountType" xml:space="preserve">
+    <value>Failed to save Other Amount Type. Please contact administrator</value>
+    <comment>Other Amount Type</comment>
+  </data>
+  <data name="FailedToGenerateInvoice" xml:space="preserve">
+    <value>Failed to generate invoice. Please contact administrator</value>
+  </data>
+  <data name="CantDeleteInvoice" xml:space="preserve">
+    <value>You can't delete this Invoice. Because it is tagged to users.</value>
+    <comment>Invoice</comment>
+  </data>
+  <data name="CantDeleteInvoiceDetail" xml:space="preserve">
+    <value>You can't delete this Invoice Detail. Because it is tagged to users.</value>
+    <comment>Invoice</comment>
+  </data>
+  <data name="FailedToDeleteInvoice" xml:space="preserve">
+    <value>Failed to delete the Invoice.Please contact administrator</value>
+    <comment>Invoice</comment>
+  </data>
+  <data name="FailedToDeleteInvoiceDetail" xml:space="preserve">
+    <value>Failed to delete the Invoice Detail.Please contact administrator</value>
+    <comment>Invoice</comment>
+  </data>
+  <data name="FailedToSaveInvoice" xml:space="preserve">
+    <value>Failed to save Invoice. Please contact administrator</value>
+    <comment>Invoice</comment>
+  </data>
+  <data name="CantDeleteDailyCollection" xml:space="preserve">
+    <value>You can't delete this Daily Collection. Because it is tagged to users.</value>
+    <comment>Daily Collection</comment>
+  </data>
+  <data name="CantDeleteDailyCollectionDetail" xml:space="preserve">
+    <value>You can't delete this Daily Collection Detail. Because it is tagged to users.</value>
+    <comment>Daily Collection</comment>
+  </data>
+  <data name="FailedToDeleteDailyCollection" xml:space="preserve">
+    <value>Failed to delete the Daily Collection.Please contact administrator</value>
+    <comment>Daily Collection</comment>
+  </data>
+  <data name="FailedToDeleteDailyCollectionDetail" xml:space="preserve">
+    <value>Failed to delete the  Daily Collection Detail.Please contact administrator</value>
+    <comment>Daily Collection</comment>
+  </data>
+  <data name="FailedToSaveDailyCollection" xml:space="preserve">
+    <value>Failed to save Daily Collection. Please contact administrator</value>
+    <comment>Daily Collection</comment>
+  </data>
+  <data name="CantDeleteStaffAdvance" xml:space="preserve">
+    <value>You can't delete this Staff Wage. Because it is tagged to users.</value>
+    <comment>Staff Wage</comment>
+  </data>
+  <data name="FailedToDeleteStaffAdvance" xml:space="preserve">
+    <value>Failed to delete the Staff Wage.Please contact administrator</value>
+    <comment>Staff Wage</comment>
+  </data>
+  <data name="FailedToSaveStaffAdvance" xml:space="preserve">
+    <value>Failed to save Staff Wage. Please contact administrator</value>
+    <comment>Staff Wage</comment>
+  </data>
+  <data name="CantDeleteCompany" xml:space="preserve">
+    <value>You can't delete this Company. Because it is tagged to users.</value>
+    <comment>Company</comment>
+  </data>
+  <data name="FailedToDeleteCompany" xml:space="preserve">
+    <value>Failed to delete the Company.Please contact administrator</value>
+    <comment>Company</comment>
+  </data>
+  <data name="FailedToSaveCompany" xml:space="preserve">
+    <value>Failed to save Company. Please contact administrator</value>
+    <comment>Company</comment>
+  </data>
+  <data name="CantDeleteGSTMaster" xml:space="preserve">
+    <value>You can't delete this GST Master. Because it is tagged to users.</value>
+    <comment>GST Master</comment>
+  </data>
+  <data name="ErrorGSTMasterExists" xml:space="preserve">
+    <value>GST Master already exists</value>
+  </data>
+  <data name="FailedToDeleteGSTMaster" xml:space="preserve">
+    <value>Failed to delete the GST Master.Please contact administrator</value>
+    <comment>GST Master</comment>
+  </data>
+  <data name="FailedToSaveGSTMaster" xml:space="preserve">
+    <value>Failed to save GST Master. Please contact administrator</value>
+    <comment>GST Master</comment>
+  </data>
+</root>

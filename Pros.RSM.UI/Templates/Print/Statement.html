@@ -1,0 +1,262 @@
+﻿<div id="dvPrintContainer">
+    {{#if Company.CompanyLogo}}
+    <div class="water-mark">
+        <img height="100" src="{{Company.CompanyLogo}}" />
+
+    </div>
+    {{/if}}
+    <table id="tblInvoice">
+        <tbody reportheader>
+            <tr>
+                <th colspan="2" style="text-align:center;font-size:36px;height:50px;">
+                    Statement of Account
+                </th>
+            </tr>
+            <tr>
+                <td>
+                    {{#if Company.CompanyLogo}}
+                    <img height="64" src="{{Company.CompanyLogo}}" />
+                    {{/if}}
+                </td>
+                <td style="text-align:right">
+                    <strong>{{{Company.CompanyName}}}</strong>
+                    <pre style="white-space:pre-line;font-size:16px;">
+            {{#if Company.Address}}
+             {{{Company.Address}}}
+            {{/if}}
+            {{#if Company.PhoneNumber1}}
+             Phone: {{Company.PhoneNumber1}}   {{#if Company.PhoneNumber2}}, {{Company.PhoneNumber2}}  {{/if}}
+            {{/if}}
+            {{#if Company.EmailId}}
+             Email: {{Company.EmailId}}   
+            {{/if}}
+            {{#if Company.Website}}
+             Website: {{Company.Website}}   
+            {{/if}}
+            {{#if Company.GSTINNumber}}
+             GSTIN: {{Company.GSTINNumber}}   
+            {{/if}}
+           </pre>
+
+                </td>
+            </tr>
+            <tr>
+                <td style="height:20px;"></td>
+            </tr>
+            <tr>
+                <td colspan="2" style="background:#eee;height:80px;padding:10px;text-align:center;font-size:26px;font-weight:bold">
+                    <span> {{dateformat FromDate 'DD MMM YYYY'}} {{#if ToDate}} - {{dateformat ToDate 'DD MMM YYYY'}}{{/if}} </span>
+
+                </td>
+
+            </tr>
+            <tr>
+                <td style="height:20px;"></td>
+            </tr>
+
+            <tr>
+                <td colspan="2">
+                    <strong>
+                       To
+                    </strong>
+                    <pre style="white-space:pre-line;font-size:16px;">
+{{{Customer.CustomerName}}}
+{{#if Customer.ContactAddress}}
+{{{Customer.ContactAddress}}}
+{{/if}}
+{{#if Customer.MobileNumber}}
+Phone : {{Customer.MobileNumber}}
+{{/if}}
+</pre>
+                </td>
+
+            </tr>
+        </tbody>
+        <tbody>
+            <tr>
+                <td colspan="2">
+                    <table id="tblInvoiceDetails" style='border-collapse:collapse;border:none'>
+
+                        <tr pageheader>
+                            <th width="80">
+                                Date
+                            </th>
+                            <th>
+                                Particulars
+                            </th>
+                            <th>
+                                Rate
+                            </th>
+                            <th>
+                                Unit
+                            </th>
+                            <th>
+                                Amount
+                            </th>
+                            <th>
+                                Received
+                            </th>
+                            <th>
+                                Balance
+                            </th>
+                        </tr>
+                        {{#if OpeningBalance}}
+                        <tr reportheader>
+                            <th colspan="4">{{OpeningBalanceText}}</th>
+
+                            <th class="amount" data-credit="{{CreditAmount}}">{{currency CreditAmount}}</th>
+
+                            <th class="amount" data-debit="{{DebitAmount}}">{{currency DebitAmount}}</th>
+                            <th>
+
+                            </th>
+
+                        </tr>
+                        {{/if}}
+                        <tbody pagebody>
+                            {{#CustomerStatements}}
+                            <tr reportitem>
+                                {{#if RowSpan}}
+                                <td rowspan="{{RowSpan}}">
+                                    <strong>{{dateformat StartDate 'DD/MM/YYYY'}}</strong>
+
+                                </td>
+                                {{/if}}
+                                <td>
+                                    <strong>  {{{Remarks}}}</strong>
+
+                                </td>
+
+                                <td class="amount">
+                                    {{currency RentAmount}}
+                                </td>
+                                <td class="amount">
+                                    {{G29 RentTypeUnit}} {{{RentTypeName}}}
+                                </td>
+                                <td class="amount" data-credit="{{CreditAmount}}">
+                                    {{currency CreditAmount}}
+
+                                </td>
+                                <td class="amount" data-debit="{{DebitAmount}}">
+                                    {{currency DebitAmount}}
+
+                                </td>
+                                <td class="amount" data-balance>
+                                    {{currency BalanceAmount}}
+                                </td>
+                            </tr>
+                            {{/CustomerStatements}}
+                        </tbody>
+                        <tr reportfooter>
+                            <th colspan="4">Total</th>
+                            <th class="amount"> {{currency TotalCreditAmount}}</th>
+                            <th class="amount"> {{currency TotalDebitAmount}}</th>
+                            <th class="amount"> </th>
+                        </tr>
+                        <tr reportfooter>
+                            <th data-closingtext colspan="6">{{ClosingBalanceText}}</th>
+                            <th data-closing class="amount">{{ClosingBalance}}</th>
+                        </tr>
+                        <tr reportfooter>
+                            <th colspan="7" data-amountwords style="text-align:center"></th>
+                        </tr>
+                    </table>
+
+
+                </td>
+
+            </tr>
+
+        </tbody>
+    </table>
+</div>
+<style>
+    [id*=dvPrintContainer] {
+    position:relative;
+    }
+    [id*=dvPrintContainer] .water-mark {
+        position: absolute;
+        opacity: 0.2;
+        transform: rotate(-30deg);
+        top: 40%;
+        left: 30%;
+    }
+
+    #tblInvoice, #tblInvoiceDetails {
+        width: 100%;
+        font-family: "Calibri","sans-serif";
+        font-size: 1.05em;
+    }
+
+    #tblInvoice {
+        width: 99%;
+    }
+
+        #tblInvoice > thead > tr > td, #tblInvoice > tbody > tr > td {
+            width: 50%;
+        }
+
+    #tblInvoiceDetails th {
+        border: solid #4F81BD 1.0pt;
+        border-bottom: solid #4F81BD 2.25pt;
+        padding: 5px;
+        text-align: left;
+    }
+
+    #tblInvoiceDetails td {
+        border: solid #4F81BD 1.0pt;
+        border-top: none;
+        padding: 0px 3px;;
+
+    }
+
+    #tblInvoiceDetails tr:nth-child(2n+1) td {
+        background: #D3DFEE;
+    }
+
+    #tblInvoiceDetails .amount {
+        text-align: right;
+    }
+
+    @page {
+        size: A4;
+    }
+
+    @media print {
+
+        #tblInvoice, #tblInvoiceDetails {
+            width: 100%;
+            font-family: "Calibri","sans-serif";
+            font-size: 1.05em;
+        }
+
+        #tblInvoice {
+            width: 99%;
+        }
+
+            #tblInvoice > thead > tr > td, #tblInvoice > tbody > tr > td {
+                width: 50%;
+            }
+
+        #tblInvoiceDetails th {
+            border: solid #4F81BD 1.0pt;
+            border-bottom: solid #4F81BD 2.25pt;
+            padding: 5px!important;
+            text-align: left;
+        }
+
+        #tblInvoiceDetails td {
+            border: solid #4F81BD 1.0pt;
+            border-top: none;
+            padding: 0px 3px;
+        }
+
+        #tblInvoiceDetails tr:nth-child(2n+1) td {
+            background: #D3DFEE;
+        }
+
+        #tblInvoiceDetails .amount {
+            text-align: right;
+        }
+    }
+</style>

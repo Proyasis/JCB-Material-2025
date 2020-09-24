@@ -1,0 +1,110 @@
+﻿@model Pros.RSM.Business.Models.ViewModels.VehicleRentModel
+@using Pros.RSM.Business.Models.ViewModels
+
+<input type="hidden" id="hdnVehicleRentList" value="@Url.Action("VehicleRentList", "VehicleRent")" />
+<input type="hidden" id="hdnFillCustomerById" value="@Url.Action("FillCustomerById", "SelectList")" />
+<input type="hidden" id="hdnFillCustomerDetailById" value="@Url.Action("FillCustomerDetailById", "SelectList")" />
+<input type="hidden" id="hdnFillSiteById" value="@Url.Action("FillSiteById", "SelectList")" />
+<input type="hidden" id="hdnFillSiteDetailById" value="@Url.Action("FillSiteDetailById", "SelectList")" />
+<input type="hidden" id="hdnFillVehicleById" value="@Url.Action("FillVehicleById", "SelectList")" />
+<input type="hidden" id="hdnVehicleRentDetail" value="@Url.Action("VehicleRentDetail", "VehicleRent")" />
+<input type="hidden" id="hdnDeleteVehicleRentDetail" value="@Url.Action("DeleteVehicleRentDetail", "VehicleRent")" />
+
+<header class="section-header">
+    <div class="row justify-content-between px-1">
+        <div class="col-12">
+            <div class="tbl">
+                <div class="tbl-row  px-1">
+                    <div class="tbl-cell">
+                        <h3>@UIResources.AddEdit@UIResources.BlankSpace@UIResources.VehicleRent</h3>
+                        <ol class="breadcrumb breadcrumb-simple mb-2 float-sm-right">
+                            <li><a href="#" onclick="location.href='@Url.Action("VehicleRentList","VehicleRent")' ">@UIResources.VehicleRent</a></li>
+                            <li class="active">@UIResources.AddEdit@UIResources.BlankSpace@UIResources.VehicleRent</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+<section class="section-content mx-sm-3 mx-0">
+    <div class="form-master">
+
+        @using (Html.BeginForm("AddEditVehicleRent", "VehicleRent", FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+            @Html.HiddenFor(m => m.RowKey)
+            @Html.ValidationSummary(true)
+
+            <div class="form-row">
+                <div class="col-lg-4 col-sm-6 col-12">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.VehicleTypeKey, htmlAttributes: new { @class = "form-label" })
+                        @Html.DropDownListFor(m => m.VehicleTypeKey, new SelectList(Model.VehicleTypes, "RowKey", "Text"), UIResources.Select + UIResources.BlankSpace + UIResources.VehicleType, new { @class = "input-control form-control form-control-sm" })
+                        <span class="form-control-error-text">
+                            @Html.ValidationMessageFor(m => m.VehicleTypeKey)
+                        </span>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-sm-6 col-12">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.VehicleKey, htmlAttributes: new { @class = "form-label" })
+                        @Html.DropDownListFor(m => m.VehicleKey, new SelectList(Model.Vehicles, "RowKey", "Text"), UIResources.Select + UIResources.BlankSpace + UIResources.Vehicle, new { @class = "input-control form-control form-control-sm" })
+                        <span class="form-control-error-text">
+                            @Html.ValidationMessageFor(m => m.VehicleKey)
+                        </span>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-sm-6 col-12">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.CustomerKey, htmlAttributes: new { @class = "form-label" })
+                        @Html.DropDownListFor(m => m.CustomerKey, new SelectList(Model.Customers, "RowKey", "Text"), UIResources.All + UIResources.BlankSpace + UIResources.Customer, new { @class = "input-control form-control form-control-sm", @data_live_search = "true" })
+                        <span class="form-control-error-text">
+                            @Html.ValidationMessageFor(m => m.CustomerKey)
+                        </span>
+                    </div>
+
+                </div>
+            </div>
+            <div class="form-row">
+                <div id="dvVehicleRentDetail" class="col-12">
+
+                </div>
+
+            </div>
+
+
+            <div class="row mt-2">
+                <div class="col-12">
+                    <div class="form-group">
+                        <button type="submit" id="btnSave" class="btn btn-sm btn-success mx-1" onclick="VehicleRent.FormVehicleRentSubmit()"><i class="fa fa-save"></i> @UIResources.Save</button>
+                    </div>
+                </div>
+                <div class="col-12">
+                    <span class="ValidateDataMsg"> @Html.ValidationMessage("error_msg")  </span>
+                </div>
+            </div>
+        }
+    </div>
+
+</section>
+
+@section devscripts{
+    <script src="~/modules/VehicleRent.js" asp-append-version="true"></script>
+
+}
+@section scripts{
+
+    <script>
+        $(document).ready(function () {
+            VehicleRent.GetVehicleRentDetail();
+            $("#VehicleKey,#CustomerKey").on("change", function () {
+                VehicleRent.GetVehicleRentDetail();
+            });
+            $("#VehicleTypeKey").on("change", function () {
+                VehicleRent.GetVehicleById();
+            });
+        });
+    </script>
+}

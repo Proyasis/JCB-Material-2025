@@ -1,0 +1,67 @@
+﻿
+    <table id="ledgerTable" class="table table-bordered papers">
+
+
+        <thead>
+            <tr>
+                <th>
+                    Category Of Supply
+                </th>
+                <th>
+                    Taxable Amount
+                </th>
+                <th>
+                    Cess Per
+                </th>
+                <th>
+                    Kerala Flood Cess Payable
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            {{#InvoiceDetails}}
+            <tr>
+                <td>
+                    Taxable supply at the rate of {{G29 SGSTPer}}% SGST
+                </td>
+                <td class="text-right">
+                    {{G29 Total}}
+                </td>
+                <td class="text-right">
+                    {{G29 CessPer}}%
+                </td>
+                <td class="text-right">
+                    {{G29 CessAmount}}
+                </td>
+
+            </tr>
+
+            {{/InvoiceDetails}}
+
+
+        </tbody>
+        {{#if InvoiceDetails}}
+        <tfoot>
+            <tr>
+                <th>
+                    Total
+                </th>
+                <th class="text-right">
+                    {{sum InvoiceDetails 'Total'}}
+                </th>
+                <th></th>
+                <th class="text-right">
+                    {{sum InvoiceDetails 'CessAmount'}}
+                </th>
+            </tr>
+        </tfoot>
+        {{/if}}
+    </table>
+    <style>
+        #ledgerTable .ledgerSubHead td {
+            background-color: #0e7dab;
+            color: white;
+            font-size: 14px;
+        }
+    </style>
+

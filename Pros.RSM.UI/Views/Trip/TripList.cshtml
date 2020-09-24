@@ -1,0 +1,214 @@
+﻿@model Pros.RSM.Business.Models.ViewModels.TripModel
+@using Pros.RSM.Business.Models.ViewModels
+
+<input type="hidden" id="hdnTripDetails" value="@Url.Action("TripDetails", "Trip")" />
+<input type="hidden" id="hdnStartTrip" value="@Url.Action("StartTrip", "Trip")" />
+<input type="hidden" id="hdnFinishTrip" value="@Url.Action("FinishTrip", "Trip")" />
+<input type="hidden" id="hdnDeleteTrip" value="@Url.Action("DeleteTrip", "Trip")" />
+<input type="hidden" id="hdnGetVehicleRentById" value="@Url.Action("GetVehicleRentById", "Trip")" />
+<input type="hidden" id="hdnDeleteOtherCharge" value="@Url.Action("DeleteOtherCharge", "Trip")" />
+<input type="hidden" id="hdnDeleteExpense" value="@Url.Action("DeleteExpense", "Expense")" />
+<input type="hidden" id="hdnAddEditCustomerPayment" value="@Url.Action("AddEditCustomerPayment", "Customer")" />
+<input type="hidden" id="hdnGetExpenseTypeDetailById" value="@Url.Action("GetExpenseTypeDetailById", "Expense")" />
+<input type="hidden" id="hdnAddEditCustomerReceipt" value="@Url.Action("AddEditCustomerReceipt", "Trip")" />
+<input type="hidden" id="hdnFillCustomerDetailById" value="@Url.Action("FillCustomerDetailById", "SelectList")" />
+<input type="hidden" id="hdnReceiptList" value="@Url.Action("ReceiptList", "Trip")" />
+<header class="section-header">
+    <div class="row justify-content-between px-1">
+        <div class="col-6">
+            <div class="tbl">
+                <div class="tbl-row  px-1">
+                    <div class="tbl-cell">
+                        <h3>@UIResources.Trip</h3>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 text-right">
+            <a id="addEditFinshedTrip" href="@Url.Action("AddEditFinishedTrip", "Trip")" class="btn btn-primary btn-sm "><i class="fa fa-plus-square-o"></i> <span>@UIResources.Finished @UIResources.BlankSpace @UIResources.Trip</span></a>
+            <a id="addEditTrip" href="@Url.Action("AddEditTrip", "Trip")" class="btn btn-success btn-sm "><i class="fa fa-plus-square-o"></i> <span>@UIResources.AddEdit @UIResources.BlankSpace @UIResources.Trip</span></a>
+        </div>
+    </div>
+
+</header>
+
+<section class="tabs-section section-content p-0 mx-sm-3 mx-0">
+    <form>
+        @{
+            Model.PageIndex = 1;
+            Model.PageSize = 10;
+            Model.TripScheduleStatusKey = DbConstants.TripScheduleStatus.Today;
+
+        }
+        @Html.HiddenFor(m => m.PageIndex)
+        @Html.HiddenFor(m => m.PageSize)
+        @Html.HiddenFor(m => m.TripScheduleStatusKey)
+
+        <div class="grid-nav-bar form-row mb-2">
+
+            <div class="col-lg-2 col-sm-3 col-4">
+                <fieldset class="form-group">
+                    @Html.TextBoxFor(m => m.CustomerName, new { @class = "input-control form-control form-control-sm", @placeholder = UIResources.Name, @id = "txtCustomerName" })
+                </fieldset>
+            </div>
+
+            <div class="col-lg-2 col-sm-3 col-4" data-hidden>
+                <fieldset class="form-group">
+                    @Html.TextBoxFor(m => m.FromDate, "{0:dd/MM/yyyy}", new { @class = "input-control form-control form-control-sm", @data_input_type = "date", @data_inputmask = "'alias': 'dd/mm/yyyy'", @placeholder = UIResources.FromDate })
+                </fieldset>
+            </div>
+            <div class="col-lg-2 col-sm-3 col-4" data-hidden>
+                <fieldset class="form-group">
+                    @Html.TextBoxFor(m => m.ToDate, "{0:dd/MM/yyyy}", new { @class = "input-control form-control form-control-sm", @data_input_type = "date", @data_inputmask = "'alias': 'dd/mm/yyyy'", @placeholder = UIResources.ToDate })
+                </fieldset>
+            </div>
+            <div class="col-lg-2 col-sm-3 col-4">
+                <fieldset class="form-group">
+                    @Html.DropDownListFor(m => m.VehicleKey, new SelectList(Model.Vehicles, "RowKey", "Text"), UIResources.Vehicle, new { @class = "input-control form-control form-control-sm form-control-smselectpicker", @id = "ddlVehicle" })
+                </fieldset>
+            </div>
+            @if (DbConstants.Designation.Driver == DbConstants.User.DesignationKey || DbConstants.Designation.Operator == DbConstants.User.DesignationKey)
+            {
+                {
+                    Model.DriverKey = DbConstants.User.StaffKey ?? 0;
+
+                }
+                @Html.HiddenFor(m => m.DriverKey)
+            }
+            else
+            {
+                <div class="col-lg-2 col-sm-3 col-4">
+                    <fieldset class="form-group">
+                        @Html.DropDownListFor(m => m.DriverKey, new SelectList(Model.Drivers, "RowKey", "Text"), UIResources.Driver, new { @class = "input-control form-control form-control-sm form-control-smselectpicker", @id = "ddlDriver" })
+                    </fieldset>
+                </div>
+            }
+            @if (DbConstants.Designation.Cleaner == DbConstants.User.DesignationKey)
+            {
+                {
+                    Model.CleanerKey = DbConstants.User.StaffKey;
+
+                }
+                @Html.HiddenFor(m => m.CleanerKey)
+            }
+            else
+            {
+                <div class="col-lg-2 col-sm-3 col-4">
+                    <fieldset class="form-group">
+                        @Html.DropDownListFor(m => m.CleanerKey, new SelectList(Model.Cleaners, "RowKey", "Text"), UIResources.Cleaner, new { @class = "input-control form-control form-control-sm form-control-smselectpicker", @id = "ddlCleaner" })
+                    </fieldset>
+                </div>
+
+            }
+        </div>
+
+
+
+        <div class="tabs-section-nav">
+            <ul id="tab-trip" class="nav" role="tablist">
+                <li class="nav-item">
+                    <a data-toggle="tab" data-val="@DbConstants.TripScheduleStatus.Started" href="#started" aria-controls="discover" role="tab" class="nav-link @(Model.TripScheduleStatusKey == @DbConstants.TripScheduleStatus.Started ? "active" : "")">
+                        <span class="nav-link-in">
+
+                            @UIResources.Started
+                            <span class="badge font-16 w3-deep-purple">0</span>
+                        </span>
+
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a data-toggle="tab" data-val="@DbConstants.TripScheduleStatus.Today" href="#today" aria-controls="discover" role="tab" class="nav-link @(Model.TripScheduleStatusKey == DbConstants.TripScheduleStatus.Today ? "active" : "")">
+                        <span class="nav-link-in">
+
+                            @UIResources.Today
+                            <span class="badge font-16 w3-green">0</span>
+                        </span>
+
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a data-toggle="tab" data-val="@DbConstants.TripScheduleStatus.Tomorrow" href="#tomorrow" aria-controls="discover" role="tab" class="nav-link @(Model.TripScheduleStatusKey == @DbConstants.TripScheduleStatus.Tomorrow ? "active" : "")">
+                        <span class="nav-link-in">
+
+                            @UIResources.Tomorrow
+                            <span class="badge font-16 w3-yellow">0</span>
+                        </span>
+
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a data-toggle="tab" data-val="@DbConstants.TripScheduleStatus.Pending" href="#pending" aria-controls="strategy" role="tab" class="nav-link @(Model.TripScheduleStatusKey == DbConstants.TripScheduleStatus.Pending ? "active" : "")">
+                        <span class="nav-link-in">
+
+                            @UIResources.Pending
+                            <span class="badge font-16 w3-red">0</span>
+                        </span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a data-toggle="tab" data-val="@DbConstants.TripScheduleStatus.Upcoming" href="#upcoming" aria-controls="strategy" role="tab" class="nav-link @(Model.TripScheduleStatusKey == DbConstants.TripScheduleStatus.Upcoming ? "active" : "")" )>
+                        <span class="nav-link-in">
+                            @UIResources.Upcoming
+                            <span class="badge font-16 w3-brown">0</span>
+                        </span>
+                    </a>
+                </li>
+                @*  *@
+                <li class="nav-item">
+                    <a data-toggle="tab" data-val="@DbConstants.TripScheduleStatus.History" href="#history" aria-controls="strategy" role="tab" class="nav-link @(Model.TripScheduleStatusKey == DbConstants.TripScheduleStatus.History ? "active" : "")" )>
+                        <span class="nav-link-in">
+                            @UIResources.History
+                            <span class="badge font-16 w3-cyan">0</span>
+                        </span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+    </form>
+    <div class="tab-content min-content-height bottomLine">
+        <div class="form-row mb-2">
+            <div class="col-lg-10 col-sm-12 float-right">
+                <div id="page-selection-up" class="float-right m-0"></div>
+            </div>
+        </div>
+        <div id="tabContent">
+
+        </div>
+        <div class="form-row mt-2">
+            <div class="col-lg-10 col-sm-12 float-right">
+                <div id="page-selection-down" class="float-right m-0"></div>
+            </div>
+        </div>
+    </div>
+</section>
+@section devscripts{
+    <script src="~/lib/bootpag/jquery.bootpag.min.js" asp-append-version="true"></script>
+    <script src="~/modules/Trip.js" asp-append-version="true"></script>
+    <script src="~/modules/Customer.js" asp-append-version="true"></script>
+    <script src="~/modules/Expense.js" asp-append-version="true" asp-append-version="true"></script>
+    <script src="~/modules/CustomerAccount.js" asp-append-version="true" asp-append-version="true"></script>
+}
+@section scripts{
+
+    <script>
+        $(document).ready(function () {
+            AppCommon.FormatDateInput();
+            Trip.ShowHideDate();
+            Trip.GetTripDetails(true);
+            $('#tab-trip li a[data-toggle="tab"]').on('shown.bs.tab', function (e) {
+                $("#TripScheduleStatusKey").val($(e.target).data("val"))
+                Trip.ShowHideDate();
+                Trip.GetTripDetails(true);
+            });
+            $("#txtCustomerName").on("input", function () {
+                Trip.GetTripDetails(true);
+            });
+            $("#FromDate,#ToDate,#VehicleKey,#ddDriver,#ddlCleaner").on("change", function () {
+                Trip.GetTripDetails(true);
+            })
+
+        });
+    </script>
+}

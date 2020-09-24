@@ -1,0 +1,206 @@
+[
+  {
+    "outputFileName": "css/site.min.css",
+    "inputFiles": [
+      "wwwroot/css/site.css",
+      "wwwroot/css/jqTable.css"
+    ]
+  },
+  {
+    "outputFileName": "css/login.min.css",
+    "inputFiles": [
+      "wwwroot/css/login.css"
+    ]
+  },
+  {
+    "outputFileName": "css/boostrap.min.css",
+    "inputFiles": [
+      "wwwroot/lib/bootstrap/dist/css/boostrap.css",
+      "wwwroot/lib/bootstrap/dist/css/boostrap-grid.css",
+      "wwwroot/lib/bootstrap/dist/css/boostrap-reboot.css",
+      "wwwroot/lib/bootstrap-select/css/boostrap-select.css"
+    ]
+  },
+  {
+    "outputFileName": "css/jqgrid.min.css",
+    "inputFiles": [
+      "wwwroot/lib/jqGrid/css/ui.jqgrid.css"
+    ]
+  },
+  {
+    "outputFileName": "js/site.min.js",
+    "inputFiles": [
+      "wwwroot/js/jquery.mloading.js",
+      "wwwroot/js/jquery.popupform.js",
+      "wwwroot/js/jquery.PrintArea.js",
+      "wwwroot/js/jquery.repeater.js",
+      "wwwroot/js/jquery.serializeToJSON.js",
+      "wwwroot/app/AppCommon.js",
+      "wwwroot/app/ConfirmPopup.js",
+      "wwwroot/js/plugins.js",
+      "wwwroot/js/site.js"
+    ],
+    "minify": {
+      "enabled": true,
+      "renameLocals": true
+    },
+    "sourceMap": false
+  },
+  {
+    "outputFileName": "js/boostrap.min.js",
+    "inputFiles": [
+      "wwwroot/lib/bootstrap/dist/js/boostrap.js",
+      "wwwroot/lib/bootstrap/popper.js/boostrap-select.js",
+      "wwwroot/lib/bootstrap-select/js/boostrap-select.js"
+
+    ],
+    "minify": {
+      "enabled": true,
+      "renameLocals": true
+    },
+    "sourceMap": false
+  },
+  {
+    "outputFileName": "js/jquery.min.js",
+    "inputFiles": [
+      "wwwroot/lib/jquery/dist/jquery.js"
+    ],
+    "minify": {
+      "enabled": true,
+      "renameLocals": true
+    },
+    "sourceMap": false
+  },
+  {
+    "outputFileName": "js/jquery.validate.min.js",
+    "inputFiles": [
+      "wwwroot/lib/jquery-validation/dist/js/jquery.validate.js",
+      "wwwroot/lib/jquery-validation/dist/js/additional-methods.js",
+      "wwwroot/lib/jquery-validation-unobtrusive/dist/js/jquery.validate.unobtrusive.js"
+    ],
+    "minify": {
+      "enabled": true,
+      "renameLocals": true
+    },
+    "sourceMap": false
+  },
+  {
+    "outputFileName": "js/mvcfoolproof.min.js",
+    "inputFiles": [
+      "wwwroot/lib/foolproof/mvcfoolproof.core.js",
+      "wwwroot/lib/foolproof/mvcfoolproof.jquery.validation.js",
+      "wwwroot/lib/foolproof/mvcfoolproof.msajax.validation.js",
+      "wwwroot/lib/foolproof/mvcfoolproof.unobtrusive.js"
+    ],
+    "minify": {
+      "enabled": true,
+      "renameLocals": true
+    },
+    "sourceMap": false
+  },
+  {
+    "outputFileName": "js/jquery.JqGrid.min.js",
+    "inputFiles": [
+      "wwwroot/lib/jqGrid/js/i18n/grid.locale-en.js",
+      "wwwroot/lib/jqGrid/js/jquery.JqGrid.src.js"
+    ],
+    "minify": {
+      "enabled": true,
+      "renameLocals": true
+    },
+    "sourceMap": false
+  },
+  {
+    "outputFileName": "js/RentType.min.js",
+    "inputFiles": [
+      "wwwroot/modules/RentType.js"
+    ],
+    "minify": {
+      "enabled": true,
+      "renameLocals": true
+    },
+    "sourceMap": false
+  },
+
+  {
+    "outputFileName": "js/VehicleType.min.js",
+    "inputFiles": [
+      "wwwroot/modules/VehicleType.js"
+    ],
+    "minify": {
+      "enabled": true,
+      "renameLocals": true
+    },
+    "sourceMap": false
+  },
+  {
+    "outputFileName": "js/VehicleSubType.min.js",
+    "inputFiles": [
+      "wwwroot/modules/VehicleSubType.js"
+    ],
+    "minify": {
+      "enabled": true,
+      "renameLocals": true
+    },
+    "sourceMap": false
+  },
+
+  {
+    "outputFileName": "js/Vehicle.min.js",
+    "inputFiles": [
+      "wwwroot/modules/Vehicle.js"
+    ],
+    "minify": {
+      "enabled": true,
+      "renameLocals": true
+    },
+    "sourceMap": false
+  },
+
+  {
+    "outputFileName": "js/ExpenseType.min.js",
+    "inputFiles": [
+      "wwwroot/modules/ExpenseType.js"
+    ],
+    "minify": {
+      "enabled": true,
+      "renameLocals": true
+    },
+    "sourceMap": false
+  },
+
+  {
+    "outputFileName": "js/Expense.min.js",
+    "inputFiles": [
+      "wwwroot/modules/Expense.js"
+    ],
+    "minify": {
+      "enabled": true,
+      "renameLocals": true
+    },
+    "sourceMap": false
+  },
+    {
+    "outputFileName": "js/Site.min.js",
+    "inputFiles": [
+      "wwwroot/modules/Site.js"
+    ],
+    "minify": {
+      "enabled": true,
+      "renameLocals": true
+    },
+    "sourceMap": false
+  },
+  {
+    "outputFileName": "js/Trip.min.js",
+    "inputFiles": [
+      "wwwroot/modules/Trip.js"
+    ],
+    "minify": {
+      "enabled": true,
+      "renameLocals": true
+    },
+    "sourceMap": false
+  }
+
+]

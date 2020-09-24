@@ -1,0 +1,136 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>netcoreapp2.2</TargetFramework>
+    <AspNetCoreHostingModel>InProcess</AspNetCoreHostingModel>
+    <DockerDefaultTargetOS>Windows</DockerDefaultTargetOS>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="Views\VehicleSubType\**" />
+    <Compile Remove="wwwroot\img\login-bg.jpg\**" />
+    <Content Remove="Views\VehicleSubType\**" />
+    <Content Remove="wwwroot\img\login-bg.jpg\**" />
+    <EmbeddedResource Remove="Views\VehicleSubType\**" />
+    <EmbeddedResource Remove="wwwroot\img\login-bg.jpg\**" />
+    <None Remove="Views\VehicleSubType\**" />
+    <None Remove="wwwroot\img\login-bg.jpg\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Remove="Controllers\VehicleSubTypeController.cs" />
+    <Compile Remove="Helper\NotificationHelper.cs" />
+    <Compile Remove="Helper\NotificationHub.cs" />
+    <Compile Remove="Helper\PdfHelper.cs" />
+    <Compile Remove="Helper\URLEncodeHelper.cs" />
+    <Compile Remove="Provider\CookieProvider.cs" />
+    <Compile Remove="Provider\ICookieAuthentationProvider.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Remove="Views\StaffAccount\AddEditStaffWage.cshtml" />
+    <Content Remove="Views\StaffAccount\StaffWageList.cshtml" />
+    <Content Remove="Views\Trip\AddEditCustomerPayment.cshtml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Remove="UploadFiles\Company\1\logo.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Templates\CustomerPayments.html">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Templates\Print\Invoice.html">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="UploadFiles\Company\1\logo.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="UploadFiles\Company\1\Print\Invoice.html" />
+  </ItemGroup>
+
+
+  <ItemGroup>
+    <PackageReference Include="bootstrap" Version="4.3.1" />
+    <PackageReference Include="FoolProof.Core" Version="1.0.9" />
+    <PackageReference Include="Handlebars.Net" Version="1.10.1" />
+    <PackageReference Include="jQuery.Validation" Version="1.19.1" />
+    <PackageReference Include="LigerShark.WebOptimizer.Core" Version="1.0.178-beta" />
+    <PackageReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="Microsoft.AspNetCore.Razor.Design" Version="2.2.0" PrivateAssets="All" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="2.2.0" />
+    <PackageReference Include="Microsoft.Extensions.Identity.Core" Version="2.2.0" />
+    <PackageReference Include="Microsoft.VisualStudio.Azure.Containers.Tools.Targets" Version="1.4.10" />
+    <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="2.2.3" />
+    <PackageReference Include="NToastNotify" Version="5.0.10" />
+    <PackageReference Include="Snickler.EFCore" Version="1.0.3" />
+  </ItemGroup>
+
+
+  <ItemGroup>
+    <Folder Include="Provider\" />
+  </ItemGroup>
+
+
+  <ItemGroup>
+    <None Include="wwwroot\fonts\context-menu-icons.woff2" />
+    <None Include="wwwroot\fonts\fontawesome-webfont.svg" />
+    <None Include="wwwroot\fonts\fontawesome-webfont.woff2" />
+    <None Include="wwwroot\fonts\glyphicons-halflings-regular.svg" />
+    <None Include="wwwroot\fonts\glyphicons-halflings-regular.woff2" />
+    <None Include="wwwroot\fonts\google\monda-v7-latin-regular.svg" />
+    <None Include="wwwroot\fonts\google\monda-v7-latin-regular.woff2" />
+    <None Include="wwwroot\fonts\google\oswald-v16-latin-200.svg" />
+    <None Include="wwwroot\fonts\google\oswald-v16-latin-200.woff2" />
+    <None Include="wwwroot\fonts\google\oswald-v16-latin-300.svg" />
+    <None Include="wwwroot\fonts\google\oswald-v16-latin-300.woff2" />
+    <None Include="wwwroot\fonts\google\oswald-v16-latin-500.svg" />
+    <None Include="wwwroot\fonts\google\oswald-v16-latin-500.woff2" />
+    <None Include="wwwroot\fonts\google\oswald-v16-latin-600.svg" />
+    <None Include="wwwroot\fonts\google\oswald-v16-latin-600.woff2" />
+    <None Include="wwwroot\fonts\google\oswald-v16-latin-700.svg" />
+    <None Include="wwwroot\fonts\google\oswald-v16-latin-700.woff2" />
+    <None Include="wwwroot\fonts\google\oswald-v16-latin-regular.svg" />
+    <None Include="wwwroot\fonts\google\oswald-v16-latin-regular.woff2" />
+  </ItemGroup>
+
+
+  <ItemGroup>
+    <Reference Include="Pros.RSM.Business">
+      <HintPath>..\Pros.RSM.Business\bin\Debug\netcoreapp2.2\Pros.RSM.Business.dll</HintPath>
+    </Reference>
+    <Reference Include="Pros.RSM.Business.Models">
+      <HintPath>..\Pros.RSM.Business.Models\bin\Debug\netcoreapp2.2\Pros.RSM.Business.Models.dll</HintPath>
+    </Reference>
+    <Reference Include="Pros.RSM.Data">
+      <HintPath>..\Pros.RSM.Data\bin\Debug\netcoreapp2.2\Pros.RSM.Data.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+
+  <ItemGroup>
+    <None Update="Templates\GSTFiling\FloodCess.html">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="Templates\GSTFiling\GSTEFiling.html">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="Templates\GSTFiling\GSTR1.html">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="Templates\Other\StatementDetail.html">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="Templates\Other\VehicleSummary.html">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="Templates\Other\WorkFlowReport.html">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="UploadFiles\Company\2\logo.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>

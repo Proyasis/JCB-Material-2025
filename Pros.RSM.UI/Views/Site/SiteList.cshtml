@@ -1,0 +1,96 @@
+﻿@model Pros.RSM.Business.Models.ViewModels.SiteModel
+@using Pros.RSM.Business.Models.Resources
+
+
+<input type="hidden" id="hdnGetAllSite" value="@Url.Action("GetAllSite", "Site")" />
+<input type="hidden" id="hdnGetSelectedSites" value="@Url.Action("GetSelectedSites", "Site")" />
+<input type="hidden" id="hdnDeleteSite" value="@Url.Action("DeleteSite", "Site")" />
+<input type="hidden" id="hdnAddEditSite" value="@Url.Action("AddEditSite", "Site")" />
+<header class="section-header">
+    <div class="row justify-content-between px-1">
+        <div class="col-sm-6 col-12">
+            <div class="tbl">
+                <div class="tbl-row">
+                    <div class="tbl-cell">
+                        <h3>@UIResources.Site</h3>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 text-right">
+            <button type="button" id="addEditSite" data-href="@Url.Action("AddEditSite", "Site")" onclick="Site.EditPopup(this)" class="btn btn-success btn-sm "><i class="fa fa-plus-square-o"></i> <span>@UIResources.AddNew @UIResources.BlankSpace @UIResources.Site</span></button>
+        </div>
+    </div>
+</header>
+<section class="section-content mx-sm-3 mx-0">
+    <div class="GridBody">
+
+        <div class="grid-nav-bar form-row justify-content-between">
+            <div class="col-lg-3 col-6">
+                <div class="form-group">
+                    @Html.Label(" ", UIResources.Search + UIResources.BlankSpace + UIResources.Site, htmlAttributes: new { @id = "lblsearch", @class = "form-label" })
+                    <div class="form-group">
+                        <input id="txtsearch" type="text" name="focus" class="form-control" placeholder="@UIResources.Search@UIResources.BlankSpace@UIResources.Site" /> @* Change Search TextBox Placeholder*@
+                        <span id="iconSpan" class="iconSpan"><i class="fa fa-times-circle" aria-hidden="true"></i></span>
+                    </div>
+                </div>
+            </div>
+
+                <div class="col-lg-3 col-6">
+                    <div class="form-group">
+
+                        @Html.LabelFor(m => m.CustomerKey, htmlAttributes: new { @id = "lblCustomerKey", @class = "form-label" })<div class="required-icon"><div class="text">*</div></div>
+                        @Html.DropDownListFor(m => m.CustomerKey, new SelectList(Model.Customers, "RowKey", "Text"), UIResources.Select + UIResources.BlankSpace + UIResources.Customer, new { @class = "form-control input-control ", onchange = "Site.GetAllSite()", @data_live_search = "true" })
+
+
+                    </div>
+
+                </div>
+                <div class="col-6">
+                    <button type="button" class="btn btn-info btn-sm float-right" onclick='Site.GetAllSite()'>
+                        <i class="fa fa-refresh"></i> @UIResources.Refresh
+                    </button>
+                </div>
+
+        </div>
+
+        <div class="table-wrapper">
+            <div class="jqGrid_wrapper overflow-auto">
+                <table id="grid"></table>
+                <div id="pager"></div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+@section devscripts{
+    <script src="~/modules/Site.js" asp-append-version="true"></script>
+
+}
+@section scripts{
+
+    <script>
+        $(document).ready(function () {
+
+            
+            $("#txtsearch").on("input", function () {
+                Site.GetAllSite();
+            });
+            $("#txtsearch").on("keyup", function () {
+                Site.GetAllSite();
+            });
+            $("#iconSpan").click(function () {
+                $('#txtsearch').val('');
+                Site.GetAllSite();
+            });
+
+           
+          
+          Site.GetAllSite();
+            
+        });
+    </script>
+}
+

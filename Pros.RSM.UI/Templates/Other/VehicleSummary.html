@@ -1,0 +1,74 @@
+﻿<table class="account table-bordered papers" border="0" cellspacing="0" cellpadding="0">
+
+    <thead>
+        <tr>
+            <th class="red-margin">Date</th>
+            <th class="text-left">Description</th>
+            {{#ExpenseTypes}}
+            <th class="text-center">{{{value}}}</th>
+            {{/ExpenseTypes}}
+        </tr>
+        <tr>
+            <th class="red-margin"></th>
+            <th class="text-left">Total</th>
+            {{#ExpenseTypes}}
+            <th class="text-right">{{G29 Total}}</th>
+            {{/ExpenseTypes}}
+        </tr>
+    </thead>
+    <tbody>
+
+
+
+        {{#IncomeStatements}}
+        <tr>
+            {{#if ExpenseDate}}
+            <td class="align-top red-margin" rowspan="{{RowSpan}}">
+                <strong>{{dateformat ExpenseDate 'DD/MM/YYYY'}}</strong>
+
+            </td>
+            {{/if}}
+            <td class="text-left">
+                <strong>  {{{ExpenseName}}}</strong>
+                <span class="d-block">{{#ifCond DisplayOrder '==' 1}}From : {{else}}By : {{/ifCond}}{{SpentByStaffName}}</span>
+                <span class="d-block">{{{Remarks}}}</span>
+
+            </td>
+            {{#ExpenseTypes}}
+            <td class="unit text-right">
+                {{G29 this}}
+            </td>
+            {{/ExpenseTypes}}
+        </tr>
+        {{/IncomeStatements}}
+
+
+    </tbody>
+    <tfoot>
+        <tr>
+            <th class="red-margin"></th>
+            <th class="text-left">Total</th>
+            {{#ExpenseTypes}}
+            <th class="text-right">{{G29 Total}}</th>
+            {{/ExpenseTypes}}
+        </tr>
+        <tr>
+            <th class="red-margin">Date</th>
+            <th class="text-left">Description</th>
+            {{#ExpenseTypes}}
+            <th class="text-center">{{{value}}}</th>
+            {{/ExpenseTypes}}
+        </tr>
+        <tr>
+            <td class="red-margin"></td>
+            <td class="unit text-left {{ClosingClassName}}">
+                {{ClosingText}}
+            </td>
+
+            <td class="unit text-right {{ClosingClassName}}" colspan="{{ColSpan}}">
+
+                {{G29 ClosingBalance}}
+            </td>
+        </tr>
+    </tfoot>
+</table>

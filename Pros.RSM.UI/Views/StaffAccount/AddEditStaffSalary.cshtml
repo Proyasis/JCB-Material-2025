@@ -1,0 +1,253 @@
+﻿@model Pros.RSM.Business.Models.ViewModels.StaffSalaryModel
+
+
+
+<input type="hidden" id="hdnGetWageTypeDetailById" value="@Url.Action("GetWageTypeDetailById", "StaffAccount")" />
+<input type="hidden" id="hdnCheckOtherAmountTypeIsAddtion" value="@Url.Action("CheckOtherAmountTypeIsAddtion", "StaffAccount")" />
+<input type="hidden" id="hdnDeleteStaffSalaryDetail" value="@Url.Action("DeleteStaffSalaryDetail", "StaffAccount")" />
+<input type="hidden" id="hdnDeleteStaffSalaryOther" value="@Url.Action("DeleteStaffSalaryOther", "StaffAccount")" />
+<input type="hidden" id="hdnStaffSalaryDetail" value="@Url.Action("StaffSalaryDetail", "StaffAccount")" />
+<input type="hidden" id="hdnStaffSalaryList" value="@Url.Action("StaffSalaryList", "StaffAccount")" />
+<input type="hidden" id="hdnDeleteStaffWageDetail" value="@Url.Action("DeleteStaffWageDetail", "StaffAccount")" />
+<header class="section-header">
+    <div class="row justify-content-between px-1">
+        <div class="col-12">
+            <div class="tbl">
+                <div class="tbl-row  px-1">
+                    <div class="tbl-cell">
+                        <h3>@UIResources.AddEdit@UIResources.BlankSpace@UIResources.Salary</h3>
+                        <ol class="breadcrumb breadcrumb-simple mb-2 float-sm-right">
+                            <li><a href="#" onclick="location.href='@Url.Action("StaffSalaryList","StaffAccount")' ">@UIResources.Salary</a></li>
+                            <li class="active">@UIResources.AddEdit@UIResources.BlankSpace@UIResources.Salary</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+<section class="section-content mx-sm-3 mx-0">
+    <div class="form-master">
+        @using (Html.BeginForm("AddEditStaffSalary", "StaffAccount", FormMethod.Post, htmlAttributes: new { @id = "frmStaffSalary" }))
+        {
+            @Html.AntiForgeryToken()
+            @Html.HiddenFor(m => m.RowKey)
+            @Html.HiddenFor(m => m.SalaryTypeKey)
+            @Html.HiddenFor(m => m.TotalPaid, new { @id = "OldTotalPaid" })
+            @Html.ValidationSummary(true)
+
+            <div class="paddingNone">
+                <span class="ValidateDataMsg"> @Html.ValidationMessage("error_msg")  </span>
+            </div>
+            <div class="form-row">
+                <div class="col-lg-3 col-sm-4 col-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.StaffKey, htmlAttributes: new { @class = "form-label" })
+
+                        <div class="required-icon"><div class="text">*</div></div>
+
+                        <select name="@Html.NameFor(m=>m.StaffKey)"
+                                id="@Html.IdFor(m=>m.StaffKey)"
+                                class="input-control form-control form-control-sm"
+                                data-live-search="true" onchange="StaffAccount.GetSalaryDetailById()">
+                            <option value="" selected data-type="0">
+                                @UIResources.Select@UIResources.BlankSpace@UIResources.Staff
+                            </option>
+                            @foreach (var staff in Model.Staffs)
+                            {
+                                if (staff.RowKey == Model.StaffKey)
+                                {
+                                    <option value="@staff.RowKey" selected data-type="@staff.SalaryTypeKey">
+                                        @staff.StaffName
+                                    </option>
+                                }
+                                else
+                                {
+                                    <option value="@staff.RowKey" data-type="@staff.SalaryTypeKey">
+                                        @staff.StaffName
+                                    </option>
+                                }
+
+                            }
+                        </select>
+                        <span class="form-control-error-text">
+                            @Html.ValidationMessageFor(m => m.StaffKey)
+                        </span>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-sm-4 col-6 dvSalary">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.SalaryMonth, htmlAttributes: new { @class = "form-label" })
+                        <div class="required-icon"><div class="text">*</div></div>
+                        @Html.TextBoxFor(m => m.SalaryMonth, "{0:MMM yyyy}", new { @class = "form-control input-control datetimepicker", @data_input_type = "month", @readonly = true, @onchange = "StaffAccount.GetSalaryDetailById()" })
+                        <span class="form-control-error-text">
+                            @Html.ValidationMessageFor(m => m.SalaryMonth)
+                        </span>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-sm-4 col-6 dvWage">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.FromDate, htmlAttributes: new { @class = "form-label" })
+                        <div class="required-icon"><div class="text">*</div></div>
+                        @Html.TextBoxFor(m => m.FromDate, "{0:dd/MM/yyyy}", new { @class = "form-control border-radius datetimepicker", @data_input_type = "date", @data_inputmask = "'alias': 'dd/mm/yyyy'", @onchange = "StaffAccount.GetSalaryDetailById()" })
+                        <span class="form-control-error-text">
+                            @Html.ValidationMessageFor(m => m.FromDate)
+                        </span>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-sm-4 col-6 dvWage">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.ToDate, htmlAttributes: new { @class = "form-label" })
+                        <div class="required-icon"><div class="text">*</div></div>
+                        @Html.TextBoxFor(m => m.ToDate, "{0:dd/MM/yyyy}", new { @class = "form-control border-radius datetimepicker", @data_input_type = "date", @data_inputmask = "'alias': 'dd/mm/yyyy'", @onchange = "StaffAccount.GetSalaryDetailById()" })
+                        <span class="form-control-error-text">
+                            @Html.ValidationMessageFor(m => m.ToDate)
+                        </span>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-sm-4 col-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.PaymentDate, htmlAttributes: new { @class = "form-label" })
+                        <div class="required-icon"><div class="text">*</div></div>
+                        @Html.TextBoxFor(m => m.PaymentDate, "{0:dd/MM/yyyy}", new { @class = "form-control input-control datetimepicker", @data_input_type = "date", @data_inputmask = "'alias': 'dd/mm/yyyy'" })
+                        <span class="form-control-error-text">
+                            @Html.ValidationMessageFor(m => m.PaymentDate)
+                        </span>
+                    </div>
+                </div>
+
+            </div>
+            <div id="dvSalaryDetails">
+
+            </div>
+            <div class="form-row justify-content-end">
+                <div class="col-md-6 col-12 d-flex align-items-stretch card">
+                    <div class="card-body">
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.Remarks, htmlAttributes: new { @class = "form-label" })
+                            @Html.TextAreaFor(m => m.Remarks, new { @class = "input-control form-control form-control-sm", @InputFor = "lblRemarks" })
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-12 d-flex align-items-stretch card">
+                    <div class="card-body">
+                        <ul class="list-group">
+
+                            <li class="list-group-item d-flex justify-content-between  border-0 p-1 form-row">
+
+                                <div class="col-8 font-weight-bold">
+                                    @UIResources.NetSalary
+
+                                </div>
+                                <div class="col-3">
+                                    @Html.TextBoxFor(m => m.NetSalary, "{0:G29}", new { @class = "form-control input-control text-right text-primary   font-weight-bold", @data_amount = true, @readonly = true })
+                                    <span class="form-control-error-text">
+                                        @Html.ValidationMessageFor(m => m.NetSalary)
+                                    </span>
+                                </div>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between  border-0 p-1 form-row">
+
+                                <div class="col-8 font-weight-bold">
+                                    @UIResources.RoundOff
+
+                                </div>
+                                <div class="col-3">
+                                    @Html.TextBoxFor(m => m.RoundOff, "{0:G29}", new { @class = "form-control input-control text-right font-weight-bold", @data_amount = true, @oninput = "StaffAccount.CalculateSalaryTotalAmount(event,this)", @onchange = "StaffAccount.CalculateSalaryTotalAmount(event,this)" })
+                                    <span class="form-control-error-text">
+                                        @Html.ValidationMessageFor(m => m.RoundOff)
+                                    </span>
+                                </div>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between  border-0 p-1 form-row">
+
+                                <div class="col-8 font-weight-bold">
+                                    @UIResources.DueAmount
+
+                                </div>
+                                <div class="col-3">
+                                    @Html.TextBoxFor(m => m.TotalSalary, "{0:G29}", new { @class = "form-control input-control text-right text-primary   font-weight-bold", @data_amount = true, @readonly = true })
+                                    <span class="form-control-error-text">
+                                        @Html.ValidationMessageFor(m => m.TotalSalary)
+                                    </span>
+                                </div>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between  border-0 p-1 form-row">
+
+                                <div class="col-8 font-weight-bold">
+                                    @UIResources.PaidAmount
+
+                                </div>
+                                <div class="col-3">
+                                    @Html.TextBoxFor(m => m.PaidAmount, "{0:G29}", new { @class = "form-control input-control text-right font-weight-bold", @data_amount = true, @oninput = "StaffAccount.CalculateSalaryBalanceAmount(event)", @onchange = "StaffAccount.CalculateSalaryBalanceAmount(event)" })
+                                    <span class="form-control-error-text">
+                                        @Html.ValidationMessageFor(m => m.PaidAmount)
+                                    </span>
+                                </div>
+                            </li>
+                            @if ((Model.TotalPaid ?? 0) > 0)
+                            {
+                                <li class="list-group-item d-flex justify-content-between  border-0 p-1 form-row">
+
+                                    <div class="col-8 font-weight-bold">
+                                        @UIResources.TotalPaid
+
+                                    </div>
+                                    <div class="col-3">
+                                        @Html.TextBoxFor(m => m.TotalPaid, "{0:G29}", new { @class = "form-control input-control text-right font-weight-bold", @readonly = true })
+                                        <span class="form-control-error-text">
+                                            @Html.ValidationMessageFor(m => m.TotalPaid)
+                                        </span>
+                                    </div>
+                                </li>
+                            }
+                            <li class="list-group-item d-flex justify-content-between  border-0 p-1 form-row">
+
+                                <div class="col-8 font-weight-bold">
+                                    @UIResources.Balance
+
+                                </div>
+                                <div class="col-3">
+                                    @Html.TextBox("BalanceAmount", "", new { @class = "form-control input-control text-right font-weight-bold", @data_amount = true, @readonly = true })
+
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+
+
+
+            <div class="form-row">
+                <div class="col-12">
+                    <div class="form-group">
+                        <button type="button" id="btnSave" class="btn btn-sm btn-success mx-1"><i class="fa fa-save"></i> @UIResources.Save</button>
+                   </div>
+                </div>
+            </div>
+        }
+
+    </div>
+</section>
+
+@section devscripts{
+    <script src="~/modules/StaffAccount.js" asp-append-version="true" asp-append-version="true"></script>
+}
+@section scripts{
+
+    <script>
+        $(document).ready(function () {
+            var jsonData = JSON.parse('@Html.Raw(Json.Serialize(Model))');
+            AppCommon.FormatMonthInput();
+            AppCommon.FormatDateInput();
+            AppCommon.CustomRepeaterRemoteMethod();
+            StaffAccount.GetSalaryDetailById(jsonData);
+            $("#btnSave").on("click", function () {
+                StaffAccount.FormSalarySubmit();
+            })
+        });
+    </script>
+}

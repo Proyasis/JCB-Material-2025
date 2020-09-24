@@ -1,0 +1,124 @@
+﻿@model Pros.RSM.Business.Models.ViewModels.ExpenseModel
+@using Pros.RSM.Business.Models.ViewModels
+
+<input type="hidden" id="hdnGetAllExpense" value="@Url.Action("GetAllExpense", "Expense")" />
+<input type="hidden" id="hdnGetSelectedExpenses" value="@Url.Action("GetSelectedExpenses", "Expense")" />
+<input type="hidden" id="hdnDeleteExpense" value="@Url.Action("DeleteExpense", "Expense")" />
+<input type="hidden" id="hdnAddEditExpense" value="@Url.Action("AddEditExpense", "Expense")" />
+<input type="hidden" id="hdnGetExpenseTypeDetailById" value="@Url.Action("GetExpenseTypeDetailById", "Expense")" />
+<header class="section-header">
+    <div class="row justify-content-between px-1">
+        <div class="col-sm-6 col-12">
+            <div class="tbl">
+                <div class="tbl-row">
+                    <div class="tbl-cell">
+                        <h3>@UIResources.Expense</h3>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 text-right">
+            <button type="button" id="addEditExpense" data-href="@Url.Action("AddEditExpense", "Expense")" onclick="Expense.EditPopup(this)" class="btn btn-success btn-sm "><i class="fa fa-plus-square-o"></i> <span>@UIResources.AddNew @UIResources.BlankSpace @UIResources.Expense</span></button>
+        </div>
+    </div>
+</header>
+<section class="section-content mx-sm-3 mx-0">
+    <div class="GridBody">
+
+        <div class="grid-nav-bar form-row justify-content-between">
+            <div class="col-lg-3 col-6">
+                <div class="form-group">
+                    @Html.Label(" ", UIResources.Search + UIResources.BlankSpace + UIResources.Expense, htmlAttributes: new { @id = "lblsearch", @class = "form-label" })
+
+                    <div class="form-group">
+                        <input id="txtsearch" type="text" name="focus" class="form-control" placeholder="@UIResources.Search@UIResources.BlankSpace@UIResources.Expense" /> @* Change Search TextBox Placeholder*@
+                        <span id="iconSpan" class="iconSpan"><i class="fa fa-times-circle" aria-hidden="true"></i></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-6">
+                <div class="form-group">
+
+                    @Html.LabelFor(m => m.ExpenseTypeKey, htmlAttributes: new { @class = "form-label" })<div class="required-icon"><div class="text">*</div></div>
+                    @Html.DropDownListFor(m => m.ExpenseTypeKey, new SelectList(Model.ExpenseTypes, "RowKey", "Text"), UIResources.Select + UIResources.BlankSpace + UIResources.Expense, new { @class = "form-control input-control ", @data_live_search = "true", @onchange = "Expense.GetAllExpense()" })
+
+
+                </div>
+
+            </div>
+
+
+            @if (!(new List<short> { DbConstants.Designation.Driver, DbConstants.Designation.Operator, DbConstants.Designation.Cleaner }).Contains(DbConstants.User.DesignationKey))
+            {
+                <div class="col-lg-3 col-6">
+                    <div class="form-group">
+
+                        @Html.LabelFor(m => m.SpentByStaffKey, htmlAttributes: new { @class = "form-label" })<div class="required-icon"><div class="text">*</div></div>
+                        @Html.DropDownListFor(m => m.SpentByStaffKey, new SelectList(Model.SpentByStaffs, "RowKey", "Text"), UIResources.Select + UIResources.BlankSpace + UIResources.Expense, new { @class = "form-control input-control ", @data_live_search = "true", @onchange = "Expense.GetAllExpense()" })
+
+
+                    </div>
+
+                </div>
+            }
+            else
+            {
+                {
+                    Model.SpentByStaffKey = DbConstants.User.StaffKey ?? 0;
+                }
+                @Html.HiddenFor(m => m.SpentByStaffKey)
+            }
+            <div class="col-3">
+                <button type="button" class="btn btn-info btn-sm float-right" onclick='Expense.GetAllExpense()'>
+                    <i class="fa fa-refresh"></i> @UIResources.Refresh
+                </button>
+            </div>
+
+
+        </div>
+
+        <div class="table-wrapper">
+            <div class="jqGrid_wrapper overflow-auto">
+                <table id="grid"></table>
+                <div id="pager"></div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+@section devscripts{
+    <script src="~/modules/Expense.js" asp-append-version="true"></script>
+
+
+}
+@section scripts{
+
+    <script>
+        $(document).ready(function () {
+
+            // AppCommon.
+            $("#txtsearch").on("input", function () {
+                Expense.GetAllExpense();
+            });
+            $("#txtsearch").on("keyup", function () {
+                Expense.GetAllExpense();
+            });
+            $("#iconSpan").click(function () {
+                $('#txtsearch').val('');
+                Expense.GetAllExpense();
+            });
+            $("#ExpenseKey").change(function () {
+                Expense.GetAllExpense();
+            });
+            Expense.GetAllExpense();
+
+
+
+
+        });
+    </script>
+}
+

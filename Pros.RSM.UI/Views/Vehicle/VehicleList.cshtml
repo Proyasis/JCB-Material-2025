@@ -1,0 +1,104 @@
+﻿@model Pros.RSM.Business.Models.ViewModels.VehicleModel
+
+
+
+<input type="hidden" id="hdnGetAllVehicle" value="@Url.Action("GetAllVehicle", "Vehicle")" />
+<input type="hidden" id="hdnFillVehicleSubType" value="@Url.Action("FillVehicleSubType", "Vehicle")" />
+<input type="hidden" id="hdnGetSelectedVehicles" value="@Url.Action("GetSelectedVehicles", "Vehicle")" />
+<input type="hidden" id="hdnDeleteVehicle" value="@Url.Action("DeleteVehicle", "Vehicle")" />
+<input type="hidden" id="hdnAddEditVehicle" value="@Url.Action("AddEditVehicle", "Vehicle")" />
+<header class="section-header">
+    <div class="row justify-content-between px-1">
+        <div class="col-sm-6 col-12">
+            <div class="tbl">
+                <div class="tbl-row">
+                    <div class="tbl-cell">
+                        <h3>@UIResources.Vehicle</h3>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 text-right">
+            <button type="button" id="addEditVehicle" data-href="@Url.Action("AddEditVehicle", "Vehicle")" onclick="Vehicle.EditPopup(this)" class="btn btn-success btn-sm "><i class="fa fa-plus-square-o"></i> <span>@UIResources.AddNew @UIResources.BlankSpace @UIResources.Vehicle</span></button>
+        </div>
+    </div>
+</header>
+<section class="section-content mx-sm-3 mx-0">
+    <div class="GridBody">
+
+        <div class="grid-nav-bar form-row justify-content-between">
+            <div class="col-lg-3 col-6">
+                <div class="form-group">
+                    @Html.Label(" ", UIResources.Search + UIResources.BlankSpace + UIResources.Vehicle, htmlAttributes: new { @id = "lblsearch", @class = "form-label" })
+                    <div class="form-group">
+                        <input id="txtsearch" type="text" name="focus" class="form-control" placeholder="@UIResources.Search@UIResources.BlankSpace@UIResources.Vehicle" /> @* Change Search TextBox Placeholder*@
+                        <span id="iconSpan" class="iconSpan"><i class="fa fa-times-circle" aria-hidden="true"></i></span>
+                    </div>
+                </div>
+            </div>
+
+                <div class="col-lg-3 col-6">
+                    <div class="form-group">
+
+                        @Html.LabelFor(m => m.VehicleTypeKey, htmlAttributes: new { @class = "form-label" })<div class="required-icon"><div class="text">*</div></div>
+                        @Html.DropDownListFor(m => m.VehicleTypeKey, new SelectList(Model.VehicleTypes, "RowKey", "Text"), UIResources.Select + UIResources.BlankSpace + UIResources.VehicleType, new { @class = "form-control input-control selectpicker ", @data_live_search = "true" })
+
+
+                    </div>
+
+                </div>
+
+               
+                <div class="col-3">
+                    <button type="button" class="btn btn-info btn-sm float-right" onclick='Vehicle.GetAllVehicle()'>
+                        <i class="fa fa-refresh"></i> @UIResources.Refresh
+                    </button>
+                </div>
+
+
+            </div>
+
+        <div class="table-wrapper">
+            <div class="jqGrid_wrapper overflow-auto">
+                <table id="grid"></table>
+                <div id="pager"></div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+@section devscripts{
+    <script src="~/modules/Vehicle.js" asp-append-version="true"></script>
+
+
+}
+@section scripts{
+
+    <script>
+        $(document).ready(function () {
+           
+            //AppCommon.FormatSelect2();
+            $("#txtsearch").on("input", function () {
+                Vehicle.GetAllVehicle();
+            });
+            $("#txtsearch").on("keyup", function () {
+                Vehicle.GetAllVehicle();
+            });
+            $("#iconSpan").click(function () {
+                $('#txtsearch').val('');
+                Vehicle.GetAllVehicle();
+            });
+            $("#VehicleTypeKey").change(function () {
+                Vehicle.GetAllVehicle();
+            });
+            Vehicle.GetAllVehicle();
+          
+
+            
+
+        });
+    </script>
+}
+

@@ -1,0 +1,75 @@
+{
+  "version": "1.0",
+  "defaultProvider": "cdnjs",
+    "libraries": [
+        {
+            "library": "datatables@1.10.19",
+            "destination": "wwwroot/lib/datatables/"
+        },
+        {
+            "library": "jqgrid@4.6.0",
+            "destination": "wwwroot/lib/jqgrid/"
+        },
+        {
+            "library": "bootstrap-select@1.13.12",
+            "destination": "wwwroot/lib/bootstrap-select/"
+        },
+        {
+            "library": "expressive-annotations-validate@2.7.4",
+            "destination": "wwwroot/lib/expressive-annotations-validate/"
+        },
+        {
+            "library": "popper.js@1.16.1",
+            "destination": "wwwroot/lib/bootstrap/popper.js/"
+        },
+        {
+            "library": "bootstrap-datetimepicker@4.17.47",
+            "destination": "wwwroot/lib/bootstrap-datetimepicker/"
+        },
+        {
+            "library": "bootstrap-datepicker@1.9.0",
+            "destination": "wwwroot/lib/bootstrap-datepicker/"
+        },
+        {
+            "library": "jquery.inputmask@3.3.4",
+            "destination": "wwwroot/lib/jquery.inputmask/"
+        },
+        {
+            "library": "moment.js@2.24.0",
+            "destination": "wwwroot/lib/moment.js/"
+        },
+        {
+            "library": "bootstrap-tagsinput@0.8.0",
+            "destination": "wwwroot/lib/bootstrap-tagsinput/"
+        },
+        {
+            "library": "bootpag@1.0.7",
+            "destination": "wwwroot/lib/bootpag/"
+        },
+        {
+            "library": "jquery-bootpag@1.0.4",
+            "destination": "wwwroot/lib/jquery-bootpag/"
+        },
+        {
+            "library": "jquery-confirm@3.3.4",
+            "destination": "wwwroot/lib/jquery-confirm/"
+        },
+        {
+            "library": "jquery@3.4.1",
+            "destination": "wwwroot/lib/jquery/"
+        },
+        {
+            "library": "toastr.js@2.1.4",
+            "destination": "wwwroot/lib/toastr.js/"
+        },
+        {
+            "library": "typeahead.js@0.11.1",
+            "destination": "wwwroot/lib/typeahead.js/"
+        },
+        {
+            "provider": "cdnjs",
+            "library": "handlebars.js@4.7.6",
+            "destination": "wwwroot/lib/handlebars.js/"
+        }
+    ]
+}

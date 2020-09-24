@@ -1,0 +1,106 @@
+﻿@model Pros.RSM.Business.Models.ViewModels.ActivationModel
+@{
+    Layout = "~/Views/Shared/_LoginLayout.cshtml";
+}
+<div class="page-center">
+    <div class="page-center-in">
+        <div class="container-fluid">
+            @using (Html.BeginForm("Activation", "Login", FormMethod.Post, new { @class = "sign-box" }))
+            {
+                <div class="sign-avatar">
+                    <img src="~/img/activation.png" alt="">
+                </div>
+                <header class="sign-title mb-0">@UIResources.Activation</header>
+                <div class="form-group">
+                    @Html.TextBoxFor(m => m.ActivationKey, new { @class = "form-control border-radius login-control", @placeholder = UIResources.EnterActivationKey })
+                    <span class="form-control-error-text"> @Html.ValidationMessageFor(m => m.ActivationKey)</span>
+                </div>
+                @*<div class='hr-or'></div>
+                <div class="form-group">
+                    @Html.TextBoxFor(m => m.ActivationURL, new { @class = "form-control border-radius login-control", @placeholder = UIResources.PasteActivationURL })
+                    <span class="form-control-error-text">  @Html.ValidationMessageFor(m => m.ActivationURL)</span>
+                </div>*@
+                @*<div class="form-group">
+                        <div class="checkbox float-left">
+                            <input type="checkbox" id="signed-in" />
+                            <label for="signed-in">Keep me signed in</label>
+                        </div>
+                        <div class="float-right reset">
+                            <a href="reset-password.html">Reset Password</a>
+                        </div>
+                    </div>*@
+                <button type="submit" id="frmActivate" class="btn btn-success btn-rounded"><i class="fa fa-unlock mx-1"></i>  @UIResources.Activate</button>
+                @*<p class="sign-note">@HRSuiteUIResources.ForgotPassword@HRSuiteUIResources.BlankSpace@HRSuiteUIResources.QuostionMark@Html.ActionLink(HRSuiteUIResources.ForgotPassword, "ForgotPassword", "Login")</p>*@
+                <br />
+                <span class="form-error-text">@Model.Message</span>
+            }
+        </div>
+
+    </div>
+</div>
+@section scripts{
+    <script>
+        $(document).ready(function () {
+            $("#ActivationKey").on("input change", function (e) {
+               var url = $(this).val();
+                var currentLocation = window.location.href;
+                if (url.indexOf(currentLocation) != -1) {
+                    window.location.href = url;
+                } else {
+                    split_product_key(this, e);
+                }
+            })
+
+            $("#ActivationKey").on("paste", function (e) {
+               
+                catchPaste(e, this, function (clipData) {
+                    if (clipData) {
+                        var url = clipData;
+                        var currentLocation = window.location.href;
+                        if (url.indexOf(currentLocation) != -1) {
+                            window.location.href = url;
+                        } else {
+                            split_product_key(this, e);
+                        }
+                    }
+
+                });
+
+            })
+        })
+        function split_product_key(_this, e) {
+            t = $(_this).val().toUpperCase();
+            if (t) {
+                var key = t.replace(/([\w]{4})([\w]{4})([\w]{4})([\w]{4})/, function (match, p1, p2, p3, p4, offset, string) {
+                    return [p1, p2, p3, p4].join('-');
+                });
+                $(_this).val(key.substring(0, 19))
+
+            }
+
+
+
+        }
+       
+        function catchPaste(evt, elem, callback) {
+            if (navigator.clipboard && navigator.clipboard.readText) {
+                // modern approach with Clipboard API
+                navigator.clipboard.readText().then(callback);
+            } else if (evt.originalEvent && evt.originalEvent.clipboardData) {
+                // OriginalEvent is a property from jQuery, normalizing the event object
+                callback(evt.originalEvent.clipboardData.getData('text'));
+            } else if (evt.clipboardData) {
+                // used in some browsers for clipboardData
+                callback(evt.clipboardData.getData('text/plain'));
+            } else if (window.clipboardData) {
+                // Older clipboardData version for Internet Explorer only
+                callback(window.clipboardData.getData('Text'));
+            } else {
+                // Last resort fallback, using a timer
+                setTimeout(function () {
+                    callback(elem.value)
+                }, 100);
+            }
+        }
+    </script>
+}

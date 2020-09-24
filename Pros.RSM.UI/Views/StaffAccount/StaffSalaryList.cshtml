@@ -1,0 +1,119 @@
+﻿@model Pros.RSM.Business.Models.ViewModels.StaffSalaryModel
+@using Pros.RSM.Business.Models.ViewModels
+
+<input type="hidden" id="hdnGetAllStaffSalaries" value="@Url.Action("GetAllStaffSalaries", "StaffAccount")" />
+<input type="hidden" id="hdnGetStaffSalaryDetailsById" value="@Url.Action("GetStaffSalaryDetailsById", "StaffAccount")" />
+<input type="hidden" id="hdnAddEditStaffSalary" value="@Url.Action("AddEditStaffSalary", "StaffAccount")" />
+<input type="hidden" id="hdnDeleteStaffSalary" value="@Url.Action("DeleteStaffSalary", "StaffAccount")" />
+<header class="section-header">
+    <div class="row justify-content-between px-1">
+        <div class="col-sm-6 col-12">
+            <div class="tbl">
+                <div class="tbl-row">
+                    <div class="tbl-cell">
+                        <h3>@UIResources.Staff@UIResources.BlankSpace@UIResources.Salary</h3>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 text-right">
+            <a id="addEditStaffSalary" href="@Url.Action("AddEditStaffSalary","StaffAccount")" class="btn btn-success btn-sm "><i class="fa fa-plus-square-o"></i> <span>@UIResources.AddNew @UIResources.BlankSpace @UIResources.Salary</span></a>
+        </div>
+    </div>
+</header>
+<section class="section-content mx-sm-3 mx-0">
+    <div class="GridBody">
+
+        <div class="grid-nav-bar form-row justify-content-between">
+            <div class="col-lg-2 col-sm-3 col-6">
+                <div class="form-group">
+                    @Html.LabelFor(m => m.SalaryMonth, htmlAttributes: new { @class = "form-label" })
+                    @Html.TextBoxFor(m => m.SalaryMonth, "{0:MMM yyyy}", new { @class = "form-control border-radius datetimepicker", @data_input_type = "month", @readonly = true })
+                    <span class="form-control-error-text">
+                        @Html.ValidationMessageFor(m => m.SalaryMonth)
+                    </span>
+                </div>
+            </div>
+            <div class="col-lg-3 col-6">
+                <div class="form-group">
+
+                    @Html.LabelFor(m => m.StaffKey, htmlAttributes: new { @class = "form-label" })
+                    @Html.DropDownListFor(m => m.StaffKey, new SelectList(Model.Staffs, "RowKey", "StaffName"), UIResources.Select + UIResources.BlankSpace + UIResources.Staff, new { @class = "form-control input-control ", @data_live_search = "true" })
+
+
+                </div>
+
+            </div>
+            <div class="col-lg-2  col-sm-3 col-6">
+                <button type="button" class="btn btn-info btn-sm float-right" onclick='StaffAccount.GetAllStaffSalaries()'>
+                    <i class="fa fa-refresh"></i> @UIResources.Refresh
+                </button>
+            </div>
+
+        </div>
+        <div class="form-row mt-2">
+            <div class="col-12">
+                <div class="button-group float-right">
+                    <button id="btnPrint" type="button" class="btn btn-primary btn-sm" data-type="P"><i class="fa fa-print btn-blue" aria-hidden="true"></i></button>
+                    <button id="btnExport" type="button" class="btn btn-success btn-sm" data-type="E"><i class="fa fa-file-excel-o fa-align-right" aria-hidden="true"></i></button>
+                </div>
+            </div>
+        </div>
+        <div class="table-wrapper">
+            <div class="jqGrid_wrapper overflow-auto">
+                <table id="grid"></table>
+                <div id="pager"></div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+@section devscripts{
+    <script src="~/modules/StaffAccount.js" asp-append-version="true" asp-append-version="true"></script>
+
+
+}
+@section scripts{
+
+    <script>
+        var StaffWageDetailModel = JSON.parse('@Html.Raw(Json.Serialize(new StaffWageDetailModel()))');
+        $(document).ready(function () {
+            AppCommon.FormatMonthInput();
+            AppCommon.FormatDateInput();
+            $("#SalaryMonth,#StaffKey").on("change", function () {
+
+                StaffAccount.GetAllStaffSalaries();
+            });
+
+            StaffAccount.GetAllStaffSalaries();
+
+        var obj = { ContainerId: $("#grid") };
+        $("#btnExport,#btnPrint").on("click", function () {
+            SetExportData(obj)
+            AppCommon.ExportPrintAjax(obj, $(this).data("type"));
+        });
+
+    });
+    function SetExportData(obj) {
+        obj.Title = '@UIResources.Staff@UIResources.BlankSpace@UIResources.Salary'
+        obj.SubTitle = $("#FromDate").val() === $("#ToDate").val() ? $("#FromDate").val() : $("#FromDate").val() + " - " + $("#ToDate").val();
+        obj.FileName = (obj.Title + (obj.SubTitle ? ("_" + obj.SubTitle) : "")).replace(/-/g, '_');
+        obj.ajaxUrl = $("#hdnGetAllStaffSalaries").val();
+        obj.ajaxType = "GET";
+        obj.ajaxData = {
+            FromDate: $('#FromDate').val(),
+            ToDate: $('#ToDate').val(),
+            StaffKey: $('#StaffKey').val(),
+            sidx: 'RowKey',
+            sord: 'asc',
+            page: 0,
+            rows: 0
+
+        }
+    }
+
+    </script>
+}
+

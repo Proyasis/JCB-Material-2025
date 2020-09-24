@@ -1,0 +1,347 @@
+﻿@model Pros.RSM.Business.Models.ViewModels.CustomerModel
+@using Pros.RSM.Business.Models.ViewModels
+
+
+<input type="hidden" id="hdnCustomerAccountDetails" value="@Url.Action("CustomerAccountDetails", "CustomerAccount")" />
+<input type="hidden" id="hdnAddEditCustomerReceipt" value="@Url.Action("AddEditCustomerReceipt", "CustomerAccount")" />
+<input type="hidden" id="hdnAddEditCustomerPayment" value="@Url.Action("AddEditCustomerPayment", "CustomerAccount")" />
+<input type="hidden" id="hdnDeleteCustomerReceipt" value="@Url.Action("DeleteCustomerReceipt", "CustomerAccount")" />
+<input type="hidden" id="hdnDeleteCustomerPayment" value="@Url.Action("DeleteCustomerPayment", "CustomerAccount")" />
+<input type="hidden" id="hdnGetAllCustomerReceipts" value="@Url.Action("GetAllCustomerReceipts", "CustomerAccount")" />
+<input type="hidden" id="hdnGetAllCustomerPayments" value="@Url.Action("GetAllCustomerPayments", "CustomerAccount")" />
+<input type="hidden" id="hdnStatementDetailPath" value=@Url.Content("~/Templates/Other/StatementDetail.html") />
+<input type="hidden" id="hdnActiveTab" value="4" />
+<input type="hidden" id="hdnCustomerAccountStatement" value="@Url.Action("CustomerAccountStatement", "CustomerAccount")" />
+<input type="hidden" id="hdnStatementPath" value=@Url.Content(ViewBag.StatementURL.ToString()) />
+<header class="section-header">
+    <div class="row justify-content-between px-1">
+        <div class="col-12">
+            <div class="tbl">
+                <div class="tbl-row  px-1">
+                    <div class="tbl-cell">
+                        <h3>@UIResources.Customer@UIResources.BlankSpace@UIResources.Account</h3>
+                        <ol class="breadcrumb breadcrumb-simple mb-2 float-sm-right">
+                            <li><a href="#" onclick="location.href='@Url.Action("CustomerAccountList","CustomerAccount")' ">@UIResources.Customer</a></li>
+                            <li class="active">@UIResources.Customer@UIResources.BlankSpace@UIResources.Account</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+<section class="section-content mx-sm-3 mx-0">
+    <div class="form-master">
+
+        @using (Html.BeginForm("AddEditCustomerReceipt", "CustomerAccount", FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+            @Html.HiddenFor(m => m.RowKey)
+            @Html.HiddenFor(m => m.CustomerName)
+            @Html.ValidationSummary(true)
+            <div class="form-row">
+                <div class="col-12">
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="card card-inverse">
+                                <div class="card-block">
+                                    <div class="row">
+                                        <div class="col-md-4 col-sm-4">
+                                            <h2 class="card-title">@UIResources.Name: @Model.CustomerName</h2>
+                                            <p class="card-text"><strong>@UIResources.MobileNumber: </strong> @Model.MobileNumber </p>
+                                            <p class="card-text"><strong>@UIResources.Address: </strong> <pre>@Model.ContactAddress</pre> </p>
+
+                                        </div>
+                                        <div class="col-md-8 col-sm-8 d-none">
+                                            <div class="tabs-section-nav tab-payment">
+                                                <ul id="tab-questionmodule" class="nav" role="tablist">
+
+                                                    <li class="nav-item">
+                                                        <a aria-controls="discover" role="tab" class="nav-link" data-toggle="tab" data-val="1" aria-selected="false">
+                                                            <div class="card b-a">
+                                                                <div class="card-heading no-border lt text-center">
+                                                                    <div class="row">
+                                                                        <div class="payment_box col-12">
+                                                                            <div id="tp-bg" class="w3-blue w3-text-white">
+                                                                                <div class="payment_info">
+                                                                                    <div class="big_t">@string.Format("{0:G29}", ((Model.TotalAmount ?? 0) - (Model.TotalDiscount ?? 0))) </div>
+
+
+                                                                                    @if ((Model.TotalDiscount ?? 0) > 0)
+                                                                                    {
+                                                                                        <span>@UIResources.TotalAmount@UIResources.Hyphen@UIResources.Discount</span>
+                                                                                        <br />
+                                                                                        <span>@string.Format("{0:G29}", Model.TotalAmount ?? 0) - @string.Format("{0:G29}", Model.TotalDiscount ?? 0)</span>
+                                                                                    }
+                                                                                    else
+                                                                                    {
+                                                                                        <span>@UIResources.TotalAmount</span>
+                                                                                    }
+
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+
+                                                        </a>
+                                                    </li>
+                                                    <li class="nav-item">
+                                                        <a aria-controls="discover" role="tab" class="nav-link" data-toggle="tab" data-val="2">
+                                                            <div class="card b-a">
+                                                                <div class="card-heading no-border lt text-center">
+                                                                    <div class="row">
+                                                                        <div class="payment_box col-12">
+                                                                            <div id="tp-bg" class="w3-green w3-text-white">
+                                                                                <div class="payment_info">
+                                                                                    <div class="big_t">@string.Format("{0:G29}", Math.Abs(Model.TotalReceivedAmount ?? 0))</div>
+                                                                                    <span>@UIResources.AmountReceived</span>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+
+                                                        </a>
+                                                    </li>
+                                                    @if ((Model.TotalPaidAmount ?? 0) > 0)
+                                                    {
+                                                        <li class="nav-item">
+                                                            <a aria-controls="discover" role="tab" class="nav-link" data-toggle="tab" data-val="3">
+                                                                <div class="card b-a">
+                                                                    <div class="card-heading no-border lt text-center">
+                                                                        <div class="row">
+                                                                            <div class="payment_box col-12">
+                                                                                <div id="tp-bg" class="w3-orange w3-text-white">
+                                                                                    <div class="payment_info">
+                                                                                        <div class="big_t">@string.Format("{0:G29}", Math.Abs(Model.TotalPaidAmount ?? 0))</div>
+                                                                                        <span>@UIResources.PaidAmount</span>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+
+                                                            </a>
+                                                        </li>
+                                                    }
+                                                    <li class="nav-item">
+                                                        <a aria-controls="discover" role="tab" class="nav-link" data-toggle="tab" data-val="4" aria-selected="false">
+                                                            <div class="card b-a">
+                                                                <div class="card-heading no-border lt text-center">
+                                                                    <div class="row">
+                                                                        <div class="payment_box col-12">
+                                                                            <div id="tp-bg" class="w3-red w3-text-white">
+                                                                                <div class="payment_info">
+                                                                                    <div class="big_t">@string.Format("{0:G29}", Math.Abs(Model.TotalBalanceAmount ?? 0))</div>
+                                                                                    <span>@((Model.TotalBalanceAmount ?? 0) >= 0 ? UIResources.ToReceive : UIResources.ToPay)</span>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+
+                                                        </a>
+                                                    </li>
+
+                                                </ul>
+
+                                            </div>
+
+
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-2  col-md-3 col-sm-4 col-12">
+                                            <div class="form-group">
+                                                <div class="custom-control custom-checkbox mt-4">
+                                                    <input type="checkbox" class="custom-control-input" id="chkPeriodOnly" name="PeriodOnly" onchange="CustomerAccount.ShowHideFromDate()">
+                                                    <label class="custom-control-label" for="chkPeriodOnly">@UIResources.PeriodOnly</label>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-2  col-md-3 col-sm-4 col-6">
+                                            <div class="form-group">
+                                                @Html.LabelFor(m => m.FromDate, htmlAttributes: new { @class = "form-label" })
+                                                @Html.TextBoxFor(m => m.FromDate, "{0:dd/MM/yyyy}", new { @class = "form-control border-radius datetimepicker", @data_input_type = "date", @data_inputmask = "'alias': 'dd/mm/yyyy'", @readonly = "true" })
+                                                <span class="form-control-error-text">
+                                                    @Html.ValidationMessageFor(m => m.FromDate)
+                                                </span>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-2 col-md-3 col-sm-4 col-6">
+                                            <div class="form-group">
+                                                @Html.LabelFor(m => m.ToDate, htmlAttributes: new { @class = "form-label" })
+                                                @Html.TextBoxFor(m => m.ToDate, "{0:dd/MM/yyyy}", new { @class = "form-control border-radius datetimepicker", @data_input_type = "date", @data_inputmask = "'alias': 'dd/mm/yyyy'", @readonly = "true" })
+                                                <span class="form-control-error-text">
+                                                    @Html.ValidationMessageFor(m => m.ToDate)
+                                                </span>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-6 col-12">
+                                            <div class="button-group float-right">
+                                                <button id="btnReceipt" type="button" class="btn btn-success btn-sm" onclick="CustomerAccount.CustomerReceiptPopup(0,@Model.RowKey,null,@Model.TotalBalanceAmount )"><i class="fa fa-credit-card btn-blue" aria-hidden="true"></i>@UIResources.Receive</button>
+                                                <button id="btnPayment" type="button" class="btn btn-danger btn-sm d-none" onclick="CustomerAccount.CustomerPaymentPopup(0,@Model.RowKey)"><i class="fa fa-credit-card btn-blue" aria-hidden="true"></i>@UIResources.Pay</button>
+                                                <button id="btnPrint" type="button" class="btn btn-primary btn-sm"><i class="fa fa-print btn-blue" aria-hidden="true"></i></button>
+                                                <button id="btnExport" type="button" class="btn btn-success btn-sm"><i class="fa fa-file-excel-o fa-align-right" aria-hidden="true"></i></button>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="tabs-section-nav tabs-colored">
+                                        <ul id="tab-accounttype" class="nav" role="tablist">
+
+                                            <li class="nav-item">
+                                                <a href="#statement" aria-controls="discover" role="tab" class="nav-link bg-primary" data-toggle="tab" data-val='1'>
+
+                                                    <span class="nav-link-in text-white">
+                                                        @UIResources.Statement
+                                                    </span>
+                                                </a>
+                                            </li>
+                                            <li class="nav-item">
+                                                <a href="#receipt" aria-controls="discover" role="tab" class="nav-link bg-success" data-toggle="tab" data-val='2'>
+
+                                                    <span class="nav-link-in text-white">
+                                                        @UIResources.Receipt
+                                                    </span>
+                                                </a>
+                                            </li>
+                                            <li class="nav-item  d-none">
+                                                <a href="#payment" aria-controls="discover" role="tab" class="nav-link bg-danger" data-toggle="tab" data-val='3'>
+
+                                                    <span class="nav-link-in text-white">
+                                                        @UIResources.Payment
+                                                    </span>
+                                                </a>
+                                            </li>
+                                        </ul>
+
+                                    </div>
+                                    <div id="dvCustomerStatement" class="papers overflow-auto mt-3">
+
+                                    </div>
+                                    <div id="dvCustomerAccounts" class="table-wrapper">
+                                        <div class="jqGrid_wrapper overflow-auto">
+                                            <table id="grid"></table>
+                                            <div id="pager"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        }
+    </div>
+
+</section>
+
+@section devscripts{
+    <script src="~/modules/CustomerAccount.js" asp-append-version="true" asp-append-version="true"></script>
+
+}
+@section scripts{
+
+    <script>
+
+        $(document).ready(function () {
+            $("#tab-accounttype li a").eq(0).addClass("active")
+            $("#StartDate,#EndDate").each(function () {
+                var val = moment($(this).val(), ["DD/MM/YYYY HH:mm:ss"]).format("DD/MM/YYYY hh:mm A")
+                $(this).val(val);
+            })
+            AppCommon.FormatDateInput();
+            var active = $("#hdnActiveTab").val();
+            $('#tab-questionmodule li a[data-toggle="tab"][data-val=' + active + ']').trigger("click");
+            CustomerAccount.GetAllCustomerTransaction();
+            $('#tab-questionmodule li a[data-toggle="tab"]').on('shown.bs.tab', function (e) {
+                $("#hdnActiveTab").val(this.dataset.val);
+                CustomerAccount.GetAllCustomerTransaction();
+            });
+            $('#FromDate,#ToDate,#chkPeriodOnly').on('change', function (e) {
+
+                CustomerAccount.GetAllCustomerTransaction();
+            });
+            $('#tab-accounttype li a[data-toggle="tab"]').on('shown.bs.tab', function (e) {
+                CustomerAccount.ResetSearch();
+            });
+            var obj = { HtmlCntrl: $("#dvCustomerStatement") };
+            $("#btnExport").on("click", function () {
+                var type = $("#tab-accounttype li a.active").data("val");
+                if (type == 1) {
+                obj.ContainerId = $('#dvCustomerStatement').find("table"),
+                    setExportTitle(obj)
+                AppCommon.ExportTableToExcel(obj);
+                } else {
+                    obj.ContainerId = $("#grid");
+                    SetExportData(obj, type)
+                    AppCommon.ExportPrintAjax(obj, "E");
+                }
+            });
+            $("#btnPrint").on("click", function () {
+                //var type = $("#tab-accounttype li a.active").data("val");
+                //if (type == 1) {
+                //obj.ContainerId = $('#dvCustomerStatement').find("table"),
+                //    setExportTitle(obj)
+                //AppCommon.PrintHtml(obj);
+                //}
+                //else {
+                //    obj.ContainerId = $("#grid");
+                //    SetExportData(obj, type)
+                //    AppCommon.ExportPrintAjax(obj, "P");
+                //}
+                CustomerAccount.GetCustomerAccounts(true);
+            });
+        });
+        function setExportTitle(obj) {
+            obj.Title = $("#CustomerName").val();
+            obj.SubTitle = $("#FromDate").val() === $("#ToDate").val() ? $("#FromDate").val() : (!$("#FromDate").val() ? "Up to " + $("#ToDate").val() : $("#FromDate").val() + " - " + $("#ToDate").val());
+            obj.FileName = (obj.Title + "_" + obj.SubTitle).replace(/-/g, '_')
+        }
+
+        function SetExportData(obj,type)
+    {
+
+              var Title = "";
+        var url = "";
+        if (type == 2) {
+            Title = '@UIResources.Receipt';
+            url = $("#hdnGetAllCustomerReceipts").val();
+        } else if (type == 3) {
+            Title = '@UIResources.Payment';
+            url = $("#hdnGetAllCustomerPayments").val();
+        }
+
+        obj.Title = Title + $("#CustomerName").val();
+        obj.SubTitle = $("#FromDate").val() === $("#ToDate").val() ? $("#FromDate").val() : (!$("#FromDate").val() ? "Up to " + $("#ToDate").val() : $("#FromDate").val() + " - " + $("#ToDate").val());
+        obj.FileName = (obj.Title + (obj.SubTitle ? ("_" + obj.SubTitle) : "")).replace(/-/g, '_');
+            obj.ajaxUrl = url;
+        obj.ajaxType = "Get";
+        obj.ajaxData = {
+            CustomerKey: $('#RowKey').val(),
+            sidx: 'RowKey',
+            sord: 'asc',
+            page: 0,
+            rows: 0
+
+        }
+        obj.ajaxData.FromDate = $("#FromDate").val();
+        obj.ajaxData.ToDate = $("#ToDate").val();
+        obj.ajaxData.FromDate = (obj.FromDate && moment(obj.FromDate.toUpperCase(), ["DD/MM/YYYY"]).isValid() ? moment(obj.FromDate.toUpperCase(), ["DD/MM/YYYY"]).format("YYYY-MM-DD") : obj.FromDate);
+        obj.ajaxData.ToDate = (obj.ToDate && moment(obj.ToDate.toUpperCase(), ["DD/MM/YYYY"]).isValid() ? moment(obj.ToDate.toUpperCase(), ["DD/MM/YYYY"]).format("YYYY-MM-DD") : obj.ToDate);
+
+    }
+    </script>
+}

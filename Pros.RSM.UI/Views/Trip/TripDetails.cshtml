@@ -1,0 +1,227 @@
+﻿@model List<Pros.RSM.Business.Models.ViewModels.TripModel>
+@using Pros.RSM.Business.Models.ViewModels
+<div class="row">
+    <input type="hidden" id="hdnTotalRecords" value="@ViewBag.TotalRecords" />
+    <input type="hidden" id="hdnNotStartedCount" value="@ViewBag.NotStartedCount" />
+    <input type="hidden" id="hdnStartedCount" value="@ViewBag.StartedCount" />
+    <input type="hidden" id="hdnFinishedCount" value="@ViewBag.FinishedCount" />
+    <div class="col-lg-10 col-sm-12">
+
+        <!-- List group-->
+        <ul class="list-group shadow work-list">
+            @foreach (var item in Model)
+            {
+                <!-- list group item-->
+                <li class="list-group-item mb-1">
+                    <!-- Custom content-->
+                    @*<div class="media align-items-lg-center flex-row">
+                            <div class="media-body order-2 ml-2">
+                                <h5 class="mt-0 font-weight-bold mb-2">@item.CustomerName  @item.SiteName</h5>
+                                <dl class="row">
+                                    <dt class="col-sm-3">@UIResources.Date</dt>
+                                    <dd class="col-sm-9">@string.Format("{0:dd/MM/yyyy}", item.TripDate)</dd>
+                                    <dt class="col-sm-3">@UIResources.Driver</dt>
+                                    <dd class="col-sm-9">@item.DriverName</dd>
+
+                                    <dt class="col-sm-3">@UIResources.Cleaner</dt>
+                                    <dd class="col-sm-9">
+                                        @item.CleanerName
+                                    </dd>
+                                </dl>
+                                <div class="d-flex align-items-center justify-content-between mt-1">
+                                    <h6 class="font-weight-bold my-2">@item.TotalAmount</h6>
+
+                                </div>
+                            </div>
+                            <div class="order-1">
+
+                            </div>
+                        </div>*@
+
+                    <div class="work-item">
+                        <div class="work-info">
+                            <div class="work-name">
+                                <span class="badge badge-primary">@item.TripNumber</span>
+                                <h3 class="work-name"><a href="#">@item.CustomerName @item.CustomerPhone</a></h3>
+
+                            </div>
+                            <div class="work-description">
+                                @item.SiteName
+
+                            </div>
+                            <ul class="work-reason">
+                                @if (item.InvoiceDate != null && item.InvoiceNumber != null)
+                                {
+                                    <li>
+                                        @UIResources.InvoiceNumber@UIResources.Sla @UIResources.Date  :  @item.InvoiceNumber@UIResources.Sla  @string.Format("{0:dd/MM/yyyy}", item.InvoiceDate)
+                                    </li>
+                                }
+                                <li>@UIResources.DriverOrOperator : @item.DriverName</li>
+                                @if (item.CleanerName != null)
+                                {
+                                    <li>@UIResources.Cleaner : @item.CleanerName</li>
+                                }
+                                <li>
+                                    @UIResources.MeterReading  :  @(item.MeterEnd != null ? string.Format("{0:G29}", item.MeterStart) + " - " + string.Format("{0:G29}", item.MeterEnd) : string.Format("{0:G29}", item.MeterStart)) Hrs
+                                </li>
+                                <li>
+                                    @UIResources.Vehicle  :  @item.VehicleName
+                                </li>
+                            </ul>
+
+                            <div class="form-row">
+                                <div class="col-sm-4 col-12 card mt-2">
+                                    <div>
+                                        <div class="work-color-title">
+                                            @UIResources.Date
+                                        </div>
+                                        <div class="work-color-item">
+
+                                            @(item.StartDate != null ? string.Format("{0:dd/MM/yyyy hh:mm:ss tt}", item.StartDate) : string.Format("{0:dd/MM/yyyy}", item.TripDate)) <br />
+                                            @string.Format("{0:dd/MM/yyyy hh:mm:ss tt}", item.EndDate)
+                                        </div>
+                                    </div>
+                                </div>
+                                @if (item.TripStatusKey == DbConstants.TripStatus.Finished)
+                                {
+                                    <div class="col-sm-4 col-12  card  mt-2">
+                                        <div>
+                                            <div class="work-size-title">
+                                                @UIResources.Unit
+                                            </div>
+                                            <div class="work-size-item">
+                                                @string.Format("{0:G29}", item.RentTypeUnit) @item.RentTypeName
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+                                <div class="col-sm-4 col-12  card  mt-2">
+                                    <div>
+                                        <div class="work-price-title">
+                                            @UIResources.Amount
+                                        </div>
+                                        <div class="work-price-cart">
+                                            <ul class="list-group">
+                                                <li class="list-group-item d-flex justify-content-between align-items-center p-0 border-0 mb-2">
+                                                    @UIResources.DueAmount
+
+                                                    <span class="badge badge-pill w3-text-blue"> @string.Format("{0:G29}", item.DueAmount)</span>
+                                                </li>
+                                                @if ((item.Discount ?? 0) > 0)
+                                                {
+                                                    <li class="list-group-item d-flex justify-content-between align-items-center p-0 border-0 mb-2">
+                                                        @UIResources.Discount
+
+                                                        <span class="badge badge-pill w3-text-deep-orange">  @string.Format("{0:G29}", item.Discount)</span>
+                                                    </li>
+
+                                                }
+                                                @if ((item.AmountReceived ?? 0) > 0 && (item.DueAmount ?? 0) > 0)
+                                                {
+                                                    <li class="list-group-item d-flex justify-content-between align-items-center p-0 border-0 mb-2">
+                                                        @UIResources.AmountReceived
+
+                                                        <span class="badge badge-pill w3-text-green">  @string.Format("{0:G29}", item.AmountReceived)</span>
+                                                    </li>
+                                                }
+                                                @if ((item.AmountReceived ?? 0) > 0 || (item.Discount ?? 0) > 0)
+                                                {
+                                                    if (((item.DueAmount ?? 0) - (item.Discount ?? 0) - (item.AmountReceived ?? 0)) < 0)
+                                                    {
+                                                        <li class="list-group-item d-flex justify-content-between align-items-center p-0 border-0 mb-2">
+                                                            @UIResources.Advance
+
+                                                            <span class="badge badge-pill w3-text-amber">
+                                                                @string.Format("{0:G29}", Math.Abs((item.DueAmount ?? 0) - (item.Discount ?? 0) - (item.AmountReceived ?? 0)))
+
+                                                            </span>
+                                                        </li>
+                                                    }
+                                                    else
+                                                    {
+
+                                                        <li class="list-group-item d-flex justify-content-between align-items-center p-0 border-0 mb-2">
+                                                            @UIResources.Balance
+
+                                                            <span class="badge badge-pill w3-text-red">
+                                                                @string.Format("{0:G29}", ((item.DueAmount ?? 0) - (item.Discount ?? 0) - (item.AmountReceived ?? 0)))
+
+                                                            </span>
+                                                        </li>
+                                                    }
+                                                }
+                                                @if ((item.AmountReceived ?? 0) > 0 || (item.Discount ?? 0) > 0)
+                                                {
+                                                    <li class="list-group-item p-0 border-0 w3-text-indigo text-center cursor-pointer" data-toggle="collapse" data-target="#TripReceipt_@item.RowKey">
+                                                        @UIResources.Receipt@UIResources.BlankSpace@UIResources.Details
+
+                                                    </li>
+                                                }
+                                            </ul>
+
+
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                            <ul id="TripReceipt_@item.RowKey" data-trip="@item.RowKey" data-customer="@item.CustomerKey" class="list-group collapse"></ul>
+                        </div>
+                        <ul class="export-buttons">
+                            <li class="btn-group d-block">
+
+                                <button type="button" class="btn btn-success  btn-sm  mr-2" onclick="Shared.ViewTrip(this)" data-href="@Url.Action("ViewTrip", "Trip",new {id=item.RowKey })"><i class="glyphicon glyphicon-eye-open"></i></button>
+                                <button type="button" class="btn btn-primary btn-sm mr-2" onclick="window.location.href='@Url.Action("AddEditTrip", "Trip",new {id=item.RowKey })'"><i class="glyphicon glyphicon-edit"></i></button>
+                                <button type="button" class="btn btn-danger  btn-sm" onclick="deleteTrip('@item.RowKey')"><i class="glyphicon glyphicon-trash"></i></button>
+                            </li>
+                            <li class="btn-group-vertical mt-2  float-right">
+                                <button type="button" class="btn btn-warning  btn-sm" data-href="@Url.Action("AddEditExpense", "Expense")" onclick="Trip.TripExpensePopup(this,'@item.RowKey','@item.VehicleKey','@item.DriverKey','@item.CleanerKey')"><i class="fa fa-money"></i> @UIResources.Expense</button>
+                                <button type="button" class="btn btn-info  btn-sm mt-2" onclick="Trip.CustomerOldReceiptPopup('@item.CustomerKey','@item.RowKey')"><i class="fa fa-money"></i> @UIResources.Receipt</button>
+                            </li>
+                        </ul>
+
+                        <nav class="work-item-buttons">
+                            <ul>
+                                @if (item.TripStatusKey == DbConstants.TripStatus.Pending)
+                                {
+
+                                    <li class="btn btn-success"><a class="w3-text-white" href="#" data-href='@Url.Action("StartTrip", "Trip", new { id = item.RowKey })' onclick="Trip.StartTrip(this)">@UIResources.Start <i class="glyphicon glyphicon-play"></i></a></li>
+                                }
+                                else if (item.TripStatusKey == DbConstants.TripStatus.Started)
+                                {
+
+                                    <li class="btn btn-danger"><a class="w3-text-white" href="#" data-href='@Url.Action("FinishTrip", "Trip", new { id = item.RowKey })' onclick="Trip.FinishTrip(this)">@UIResources.Finish <i class="glyphicon glyphicon-stop"></i></a></li>
+                                }
+                                @*else if (item.TripStatusKey == DbConstants.TripStatus.Finished)
+                                    {
+                                        <li class="btn btn-warning"><a class="w3-text-black" href="#" onclick="Customer.CustomerPayment(0,@item.CustomerKey)">@UIResources.Receipt<i class="glyphicon glyphicon-credit-card"></i></a></li>
+                                    }*@
+                            </ul>
+                        </nav>
+
+
+                    </div>
+                    <!-- End -->
+                </li>
+                <!-- End -->
+            }
+
+        </ul>
+        <!-- End -->
+    </div>
+</div>
+<script>
+    $(document).ready(function () {
+        var viewbagData = @Html.Raw(Json.Serialize(ViewBag));
+
+        $("#tab-trip a[data-toggle]").each(function () {
+            var key = $(this).attr("href").replace("#", "");
+            var val = $(this).data("val");
+            var TripScheduleStatusKey = $("#TripScheduleStatusKey").val();
+            if (TripScheduleStatusKey == val)
+                $(this).find("span.badge").html(viewbagData["TotalRecords"]);
+                else
+                    $(this).find("span.badge").html(viewbagData[key]);
+        })
+    })
+</script>

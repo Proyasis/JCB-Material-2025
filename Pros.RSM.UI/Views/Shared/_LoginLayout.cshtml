@@ -1,0 +1,61 @@
+﻿
+<!DOCTYPE html>
+<html>
+<head lang="en">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <link rel="icon" href="~/img/jcb.ico" type="image/icon type">
+    <link rel="shortcut icon" href="~/img/jcb.ico" type="image/icon type">
+    <title>@UIResources.ApplicationPortalName@UIResources.FullColon@UIResources.Login</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <environment names="Development,Staging,Production">
+        <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.css" />
+        <link rel="stylesheet" href="~/css/site.css" />
+        <link rel="stylesheet" href="~/css/login.css" />
+
+    </environment>
+    @*<environment names="Staging,Production">
+            <link rel="stylesheet" href="~/css/boostrap.min.css" />
+            <link rel="stylesheet" href="~/css/site.min.css" />
+            <link rel="stylesheet" href="~/css/login.min.css" />
+        </environment>*@
+
+</head>
+<body class="login">
+
+    @RenderBody()
+    <a class="btn btn-sm export-buttons" target="_blank" href="https://play.google.com/store/apps/details?id=com.proyasis.rsm">
+        <img src="~/img/googleplay.png" height="50" />
+    </a>
+
+    <environment names="Development,Staging,Production">
+
+        @* <script type="text/javascript" src="~/lib/bootstrap/dist/js/bootstrap.js" asp-append-version="true"></script>*@
+        <script type="text/javascript" src="~/lib/jquery/dist/jquery.js" asp-append-version="true" asp-append-version="true"></script>
+        <script type="text/javascript" src="~/lib/jquery-validation/dist/jquery.validate.js" asp-append-version="true"></script>
+        <script type="text/javascript" src="~/lib/jquery-validation/dist/additional-methods.js" asp-append-version="true"></script>
+        <script type="text/javascript" src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.js" asp-append-version="true"></script>
+        <script type="text/javascript" src="~/lib/foolproof/mvcfoolproof.core.js" asp-append-version="true"></script>
+        <script type="text/javascript" src="~/lib/foolproof/mvcfoolproof.jquery.validation.js" asp-append-version="true"></script>
+        @* <script type="text/javascript" src="~/js/site.js" asp-append-version="true" asp-append-version="true"></script>*@
+
+    </environment>
+    @RenderSection("Scripts", false)
+    @*<environment names="Staging,Production">
+            <script type="text/javascript" src="~/js/jquery.min.js" asp-append-version="true"></script>
+            <script type="text/javascript" src="~/js/boostrap.min.js" asp-append-version="true"></script>
+            <script type="text/javascript" src="~/js/jquery.validation.min.js" asp-append-version="true"></script>
+            <script type="text/javascript" src="~/js/site.min.js" asp-append-version="true"></script>
+        </environment>*@
+
+
+    <script>
+        if (navigator.userAgent.includes('wv')) {
+            $(".login a.export-buttons").hide();
+        }
+
+    </script>
+
+</body>
+</html>

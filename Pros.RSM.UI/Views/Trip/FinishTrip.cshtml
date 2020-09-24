@@ -1,0 +1,696 @@
+﻿
+
+@model Pros.RSM.Business.Models.ViewModels.TripModel
+@using Pros.RSM.Business.Models.ViewModels
+<div class="modal-header">
+    <button type="button" class="modal-close" data-dismiss="modal" aria-label="Close"><i class="fa fa-close"></i></button>
+    <h4 class="modal-title" id="myModalLabel">@UIResources.Finish</h4>
+</div>
+@using (Html.BeginForm("FinishTrip", "Trip", FormMethod.Post, htmlAttributes: new { @id = "frmFinishTrip" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.RowKey)
+    @Html.HiddenFor(m => m.CompanyStateKey)
+    @Html.HiddenFor(m => m.CompanyGSTIN)
+    {
+        Model.TripStatusKey = DbConstants.TripStatus.Finished;
+    }
+    @Html.HiddenFor(m => m.TripStatusKey)
+    @Html.HiddenFor(m => m.VehicleTypeKey)
+    @Html.HiddenFor(m => m.VehicleKey)
+    @Html.HiddenFor(m => m.CustomerTypeKey)
+    @Html.HiddenFor(m => m.CustomerKey)
+    @Html.HiddenFor(m => m.CustomerStateKey)
+    @Html.HiddenFor(m => m.GSTINNumber)
+    {
+        Model.TaxRateTypeKey = Model.TaxRateTypeKey == 0 ? DbConstants.TaxRateType.NoTax : Model.TaxRateTypeKey;
+    }
+    @Html.HiddenFor(m => m.IsGSTIN)
+    @Html.HiddenFor(m => m.CGSTPer)
+    @Html.HiddenFor(m => m.SGSTPer)
+    @Html.HiddenFor(m => m.IGSTPer)
+    @Html.HiddenFor(m => m.CessPer)
+    @Html.HiddenFor(m => m.SiteKey)
+    @Html.HiddenFor(m => m.DriverKey)
+    @Html.HiddenFor(m => m.DriverName)
+    @Html.HiddenFor(m => m.CleanerKey)
+    @Html.HiddenFor(m => m.CleanerName)
+    @Html.HiddenFor(m => m.CustomerName)
+    @Html.HiddenFor(m => m.SiteName)
+    @Html.HiddenFor(m => m.IsMinimum)
+    @Html.HiddenFor(m => m.TripDate)
+    @Html.HiddenFor(m => m.IsDriverBattaClear)
+    @Html.HiddenFor(m => m.IsCleanerBattaClear)
+    @Html.HiddenFor(m => m.DriverBattaTypeKey)
+    @Html.HiddenFor(m => m.CleanerBattaTypeKey)
+    @Html.HiddenFor(m => m.IsBattaIncluded)
+
+    {
+
+        Model.TotalReceived = (Model.TotalReceived ?? 0) + (Model.AmountReceived ?? 0);
+        Model.AmountReceived = null;
+    }
+    @Html.HiddenFor(m => m.TotalReceived, new { @id = "OldTotalReceived" })
+    @Html.ValidationSummary(true)
+
+    <div class="modal-body">
+        <div class="form-master">
+            <div class="paddingNone">
+                <span class="ValidateDataMsg"> @Html.ValidationMessage("error_msg")  </span>
+            </div>
+
+
+            <div class="form-row justify-content-between">
+                <div class="col-lg-5 col-sm-6 col">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.StartDate, htmlAttributes: new { @class = "form-label" })
+                        @Html.TextBoxFor(m => m.StartDate, "{0:dd/MM/yyyy HH:mm:ss tt}", new { @class = "input-control form-control form-control-sm", @data_input_type = "datetime", @data_inputmask = "'alias': 'datetime12'", @data_val_date = "" })
+                        <span class="form-control-error-text">
+                            @Html.ValidationMessageFor(m => m.StartDate)
+                        </span>
+                    </div>
+                </div>
+                <div class="col-lg-5 col-sm-6 col ">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EndDate, htmlAttributes: new { @class = "form-label" })
+
+                        @Html.TextBoxFor(m => m.EndDate, "{0:dd/MM/yyyy HH:mm:ss tt}", new { @class = "input-control form-control form-control-sm", @data_input_type = "datetime", @data_inputmask = "'alias': 'datetime12'", @data_val_date = "" })
+                        <span class="form-control-error-text">
+                            @Html.ValidationMessageFor(m => m.EndDate)
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-row">
+                @if (Model.ShowMeterReading)
+                {
+                    <div class="col-4 col ">
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.MeterStart, htmlAttributes: new { @class = "form-label" })
+                            <div class="input-group input-group-sm">
+
+                                @Html.TextBoxFor(m => m.MeterStart, "{0:G29}", new { @class = "input-control form-control form-control-sm", @oninput = "Trip.ValidateMeterReading(event)", @onblur = "Trip.ValidateMeterReading(event)", @onclick = "$(this).select();", @data_unique = true })
+                                <div class="input-group-append">
+                                    <span class="input-group-text bg-white"> Hrs</span>
+                                </div>
+                            </div>
+                            <span class="form-control-error-text">
+                                @Html.ValidationMessageFor(m => m.MeterStart)
+                            </span>
+                        </div>
+                    </div>
+                    <div class="col-4 col ">
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.MeterEnd, htmlAttributes: new { @class = "form-label" })
+                            <div class="input-group input-group-sm">
+
+                                @Html.TextBoxFor(m => m.MeterEnd, "{0:G29}", new { @class = "input-control form-control form-control-sm", @oninput = "Trip.ValidateMeterReading(event)", @onblur = "Trip.ValidateMeterReading(event)", @onclick = "$(this).select();", @data_unique = true })
+                                <div class="input-group-append">
+                                    <span class="input-group-text bg-white"> Hrs</span>
+                                </div>
+                            </div>
+                            <span class="form-control-error-text">
+                                @Html.ValidationMessageFor(m => m.MeterEnd)
+                            </span>
+                        </div>
+                    </div>
+                }
+
+                <div class="col-4 col ">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.RentTypeUnit, htmlAttributes: new { @class = "form-label" })
+                        <div class="required-icon"><div class="text">*</div></div>
+                        <div class="input-group input-group-sm">
+
+                            @Html.TextBoxFor(m => m.RentTypeUnit, "{0:G29}", new { @class = "input-control form-control form-control-sm", @oninput = "Trip.GetVehicleRentById()", @onchange = "Trip.GetVehicleRentById()" })
+                            <div class="input-group-append">
+                                <select name="@Html.NameFor(m=>m.RentTypeKey)"
+                                        id="@Html.IdFor(m=>m.RentTypeKey)"
+                                        class="input-control form-control form-control-sm"
+                                        onchange="Trip.RentTypeChange(this)">
+                                    @foreach (var rentType in Model.RentTypes)
+                                    {
+                                        if (rentType.RowKey == Model.RentTypeKey)
+                                        {
+                                            <option value="@rentType.RowKey" selected data-code="@rentType.RentTypeName">
+                                                @rentType.RentTypeCode
+                                            </option>
+                                        }
+                                        else
+                                        {
+                                            <option value="@rentType.RowKey" data-code="@rentType.RentTypeName">
+                                                @rentType.RentTypeCode
+                                            </option>
+                                        }
+
+                                    }
+                                </select>
+
+                            </div>
+
+                        </div>
+                        <span class="form-control-error-text">
+                            @Html.ValidationMessageFor(m => m.RentTypeUnit)
+                        </span>
+                    </div>
+                </div>
+            </div>
+            @if (DbConstants.User.IsGSTIN)
+            {
+                <hr class="my-2  d-none" data-hidden>
+                <div class="form-row  mt-2 d-none">
+                    <div class="col-12">
+                        <div class="form-group">
+                            <div class="btn-group btn-group-toggle " data-toggle="buttons">
+
+                                @foreach (var item in Model.TaxRateTypes)
+                                {
+                                    <label class="btn btn-outline-success btn-sm">
+                                        @Html.RadioButtonFor(m => m.TaxRateTypeKey, item.RowKey)@item.Text
+                                    </label>
+
+                                }
+
+                            </div>
+                            <span class="form-control-error-text">
+                                @Html.ValidationMessageFor(m => m.TaxRateTypeKey)
+                            </span>
+                        </div>
+                    </div>
+
+                </div>
+            }
+            else
+            {
+                @Html.HiddenFor(m => m.TaxRateTypeKey)
+            }
+            <hr class="my-2" data-hidden>
+            <div class="form-row justify-content-between">
+
+                <div class="col-sm-4 col">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.RentAmount, htmlAttributes: new { @class = "form-label" })
+                        <div class="required-icon"><div class="text">*</div></div>
+                        <div class="input-group input-group-sm">
+
+                            @Html.TextBoxFor(m => m.RentAmount, "{0:G29}", new { @class = "input-control form-control form-control-sm", @oninput = "Trip.CalculateItemAmount(event)", @onchange = "Trip.CalculateItemAmount(event)", @onclick = "$(this).select();" })
+                            @Html.TextBoxFor(m => m.RentWithGSTAmount, "{0:G29}", new { @class = "input-control form-control form-control-sm", @oninput = "Trip.CalculateItemAmount(event)", @onchange = "Trip.CalculateItemAmount(event)", @onclick = "$(this).select();" })
+                            <div class="input-group-append">
+                                <span id="spnRentType" class="input-group-text">
+                                </span>
+
+                            </div>
+
+                        </div>
+                        <span class="form-control-error-text">
+                            @Html.ValidationMessageFor(m => m.RentAmount)
+                        </span>
+                    </div>
+                </div>
+
+                <div class="col-sm-4 col">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.RentTotal, htmlAttributes: new { @class = "form-label" })
+                        <div class="required-icon"><div class="text">*</div></div>
+                        @Html.TextBoxFor(m => m.RentTotal, "{0:G29}", new { @class = "input-control form-control form-control-sm text-right", @readonly = true })
+                        @Html.TextBoxFor(m => m.RentWithGSTTotal, "{0:G29}", new { @class = "input-control form-control form-control-sm text-right", @readonly = true, @data_amount = true })
+                        <span class="form-control-error-text">
+                            @Html.ValidationMessageFor(m => m.RentTotal)
+                        </span>
+                    </div>
+                </div>
+            </div>
+            @if (DbConstants.User.IsGSTIN)
+            {
+                <div class="form-row justify-content-end dvFinished">
+                    <div class="col-sm-4 col">
+                        <div class="form-group">
+                            <div class="input-group input-group-sm">
+                                <div class="input-group-prepend">
+                                    <span id="spnRentType" class="input-group-text  bg-white">
+                                        @UIResources.SGST  @UIResources.AtSymbol@string.Format("{0:G29}", Model.SGSTPer)
+                                    </span>
+
+                                </div>
+                                @Html.TextBoxFor(m => m.SGSTAmount, "{0:G29}", new { @class = "input-control form-control form-control-sm", @readonly = true })
+
+
+                            </div>
+                            <span class="form-control-error-text">
+                                @Html.ValidationMessageFor(m => m.SGSTAmount)
+                            </span>
+                        </div>
+                    </div>
+                    <div class="col-sm-4 col">
+                        <div class="form-group">
+                            <div class="input-group input-group-sm">
+                                <div class="input-group-prepend">
+                                    <span id="spnRentType" class="input-group-text  bg-white">
+                                        @UIResources.CGST  @UIResources.AtSymbol@string.Format("{0:G29}", Model.CGSTPer)
+                                    </span>
+
+                                </div>
+                                @Html.TextBoxFor(m => m.CGSTAmount, "{0:G29}", new { @class = "input-control form-control form-control-sm", @readonly = true })
+
+
+                            </div>
+                            <span class="form-control-error-text">
+                                @Html.ValidationMessageFor(m => m.CGSTAmount)
+                            </span>
+                        </div>
+                    </div>
+                    @if (Model.CessPer != null)
+                    {
+                        <div class="col-sm-4 col">
+                            <div class="form-group">
+                                <div class="input-group input-group-sm">
+                                    <div class="input-group-prepend">
+                                        <span id="spnRentType" class="input-group-text  bg-white">
+                                            @UIResources.Cess    @UIResources.AtSymbol@string.Format("{0:G29}", Model.CessPer)
+                                        </span>
+
+                                    </div>
+                                    @Html.TextBoxFor(m => m.CessAmount, "{0:G29}", new { @class = "input-control form-control form-control-sm", @readonly = true })
+
+
+                                </div>
+                                <span class="form-control-error-text">
+                                    @Html.ValidationMessageFor(m => m.CessAmount)
+                                </span>
+                            </div>
+                        </div>
+
+                    }
+                </div>
+                <div class="form-row justify-content-end dvFinished">
+                    <div class="col-sm-4 col">
+                        <div class="form-group">
+                            <div class="input-group input-group-sm">
+                                <div class="input-group-prepend">
+                                    <span id="spnRentType" class="input-group-text  bg-white">
+                                        @UIResources.IGST@UIResources.AtSymbol@string.Format("{0:G29}", Model.IGSTPer)
+                                    </span>
+
+                                </div>
+                                @Html.TextBoxFor(m => m.IGSTAmount, "{0:G29}", new { @class = "input-control form-control form-control-sm", @readonly = true })
+
+
+                            </div>
+                            <span class="form-control-error-text">
+                                @Html.ValidationMessageFor(m => m.IGSTAmount)
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+            }
+            <h6 class="m-0"><strong>@UIResources.BattaAmount</strong></h6>
+            <hr class="my-2">
+            <div class="form-row justify-content-between dvFinished">
+                <div class="col-sm-6 col">
+                    <div class="form-group">
+                        <span id="spnDriverName" class="form-label">
+
+                        </span>
+                    </div>
+                </div>
+                <div class="col-sm-4 col">
+                    <div class="form-group">
+                        @if (Model.DriverBattaTypeKey == DbConstants.BattaType.Fixed)
+                        {
+                            @Html.TextBoxFor(m => m.DriverBattaUnit, "{0:G29}", new { @class = "input-control form-control form-control-sm  text-right", @oninput = "Trip.CalculateBattaAmount(event)", @onchange = "Trip.CalculateBattaAmount(event)" })
+                            <span class="form-control-error-text">
+                                @Html.ValidationMessageFor(m => m.DriverBattaUnit)
+                            </span>
+                            @Html.HiddenFor(m => m.DriverBatta, new { @data_batta_amount = true })
+                        }
+                        else
+                        {
+                            @Html.TextBoxFor(m => m.DriverBatta, "{0:G29}", new { @class = "input-control form-control form-control-sm  text-right", @data_batta_amount = true, @oninput = "Trip.CalculateTotalAmount(event)", @onchange = "Trip.CalculateTotalAmount(event)", @readonly = true })
+                            <span class="form-control-error-text">
+                                @Html.ValidationMessageFor(m => m.DriverBatta)
+                            </span>
+                            @Html.HiddenFor(m => m.DriverBattaUnit)
+                        }
+                    </div>
+                </div>
+            </div>
+            @if (Model.CleanerKey != null)
+            {
+                <div class="form-row justify-content-between ">
+                    <div class="col-sm-6 col">
+                        <div class="form-group">
+                            <span id="spnCleanerName" class="form-label">
+
+                            </span>
+                        </div>
+                    </div>
+                    <div class="col-sm-4 col">
+                        <div class="form-group">
+                            @if (Model.CleanerBattaTypeKey == DbConstants.BattaType.Fixed)
+                            {
+                                @Html.TextBoxFor(m => m.CleanerBattaUnit, "{0:G29}", new { @class = "input-control form-control form-control-sm  text-right", @oninput = "Trip.CalculateBattaAmount(event)", @onchange = "Trip.CalculateBattaAmount(event)" })
+                                <span class="form-control-error-text">
+                                    @Html.ValidationMessageFor(m => m.CleanerBattaUnit)
+                                </span>
+                                @Html.HiddenFor(m => m.CleanerBatta, new { @data_batta_amount = true })
+                            }
+                            else
+                            {
+                                @Html.TextBoxFor(m => m.CleanerBatta, "{0:G29}", new { @class = "input-control form-control form-control-sm  text-right", @data_batta_amount = true, @oninput = "Trip.CalculateTotalAmount(event)", @onchange = "Trip.CalculateTotalAmount(event)", @readonly = true })
+                                <span class="form-control-error-text">
+                                    @Html.ValidationMessageFor(m => m.CleanerBatta)
+                                </span>
+                                @Html.HiddenFor(m => m.CleanerBattaUnit)
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+            <h6 class="m-0"><strong>@UIResources.Expense</strong></h6>
+            <hr class="my-2">
+
+            <table id="dvTripExpenses" class="table w-100 no-border-bottom no-margin-bottom">
+                <tbody data-repeater-list>
+                    @for (var i = 0; i < Model.TripExpenses.Count; i++)
+                    {
+                        <tr data-repeater-item data-key="@Model.TripExpenses[i].RowKey">
+
+                            <td>
+                                <div class="form-row">
+
+                                    <div class="col-sm-4 col-6">
+                                        <div class="form-group">
+                                            @Html.LabelFor(m => m.TripExpenses[i].ExpenseTypeKey, htmlAttributes: new { @class = "form-label" })<div class="required-icon"><div class="text">*</div></div>
+                                            @Html.DropDownListFor(m => m.TripExpenses[i].ExpenseTypeKey, new SelectList(Model.TripExpenses[i].ExpenseTypes, "RowKey", "Text"), UIResources.Select + UIResources.BlankSpace + UIResources.ExpenseType, new { @class = "form-control input-control ", @data_live_search = "true", @onchange = "Expense.GetExpenseTypeDetailById($('#frmExpense'));" })
+                                            <span class="form-control-error-text">
+                                                @Html.ValidationMessageFor(m => m.TripExpenses[i].ExpenseTypeKey)
+                                            </span>
+                                            @Html.HiddenFor(m => m.TripExpenses[i].RowKey)
+                                            @Html.HiddenFor(m => m.TripExpenses[i].VehicleKey)
+                                        </div>
+                                    </div>
+                                    @if (!(new List<short> { DbConstants.Designation.Driver, DbConstants.Designation.Operator, DbConstants.Designation.Cleaner }).Contains(DbConstants.User.DesignationKey))
+                                    {
+                                        <div class="col-sm-4 col-6">
+                                            <div class="form-group">
+                                                @Html.LabelFor(m => m.TripExpenses[i].SpentByStaffKey, htmlAttributes: new { @class = "form-label" })<div class="required-icon"><div class="text">*</div></div>
+                                                @Html.DropDownListFor(m => m.TripExpenses[i].SpentByStaffKey, new SelectList(Model.TripExpenses[i].SpentByStaffs, "RowKey", "Text"), UIResources.Select + UIResources.BlankSpace + UIResources.Staff, new { @class = "form-control input-control " })
+                                                <span class="form-control-error-text">
+                                                    @Html.ValidationMessageFor(m => m.TripExpenses[i].SpentByStaffKey)
+                                                </span>
+                                            </div>
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        {
+                                            Model.TripExpenses[i].SpentByStaffKey = DbConstants.User.StaffKey ?? 0;
+                                        }
+                                        @Html.HiddenFor(m => m.TripExpenses[i].SpentByStaffKey)
+                                    }
+                                    <div class="col-lg-4 col-6 text-lg-center">
+                                        <div class="form-group">
+                                            @Html.LabelFor(m => m.TripExpenses[i].IsSpentByStaff, new { @class = "form-label" })
+
+                                            <div class="switch-check my-2">
+                                                @Html.CheckBoxFor(m => m.TripExpenses[i].IsSpentByStaff, new { @class = "switch-input" })
+                                                <div class="switch-label redgreen" data-on="@UIResources.Yes" data-off="@UIResources.No"></div>
+                                                <div class="switch-handle"></div>
+                                            </div>
+                                            <span class="form-control-error-text">
+                                                @Html.ValidationMessageFor(m => m.TripExpenses[i].IsSpentByStaff)
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4 col-6">
+                                        <div class="form-group">
+                                            @Html.LabelFor(m => m.TripExpenses[i].ExpenseDate, htmlAttributes: new { @class = "form-label" })
+                                            <div class="required-icon"><div class="text">*</div></div>
+                                            @Html.TextBoxFor(m => m.TripExpenses[i].ExpenseDate, "{0:dd/MM/yyyy}", new { @class = "form-control border-radius datetimepicker date", @data_input_type = "date", @data_inputmask = "'alias': 'dd/mm/yyyy'" })
+                                            <span class="form-control-error-text">
+                                                @Html.ValidationMessageFor(m => m.TripExpenses[i].ExpenseDate)
+                                            </span>
+                                        </div>
+                                    </div>
+
+
+                                    <div class="col-sm-4 col-6">
+                                        <div class="form-group">
+                                            @Html.LabelFor(m => m.TripExpenses[i].Amount, htmlAttributes: new { @class = "form-label" })
+                                            <div class="required-icon"><div class="text">*</div></div>
+                                            @Html.TextBoxFor(m => m.TripExpenses[i].Amount, "{0:G29}", new { @class = "input-control form-control form-control-sm" })
+                                            <span class="form-control-error-text">
+                                                @Html.ValidationMessageFor(m => m.TripExpenses[i].Amount)
+                                            </span>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-sm-4 col-6">
+                                        <div class="form-group">
+                                            @Html.LabelFor(m => m.TripExpenses[i].Remarks, htmlAttributes: new { @class = "form-label" })
+                                            @Html.TextAreaFor(m => m.TripExpenses[i].Remarks, new { @class = "input-control form-control form-control-sm", @InputFor = "lblRemarks" })
+
+                                        </div>
+                                    </div>
+                                    <div class="export-buttons">
+                                        <span data-repeater-delete class="btn btn-danger btn-sm float-right">
+                                            <span class=" fa fa-remove"></span>
+                                        </span>
+                                    </div>
+
+                                </div>
+
+                            </td>
+
+
+                        </tr>
+                    }
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td>
+                            <span data-repeater-create class="btn btn-info btn-sm float-right">
+                                <span class="fa fa-plus"></span>@UIResources.New@UIResources.BlankSpace@UIResources.Expense
+                            </span>
+                        </td>
+                    </tr>
+                </tfoot>
+            </table>
+            <hr class="my-2">
+
+            <table id="dvTripOtherCharges" class="table w-100 no-border-bottom no-margin-bottom">
+                <thead>
+                    <tr>
+
+                        <th class="w-50">@UIResources.OtherCharge</th>
+                        <th>@UIResources.Amount</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody data-repeater-list>
+                    @for (var i = 0; i < Model.OtherCharges.Count; i++)
+                    {
+                        <tr data-repeater-item>
+
+                            <td>
+                                @Html.DropDownListFor(m => m.OtherCharges[i].OtherChargeKey, new SelectList(Model.OtherChargeTypes, "RowKey", "Text"), UIResources.Select + UIResources.BlankSpace + UIResources.OtherCharge, new { @class = "input-control form-control form-control-sm" })
+                                <span class="form-control-error-text">
+                                    @Html.ValidationMessageFor(m => m.OtherCharges[i].OtherChargeKey)
+                                </span>
+
+
+                                @Html.HiddenFor(m => m.OtherCharges[i].RowKey)
+
+                            </td>
+
+                            <td>
+                                @Html.TextBoxFor(m => m.OtherCharges[i].OtherChargeAmount, "{0:G29}", new { @class = "input-control form-control form-control-sm  text-right", @data_amount = true, @oninput = "Trip.CalculateTotalAmount(event)", @onchange = "Trip.CalculateTotalAmount(event)" })
+                                <span class="form-control-error-text">
+                                    @Html.ValidationMessageFor(m => m.OtherCharges[i].OtherChargeAmount)
+                                </span>
+
+                            </td>
+                            <td>
+                                <span data-repeater-delete class="btn btn-danger btn-sm float-right">
+                                    <span class=" fa fa-remove"></span>
+                                </span>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="6">
+                            <span data-repeater-create class="btn btn-info btn-sm float-right">
+                                <span class="fa fa-plus"></span>
+                            </span>
+                        </td>
+                    </tr>
+                </tfoot>
+            </table>
+
+            <hr class="my-2 ">
+
+            <div class="form-row justify-content-between d-none">
+                <div class="col-sm-6 col ">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.TotalAmount, htmlAttributes: new { @class = "form-label" })
+                    </div>
+                </div>
+                <div class="col-sm-4 col">
+                    <div class="form-group">
+
+                        @Html.TextBoxFor(m => m.TotalAmount, "{0:G29}", new { @class = "input-control form-control form-control-sm  text-right", @readonly = true })
+                        <span class="form-control-error-text">
+                            @Html.ValidationMessageFor(m => m.TotalAmount)
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-row justify-content-between  d-none">
+                <div class="col-sm-6 col ">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.RoundOff, htmlAttributes: new { @class = "form-label" })
+                    </div>
+                </div>
+                <div class="col-sm-4 col ">
+                    <div class="form-group">
+
+                        @Html.TextBoxFor(m => m.RoundOff, "{0:G29}", new { @class = "input-control form-control form-control-sm  text-right", @oninput = "Trip.CalculateTotalAmount(event,this)", @onchange = "Trip.CalculateTotalAmount(event,this)" })
+                        <span class="form-control-error-text">
+                            @Html.ValidationMessageFor(m => m.RoundOff)
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-row justify-content-between">
+                <div class="col-sm-6 col ">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.DueAmount, htmlAttributes: new { @class = "form-label" })
+                    </div>
+                </div>
+                <div class="col-sm-4 col ">
+                    <div class="form-group">
+
+                        @Html.TextBoxFor(m => m.DueAmount, "{0:G29}", new { @class = "input-control form-control form-control-sm  text-right", @readonly = true })
+                        <span class="form-control-error-text">
+                            @Html.ValidationMessageFor(m => m.DueAmount)
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="form-row justify-content-between  d-none">
+                <div class="col-sm-6 col">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Discount, htmlAttributes: new { @class = "form-label" })
+                    </div>
+                </div>
+                <div class="col-sm-4 col">
+                    <div class="form-group">
+
+                        @Html.TextBoxFor(m => m.Discount, "{0:G29}", new { @class = "input-control form-control form-control-sm  text-right", @oninput = "Trip.CalculateBalanceAmount(event,this)", @onchange = "Trip.CalculateBalanceAmount(event,this)", @data_discount = true })
+                        <span class="form-control-error-text">
+                            @Html.ValidationMessageFor(m => m.Discount)
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-row justify-content-between">
+                <div class="col-sm-6 col">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.AmountReceived, htmlAttributes: new { @class = "form-label" })
+                    </div>
+                </div>
+                <div class="col-sm-4 col">
+                    <div class="form-group">
+
+                        @Html.TextBoxFor(m => m.AmountReceived, "{0:G29}", new { @class = "input-control form-control form-control-sm  text-right", @oninput = "Trip.CalculateTotalAmount()", @onchange = "Trip.CalculateTotalAmount()" })
+                        <span class="form-control-error-text">
+                            @Html.ValidationMessageFor(m => m.AmountReceived)
+                        </span>
+                    </div>
+                </div>
+            </div>
+            @if ((Model.TotalReceived ?? 0) > 0)
+            {
+                <div class="form-row justify-content-between">
+                    <div class="col-sm-6 col">
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.TotalReceived, htmlAttributes: new { @class = "form-label" })
+                        </div>
+                    </div>
+                    <div class="col-sm-4 col">
+                        <div class="form-group">
+
+                            @Html.TextBoxFor(m => m.TotalReceived, "{0:G29}", new { @class = "input-control form-control form-control-sm  text-right", @readonly = true })
+                            <span class="form-control-error-text">
+                                @Html.ValidationMessageFor(m => m.TotalReceived)
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            }
+            <div class="form-row justify-content-between">
+                <div class="col-sm-6 col ">
+                    <div class="form-group">
+                        @Html.LabelForModel(UIResources.Balance, htmlAttributes: new { @class = "form-label" })
+                    </div>
+                </div>
+                <div class="col-sm-4 col">
+                    <div class="form-group">
+
+                        @Html.TextBox("BalanceAmount", "", new { @class = "input-control form-control form-control-sm  text-right", @readonly = true })
+
+                    </div>
+                </div>
+            </div>
+            <div class="form-row justify-content-between">
+                <div class="col-sm-6 col" data-hidden>
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.CustomerOldBalance, htmlAttributes: new { @class = "form-label" })
+                    </div>
+                </div>
+                <div class="col-sm-4 col" data-hidden>
+                    <div class="form-group">
+                        <div class="input-group input-group-sm">
+
+                            @Html.TextBoxFor(m => m.CustomerOldBalance, "{0:G29}", new { @class = "input-control form-control form-control-sm", @readonly = true })
+                            <div class="input-group-append">
+                                <span class="input-group-btn bg-white p-0">
+                                    <button type="button" id="btnPayOldBalance" onclick="Trip.CustomerOldReceiptPopup()" class="btn btn-warning btn-sm">@UIResources.Receive</button>
+                                </span>
+
+                            </div>
+
+                        </div>
+                        <span class="form-control-error-text">
+                            @Html.ValidationMessageFor(m => m.CustomerOldBalance)
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+    <div class="modal-footer justify-content-start">
+        <div class="form-group">
+            <button type="submit" id="btnSave" class="btn btn-sm btn-success mx-1"><i class="fa fa-save"></i> @UIResources.Save</button>
+            <button type="button" data-dismiss="modal" class="btn btn-sm btn-danger mx-1"><i class="fa fa-close"></i>@UIResources.Cancel</button>
+
+        </div>
+    </div>
+
+}
+
+
+
+
+

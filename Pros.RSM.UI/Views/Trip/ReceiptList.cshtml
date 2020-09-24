@@ -1,0 +1,44 @@
+﻿@model Pros.RSM.Business.Models.ViewModels.CustomerReceiptModel
+
+
+<input type="hidden" id="hdnDeleteCustomerReceipt" value="@Url.Action("DeleteCustomerReceipt", "CustomerAccount")" />
+
+<table class="table  table-sm mt-2">
+    <thead>
+        <tr>
+            <th>@UIResources.Date</th>
+            <th>@UIResources.Amount</th>
+            <th></th>
+
+
+        </tr>
+    </thead>
+
+    @for (var i = 0; i < Model.TripReceipts.Count; i++)
+    {
+
+        <tr>
+            <td>@string.Format("{0:dd/MM/yyyy}", Model.TripReceipts[i].ReceiptDate)</td>
+            <td>@string.Format("{0:G29}", Model.TripReceipts[i].AmountReceived)</td>
+
+            <td>
+                @if (!Model.TripReceipts[i].IsReadOnly)
+                {
+                    <div class="btn-group">
+
+                        @if (!Model.TripReceipts[i].IsEditDisabled)
+                        {
+                            <button onclick="CustomerAccount.CustomerReceiptPopup('@Model.TripReceipts[i].RowKey',@Model.CustomerKey,'@Model.TripReceipts[i].TripKey')" type="button" class="btn btn-primary btn-sm mx-1">
+                                <span class="glyphicon glyphicon-pencil"></span>
+                            </button>
+                        }
+                        <button onclick="deleteCustomerReceipt('@Model.TripReceipts[i].RowKey')" type="button" class="btn btn-danger btn-sm mx-1">
+                            <span class="glyphicon glyphicon-trash"></span>
+                        </button>
+                    </div>
+                }
+            </td>
+        </tr>
+    }
+</table>
+

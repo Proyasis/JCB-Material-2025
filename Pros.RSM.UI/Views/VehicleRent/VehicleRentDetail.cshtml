@@ -1,0 +1,61 @@
+﻿@model Pros.RSM.Business.Models.ViewModels.VehicleRentModel
+<table id="dvVehicleRents" class="table table-responsive no-border-bottom no-margin-bottom">
+    <thead>
+        <tr>
+
+            <th>@UIResources.FromRange</th>
+            <th></th>
+            <th>@UIResources.ToRange</th>
+
+            <th>@UIResources.Amount @UIResources.Sla @Model.RentTypeUnitName</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody data-repeater-list>
+        @for (var i = 0; i < Model.VehicleRentDetails.Count; i++)
+        {
+            <tr data-repeater-item>
+
+                <td>
+                    @Html.TextBoxFor(m => m.VehicleRentDetails[i].FromRange, "{0:G29}", new { @class = "input-control form-control form-control-sm", @onchange = "VehicleRent.UpdateRangeValidation()" })
+                    <span class="form-control-error-text">
+                        @Html.ValidationMessageFor(m => m.VehicleRentDetails[i].FromRange)
+                    </span>
+                    @Html.HiddenFor(m => m.VehicleRentDetails[i].RowKey)
+
+                </td>
+                <td class="vertical-align-middle">
+                    -
+                </td>
+                <td>
+                    @Html.TextBoxFor(m => m.VehicleRentDetails[i].ToRange, "{0:G29}", new { @class = "input-control form-control form-control-sm", @onchange = "VehicleRent.UpdateRangeValidation()" })
+                    <span class="form-control-error-text">
+                        @Html.ValidationMessageFor(m => m.VehicleRentDetails[i].ToRange)
+                    </span>
+
+                </td>
+                <td>
+                    @Html.TextBoxFor(m => m.VehicleRentDetails[i].RentAmount, "{0:G29}", new { @class = "input-control form-control form-control-sm" })
+                    <span class="form-control-error-text">
+                        @Html.ValidationMessageFor(m => m.VehicleRentDetails[i].RentAmount)
+                    </span>
+
+                </td>
+                <td>
+                    <span data-repeater-delete class="btn btn-danger btn-sm">
+                        <span class=" fa fa-remove"></span>
+                    </span>
+                </td>
+            </tr>
+        }
+    </tbody>
+    <tfoot>
+        <tr>
+            <td colspan="6">
+                <span data-repeater-create class="btn btn-info btn-sm float-right">
+                    <span class="fa fa-plus"></span>
+                </span>
+            </td>
+        </tr>
+    </tfoot>
+</table>

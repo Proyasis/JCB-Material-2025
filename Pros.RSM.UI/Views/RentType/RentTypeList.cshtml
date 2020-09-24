@@ -1,0 +1,72 @@
+﻿@model List<Pros.RSM.Business.Models.ViewModels.RentTypeModel>
+
+
+<input type="hidden" id="hdnGetRentType" value="@Url.Action("GetRentType", "RentType")" />
+<input type="hidden" id="hdnDeleteRentType" value="@Url.Action("DeleteRentType", "RentType")" />
+<input type="hidden" id="hdnAddEditRentType" value="@Url.Action("AddEditRentType", "RentType")" />
+<header class="section-header">
+    <div class="row justify-content-between px-1">
+        <div class="col-sm-6 col-12">
+            <div class="tbl">
+                <div class="tbl-row">
+                    <div class="tbl-cell">
+                        <h3>@UIResources.RentType</h3>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 text-right">
+            <button type="button" id="addEditRentType" data-href="@Url.Action("AddEditRentType", "RentType")" onclick="RentType.EditPopup(this)" class="btn btn-success btn-sm "><i class="fa fa-plus-square-o"></i> <span>@UIResources.AddNew @UIResources.BlankSpace @UIResources.RentType</span></button>
+        </div>
+    </div>
+</header>
+<section class="section-content mx-sm-3 mx-0">
+    <div class="GridBody">
+
+        <div class="grid-nav-bar form-row justify-content-between">
+            <div class="col-lg-3 col-6">
+                <input id="txtsearch" type="text" name="focus" class="form-control" placeholder="@UIResources.Search@UIResources.BlankSpace@UIResources.RentType" /> @* Change Search TextBox Placeholder*@
+                <span id="iconSpan" class="iconSpan"><i class="fa fa-times-circle" aria-hidden="true"></i></span>
+
+            </div>
+
+            <div class="col-6">
+                <button type="button" class="btn btn-info btn-sm float-right" onclick='RentType.GetRentType()'>
+                    <i class="fa fa-refresh"></i> @UIResources.Refresh
+                </button>
+            </div>
+
+        </div>
+
+        <div class="table-wrapper">
+            <div class="jqGrid_wrapper overflow-auto">
+                <table id="grid"></table>
+                <div id="pager"></div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+@section devscripts{
+    <script src="~/modules/RentType.js" asp-append-version="true"></script>
+   
+}
+@section scripts{
+   
+    <script>
+        $(document).ready(function () {
+            $("#txtsearch").on("input", function () {
+                RentType.GetRentType();
+            });
+            $("#iconSpan").click(function () {
+                $('#txtsearch').val('');
+                RentType.GetRentType();
+            });
+            RentType.GetRentType();
+
+        });
+    </script>
+}
+

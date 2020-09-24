@@ -1,0 +1,142 @@
+﻿@model Pros.RSM.Business.Models.ViewModels.ExpenseModel
+@using Pros.RSM.Business.Models.ViewModels
+<div class="modal-header">
+    <button type="button" class="modal-close" data-dismiss="modal" aria-label="Close"><i class="fa fa-close"></i></button>
+    <h4 class="modal-title" id="myModalLabel">@UIResources.AddEdit @UIResources.Expense</h4>
+</div>
+@using (Html.BeginForm("AddEditExpense", "Expense", FormMethod.Post, htmlAttributes: new { @id = "frmExpense" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.RowKey)
+    @Html.HiddenFor(m => m.IsVehicleExpense)
+    @Html.HiddenFor(m => m.TripKey)
+    @Html.ValidationSummary(true)
+
+    <div class="modal-body">
+        <div class="form-master">
+            <div class="paddingNone">
+                <span class="ValidateDataMsg"> @Html.ValidationMessage("error_msg")  </span>
+            </div>
+
+            <div class="form-row">
+
+                <div class="col-sm-4 col-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.ExpenseTypeKey, htmlAttributes: new { @class = "form-label" })<div class="required-icon"><div class="text">*</div></div>
+                        @Html.DropDownListFor(m => m.ExpenseTypeKey, new SelectList(Model.ExpenseTypes, "RowKey", "Text"), UIResources.Select + UIResources.BlankSpace + UIResources.ExpenseType, new { @class = "form-control input-control ", @data_live_search = "true", @onchange = "Expense.GetExpenseTypeDetailById($('#frmExpense'));" })
+                        <span class="form-control-error-text">
+                            @Html.ValidationMessageFor(m => m.ExpenseTypeKey)
+                        </span>
+                    </div>
+                </div>
+
+                @*<div class="col-sm-4 col-6">
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.ExpenseName, htmlAttributes: new { @class = "form-label" })
+                            <div class="required-icon"><div class="text">*</div></div>
+                            @Html.TextBoxFor(m => m.ExpenseName, new { @class = "input-control form-control form-control-sm", @InputFor = "lblExpenseName" })
+                            <span class="form-control-error-text">
+                                @Html.ValidationMessageFor(m => m.ExpenseName)
+                            </span>
+                        </div>
+                    </div>*@
+                <div class="col-sm-4 col-6" data-hidden>
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.VehicleKey, htmlAttributes: new { @class = "form-label" })<div class="required-icon"><div class="text">*</div></div>
+                        @Html.DropDownListFor(m => m.VehicleKey, new SelectList(Model.Vehicles, "RowKey", "Text"), UIResources.Select + UIResources.BlankSpace + UIResources.Vehicle, new { @class = "form-control input-control ", @data_live_search = "true" })
+                        <span class="form-control-error-text">
+                            @Html.ValidationMessageFor(m => m.VehicleKey)
+                        </span>
+                    </div>
+                </div>
+                @if (!(new List<short> { DbConstants.Designation.Driver, DbConstants.Designation.Operator, DbConstants.Designation.Cleaner }).Contains(DbConstants.User.DesignationKey))
+                {
+                    <div class="col-sm-4 col-6">
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.SpentByStaffKey, htmlAttributes: new { @class = "form-label" })<div class="required-icon"><div class="text">*</div></div>
+                            @Html.DropDownListFor(m => m.SpentByStaffKey, new SelectList(Model.SpentByStaffs, "RowKey", "Text"), UIResources.Select + UIResources.BlankSpace + UIResources.Staff, new { @class = "form-control input-control " })
+                            <span class="form-control-error-text">
+                                @Html.ValidationMessageFor(m => m.SpentByStaffKey)
+                            </span>
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    {
+                        Model.SpentByStaffKey = DbConstants.User.StaffKey ?? 0;
+                    }
+                    @Html.HiddenFor(m => m.SpentByStaffKey)
+                }
+
+                <div class="col-lg-4 col-6 text-lg-center">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.IsSpentByStaff, new { @class = "form-label" })
+
+                        <div class="switch-check my-2">
+                            @if (Model.IsReimbursed)
+                            {
+                                @Html.CheckBoxFor(m => m.IsSpentByStaff, new { @class = "switch-input", @disabled = true })
+                            }
+                            else
+                            {
+                                @Html.CheckBoxFor(m => m.IsSpentByStaff, new { @class = "switch-input" })
+                            }
+                            <div class="switch-label redgreen" data-on="@UIResources.Yes" data-off="@UIResources.No"></div>
+                            <div class="switch-handle"></div>
+                        </div>
+                        <span class="form-control-error-text">
+                            @Html.ValidationMessageFor(m => m.IsSpentByStaff)
+                        </span>
+                    </div>
+                </div>
+                <div class="col-sm-4 col-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.ExpenseDate, htmlAttributes: new { @class = "form-label" })
+                        <div class="required-icon"><div class="text">*</div></div>
+                        @Html.TextBoxFor(m => m.ExpenseDate, "{0:dd/MM/yyyy}", new { @class = "form-control border-radius datetimepicker date", @data_input_type = "date", @data_inputmask = "'alias': 'dd/mm/yyyy'" })
+                        <span class="form-control-error-text">
+                            @Html.ValidationMessageFor(m => m.ExpenseDate)
+                        </span>
+                    </div>
+                </div>
+
+
+                <div class="col-sm-4 col-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Amount, htmlAttributes: new { @class = "form-label" })
+                        <div class="required-icon"><div class="text">*</div></div>
+                        @Html.TextBoxFor(m => m.Amount, "{0:G29}", new { @class = "input-control form-control form-control-sm", @InputFor = "lblChassisNumber" })
+                        <span class="form-control-error-text">
+                            @Html.ValidationMessageFor(m => m.Amount)
+                        </span>
+                    </div>
+                </div>
+
+                <div class="col-sm-4 col-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Remarks, htmlAttributes: new { @class = "form-label" })
+
+                        @Html.TextAreaFor(m => m.Remarks, new { @class = "input-control form-control form-control-sm", @InputFor = "lblRemarks" })
+
+                    </div>
+                </div>
+
+
+            </div>
+
+
+        </div>
+    </div>
+    <div class="modal-footer justify-content-start">
+        <div class="form-group">
+            <button type="submit" id="btnSave" class="btn btn-sm btn-success mx-1"><i class="fa fa-save"></i> @UIResources.Save</button>
+            <button type="button" data-dismiss="modal" class="btn btn-sm btn-danger mx-1"><i class="fa fa-close"></i>@UIResources.Cancel</button>
+
+        </div>
+    </div>
+
+}
+
+
+

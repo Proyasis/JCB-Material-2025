@@ -1,0 +1,19 @@
+﻿<div id="pagination" class="text-center"></div>
+@section scripts{
+
+    <script>
+        $(document).ready(function () {
+            //$('#pagination').monthPagination({
+            //    firstLabel: null,
+            //    lastLabel: null,
+            //    pageChange: function (page) {
+            //        $('#content').empty().text('Page is ' + page);
+            //    }
+            //});
+            var TokenString = '@ViewBag.TokenString';
+            if (TokenString) {
+                localStorage.setItem("token", TokenString);
+            }
+        });
+    </script>
+}

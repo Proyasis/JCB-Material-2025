@@ -1,0 +1,131 @@
+﻿
+
+@model Pros.RSM.Business.Models.ViewModels.TripModel
+@using Pros.RSM.Business.Models.ViewModels
+<div class="modal-header">
+    <button type="button" class="modal-close" data-dismiss="modal" aria-label="Close"><i class="fa fa-close"></i></button>
+    <h4 class="modal-title" id="myModalLabel">@UIResources.Start</h4>
+</div>
+@using (Html.BeginForm("StartTrip", "Trip", FormMethod.Post, htmlAttributes: new { @id = "frmStartTrip" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.RowKey)
+    @Html.HiddenFor(m => m.CompanyStateKey)
+    @Html.HiddenFor(m => m.CompanyGSTIN)
+    {
+        Model.TripStatusKey = DbConstants.TripStatus.Started;
+    }
+
+    @Html.HiddenFor(m => m.TripStatusKey)
+    @Html.HiddenFor(m => m.VehicleTypeKey)
+    @Html.HiddenFor(m => m.VehicleKey)
+    @Html.HiddenFor(m => m.DriverKey)
+    @Html.HiddenFor(m => m.CustomerTypeKey)
+    @Html.HiddenFor(m => m.GSTINNumber)
+    @Html.HiddenFor(m => m.CustomerKey)
+    @Html.HiddenFor(m => m.CustomerStateKey)
+    {
+        Model.TaxRateTypeKey = Model.TaxRateTypeKey == 0 ? DbConstants.TaxRateType.Exclusive : Model.TaxRateTypeKey;
+    }
+    @Html.HiddenFor(m => m.TaxRateTypeKey)
+    @Html.HiddenFor(m => m.IsGSTIN)
+    @Html.HiddenFor(m => m.CGSTPer)
+    @Html.HiddenFor(m => m.SGSTPer)
+    @Html.HiddenFor(m => m.IGSTPer)
+    @Html.HiddenFor(m => m.CessPer)
+    @Html.HiddenFor(m => m.SiteKey)
+    @Html.HiddenFor(m => m.DriverKey)
+    @Html.HiddenFor(m => m.DriverName)
+    @Html.HiddenFor(m => m.CustomerName)
+    @Html.HiddenFor(m => m.SiteName)
+    @Html.HiddenFor(m => m.CleanerKey)
+    @Html.HiddenFor(m => m.CleanerName)
+    @Html.HiddenFor(m => m.IsMinimum)
+    @Html.HiddenFor(m => m.TripDate)
+    @Html.HiddenFor(m => m.RentAmount)
+    @Html.HiddenFor(m => m.RentWithGSTAmount)
+    @Html.ValidationSummary(true)
+
+    <div class="modal-body">
+        <div class="form-master">
+            <div class="paddingNone">
+                <span class="ValidateDataMsg"> @Html.ValidationMessage("error_msg")  </span>
+            </div>
+            <div class="form-row">
+                @if (Model.ShowMeterReading)
+                {
+                    <div class="col-lg-4 col-md-5 col-sm-6">
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.MeterStart, htmlAttributes: new { @class = "form-label" })
+                            <div class="input-group input-group-sm">
+
+                                @Html.TextBoxFor(m => m.MeterStart, "{0:G29}", new { @class = "input-control form-control form-control-sm bg-white", @onclick = "$(this).select();", @data_unique = true })
+                                <div class="input-group-append">
+                                    <span class="input-group-text bg-white"> Hrs</span>
+                                </div>
+                            </div>
+                            <span class="form-control-error-text">
+                                @Html.ValidationMessageFor(m => m.MeterStart)
+                            </span>
+                        </div>
+                    </div>
+                }
+                <div class="col-lg-4 col-md-5 col-sm-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.StartDate, htmlAttributes: new { @class = "form-label" })
+
+                        @Html.TextBoxFor(m => m.StartDate, "{0:dd/MM/yyyy HH:mm:ss tt}", new { @class = "input-control form-control form-control-sm", @data_input_type = "datetime", @data_inputmask = "'alias': 'datetime12'" })
+                        <span class="form-control-error-text">
+                            @Html.ValidationMessageFor(m => m.StartDate)
+                        </span>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-5 col-sm-6 d-none">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.RentTypeKey, htmlAttributes: new { @class = "form-label" })
+
+                        <select name="@Html.NameFor(m=>m.RentTypeKey)"
+                                id="@Html.IdFor(m=>m.RentTypeKey)"
+                                class="input-control form-control form-control-sm"
+                                onchange="Trip.RentTypeChange(this)">
+                            @foreach (var rentType in Model.RentTypes)
+                            {
+                                if (rentType.RowKey == Model.RentTypeKey)
+                                {
+                                    <option value="@rentType.RowKey" selected data-code="@rentType.RentTypeName">
+                                        @rentType.RentTypeCode
+                                    </option>
+                                }
+                                else
+                                {
+                                    <option value="@rentType.RowKey" data-code="@rentType.RentTypeName">
+                                        @rentType.RentTypeCode
+                                    </option>
+                                }
+
+                            }
+                        </select> <span class="form-control-error-text">
+                            @Html.ValidationMessageFor(m => m.RentTypeKey)
+                        </span>
+                    </div>
+                </div>
+
+
+            </div>
+
+        </div>
+    </div>
+    <div class="modal-footer justify-content-start">
+        <div class="form-group">
+            <button type="submit" id="btnSave" class="btn btn-sm btn-success mx-1"><i class="fa fa-save"></i> @UIResources.Save</button>
+            <button type="button" data-dismiss="modal" class="btn btn-sm btn-danger mx-1"><i class="fa fa-close"></i>@UIResources.Cancel</button>
+
+        </div>
+    </div>
+
+}
+
+
+
+
+

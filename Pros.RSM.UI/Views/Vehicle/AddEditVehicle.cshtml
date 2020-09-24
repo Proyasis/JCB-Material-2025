@@ -1,0 +1,164 @@
+﻿@model Pros.RSM.Business.Models.ViewModels.VehicleModel
+@using Pros.RSM.Business.Models.ViewModels
+
+
+<div class="modal-header">
+    <button type="button" class="modal-close" data-dismiss="modal" aria-label="Close"><i class="fa fa-close"></i></button>
+    <h4 class="modal-title" id="myModalLabel">@UIResources.AddEdit @UIResources.Vehicle</h4>
+</div>
+<input type="hidden" id="hdnFillVehicleSubTypeById" value="@Url.Action("FillVehicleSubTypeById", "SelectList")" />
+@using (Html.BeginForm("AddEditVehicle", "Vehicle", FormMethod.Post, htmlAttributes: new { @id = "frmVehicle" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.RowKey)
+    @Html.HiddenFor(m => m.GSTPer)
+    @Html.ValidationSummary(true)
+
+    <div class="modal-body">
+        <div class="form-master">
+            <div class="paddingNone">
+                <span class="ValidateDataMsg"> @Html.ValidationMessage("error_msg")  </span>
+            </div>
+
+            <div class="form-row">
+                <div class="col-sm-4 col-6">
+                    <div class="form-group">
+
+                        <div class="required-icon"><div class="text">*</div></div>
+
+                        @Html.LabelFor(m => m.VehicleTypeKey, htmlAttributes: new { @id = "lblVehicleTypeKey", @class = "form-label" })<div class="required-icon"><div class="text">*</div></div>
+                        @Html.DropDownListFor(m => m.VehicleTypeKey, new SelectList(Model.VehicleTypes, "RowKey", "Text"), UIResources.Select + UIResources.BlankSpace + UIResources.VehicleType, new { @class = "form-control input-control selectpicker", @onchange = "Vehicle.GetVehicleSubTypeById($(this).closest('form'))" })
+                        <span>
+                            @Html.ValidationMessageFor(m => m.VehicleTypeKey)
+                        </span>
+                    </div>
+                </div>
+                <div class="col-sm-4 col-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.VehicleName, htmlAttributes: new { @class = "form-label" })
+                        <div class="required-icon"><div class="text">*</div></div>
+                        @Html.TextBoxFor(m => m.VehicleName, new { @class = "input-control form-control form-control-sm", @InputFor = "lblVehicleName" })
+                        <span class="form-control-error-text">
+                            @Html.ValidationMessageFor(m => m.VehicleName)
+                        </span>
+                    </div>
+                </div>
+
+
+                <div class="col-sm-4 col-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.RegistrationNumber, htmlAttributes: new { @class = "form-label" })
+                        <div class="required-icon"><div class="text">*</div></div>
+                        @Html.TextBoxFor(m => m.RegistrationNumber, new { @class = "input-control form-control form-control-sm", @InputFor = "lblRegistrationNumber", @data_convert = "uppercase" })
+                        <span class="form-control-error-text">
+                            @Html.ValidationMessageFor(m => m.RegistrationNumber)
+                        </span>
+                    </div>
+                </div>
+                <div class="col-sm-4 col-6">
+                    <div class="form-group">
+
+                        <div class="required-icon"><div class="text">*</div></div>
+
+                        @Html.LabelFor(m => m.RentTypeKey, htmlAttributes: new { @id = "lblVehicleTypeKey", @class = "form-label" })
+                        <div class="required-icon"><div class="text">*</div></div>
+                        @Html.DropDownListFor(m => m.RentTypeKey, new SelectList(Model.RentTypes, "RowKey", "RentTypeName"), UIResources.Select + UIResources.BlankSpace + UIResources.VehicleType, new { @class = "form-control input-control selectpicker", @onchange = "Vehicle.GetVehicleSubTypeById($(this).closest('form'))" })
+                        <span>
+                            @Html.ValidationMessageFor(m => m.RentTypeKey)
+                        </span>
+                    </div>
+                </div>
+                <div class="col-sm-4 col-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.RentAmount, htmlAttributes: new { @id = "lblVehicleTypeKey", @class = "form-label" })
+                        @Html.TextBoxFor(m => m.RentAmount, "{0:G29}", new { @class = "input-control form-control form-control-sm", @oninput = "Vehicle.CalculateInclusiveExclusiveRate('I')", @onchange = "Vehicle.CalculateInclusiveExclusiveRate('I')" })
+                        <span class="form-control-error-text">
+                            @Html.ValidationMessageFor(m => m.RentAmount)
+                        </span>
+                    </div>
+                </div>
+                @if (DbConstants.User.IsGSTIN)
+                {
+                    <div class="col-sm-4 col-6 d-none">
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.RentWithGSTAmount, htmlAttributes: new { @id = "lblVehicleTypeKey", @class = "form-label" })
+                            @Html.TextBoxFor(m => m.RentWithGSTAmount, "{0:G29}", new { @class = "input-control form-control form-control-sm", @oninput = "Vehicle.CalculateInclusiveExclusiveRate('E')", @onchange = "Vehicle.CalculateInclusiveExclusiveRate('E')" })
+                            <span class="form-control-error-text">
+                                @Html.ValidationMessageFor(m => m.RentWithGSTAmount)
+                            </span>
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    @Html.HiddenFor(m => m.RentWithGSTAmount)
+                }
+                <div class="col-sm-4 col-6  d-none">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.ChassisNumber, htmlAttributes: new { @class = "form-label" })
+                        @Html.TextBoxFor(m => m.ChassisNumber, new { @class = "input-control form-control form-control-sm", @InputFor = "lblChassisNumber", @data_inputmask = "'alias': 'vin'" })
+                        <span class="form-control-error-text">
+                            @Html.ValidationMessageFor(m => m.ChassisNumber)
+                        </span>
+                    </div>
+                </div>
+                <div class="col-sm-4 col-6  d-none">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EngineNumber, htmlAttributes: new { @class = "form-label" })
+                        @Html.TextBoxFor(m => m.EngineNumber, new { @class = "input-control form-control form-control-sm", @InputFor = "lblEngineNumber" })
+                        <span class="form-control-error-text">
+                            @Html.ValidationMessageFor(m => m.EngineNumber)
+                        </span>
+                    </div>
+                </div>
+                <div class="col-sm-4 col-6 d-none">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.PurchaseDate, htmlAttributes: new { @class = "form-label" })
+
+                        @Html.TextBoxFor(m => m.PurchaseDate, "{0:dd/MM/yyyy}", new { @class = "form-control border-radius datetimepicker", @data_input_type = "date", @data_inputmask = "'alias': 'dd/mm/yyyy'", @readonly = "readonly" })
+                        <span class="form-control-error-text">
+                            @Html.ValidationMessageFor(m => m.PurchaseDate)
+                        </span>
+                    </div>
+                </div>
+                <div class="col-sm-4 col-6  d-none">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.InsuranceDate, htmlAttributes: new { @class = "form-label" })
+
+                        @Html.TextBoxFor(m => m.InsuranceDate, "{0:dd/MM/yyyy}", new { @class = "form-control border-radius datetimepicker", @data_input_type = "date", @data_inputmask = "'alias': 'dd/mm/yyyy'", @readonly = "readonly" })
+
+                        <span class="form-control-error-text">
+                            @Html.ValidationMessageFor(m => m.InsuranceDate)
+                        </span>
+                    </div>
+                </div>
+
+
+                <div class="col-lg-4 col-6 text-lg-center">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.IsActive, new { @class = "form-label" })
+
+                        <div class="switch-check my-2">
+                            @Html.CheckBoxFor(m => m.IsActive, new { @class = "switch-input" })
+                            <div class="switch-label redgreen" data-on="@UIResources.Active" data-off="@UIResources.Deactive"></div>
+                            <div class="switch-handle"></div>
+                        </div>
+                        <span class="form-control-error-text">
+                            @Html.ValidationMessageFor(m => m.IsActive)
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+    <div class="modal-footer justify-content-start">
+        <div class="form-group">
+            <button type="submit" id="btnSave" class="btn btn-sm btn-success mx-1"><i class="fa fa-save"></i> @UIResources.Save</button>
+            <button type="button" data-dismiss="modal" class="btn btn-sm btn-danger mx-1"><i class="fa fa-close"></i>@UIResources.Cancel</button>
+
+        </div>
+    </div>
+
+}

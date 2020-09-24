@@ -1,0 +1,184 @@
+﻿@model Pros.RSM.Business.Models.ViewModels.CustomerModel
+@using Pros.RSM.Business.Models.ViewModels
+
+
+<input type="hidden" id="hdnGetIncomeStatement" value="@Url.Action("GetIncomeStatement", "Report")" />
+<input type="hidden" id="hdnGetVehicleSummary" value="@Url.Action("GetVehicleSummary", "Report")" />
+<input type="hidden" id="hdnVehicleSummaryPath" value=@Url.Content("~/Templates/Other/VehicleSummary.html") />
+<header class="section-header">
+    <div class="row justify-content-between px-1">
+        <div class="col-12">
+            <div class="tbl">
+                <div class="tbl-row  px-1">
+                    <div class="tbl-cell">
+                        <h3>@UIResources.IncomeStatement</h3>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+<section class="section-content mx-sm-3 mx-0">
+    <div class="form-master">
+
+        @using (Html.BeginForm("IncomeStatement", "Report", FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+            @Html.HiddenFor(m => m.RowKey)
+            @Html.ValidationSummary(true)
+            <div class="form-row">
+                <div class="col-12">
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="card card-inverse">
+                                <div class="card-block">
+
+                                    <div class="row">
+
+                                        <div class="col-lg-2 col-sm-3 col-6">
+                                            <div class="form-group">
+                                                @Html.LabelFor(m => m.FromDate, htmlAttributes: new { @class = "form-label" })
+                                                @Html.TextBoxFor(m => m.FromDate, "{0:dd/MM/yyyy}", new { @class = "form-control border-radius datetimepicker", @data_input_type = "date", @data_inputmask = "'alias': 'dd/mm/yyyy'", @readonly = "true" })
+                                                <span class="form-control-error-text">
+                                                    @Html.ValidationMessageFor(m => m.FromDate)
+                                                </span>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-2 col-sm-3 col-6">
+                                            <div class="form-group">
+                                                @Html.LabelFor(m => m.ToDate, htmlAttributes: new { @class = "form-label" })
+                                                @Html.TextBoxFor(m => m.ToDate, "{0:dd/MM/yyyy}", new { @class = "form-control border-radius datetimepicker", @data_input_type = "date", @data_inputmask = "'alias': 'dd/mm/yyyy'", @readonly = "true" })
+                                                <span class="form-control-error-text">
+                                                    @Html.ValidationMessageFor(m => m.ToDate)
+                                                </span>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-2 col-sm-3 col-6">
+                                            <div class="form-group">
+                                                @Html.LabelForModel(UIResources.Vehicle, htmlAttributes: new { @class = "form-label" })
+                                                @Html.DropDownList("VehicleKey", new SelectList(ViewBag.Vehicles, "RowKey", "Text"), UIResources.Select + UIResources.BlankSpace + UIResources.Vehicle, new { @class = "input-control form-control form-control-sm" })
+
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-2 col-sm-3 col-6 dvDetailed">
+                                            <div class="form-group">
+                                                @Html.LabelForModel(UIResources.Customer, htmlAttributes: new { @class = "form-label" })
+                                                @Html.DropDownList("CustomerKey", new SelectList(ViewBag.Customers, "RowKey", "Text"), UIResources.Select + UIResources.BlankSpace + UIResources.Customer, new { @class = "input-control form-control form-control-sm" })
+
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-2 col-sm-3 col-6 dvDetailed">
+                                            <div class="form-group">
+                                                @Html.LabelForModel(UIResources.Staff, htmlAttributes: new { @class = "form-label" })
+                                                @Html.DropDownList("EmployeeKey", new SelectList(ViewBag.Employees, "RowKey", "Text"), UIResources.Select + UIResources.BlankSpace + UIResources.Staff, new { @class = "input-control form-control form-control-sm" })
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="col-12">
+                                            <div class="button-group float-right">
+                                                <button id="btnPrint" type="button" class="btn btn-primary btn-sm"><i class="fa fa-print btn-blue" aria-hidden="true"></i></button>
+                                                <button id="btnExport" type="button" class="btn btn-success btn-sm"><i class="fa fa-file-excel-o fa-align-right" aria-hidden="true"></i></button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="tabs-section-nav mt-3">
+                                        <ul id="tab-incomestatement" class="nav" role="tablist">
+                                            <li class="nav-item">
+                                                <a data-toggle="tab" data-val="1" href="#" aria-controls="discover" role="tab" class="nav-link active">
+                                                    <span class="nav-link-in">
+
+                                                        @UIResources.Detailed
+
+                                                    </span>
+
+                                                </a>
+                                            </li>
+                                            <li class="nav-item">
+                                                <a data-toggle="tab" data-val="2" href="#" aria-controls="discover" role="tab" class="nav-link">
+                                                    <span class="nav-link-in">
+
+                                                        @UIResources.VehicleSummary
+                                                    </span>
+
+                                                </a>
+                                            </li>
+
+                                        </ul>
+                                    </div>
+                                    <div id="dvIncomeStatement" class="overflow-auto mt-3">
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        }
+    </div>
+
+</section>
+
+@section devscripts{
+    <script src="~/modules/Report.js" asp-append-version="true"></script>
+
+}
+@section scripts{
+
+    <script>
+
+        $(document).ready(function () {
+
+            $("#StartDate,#EndDate").each(function () {
+                var val = moment($(this).val(), ["DD/MM/YYYY HH:mm:ss"]).format("DD/MM/YYYY hh:mm A")
+                $(this).val(val);
+            })
+            AppCommon.FormatDateInput();
+            Report.GetIncomeStatement();
+            $('#tab-incomestatement li a[data-toggle="tab"]').on('shown.bs.tab', function (e) {
+                var val = $(e.target).data("val");
+                if (val == 2) {
+                    $(".dvDetailed").hide(function () {
+                        $("select", this).val("").selectpicker("refresh")
+                    });
+                } else {
+                    $(".dvDetailed").show();
+                }
+                Report.GetIncomeStatement();
+            });
+            $('#FromDate,#ToDate,#CustomerKey,#VehicleKey,#EmployeeKey').on('change', function (e) {
+
+                Report.GetIncomeStatement();
+            });
+            var obj = { HtmlCntrl: $("#dvIncomeStatement") };
+            $("#btnExport").on("click", function () {
+                obj.ContainerId = $('#dvIncomeStatement').find("table"),
+                    setExportTitle(obj)
+                AppCommon.ExportTableToExcel(obj);
+            });
+            $("#btnPrint").on("click", function () {
+                obj.ContainerId = $('#dvIncomeStatement').find("table"),
+                    setExportTitle(obj)
+                AppCommon.PrintHtml(obj);
+            });
+        });
+        function setExportTitle(obj) {
+            obj.Title = '@UIResources.IncomeStatement';
+            obj.SubTitle = $("#FromDate").val() === $("#ToDate").val() ? $("#FromDate").val() : (!$("#FromDate").val() ? "Up to " + $("#ToDate").val() : $("#FromDate").val() + " - " + $("#ToDate").val());
+            obj.FileName = (obj.Title + "_" + obj.SubTitle).replace(/-/g, '_')
+        }
+
+    </script>
+}
+
+
+
+

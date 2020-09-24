@@ -1,0 +1,79 @@
+﻿@model Pros.RSM.Business.Models.ViewModels.CompanyModel
+@using Pros.RSM.Business.Models.ViewModels
+
+<div class="modal-header">
+    <button type="button" class="modal-close" data-dismiss="modal" aria-label="Close"><i class="fa fa-close"></i></button>
+    <h4 class="modal-title" id="myModalLabel">@UIResources.Activate@UIResources.BlankSpace@Model.CompanyName</h4>
+</div>
+@using (Html.BeginForm("AddEditActivation", "Company", FormMethod.Post, htmlAttributes: new { @id = "frmActivation" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.RowKey)
+    @Html.HiddenFor(m => m.ActivationKey)
+    @Html.Hidden("ExpiryDate", (Model.ExpiryDate != null ? string.Format("{0:yyyy-MM-dd}", Model.ExpiryDate) : ""))
+    @Html.ValidationSummary(true)
+
+    <div class="modal-body">
+        <div class="form-master">
+            <div class="paddingNone">
+                <span class="ValidateDataMsg"> @Html.ValidationMessage("error_msg")  </span>
+            </div>
+
+            <div class="form-row">
+                <div class="col-sm-6 col-12">
+                    <div class="form-group">
+                        <div class="input-group input-group-sm">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text bg-white">
+                                    @UIResources.ActivateUpTo
+                                </span>
+
+                            </div>
+
+                            @Html.TextBoxFor(m => m.ActivationDuration, new { @class = "input-control form-control form-control-sm", @oninput = "Company.SetExpiryDate()", @onchange = "Company.SetExpiryDate()" })
+                            <div class="input-group-append">
+                                <span class="input-group-text bg-white">
+                                    @UIResources.Days
+                                </span>
+                            </div>
+
+                        </div>
+                        <span class="form-control-error-text">
+                            @Html.ValidationMessageFor(m => m.ActivationDuration)
+                        </span>
+                    </div>
+                </div>
+
+
+                <div class="col-12">
+                    <div class="form-group">
+                        @if (Model.ExpiryDate != null)
+                        {
+                            <label id="lblExpiry" class="form-label">@UIResources.WillExpireOn @String.Format("{0:dd MMM yyyy}", Model.ExpiryDate)</label>
+                        }
+                        else
+                        {
+                            <label id="lblExpiry" class="form-label">@UIResources.NoExpiry</label>
+
+                        }
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+    <div class="modal-footer justify-content-start">
+        <div class="form-group">
+            <button type="submit" id="btnSave" class="btn btn-sm btn-success mx-1"><i class="fa fa-save"></i> @UIResources.Save</button>
+            <button type="button" data-dismiss="modal" class="btn btn-sm btn-danger mx-1"><i class="fa fa-close"></i>@UIResources.Cancel</button>
+
+        </div>
+    </div>
+
+}
+
+
+
+
+

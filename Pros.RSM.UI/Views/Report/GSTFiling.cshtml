@@ -1,0 +1,173 @@
+﻿@model Pros.RSM.Business.Models.ViewModels.ExpenseModel
+@using Pros.RSM.Business.Models.ViewModels
+
+
+<input type="hidden" id="hdnGetGSTFiling" value="@Url.Action("GetGSTFiling", "Report")" />
+<input type="hidden" id="hdnGSTEFilingPath" value=@Url.Content("~/Templates/GSTFiling/GSTEFiling.html") />
+<input type="hidden" id="hdnGSTR1Path" value=@Url.Content("~/Templates/GSTFiling/GSTR1.html") />
+<input type="hidden" id="hdnFloodCessPath" value=@Url.Content("~/Templates/GSTFiling/FloodCess.html") />
+<header class="section-header">
+    <div class="row justify-content-between px-1">
+        <div class="col-12">
+            <div class="tbl">
+                <div class="tbl-row  px-1">
+                    <div class="tbl-cell">
+                        <h3>@UIResources.GstFiling</h3>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+<section class="section-content mx-sm-3 mx-0">
+    <div class="form-master">
+
+
+        <div class="form-row">
+            <div class="col-12">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="card card-inverse">
+                            <div class="card-block">
+
+                                <div class="row">
+
+                                    <div class="col-lg-2  col-md-3 col-sm-4 col-6">
+                                        <div class="form-group">
+                                            @Html.LabelForModel(UIResources.Month, htmlAttributes: new { @class = "form-label" })
+                                            @Html.TextBoxFor(m => m.ExpenseDate, "{0:MMM yyyy}", new { @class = "form-control input-control datetimepicker", @data_input_type = "month", @readonly = true })
+                                            <span class="form-control-error-text">
+                                                @Html.ValidationMessageFor(m => m.ExpenseDate)
+                                            </span>
+                                        </div>
+                                    </div>
+
+
+
+                                </div>
+                                <div class="form-row">
+                                    <div class="col-12">
+                                        <div class="button-group float-right">
+                                            <button id="btnPrint" type="button" class="btn btn-primary btn-sm"><i class="fa fa-print btn-blue" aria-hidden="true"></i></button>
+                                            <button id="btnExport" type="button" class="btn btn-success btn-sm"><i class="fa fa-file-excel-o fa-align-right" aria-hidden="true"></i></button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="tabs-section-nav mt-3">
+                                    <ul id="tab-gstfiling" class="nav" role="tablist">
+                                        <li class="nav-item">
+                                            <a data-toggle="tab" data-val="@DbConstants.GSTFilingType.Output" href="#" aria-controls="discover" role="tab" class="nav-link active">
+                                                <span class="nav-link-in">
+
+                                                    @UIResources.Output
+
+                                                </span>
+
+                                            </a>
+                                        </li>
+                                        <li class="nav-item">
+                                            <a data-toggle="tab" data-val="@DbConstants.GSTFilingType.GSTR1" href="#" aria-controls="discover" role="tab" class="nav-link">
+                                                <span class="nav-link-in">
+
+                                                    @UIResources.GSTR1
+                                                </span>
+
+                                            </a>
+                                        </li>
+                                        <li class="nav-item">
+                                            <a data-toggle="tab" data-val="@DbConstants.GSTFilingType.KeralaFloodCess" href="#" aria-controls="discover" role="tab" class="nav-link">
+                                                <span class="nav-link-in">
+                                                    @UIResources.KeralaFloodCess
+                                                </span>
+
+                                            </a>
+                                        </li>
+
+                                    </ul>
+                                </div>
+                                <div id="dvGSTFiling" class="overflow-auto mt-3">
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+@section devscripts{
+    <script src="~/modules/Report.js" asp-append-version="true"></script>
+
+}
+@section scripts{
+
+    <script>
+
+        $(document).ready(function () {
+
+              var GSTRPrints = [@DbConstants.GSTFilingType.GSTR1, @DbConstants.GSTFilingType.GSTR2]
+
+            AppCommon.FormatMonthInput();
+            Report.GetGSTFiling();
+
+            $('#ExpenseDate').on('change', function (e) {
+
+                Report.GetGSTFiling();
+            });
+            $('#tab-gstfiling li a[data-toggle="tab"]').on('shown.bs.tab', function (e) {
+                var val = $(e.target).data("val");
+                if (GSTRPrints.indexOf(val) > -1) {
+                    $("#btnPrint").hide();
+                } else {
+                    $("#btnPrint").show();
+                }
+                Report.GetGSTFiling();
+            });
+            var obj = { HtmlCntrl: $("#dvGSTFiling") };
+            $("#btnExport").on("click", function () {
+                var id = $("#tab-gstfiling li a[data-toggle=tab].active").data("val");
+                obj.ContainerId = $('#dvGSTFiling').find("table"),
+                    setExportTitle(obj)
+              
+                if (GSTRPrints.indexOf(id) > -1) {
+                    obj.ContainerId = $('#gstrTable', $("#dvGSTFiling"))
+                    obj.HtmlCntrl = $("#dvGSTFiling");
+                    setExportTitle(obj)
+                    AppCommon.ExportMultipleTablesToExcel(obj);
+                }
+                else {
+                    obj.ContainerId = $('#dvGSTFiling').find("table"),
+                   obj.HtmlCntrl = $("#dvGSTFiling");
+                    setExportTitle(obj)
+                    AppCommon.ExportTableToExcel(obj);
+                }
+            });
+            $("#btnPrint").on("click", function () {
+                obj.ContainerId = $('#dvGSTFiling').find("table"),
+                    setExportTitle(obj)
+                AppCommon.PrintHtml(obj);
+            });
+        });
+        function setExportTitle(obj) {
+            obj.Title = '@UIResources.GstFiling';
+            obj.SubTitle = $("#ExpenseDate").val();
+            obj.FileName = (obj.Title + "_" + obj.SubTitle).replace(/-/g, '_');
+            obj.WorkSheets = $("#gstrTable .tab-pane").toArray().map(function (item) {
+                return $(item).prop("id");
+            });
+        }
+
+    </script>
+}
+
+
+
+

@@ -1,0 +1,147 @@
+﻿@model Pros.RSM.Business.Models.ViewModels.InvoiceModel
+@using Pros.RSM.Business.Models.ViewModels
+
+
+
+<input type="hidden" id="hdnFillInvoiceTripById" value="@Url.Action("FillInvoiceTripById", "SelectList")" />
+<input type="hidden" id="hdnDeleteInvoiceDetail" value="@Url.Action("DeleteInvoiceDetail", "Invoice")" />
+<div class="modal-header">
+    <button type="button" class="modal-close" data-dismiss="modal" aria-label="Close"><i class="fa fa-close"></i></button>
+    <h4 class="modal-title" id="myModalLabel">@UIResources.AddEdit @UIResources.Invoice</h4>
+</div>
+@using (Html.BeginForm("AddEditInvoice", "Invoice", FormMethod.Post, htmlAttributes: new { @id = "frmInvoice" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.RowKey)
+    @Html.ValidationSummary(true)
+
+    <div class="modal-body">
+        <div class="form-master">
+            <div class="paddingNone">
+                <span class="ValidateDataMsg"> @Html.ValidationMessage("error_msg")  </span>
+            </div>
+
+            <div class="form-row">
+
+
+                <div class="col-sm-4 col-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.CustomerKey, htmlAttributes: new { @id = "lblStaffTypeKey", @class = "form-label" })<div class="required-icon"><div class="text">*</div></div>
+                        @Html.DropDownListFor(m => m.CustomerKey, new SelectList(Model.Customers, "RowKey", "Text"), UIResources.Select + UIResources.BlankSpace + UIResources.Customer, new { @class = "form-control input-control ", @data_live_search = true, @onchange = "Invoice.GetTripById()" })
+
+                        <span class="form-control-error-text">
+                            @Html.ValidationMessageFor(m => m.CustomerKey)
+                        </span>
+
+                    </div>
+                </div>
+                <div class="col-sm-4 col-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.InvoiceDate, htmlAttributes: new { @class = "form-label" })
+                        @Html.TextBoxFor(m => m.InvoiceDate, "{0:dd/MM/yyyy}", new { @class = "form-control border-radius datetimepicker date", @data_input_type = "date", @data_inputmask = "'alias': 'dd/mm/yyyy'" })
+                        <span class="form-control-error-text">
+                            @Html.ValidationMessageFor(m => m.InvoiceDate)
+                        </span>
+                    </div>
+                </div>
+                @if (Model.InvoiceNumber != null)
+                {
+                    <div class="col-sm-4 col-6">
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.InvoiceNumber, htmlAttributes: new { @class = "form-label" })
+                            <div class="required-icon"><div class="text">*</div></div>
+                            @Html.TextBoxFor(m => m.InvoiceNumber, new { @class = "input-control form-control form-control-sm", @readonly = true })
+                            <span class="form-control-error-text">
+                                @Html.ValidationMessageFor(m => m.InvoiceNumber)
+                            </span>
+                        </div>
+                    </div>
+                }
+            </div>
+            <div class="form-row">
+                <div class="col-12">
+                    <table id="dvInvoiceDetails" class="table no-border-bottom no-margin-bottom">
+                        <thead>
+                            <tr>
+
+                                <th class="w-25">@UIResources.Trip</th>
+                                <th>@UIResources.TaxableAmount</th>
+                                <th>@UIResources.GSTAmount</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody data-repeater-list>
+                            @for (var i = 0; i < Model.InvoiceDetails.Count; i++)
+                            {
+                                <tr data-repeater-item>
+
+                                    <td>
+                                        @if (Model.InvoiceDetails[i].RowKey != 0)
+                                        {
+                                            @Html.DropDownListFor(m => m.InvoiceDetails[i].TripKey, new SelectList(Model.Trips, "RowKey", "Text"), UIResources.Select + UIResources.BlankSpace + UIResources.Trip, new { @class = "input-control form-control form-control-sm", @onchange = "Invoice.GetTripDetailById($(this).closest('[data-repeater-item]'))", @disabled = true })
+
+                                        }
+                                        else
+                                        {
+                                            @Html.DropDownListFor(m => m.InvoiceDetails[i].TripKey, new SelectList(Model.Trips, "RowKey", "Text"), UIResources.Select + UIResources.BlankSpace + UIResources.Trip, new { @class = "input-control form-control form-control-sm", @onchange = "Invoice.GetTripDetailById($(this).closest('[data-repeater-item]'))" })
+                                        }
+                                        <span class="form-control-error-text">
+                                            @Html.ValidationMessageFor(m => m.InvoiceDetails[i].TripKey)
+                                        </span>
+
+
+                                        @Html.HiddenFor(m => m.InvoiceDetails[i].RowKey)
+
+                                    </td>
+
+                                    <td>
+                                        @Html.TextBoxFor(m => m.InvoiceDetails[i].TaxableAmount, "{0:G29}", new { @class = "input-control form-control form-control-sm  text-right", @readonly = true })
+                                        <span class="form-control-error-text">
+                                            @Html.ValidationMessageFor(m => m.InvoiceDetails[i].TaxableAmount)
+                                        </span>
+
+                                    </td>
+                                    <td>
+                                        @Html.TextBoxFor(m => m.InvoiceDetails[i].GSTAmount, "{0:G29}", new { @class = "input-control form-control form-control-sm  text-right", @readonly = true })
+                                        <span class="form-control-error-text">
+                                            @Html.ValidationMessageFor(m => m.InvoiceDetails[i].GSTAmount)
+                                        </span>
+
+                                    </td>
+                                    <td>
+                                        <span data-repeater-delete class="btn btn-danger btn-sm float-right">
+                                            <span class=" fa fa-remove"></span>
+                                        </span>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td colspan="4">
+                                    <span data-repeater-create class="btn btn-info btn-sm float-right">
+                                        <span class="fa fa-plus"></span>
+                                    </span>
+                                </td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </div>
+     
+
+    </div>
+    <div class="modal-footer justify-content-start">
+        <div class="form-group">
+            <button type="submit" id="btnSave" class="btn btn-sm btn-success mx-1"><i class="fa fa-save"></i> @UIResources.Save</button>
+            <button type="button" data-dismiss="modal" class="btn btn-sm btn-danger mx-1"><i class="fa fa-close"></i>@UIResources.Cancel</button>
+
+        </div>
+    </div>
+}
+
+
+
+
+

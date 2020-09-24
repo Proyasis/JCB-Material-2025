@@ -1,0 +1,208 @@
+﻿@using System.Reflection
+@using Pros.RSM.Business.Models.ViewModels
+@using Pros.RSM.Business.Models.Security
+@using System.Security.Claims
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title>@UIResources.ApplicationPortalName</title>
+    <link rel="icon" href="~/img/jcb.ico" type="image/icon type">
+    <link rel="shortcut icon" href="~/img/jcb.ico" type="image/icon type">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    @* <link rel="stylesheet" type="text/css" href="//fonts.googleapis.com/css?family=Open+Sans" />*@
+    @*<link href="~/Styles/google-font.css" rel="stylesheet" />*@
+    @if (User.Identity.IsAuthenticated)
+    {
+        @await Html.PartialAsync("~/Views/Shared/Resources.cshtml")
+    }
+    <environment names="Development,Staging,Production">
+        <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.css" media="screen" />
+        <link href="~/lib/bootstrap-select/css/bootstrap-select.css" rel="stylesheet" />
+        <link href="~/lib/bootstrap-datepicker/css/bootstrap-datepicker.css" rel="stylesheet" />
+        <link href="~/lib/bootstrap-datetimepicker/css/bootstrap-datetimepicker.css" rel="stylesheet" />
+        <link href="~/lib/jquery.inputmask/css/inputmask.min.css" rel="stylesheet" />
+        <link href="~/lib/bootstrap-tagsinput/bootstrap-tagsinput.css" rel="stylesheet" />
+        <link href="~/lib/bootstrap-tagsinput/bootstrap-tagsinput-typeahead.css" rel="stylesheet" />
+        <link href="~/lib/jquery-confirm/jquery-confirm.min.css" rel="stylesheet" />
+        <link rel="stylesheet" href="~/css/site.css" media="screen" asp-append-version="true"/>
+        <link rel="stylesheet" href="~/css/login.css" asp-append-version="true"/>
+        <link href="~/lib/jqgrid/css/ui.jqgrid.css" rel="stylesheet" />
+        <link href="~/css/jqTable.css" rel="stylesheet" />
+        <link href="~/lib/toastr.js/toastr.min.css" rel="stylesheet" />
+        <link href="~/css/jquery.mloading.css" rel="stylesheet" />
+    </environment>
+    @*<environment names="Staging,Production">
+            <link rel="stylesheet" href="~/css/boostrap.min.css" />
+            <link href="~/lib/bootstrap-select/css/bootstrap-select.css" rel="stylesheet" />
+            <link rel="stylesheet" href="~/css/site.min.css" />
+            <link rel="stylesheet" href="~/css/login.min.css" />
+            <link href="~/lib/jqgrid/css/ui.jqgrid.css" rel="stylesheet" />
+        </environment>*@
+</head>
+
+
+<body class="with-side-menu">
+    <input type="hidden" id="hdnLogout" value="@Url.Action("Logout", "Login")" />
+
+    <header class="site-header  fixed-top">
+        <div class="site-header-content">
+            <div class="site-header-content-in">
+                <div class="site-header-shown">
+                    @*<div class="dropdown dropdown-notification notif">
+                        <a href="#"
+                           class="header-alarm dropdown-toggle active"
+                           id="dd-notification"
+                           data-toggle="dropdown"
+                           aria-haspopup="true"
+                           aria-expanded="false">
+                            <i class="font-icon-alarm"></i>
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-right dropdown-menu-notif" aria-labelledby="dd-notification">
+                            <div class="dropdown-menu-notif-header">
+                                Notifications
+                                <span class="label label-pill label-danger d-none">0</span>
+                            </div>
+                            <div class="dropdown-menu-notif-list">
+
+                            </div>
+                            <div class="dropdown-menu-notif-more">
+                                <a href="#">See more</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dropdown dropdown-notification messages">
+                        <a href="#"
+                           class="header-alarm dropdown-toggle active"
+                           id="dd-messages"
+                           data-toggle="dropdown"
+                           aria-haspopup="true"
+                           aria-expanded="false">
+                            <i class="font-icon-mail"></i>
+                        </a>
+
+                    </div>*@
+                    <div class="dropdown user-menu">
+                        <button class="dropdown-toggle" id="dd-user-menu" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            <img src="~/img/avatar-sign.png" alt="">
+                            @*<img alt="" class="img-circle" src="@((User as HRSuitePrincipal).Name)" />*@
+                            <span class="username username-hide-on-mobile"> @(DbConstants.User.UserKey != 0 ? DbConstants.User.Name : "None") </span>
+                        </button>
+                        <div class="dropdown-menu dropdown-menu-right" aria-labelledby="dd-user-menu">
+                            @*<a class="dropdown-item" href="#"><span class="glyphicon glyphicon-user mr-2"></span>Profile</a>
+                            <a class="dropdown-item" href="#"><span class="glyphicon glyphicon-cog  mr-2"></span>Settings</a>*@
+                            <a class="dropdown-item" href="#" data-href="@Url.Action("ChangePassword", "Login")" onclick="Shared.ChangePassword(this)"><span class="glyphicon glyphicon-lock mr-2"></span>Change Password</a>
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item" href="@Url.Action("LogOut", "Login")"><span class=" glyphicon glyphicon-log-out mr-2"></span>Logout</a>
+                        </div>
+                    </div>
+                </div><!--.site-header-shown-->
+
+                <div class="mobile-menu-right-overlay"></div>
+
+            </div><!--site-header-content-in-->
+        </div><!--.site-header-content-->
+
+    </header><!--.site-header-->
+
+    <div class="mobile-menu-left-overlay"></div>
+    <div class="site-sidebar">
+        <div class="logo-section">
+            <a href="#" class="site-logo">
+                <img class="hidden-md-down" src="~/img/logo.png" alt="">
+                <img class="hidden-lg-down" src="~/img/logo.png" alt="">
+            </a>
+
+            <button id="show-hide-sidebar-toggle" class="show-hide-sidebar ml-3">
+                <span>toggle menu</span>
+            </button>
+
+            <button class="hamburger hamburger--htla">
+                <span>toggle menu</span>
+            </button>
+        </div>
+        <nav class="side-menu">
+            @await Component.InvokeAsync("MenuList")
+
+        </nav><!--.side-menu-->
+
+    </div>
+
+    <div class="page-content">
+        <div class="container-fluid p-0 m-0">
+            @RenderBody()
+        </div><!--.container-fluid-->
+        @await Component.InvokeAsync("NToastNotify")
+    </div><!--.page-content-->
+
+    <environment names="Development,Staging,Production">
+
+        <script src="~/lib/jquery/jquery.min.js" asp-append-version="true"></script>
+        <script src="~/lib/bootstrap/popper.js/umd/popper.js" asp-append-version="true"></script>
+        <script type="text/javascript" src="~/lib/bootstrap/dist/js/bootstrap.js" asp-append-version="true"></script>
+        <script src="~/lib/bootstrap-select/js/bootstrap-select.js" asp-append-version="true"></script>
+        <script src="~/lib/moment.js/moment.min.js" asp-append-version="true"></script>
+        <script src="~/lib/bootstrap-datepicker/js/bootstrap-datepicker.js" asp-append-version="true"></script>
+        <script src="~/lib/bootstrap-datetimepicker/js/bootstrap-datetimepicker.min.js" asp-append-version="true"></script>
+        <script src="~/lib/jquery.inputmask/jquery.inputmask.bundle.min.js" asp-append-version="true"></script>
+        <script src="~/lib/bootstrap-tagsinput/bootstrap-tagsinput.min.js" asp-append-version="true"></script>
+        <script type="text/javascript" src="~/lib/jquery-validation/dist/jquery.validate.js" asp-append-version="true"></script>
+        <script type="text/javascript" src="~/lib/jquery-validation/dist/additional-methods.js" asp-append-version="true"></script>
+        <script type="text/javascript" src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.js" asp-append-version="true"></script>
+
+        <script src="~/lib/foolproof/mvcfoolproof.core.js" asp-append-version="true"></script>
+        <script src="~/lib/foolproof/mvcfoolproof.jquery.validation.js" asp-append-version="true"></script>
+        <script src="~/js/jquery.serializeToJSON.js" asp-append-version="true"></script>
+        @*<script src="~/lib/foolproof/mvcfoolproof.msajax.validation.js" asp-append-version="true"></script>*@
+        <script src="~/lib/foolproof/mvcfoolproof.unobtrusive.js" asp-append-version="true"></script>
+        <script src="~/lib/jqgrid/js/i18n/grid.locale-en.js" asp-append-version="true"></script>
+        <script src="~/lib/jqgrid/js/jquery.jqGrid.src.js" asp-append-version="true"></script>
+        <script src="~/lib/jquery-confirm/jquery-confirm.min.js" asp-append-version="true"></script>
+        <script src="~/lib/toastr.js/toastr.min.js" asp-append-version="true"></script>
+        <script src="~/lib/handlebars.js/handlebars.min.js" asp-append-version="true"></script>
+        <script src="~/js/jquery.contextMenu.min.js" asp-append-version="true"></script>
+        <script src="~/js/excelexport.js" asp-append-version="true"></script>
+        <script src="~/js/bootstrap3-typeahead.min.js"></script>
+        @RenderSection("DevScripts", false)
+    </environment>
+ 
+    @if (!User.Identity.IsAuthenticated)
+    {
+        <script>
+            debugger
+            window.location.href = $("#hdnLogout").val();
+        </script>
+    }
+    @*<environment names="Staging,Production">
+            <script type="text/javascript" src="~/js/jquery.min.js" asp-append-version="true"></script>
+            <script type="text/javascript" src="~/js/boostrap.min.js" asp-append-version="true"></script>
+            <script type="text/javascript" src="~/js/jquery.validation.min.js" asp-append-version="true"></script>
+            <script type="text/javascript" src="~/js/mvcfoolproof.min.js" asp-append-version="true"></script>
+            <script src="~/js/jquery.jqGrid.min.js" asp-append-version="true"></script>
+
+        </environment>*@
+    @RenderSection("Scripts", false)
+    <environment names="Development,Staging,Production">
+        <script src="~/js/plugins.js" asp-append-version="true"></script>
+        <script type="text/javascript" src="~/js/site.js" asp-append-version="true"></script>
+        <script src="~/js/jquery.mloading.js" asp-append-version="true"></script>
+        <script src="~/js/jquery.popupform.js" asp-append-version="true"></script>
+        <script src="~/js/jquery.PrintArea.js" asp-append-version="true"></script>
+        <script src="~/js/jquery.repeater.js" asp-append-version="true"></script>
+        <script src="~/js/jquery.serializeToJSON.js" asp-append-version="true"></script>
+        <script src="~/js/app/AppCommon.js" asp-append-version="true"></script>
+        <script src="~/js/app/ConfirmPopup.js" asp-append-version="true"></script>
+        <script src="~/modules/Shared.js" asp-append-version="true"></script>
+    </environment>
+
+    @*<environment names="Staging,Production">
+            <script type="text/javascript" src="~/js/site.min.js" asp-append-version="true"></script>
+
+        </environment>*@
+</body>
+</html>
+

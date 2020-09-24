@@ -1,0 +1,29 @@
+﻿@model List<Pros.RSM.Business.Models.ViewModels.MenuViewModel>
+@using Pros.RSM.Business.Models.ViewModels
+<ul class="side-menu-list wlc-menu">
+    <li class="grey  nav-parent">
+        <span>
+            <span class="lbl">@DbConstants.User.CompanyName</span>
+        </span>
+    </li>
+    @foreach (var Menu in Model)
+    {
+        if (Menu.MenuDetails.Count > 0)
+        {
+            <li class="grey with-sub nav-parent">
+                <span>
+                    <i class="fa @Menu.IconClassName"></i>
+                    <span class="lbl">@Menu.MenuTypeName</span>
+                </span>
+                <ul>
+                    @foreach (var MenuItem in Menu.MenuDetails)
+                    {
+                        <li><a id="@MenuItem.MenuCode" menuitems href="@Url.Action(MenuItem.ActionName, MenuItem.ControllerName)"> <i class="fa fa-dot-circle-o"></i><span class="lbl pl-4">@MenuItem.MenuName</span></a></li>
+                    }
+
+                </ul>
+            </li>
+        }
+    }
+
+</ul>

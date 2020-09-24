@@ -1,0 +1,7 @@
+{
+  "scripts": {
+    "precompile": [
+      "dotnet bundle"
+    ]
+  }
+}

@@ -1,0 +1,146 @@
+﻿@model Pros.RSM.Business.Models.ViewModels.StaffDetailModel
+
+
+<input type="hidden" id="hdnGetAllStaffAccounts" value="@Url.Action("GetAllStaffAccounts", "StaffAccount")" />
+<input type="hidden" id="hdnAddEditStaffReceipt" value="@Url.Action("AddEditStaffReceipt", "StaffAccount")" />
+<input type="hidden" id="hdnAddEditStaffAdvance" value="@Url.Action("AddEditStaffAdvance", "StaffAccount")" />
+<input type="hidden" id="hdnAddEditStaffPayment" value="@Url.Action("AddEditStaffPayment", "StaffAccount")" />
+<header class="section-header">
+    <div class="row justify-content-between px-1">
+        <div class="col-sm-6 col-12">
+            <div class="tbl">
+                <div class="tbl-row">
+                    <div class="tbl-cell">
+                        <h3>@UIResources.Staff@UIResources.BlankSpace@UIResources.Account</h3>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+<section class="section-content mx-sm-3 mx-0">
+    <div class="GridBody">
+
+        <div class="grid-nav-bar form-row justify-content-between">
+            <div class="col-lg-3 col-6">
+                <div class="form-group">
+
+                    @Html.Label(" ", UIResources.Search + UIResources.BlankSpace + UIResources.Staff, htmlAttributes: new { @id = "lblsearch", @class = "form-label" })
+                    <div class="form-group">
+                        <input id="txtsearch" type="text" name="focus" class="form-control" placeholder="@UIResources.Search@UIResources.BlankSpace@UIResources.Staff" /> @* Change Search TextBox Placeholder*@
+                        <span id="iconSpan" class="iconSpan"><i class="fa fa-times-circle" aria-hidden="true"></i></span>
+                    </div>
+
+                </div>
+            </div>
+            <div class="col-lg-2 col-sm-3 col-6">
+                <div class="form-group">
+                    @Html.LabelFor(m => m.FromDate, htmlAttributes: new { @class = "form-label" })
+                    @Html.TextBoxFor(m => m.FromDate, "{0:dd/MM/yyyy}", new { @class = "form-control border-radius datetimepicker", @data_input_type = "date", @data_inputmask = "'alias': 'dd/mm/yyyy'", @readonly = "true" })
+                    <span class="form-control-error-text">
+                        @Html.ValidationMessageFor(m => m.FromDate)
+                    </span>
+                </div>
+            </div>
+            <div class="col-lg-2  col-sm-3 col-6">
+                <div class="form-group">
+                    @Html.LabelFor(m => m.ToDate, htmlAttributes: new { @class = "form-label" })
+                    @Html.TextBoxFor(m => m.ToDate, "{0:dd/MM/yyyy}", new { @class = "form-control border-radius datetimepicker", @data_input_type = "date", @data_inputmask = "'alias': 'dd/mm/yyyy'", @readonly = "true" })
+                    <span class="form-control-error-text">
+                        @Html.ValidationMessageFor(m => m.ToDate)
+                    </span>
+                </div>
+            </div>
+
+            @*<div class="col-sm-2 col-6">
+                <div class="form-group">
+                    <div class="custom-control custom-checkbox mt-4">
+                        <input type="checkbox" class="custom-control-input" id="chkDueOnly" name="DueOnly">
+                        <label class="custom-control-label" for="chkDueOnly">@UIResources.DueOnly</label>
+                    </div>
+                </div>
+            </div>*@
+            <div class="col-lg-2  col-sm-3 col-6">
+                <button type="button" class="btn btn-info btn-sm float-right" onclick='StaffAccount.GetAllStaffAccount()'>
+                    <i class="fa fa-refresh"></i> @UIResources.Refresh
+                </button>
+            </div>
+
+        </div>
+        <div class="form-row mt-2">
+            <div class="col-12">
+                <div class="button-group float-right">
+                    <button id="btnPrint" type="button" class="btn btn-primary btn-sm" data-type="P"><i class="fa fa-print btn-blue" aria-hidden="true"></i></button>
+                    <button id="btnExport" type="button" class="btn btn-success btn-sm" data-type="E"><i class="fa fa-file-excel-o fa-align-right" aria-hidden="true"></i></button>
+                </div>
+            </div>
+        </div>
+        <div class="table-wrapper">
+            <div class="jqGrid_wrapper overflow-auto">
+                <table id="grid"></table>
+                <div id="pager"></div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+@section devscripts{
+    <script src="~/modules/StaffAccount.js" asp-append-version="true" asp-append-version="true"></script>
+
+
+}
+@section scripts{
+
+    <script>
+        $(document).ready(function () {
+
+
+            $("#txtsearch").on("input", function () {
+                StaffAccount.GetAllStaffAccount();
+            });
+            $("#txtsearch").on("keyup", function () {
+                StaffAccount.GetAllStaffAccount();
+            });
+            $("#iconSpan").click(function () {
+                $('#txtsearch').val('');
+                StaffAccount.GetAllStaffAccount();
+            });
+
+            $("#FromDate,#ToDate,#chkDueOnly").on("change", function () {
+
+                StaffAccount.GetAllStaffAccount();
+            });
+
+            StaffAccount.GetAllStaffAccount();
+
+        var obj = { ContainerId: $("#grid") };
+        $("#btnExport,#btnPrint").on("click", function () {
+            SetExportData(obj)
+            AppCommon.ExportPrintAjax(obj, $(this).data("type"));
+        });
+
+    });
+    function SetExportData(obj) {
+        obj.Title = '@UIResources.Staff@UIResources.BlankSpace@UIResources.Balance'
+        obj.SubTitle = $("#FromDate").val() === $("#ToDate").val() ? $("#FromDate").val() : $("#FromDate").val() + " - " + $("#ToDate").val();
+        obj.FileName = (obj.Title + (obj.SubTitle ? ("_" + obj.SubTitle) : "")).replace(/-/g, '_');
+        obj.ajaxUrl = $("#hdnGetAllStaffAccounts").val();
+        obj.ajaxType = "POST";
+        obj.ajaxData = {
+            txtsearch: $('#txtsearch').val(),
+            FromDate: $('#FromDate').val(),
+            ToDate: $('#ToDate').val(),
+            IsBalanceDue: $('#chkDueOnly').prop("checked"),
+            sidx: 'RowKey',
+            sord: 'asc',
+            page: 0,
+            rows: 0
+
+        }
+    }
+
+    </script>
+}
+
