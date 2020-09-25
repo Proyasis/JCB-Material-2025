@@ -19,7 +19,6 @@ namespace Pros.RSM.UI.Controllers
 
         }
 
-
         [HttpGet]
         public string PrintInvoice(long Id, int PrintType)
         {

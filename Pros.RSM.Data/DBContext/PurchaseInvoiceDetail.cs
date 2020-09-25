@@ -20,6 +20,7 @@ namespace Pros.RSM.Data.DBContext
         public decimal? Sgstamount { get; set; }
         public decimal? Igstper { get; set; }
         public decimal? Igstamount { get; set; }
+        public string Remarks { get; set; }
         public DateTime CreatedDate { get; set; }
         public int CreatedBy { get; set; }
         public DateTime? ModifiedDate { get; set; }

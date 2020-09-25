@@ -43,6 +43,7 @@ namespace Pros.RSM.Business.Models.ViewModels
         [Display(Name = "SpendBy", ResourceType = typeof(UIResources))]
         public Int32 SpentByStaffKey { get; set; }
 
+        [Required(ErrorMessageResourceType = typeof(ModelResources), ErrorMessageResourceName = "RequiredErrorMessage")]
         [RegularExpression(RegularExpressionConstants.Decimal2, ErrorMessageResourceType = typeof(ModelResources), ErrorMessageResourceName = "Decimal2ErrorMessage")]
         [Display(Name = "ExpenseAmount", ResourceType = typeof(UIResources))]
         public decimal? Amount { get; set; }

@@ -1,8 +1,5 @@
 ﻿var request;
-var conpanies = ["2", "6","16"]
-if (conpanies.indexOf(GlobalResources.CompanyKey) > -1) {
-    $("#addEditFinshedTrip").show();
-}
+
 
 var Trip = (function () {
 

@@ -8,6 +8,7 @@ namespace Pros.RSM.Data.DBContext
         public CustomerType()
         {
             Customer = new HashSet<Customer>();
+            PurchaseInvoice = new HashSet<PurchaseInvoice>();
             Trip = new HashSet<Trip>();
         }
 
@@ -20,6 +21,7 @@ namespace Pros.RSM.Data.DBContext
         public int? ModifiedBy { get; set; }
 
         public virtual ICollection<Customer> Customer { get; set; }
+        public virtual ICollection<PurchaseInvoice> PurchaseInvoice { get; set; }
         public virtual ICollection<Trip> Trip { get; set; }
     }
 }

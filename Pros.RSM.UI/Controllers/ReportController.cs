@@ -4,7 +4,6 @@ using Pros.RSM.Business.Interfaces;
 using Pros.RSM.Business.Models.ViewModels;
 using System;
 using System.Collections.Generic;
-using System.Dynamic;
 
 namespace Pros.RSM.UI.Controllers
 {
@@ -153,7 +152,28 @@ namespace Pros.RSM.UI.Controllers
         }
 
 
+        [ActionAuthenticationAttribute(MenuCode = MenuConstants.WorkReport, ActionCode = ActionConstants.MenuAccess)]
+        [HttpGet]
+        public IActionResult WorkReport()
+        {
+            TripModel model = new TripModel();
+            model.Customers = selectListService.FillCustomers();
+            model.FromDate = DateTimeUTC.Now;
+            model.ToDate = DateTimeUTC.Now;
+            return View(model);
+        }
 
+        [HttpGet]
+        public IActionResult GetWorkReport(DateTime? FromDate, DateTime? ToDate, string CustomerName, long? CustomerKey)
+        {
+            TripModel model = new TripModel();
+            model.FromDate = FromDate;
+            model.ToDate = ToDate;
+            model.CustomerName = CustomerName;
+            model.CustomerKey = CustomerKey;
+            var paymentList = reportService.GetWorkSummary(model);
+            return PartialView(paymentList);
+        }
 
     }
 

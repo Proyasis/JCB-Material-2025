@@ -1,13 +1,12 @@
-﻿using Pros.RSM.Business.Models.ViewModels;
+﻿using Microsoft.EntityFrameworkCore;
 using Pros.RSM.Business.Interfaces;
+using Pros.RSM.Business.Models.ViewModels;
+using Pros.RSM.Business.Resources;
+using Pros.RSM.Data.DBContext;
 using System;
 using System.Collections.Generic;
-using System.Text;
-using Pros.RSM.Data.DBContext;
 using System.Linq;
-using Pros.RSM.Business.Resources;
 using System.Linq.Expressions;
-using Microsoft.EntityFrameworkCore;
 
 namespace Pros.RSM.Business.Services
 {
@@ -116,7 +115,7 @@ namespace Pros.RSM.Business.Services
                 var Skip = (model.PageIndex - 1) * model.PageSize;
 
 
-                IQueryable<InvoiceModel> lstExpense = dbContext.InvoiceMaster.Where(row => row.CompanyKey == DbConstants.User.CompanyKey && row.InvoiceNumber.Contains(model.InvoiceNumber ?? ""))
+                IQueryable<InvoiceModel> lstInvoice = dbContext.InvoiceMaster.Where(row => row.CompanyKey == DbConstants.User.CompanyKey && row.InvoiceNumber.Contains(model.InvoiceNumber ?? ""))
                         .Select(row => new InvoiceModel
                         {
                             RowKey = row.RowKey,
@@ -128,22 +127,22 @@ namespace Pros.RSM.Business.Services
                         });
                 if (model.CustomerKey != 0)
                 {
-                    lstExpense = lstExpense.Where(row => row.CustomerKey == model.CustomerKey);
+                    lstInvoice = lstInvoice.Where(row => row.CustomerKey == model.CustomerKey);
                 }
 
                 if (model.SortBy != null)
                 {
-                    SortExpenses(lstExpense, model.SortBy, model.SortOrder);
+                    SortInvoices(lstInvoice, model.SortBy, model.SortOrder);
                 }
-                model.TotalRecords = lstExpense.Count();
-                return lstExpense.Skip(Skip).Take(Take).ToList();
+                model.TotalRecords = lstInvoice.Count();
+                return lstInvoice.Skip(Skip).Take(Take).ToList();
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 return new List<InvoiceModel>();
             }
         }
-        private IQueryable<InvoiceModel> SortExpenses(IQueryable<InvoiceModel> Query, string SortName, string SortOrder)
+        private IQueryable<InvoiceModel> SortInvoices(IQueryable<InvoiceModel> Query, string SortName, string SortOrder)
         {
 
             string command = SortOrder == "desc" ? "OrderByDescending" : "OrderBy";

@@ -1,13 +1,26 @@
 ﻿using FoolProof.Core;
 using Pros.RSM.Business.Models.Resources;
 using System;
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 
 namespace Pros.RSM.Business.Models.ViewModels
 {
     public class PurchaseInvoiceModel : BaseModel
     {
+        public PurchaseInvoiceModel()
+        {
+            PurchaseInvoiceDetails = new List<PurchaseInvoiceDetailModel>();
+            Suppliers = new List<SelectListModel>();
+            ExpenseTypes = new List<SelectListModel>();
+            States = new List<SelectListModel>();
+            UnitOfMeasures = new List<UnitOfMeasureModel>();
+            SupplierTypes = new List<SelectListModel>();
+            TaxRateTypes = new List<SelectListModel>();
+        }
         public long RowKey { get; set; }
+
+        public byte? CompanyStateKey { get; set; }
 
         [Display(Name = "InvoiceNumber", ResourceType = typeof(UIResources))]
         public string InvoiceNumber { get; set; }
@@ -21,22 +34,25 @@ namespace Pros.RSM.Business.Models.ViewModels
         public byte SupplierTypeKey { get; set; }
 
         [Required(ErrorMessageResourceType = typeof(ModelResources), ErrorMessageResourceName = "RequiredErrorMessage")]
-        [Display(Name = " Supplier", ResourceType = typeof(UIResources))]
+        [Display(Name = "Supplier", ResourceType = typeof(UIResources))]
         public long? SupplierKey { get; set; }
 
-        [Display(Name = "CustomerName", ResourceType = typeof(UIResources))]
+        [StringLength(50, ErrorMessageResourceType = typeof(ModelResources), ErrorMessageResourceName = "LengthErrorMessage")]
+        [Display(Name = "SupplierName", ResourceType = typeof(UIResources))]
         public string SupplierName { get; set; }
 
+        [RegularExpression(RegularExpressionConstants.MobileNumber, ErrorMessageResourceType = typeof(ModelResources), ErrorMessageResourceName = "PhoneNumberExpressionErrorMessage")]
         [Display(Name = "PhoneNo", ResourceType = typeof(UIResources))]
         public string SupplierPhone { get; set; }
 
+        [StringLength(500, ErrorMessageResourceType = typeof(ModelResources), ErrorMessageResourceName = "LengthErrorMessage")]
         [Display(Name = "Address", ResourceType = typeof(UIResources))]
         public string SupplierAddress { get; set; }
         public bool IsRegistered { get; set; }
 
         [RequiredIfTrue("IsGSTIN", ErrorMessageResourceType = typeof(ModelResources), ErrorMessageResourceName = "RequiredErrorMessage")]
         [Display(Name = "State", ResourceType = typeof(UIResources))]
-        public string SupplierStateKey { get; set; }
+        public byte? SupplierStateKey { get; set; }
 
         [RegularExpression(RegularExpressionConstants.GSTIN, ErrorMessageResourceType = typeof(ModelResources), ErrorMessageResourceName = "ValidExpressionErrorMessage")]
         [Display(Name = "GSTINUIN", ResourceType = typeof(UIResources))]
@@ -52,6 +68,7 @@ namespace Pros.RSM.Business.Models.ViewModels
         [RegularExpression(RegularExpressionConstants.Decimal2Signed, ErrorMessageResourceType = typeof(ModelResources), ErrorMessageResourceName = "Decimal2SignedErrorMessage")]
         [Display(Name = "RoundOff", ResourceType = typeof(UIResources))]
         public decimal? RoundOff { get; set; }
+
         [Display(Name = "DueAmount", ResourceType = typeof(UIResources))]
         public decimal? DueAmount { get; set; }
         public byte TaxRateTypeKey { get; set; }
@@ -66,8 +83,23 @@ namespace Pros.RSM.Business.Models.ViewModels
         public string VoucherNumber { get; set; }
         public int SerialNumber { get; set; }
 
+        [StringLength(250, ErrorMessageResourceType = typeof(ModelResources), ErrorMessageResourceName = "LengthErrorMessage")]
         [Display(Name = "Remarks", ResourceType = typeof(UIResources))]
         public string Remarks { get; set; }
+        public int ItemCount { get; set; }
+        public bool IsGSTIN { get { return DbConstants.User.IsGSTIN; } set { } }
+        public List<PurchaseInvoiceDetailModel> PurchaseInvoiceDetails { get; set; }
+        public List<SelectListModel> SupplierTypes { get; set; }
+        public List<SelectListModel> Suppliers { get; set; }
+        public List<SelectListModel> ExpenseTypes { get; set; }
+        public List<SelectListModel> States { get; set; }
+        public List<UnitOfMeasureModel> UnitOfMeasures { get; set; }
+        public List<SelectListModel> TaxRateTypes { get; set; }
+        public int PageIndex { get; set; }
+        public int PageSize { get; set; }
+        public string SortBy { get; set; }
+        public string SortOrder { get; set; }
+        public long TotalRecords { get; set; }
     }
     public class PurchaseInvoiceDetailModel
     {
@@ -94,10 +126,12 @@ namespace Pros.RSM.Business.Models.ViewModels
         public decimal? InclusiveRate { get; set; }
 
         [Required(ErrorMessageResourceType = typeof(ModelResources), ErrorMessageResourceName = "RequiredErrorMessage")]
+        [RegularExpression(RegularExpressionConstants.Decimal2, ErrorMessageResourceType = typeof(ModelResources), ErrorMessageResourceName = "Decimal2ErrorMessage")]
         [Display(Name = "Amount", ResourceType = typeof(UIResources))]
         public decimal? ExclusiveAmount { get; set; }
 
         [Required(ErrorMessageResourceType = typeof(ModelResources), ErrorMessageResourceName = "RequiredErrorMessage")]
+        [RegularExpression(RegularExpressionConstants.Decimal2, ErrorMessageResourceType = typeof(ModelResources), ErrorMessageResourceName = "Decimal2ErrorMessage")]
         [Display(Name = "Amount", ResourceType = typeof(UIResources))]
         public decimal? InclusiveAmount { get; set; }
 
@@ -111,7 +145,11 @@ namespace Pros.RSM.Business.Models.ViewModels
 
         [Display(Name = "IGST", ResourceType = typeof(UIResources))]
         public decimal? IGSTAmount { get; set; }
+        public decimal? IGSTPer { get; set; }
 
+        [StringLength(250, ErrorMessageResourceType = typeof(ModelResources), ErrorMessageResourceName = "LengthErrorMessage")]
+        [Display(Name = "Remarks", ResourceType = typeof(UIResources))]
+        public string Remarks { get; set; }
 
     }
 }

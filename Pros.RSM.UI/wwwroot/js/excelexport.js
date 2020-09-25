@@ -22,6 +22,7 @@
         , headerbg: null
         , title: null
         , subtitle: null
+        , colgroups: []
     };
 
     var $settings = $defaults;
@@ -111,8 +112,13 @@
 
         function ConvertFromTable() {
             var tableCopy = $($settings.containerid).clone();
-
-            $(tableCopy).attr("style", "border-collapse: collapse;padding:10px;min-width:500px").attr('border', '1');;
+            var colGroups = "<colgroup>";
+            $($settings.containerid).find('tr').eq(0).find("td,th").each(function () {
+                colGroups += "<col width='" + this.clientWidth + "' style='vertical-align: middle;'  />"
+            });
+            colGroups += "</colgroup>";
+            $(tableCopy).prepend(colGroups);
+            $(tableCopy).attr("style", "border-collapse: collapse;padding:10px;min-width:1000px").attr('border', '1');;
             $(tableCopy).find("tr").eq(0).find("td,th").attr("style", "background:" + $settings.headerbg + ";font-weight:bold")
             var collength = 0
             $(tableCopy).find('tr').eq(0).find("td,th").each(function () {
@@ -121,7 +127,10 @@
                 } else {
                     collength++;
                 }
+               
             });
+          
+           
             if ($settings.subtitle) {
                 $(tableCopy).find("tr").eq(0).before("<tr><td  style='background:#c7e9da;font-weight:bold;text-align:center' colspan='" + collength + "'>" + $settings.subtitle + "</td></tr>");
             }

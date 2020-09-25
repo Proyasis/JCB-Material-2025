@@ -17,6 +17,7 @@ namespace Pros.RSM.Data.DBContext
         public bool IsVehicleExpense { get; set; }
         public bool? IsTaxable { get; set; }
         public long? GstmasterKey { get; set; }
+        public byte? DefaultUnitKey { get; set; }
         public bool IsActive { get; set; }
         public DateTime CreatedDate { get; set; }
         public int CreatedBy { get; set; }

@@ -38,7 +38,9 @@ namespace Pros.RSM.Business.Models.ViewModels
         public const string GSTFiling = "GSTE";
         public const string BattaSummary = "BTSMY";
         public const string WorkFlowReport = "WFRT";
+		public const string WorkReport = "WKRT";
         public const string GSTMaster = "GSTM";
+        public const string PurchaseInvoice = "PINV";
         //public const string Employee = "EMP";
 
         //public const string Department = "DPT";

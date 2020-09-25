@@ -13,5 +13,6 @@ namespace Pros.RSM.Business.Interfaces
         string GetGSTEFiling(byte MonthKey, short YearKey, int GSTType);
         List<TripModel> GetBattaSummary(TripModel model);
         List<dynamic> GetWorkFlowSummary(TripModel model);
+        List<TripModel> GetWorkSummary(TripModel model);
     }
 }

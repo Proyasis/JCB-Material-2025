@@ -1,0 +1,151 @@
+﻿@model Pros.RSM.Business.Models.ViewModels.TripModel
+@using Pros.RSM.Business.Models.ViewModels
+
+
+<input type="hidden" id="hdnGetWorkReport" value="@Url.Action("GetWorkReport", "Report")" />
+<header class="section-header">
+    <div class="row justify-content-between px-1">
+        <div class="col-12">
+            <div class="tbl">
+                <div class="tbl-row  px-1">
+                    <div class="tbl-cell">
+                        <h3>@UIResources.WorkReport</h3>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+<section class="section-content mx-sm-3 mx-0">
+    <div class="form-master">
+
+        @using (Html.BeginForm("WorkReport", "Report", FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+            @Html.HiddenFor(m => m.RowKey)
+            @Html.ValidationSummary(true)
+            <div class="form-row">
+                <div class="col-12">
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="card card-inverse">
+                                <div class="card-block">
+
+                                    <div class="row">
+
+                                        <div class="col-sm-3 col-6">
+                                            <div class="form-group">
+                                                @Html.LabelFor(m => m.FromDate, htmlAttributes: new { @class = "form-label" })
+                                                @Html.TextBoxFor(m => m.FromDate, "{0:dd/MM/yyyy}", new { @class = "form-control border-radius datetimepicker", @data_input_type = "date", @data_inputmask = "'alias': 'dd/mm/yyyy'", @readonly = "true" })
+                                                <span class="form-control-error-text">
+                                                    @Html.ValidationMessageFor(m => m.FromDate)
+                                                </span>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-3 col-6">
+                                            <div class="form-group">
+                                                @Html.LabelFor(m => m.ToDate, htmlAttributes: new { @class = "form-label" })
+                                                @Html.TextBoxFor(m => m.ToDate, "{0:dd/MM/yyyy}", new { @class = "form-control border-radius datetimepicker", @data_input_type = "date", @data_inputmask = "'alias': 'dd/mm/yyyy'", @readonly = "true" })
+                                                <span class="form-control-error-text">
+                                                    @Html.ValidationMessageFor(m => m.ToDate)
+                                                </span>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-3 col-6">
+                                            <div class="form-group">
+                                                @Html.LabelForModel(UIResources.Customer, htmlAttributes: new { @class = "form-label" })
+                                                @Html.DropDownListFor(m => m.CustomerKey, new SelectList(Model.Customers, "RowKey", "Text"), UIResources.Select + UIResources.BlankSpace + UIResources.Customer, new { @class = "input-control form-control form-control-sm", @data_live_search = true })
+
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-3 col-6">
+                                            <div class="form-group">
+                                                @Html.Label(" ", UIResources.Search + UIResources.BlankSpace + UIResources.Trip, htmlAttributes: new { @id = "lblsearch", @class = "form-label" })
+                                                <div class="form-group">
+                                                    <input id="txtsearch" type="text" name="focus" class="form-control" placeholder="@UIResources.Search@UIResources.BlankSpace@UIResources.Trip" /> @* Change Search TextBox Placeholder*@
+                                                    <span id="iconSpan" class="iconSpan"><i class="fa fa-times-circle" aria-hidden="true"></i></span>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="col-12">
+                                            <div class="button-group float-right">
+                                                <button id="btnPrint" type="button" class="btn btn-primary btn-sm"><i class="fa fa-print btn-blue" aria-hidden="true"></i></button>
+                                                <button id="btnExport" type="button" class="btn btn-success btn-sm"><i class="fa fa-file-excel-o fa-align-right" aria-hidden="true"></i></button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div id="dvWorkReport" class="overflow-auto mt-3">
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        }
+    </div>
+
+</section>
+
+@section devscripts{
+    <script src="~/modules/Report.js" asp-append-version="true"></script>
+
+}
+@section scripts{
+
+    <script>
+
+        $(document).ready(function () {
+
+            $("#StartDate,#EndDate").each(function () {
+                var val = moment($(this).val(), ["DD/MM/YYYY HH:mm:ss"]).format("DD/MM/YYYY hh:mm A")
+                $(this).val(val);
+            })
+            AppCommon.FormatDateInput();
+            Report.GetWorkReport();
+            $("#txtsearch").on("input", function () {
+                Report.GetWorkReport();
+            });
+            $("#txtsearch").on("keyup", function () {
+                Report.GetWorkReport();
+            });
+            $("#iconSpan").click(function () {
+                $('#txtsearch').val('');
+                Report.GetWorkReport();
+            });
+            $('#FromDate,#ToDate,#CustomerKey').on('change', function (e) {
+                Report.GetWorkReport();
+            });
+            var obj = { HtmlCntrl: $("#dvWorkReport") };
+            $("#btnExport").on("click", function () {
+                obj.ContainerId = $('#dvWorkReport').find("table"),
+                    setExportTitle(obj)
+                AppCommon.ExportTableToExcel(obj);
+            });
+            $("#btnPrint").on("click", function () {
+                obj.ContainerId = $('#dvWorkReport').find("table"),
+                    setExportTitle(obj)
+                AppCommon.PrintHtml(obj);
+            });
+        });
+        function setExportTitle(obj) {
+            obj.Title = '@UIResources.WorkReport';
+            obj.SubTitle = $("#FromDate").val() === $("#ToDate").val() ? $("#FromDate").val() : (!$("#FromDate").val() ? "Up to " + $("#ToDate").val() : $("#FromDate").val() + " - " + $("#ToDate").val());
+            obj.FileName = (obj.Title + "_" + obj.SubTitle).replace(/-/g, '_')
+        }
+
+    </script>
+}
+
+
+
+

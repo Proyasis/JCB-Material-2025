@@ -13,7 +13,7 @@ namespace Pros.RSM.Data.DBContext
 
         public long RowKey { get; set; }
         public short? CompanyKey { get; set; }
-        public string CreditorName { get; set; }
+        public string SupplierName { get; set; }
         public string MobileNumber { get; set; }
         public string ContactAddress { get; set; }
         public decimal? OpeningBalance { get; set; }

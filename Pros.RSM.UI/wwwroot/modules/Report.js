@@ -377,7 +377,23 @@
         });
 
     }
+    var getWorkReport = function () {
+        $("#dvWorkReport").mLoading();
+        var obj = {};
+        obj.CustomerKey = $("#CustomerKey").val();
+        obj.CustomerName = $("#txtsearch").val();
+        obj.FromDate = $("#FromDate").val();
+        obj.ToDate = $("#ToDate").val();
+        obj.FromDate = (obj.FromDate && moment(obj.FromDate.toUpperCase(), ["DD/MM/YYYY"]).isValid() ? moment(obj.FromDate.toUpperCase(), ["DD/MM/YYYY"]).format("YYYY-MM-DD") : obj.FromDate);
+        obj.ToDate = (obj.ToDate && moment(obj.ToDate.toUpperCase(), ["DD/MM/YYYY"]).isValid() ? moment(obj.ToDate.toUpperCase(), ["DD/MM/YYYY"]).format("YYYY-MM-DD") : obj.ToDate);
+        AjaxHelper.ajaxAsync("GET", $("#hdnGetWorkReport").val(), obj, function () {
+            var response = this;
+            $("#dvWorkReport").html(response);
+            Report.CalculateDaybookBalance();
 
+        });
+
+    }
     return {
         GetDaybook: getDaybook,
         ShowHideFromDate: showHideFromDate,
@@ -385,6 +401,7 @@
         GetGSTFiling: getGSTFiling,
         CalculateDaybookBalance: calculateDaybookBalance,
         GetBattaSummary: getBattaSummary,
-        GetWorkFlowReport: getWorkFlowReport
+        GetWorkFlowReport: getWorkFlowReport,
+        GetWorkReport: getWorkReport
     }
 }());

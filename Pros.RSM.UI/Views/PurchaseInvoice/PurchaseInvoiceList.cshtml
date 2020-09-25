@@ -1,0 +1,93 @@
+﻿@model Pros.RSM.Business.Models.ViewModels.PurchaseInvoiceModel
+@using Pros.RSM.Business.Models.ViewModels
+@using System.IO
+
+<input type="hidden" id="hdnGetAllPurchaseInvoice" value="@Url.Action("GetAllPurchaseInvoice", "PurchaseInvoice")" />
+<input type="hidden" id="hdnDeletePurchaseInvoice" value="@Url.Action("DeletePurchaseInvoice", "PurchaseInvoice")" />
+<input type="hidden" id="hdnGetTripDetailById" value="@Url.Action("GetTripDetailById", "PurchaseInvoice")" />
+<input type="hidden" id="hdnAddEditPurchaseInvoice" value="@Url.Action("AddEditPurchaseInvoice", "PurchaseInvoice")" />
+<header class="section-header">
+    <div class="row justify-content-between px-1">
+        <div class="col-sm-6 col-12">
+            <div class="tbl">
+                <div class="tbl-row">
+                    <div class="tbl-cell">
+                        <h3>@UIResources.PurchaseInvoice</h3>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 text-right">
+            <a id="addEditPurchaseInvoice" href="@Url.Action("AddEditPurchaseInvoice", "PurchaseInvoice")" class="btn btn-success btn-sm "><i class="fa fa-plus-square-o"></i> <span>@UIResources.AddNew @UIResources.BlankSpace @UIResources.PurchaseInvoice</span></a>
+        </div>
+    </div>
+</header>
+<section class="section-content mx-sm-3 mx-0">
+    <div class="GridBody">
+
+        <div class="grid-nav-bar form-row justify-content-between">
+            <div class="col-lg-3 col-6">
+                <div class="form-group">
+
+                    @Html.Label(" ", UIResources.Search + UIResources.BlankSpace + UIResources.PurchaseInvoice, htmlAttributes: new { @id = "lblsearch", @class = "form-label" })
+                    <div class="form-group">
+                        <input id="txtsearch" type="text" name="focus" class="form-control" placeholder="@UIResources.Search@UIResources.BlankSpace@UIResources.PurchaseInvoice" /> @* Change Search TextBox Placeholder*@
+                        <span id="iconSpan" class="iconSpan"><i class="fa fa-times-circle" aria-hidden="true"></i></span>
+                    </div>
+
+                </div>
+            </div>
+
+          
+            <div class="col-6">
+                <button type="button" class="btn btn-info btn-sm float-right" onclick='PurchaseInvoice.GetAllPurchaseInvoice()'>
+                    <i class="fa fa-refresh"></i> @UIResources.Refresh
+                </button>
+            </div>
+
+        </div>
+
+        <div class="table-wrapper">
+            <div class="jqGrid_wrapper overflow-auto">
+                <table id="grid"></table>
+                <div id="pager"></div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+@section devscripts{
+    <script src="~/modules/PurchaseInvoice.js" asp-append-version="true"></script>
+
+}
+@section scripts{
+
+    <script>
+        $(document).ready(function () {
+
+
+            $("#txtsearch").on("input", function () {
+                PurchaseInvoice.GetAllPurchaseInvoice();
+            });
+            $("#txtsearch").on("keyup", function () {
+                PurchaseInvoice.GetAllPurchaseInvoice();
+            });
+            $("#iconSpan").click(function () {
+                $('#txtsearch').val('');
+                PurchaseInvoice.GetAllPurchaseInvoice();
+            });
+
+            $("#ddlCustomer").change(function () {
+
+                PurchaseInvoice.GetAllPurchaseInvoice();
+            });
+
+            PurchaseInvoice.GetAllPurchaseInvoice();
+
+
+        });
+    </script>
+}
+

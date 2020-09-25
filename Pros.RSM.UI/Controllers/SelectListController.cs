@@ -83,7 +83,30 @@ namespace Pros.RSM.UI.Controllers
         {
             return Json(selectListService.FillSiteDetailById(SiteKey ?? 0));
         }
+        [HttpGet]
+        public JsonResult FillSuppliers()
+        {
+            return Json(selectListService.FillSuppliers());
+        }
 
+        [HttpGet]
+        public JsonResult FillSupplierDetailById(long? SupplierKey)
+        {
+            SupplierModel model = new SupplierModel();
+            model = selectListService.FillSupplierDetailById(SupplierKey ?? 0);
+            if (model != null)
+            {
+                //model.OpeningBalance = selectListService.FillCustomerBalanceById(Supplier ?? 0);
+            }
+
+            return new JsonResult(model);
+        }
+
+        [HttpGet]
+        public JsonResult FillSuppliersByText(string query)
+        {
+            return Json(selectListService.FillSuppliersByText(query));
+        }
         [HttpGet]
         public JsonResult FillInvoiceTripById(long? CustomerKey)
         {

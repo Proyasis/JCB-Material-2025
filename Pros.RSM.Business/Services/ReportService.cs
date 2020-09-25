@@ -5,7 +5,6 @@ using Pros.RSM.Data.DBContext;
 using System;
 using System.Collections.Generic;
 using System.Data.Common;
-using System.Dynamic;
 
 namespace Pros.RSM.Business.Services
 {
@@ -214,6 +213,38 @@ namespace Pros.RSM.Business.Services
             catch (Exception ex)
             {
                 return new List<dynamic>();
+            }
+        }
+
+        public List<TripModel> GetWorkSummary(TripModel model)
+        {
+            try
+            {
+
+                List<TripModel> lstTrip = new List<TripModel>();
+                dbContext.LoadStoredProc("dbo.spWorkReport")
+                    .WithSqlParam("CompanyKey", DbConstants.User.CompanyKey)
+      .WithSqlParam("CustomerKey", model.CustomerKey)
+       .WithSqlParam("CustomerName", model.CustomerName.likeBoth())
+      .WithSqlParam("FromDate", (dbParam) =>
+      {
+          dbParam.DbType = System.Data.DbType.String;
+          dbParam.Value = (model.FromDate != null ? model.FromDate.Value.ToString("yyyy-MM-dd") : null);
+      })
+      .WithSqlParam("ToDate", (dbParam) =>
+      {
+          dbParam.DbType = System.Data.DbType.String;
+          dbParam.Value = (model.ToDate != null ? model.ToDate.Value.ToString("yyyy-MM-dd") : null);
+      }).ExecuteStoredProc((handler) =>
+       {
+           lstTrip = handler.ReadToList<TripModel>() as List<TripModel>;
+       });
+
+                return lstTrip;
+            }
+            catch (Exception)
+            {
+                return new List<TripModel>();
             }
         }
 

@@ -237,6 +237,7 @@ namespace Pros.RSM.Business.Models.ViewModels
             public const byte B2C = 1;
             public const byte B2B = 2;
             public const byte Trip = 3;
+            public const byte Voucher = 3;
         }
         public static class PrintType
         {

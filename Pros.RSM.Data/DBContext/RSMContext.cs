@@ -976,15 +976,15 @@ namespace Pros.RSM.Data.DBContext
 
                 entity.Property(e => e.ModifiedDate).HasColumnType("datetime");
 
-                entity.Property(e => e.OneTimeSupplieAddress).HasMaxLength(500);
-
-                entity.Property(e => e.OneTimeSupplieName).HasMaxLength(50);
-
-                entity.Property(e => e.OneTimeSuppliePhone).HasMaxLength(20);
+                entity.Property(e => e.OneTimeSupplierAddress).HasMaxLength(500);
 
                 entity.Property(e => e.OneTimeSupplierGstinnumber)
                     .HasColumnName("OneTimeSupplierGSTINNumber")
                     .HasMaxLength(50);
+
+                entity.Property(e => e.OneTimeSupplierName).HasMaxLength(50);
+
+                entity.Property(e => e.OneTimeSupplierPhone).HasMaxLength(20);
 
                 entity.Property(e => e.Remarks).HasMaxLength(250);
 
@@ -1009,7 +1009,8 @@ namespace Pros.RSM.Data.DBContext
                 entity.HasOne(d => d.SupplierTypeKeyNavigation)
                     .WithMany(p => p.PurchaseInvoice)
                     .HasForeignKey(d => d.SupplierTypeKey)
-                    .HasConstraintName("FK_PurchaseInvoice_SupplierType");
+                    .OnDelete(DeleteBehavior.ClientSetNull)
+                    .HasConstraintName("FK_PurchaseInvoice_CustomerType");
             });
 
             modelBuilder.Entity<PurchaseInvoiceDetail>(entity =>
@@ -1051,6 +1052,8 @@ namespace Pros.RSM.Data.DBContext
                 entity.Property(e => e.RateWithGst)
                     .HasColumnName("RateWithGST")
                     .HasColumnType("decimal(18, 3)");
+
+                entity.Property(e => e.Remarks).HasMaxLength(250);
 
                 entity.Property(e => e.Sgstamount)
                     .HasColumnName("SGSTAmount")
@@ -1604,10 +1607,6 @@ namespace Pros.RSM.Data.DBContext
 
                 entity.Property(e => e.CreatedDate).HasColumnType("datetime");
 
-                entity.Property(e => e.CreditorName)
-                    .IsRequired()
-                    .HasMaxLength(100);
-
                 entity.Property(e => e.Gstinnumber)
                     .HasColumnName("GSTINNumber")
                     .HasMaxLength(50);
@@ -1617,6 +1616,10 @@ namespace Pros.RSM.Data.DBContext
                 entity.Property(e => e.ModifiedDate).HasColumnType("datetime");
 
                 entity.Property(e => e.OpeningBalance).HasColumnType("decimal(18, 3)");
+
+                entity.Property(e => e.SupplierName)
+                    .IsRequired()
+                    .HasMaxLength(100);
 
                 entity.HasOne(d => d.StateKeyNavigation)
                     .WithMany(p => p.Supplier)

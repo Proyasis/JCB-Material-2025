@@ -151,7 +151,7 @@ namespace Pros.RSM.Business.Services
                         //  ActivityLog.CreateActivityLog(MenuConstants.DailyCollection, ActionConstants.Delete, DbConstants.LogType.Error, model.RowKey, ex.GetBaseException().Message);
                     }
                 }
-                catch (Exception)
+                catch (Exception ex)
                 {
                     transaction.Rollback();
                     model.Message = ApplicationResources.FailedToDeleteDailyCollection;
@@ -192,7 +192,7 @@ namespace Pros.RSM.Business.Services
                         //  ActivityLog.CreateActivityLog(MenuConstants.DailyCollection, ActionConstants.Delete, DbConstants.LogType.Error, model.RowKey, ex.GetBaseException().Message);
                     }
                 }
-                catch (Exception)
+                catch (Exception ex)
                 {
                     transaction.Rollback();
                     objViewModel.Message = ApplicationResources.FailedToDeleteDailyCollectionDetail;
@@ -343,7 +343,7 @@ namespace Pros.RSM.Business.Services
                 model.TotalRecords = Convert.ToInt64((TotalRecordsParam.Value ?? 0));
                 return lstCollection;
             }
-            catch (Exception)
+            catch (Exception ex)
             {
                 return new List<DailyCollectionModel>();
             }

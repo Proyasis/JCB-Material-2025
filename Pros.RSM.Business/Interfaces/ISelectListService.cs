@@ -21,6 +21,11 @@ namespace Pros.RSM.Business.Interfaces
         decimal FillCustomerBalanceById(long CustomerKey);
         List<SelectListModel> FillSiteById(long CustomerKey);
         SiteModel FillSiteDetailById(long SiteKey);
+
+        List<SelectListModel> FillSuppliers();
+        SupplierModel FillSupplierDetailById(long SupplierKey);
+        List<SupplierModel> FillSuppliersByText(string text);
+
         List<SelectListModel> FillTripStatus(byte TripStatusKey);
         List<RentTypeModel> FillRentTypes();
         List<SelectListModel> FillTaxRateTypes();
@@ -43,7 +48,7 @@ namespace Pros.RSM.Business.Interfaces
 
         List<SelectListModel> FillPaymentTypes();
         List<SelectListModel> FillBattaTypes();
-
+        List<UnitOfMeasureModel> FillUnitOfMeasures();
 
     }
 }

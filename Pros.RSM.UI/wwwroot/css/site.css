@@ -86,14 +86,14 @@
         margin: 8px 0 0 10px;
     }
 
-.label:empty {
+.label:empty,.input-group-text:empty {
     display: none;
 }
 
-.btn .label {
-    position: relative;
-    top: -1px;
-}
+    .btn .label {
+        position: relative;
+        top: -1px;
+    }
 
 a.label:focus, a.label:hover {
     color: #fff;
@@ -18709,12 +18709,6 @@ input[type=date], input[type=datetime-local], input[type=date]:focus, input[type
 
 
 
-/*****Custom for remove Later******/
-
-#addEditFinshedTrip {
-    display: none;
-}
-
 
 /******Custom Modal********/
 
@@ -18731,3 +18725,58 @@ input[type=date], input[type=datetime-local], input[type=date]:focus, input[type
     outline: 0;
     background-color: #00000033;
 }
+
+
+/******Lock Checkbox*********/
+
+.lock-checkbox {
+    position: relative;
+    display: block;
+    min-height: 1.5rem;
+    padding-left: 1.5rem;
+}
+
+    .lock-checkbox .lock-checkbox-label {
+        position: relative;
+        margin-bottom: 0;
+        vertical-align: top;
+        font-size:18px;
+        font-weight:600;
+    }
+
+        .lock-checkbox .lock-checkbox-label::before {
+            position: absolute;
+            top: 0.25rem;
+            left: -1.5rem;
+            display: block;
+            width: 1rem;
+            height: 1rem;
+            pointer-events: none;
+            content: "";
+        }
+
+    .lock-checkbox .lock-checkbox-input {
+        position: absolute;
+        z-index: -1;
+        opacity: 0;
+    }
+
+    .lock-checkbox .lock-checkbox-label::after {
+        position: absolute;
+        top: 0.25rem;
+        left: -1.25rem;
+        display: block;
+        width: 1rem;
+        height: 1rem;
+        content: "";
+        background: no-repeat 50% / 50% 50%;
+        content: '\f09c';
+        font-family: FontAwesome;
+        color: darkgreen;
+    }
+
+    .lock-checkbox .lock-checkbox-input:checked ~ .lock-checkbox-label::after {
+        content: '\f023';
+        font-family: FontAwesome;
+        color: darkred;
+    }

@@ -139,7 +139,6 @@ namespace Pros.RSM.Business.Services
             }).ToList();
         }
 
-
         public decimal FillCustomerBalanceById(long CustomerKey)
         {
             CustomerModel customer = new CustomerModel();
@@ -178,6 +177,36 @@ namespace Pros.RSM.Business.Services
 
             }).FirstOrDefault();
         }
+
+        public List<SelectListModel> FillSuppliers()
+        {
+            return dbContext.Supplier.Where(row => row.CompanyKey == DbConstants.User.CompanyKey && row.IsActive).OrderBy(row => row.SupplierName).Select(row => new SelectListModel
+            {
+                RowKey = row.RowKey,
+                Text = row.SupplierName + (row.MobileNumber != null ? (UIResources.BlankSpace + row.MobileNumber) : "")
+            }).ToList();
+        }
+        public SupplierModel FillSupplierDetailById(long SupplierKey)
+        {
+            return dbContext.Supplier.Where(row => row.RowKey == SupplierKey).Select(row => new SupplierModel
+            {
+                SupplierName = row.SupplierName,
+                MobileNumber = row.MobileNumber,
+                ContactAddress = row.ContactAddress,
+                StateKey = row.StateKey,
+                GSTINNumber = row.Gstinnumber
+            }).FirstOrDefault();
+        }
+        public List<SupplierModel> FillSuppliersByText(string text)
+        {
+            return dbContext.Supplier.Where(row => row.CompanyKey == DbConstants.User.CompanyKey && row.IsActive && (row.SupplierName.Contains(text) || (row.MobileNumber ?? "").Contains(text))).OrderBy(row => row.SupplierName).Select(row => new SupplierModel
+            {
+                RowKey = row.RowKey,
+                SupplierName = row.SupplierName,
+                MobileNumber = row.MobileNumber
+            }).ToList();
+        }
+
 
         public List<SelectListModel> FillTripStatus(byte TripStatusKey)
         {
@@ -390,6 +419,17 @@ namespace Pros.RSM.Business.Services
             List.Add(new SelectListModel { RowKey = DbConstants.BattaType.PerUnit, Text = UIResources.PerUnit });
             List.Add(new SelectListModel { RowKey = DbConstants.BattaType.Percentage, Text = UIResources.PercentageSymbol });
             return List;
+        }
+
+        public List<UnitOfMeasureModel> FillUnitOfMeasures()
+        {
+            return dbContext.UnitOfMeasure.Where(row => row.IsActive).Select(row => new UnitOfMeasureModel
+            {
+                RowKey = row.RowKey,
+                UOMCode = row.Uomcode,
+                UOMName = row.Uomname
+
+            }).ToList();
         }
 
 

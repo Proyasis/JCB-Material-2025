@@ -223,6 +223,15 @@ namespace Pros.RSM.Business.Models.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Amount Paid.
+        /// </summary>
+        public static string AmountPaid {
+            get {
+                return ResourceManager.GetString("AmountPaid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Amount Received.
         /// </summary>
         public static string AmountReceived {
@@ -1132,7 +1141,7 @@ namespace Pros.RSM.Business.Models.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Hyphen.
+        ///   Looks up a localized string similar to -.
         /// </summary>
         public static string Hyphen {
             get {
@@ -1726,6 +1735,24 @@ namespace Pros.RSM.Business.Models.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Purchased Unit.
+        /// </summary>
+        public static string PurchasedUnit {
+            get {
+                return ResourceManager.GetString("PurchasedUnit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Purchase Invoice.
+        /// </summary>
+        public static string PurchaseInvoice {
+            get {
+                return ResourceManager.GetString("PurchaseInvoice", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Rate.
         /// </summary>
         public static string Rate {
@@ -2059,6 +2086,33 @@ namespace Pros.RSM.Business.Models.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Supplier.
+        /// </summary>
+        public static string Supplier {
+            get {
+                return ResourceManager.GetString("Supplier", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Supplier Name.
+        /// </summary>
+        public static string SupplierName {
+            get {
+                return ResourceManager.GetString("SupplierName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Supplier Type.
+        /// </summary>
+        public static string SupplierType {
+            get {
+                return ResourceManager.GetString("SupplierType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Taxable Amount.
         /// </summary>
         public static string TaxableAmount {
@@ -2356,6 +2410,15 @@ namespace Pros.RSM.Business.Models.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Voucher Number.
+        /// </summary>
+        public static string VoucherNumber {
+            get {
+                return ResourceManager.GetString("VoucherNumber", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Wage.
         /// </summary>
         public static string Wage {
@@ -2442,6 +2505,15 @@ namespace Pros.RSM.Business.Models.Resources {
         public static string WorkNumber {
             get {
                 return ResourceManager.GetString("WorkNumber", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Work Report.
+        /// </summary>
+        public static string WorkReport {
+            get {
+                return ResourceManager.GetString("WorkReport", resourceCulture);
             }
         }
         
