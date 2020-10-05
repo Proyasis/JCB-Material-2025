@@ -32,10 +32,10 @@ FoolProofCore.is = function (value1, operator, value2, passOnNull) {
 
     if (isDate(value1) || (Date.parse(value1) && !parseFloat(value1))) {
         var arr = value1.split(/[-/]+/);
-        value1 = !Date.parse(value1) ? arr[1] + "/" + arr[0] + "/" + arr[2] : value1;
+        value1 = arr[1] + "/" + arr[0] + "/" + arr[2];
         value1 = Date.parse(value1);
         arr = value2.split(/[-/]+/);
-        value2 = !Date.parse(value2) ? arr[1] + "/" + arr[0] + "/" + arr[2] : value2;
+        value2 = arr[1] + "/" + arr[0] + "/" + arr[2];
         value2 = Date.parse(value2);
     }
     else if (isBool(value1)) {

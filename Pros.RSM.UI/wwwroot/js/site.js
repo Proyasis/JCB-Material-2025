@@ -53,6 +53,15 @@ Array.prototype.unique = function () {
     }
     return a.sort(function (a, b) { return a - b });
 };
+String.format = function () {
+    var s = arguments[0];
+    for (var i = 0; i < arguments.length - 1; i++) {
+        var reg = new RegExp("\\{" + i + "\\}", "gm");
+        s = s.replace(reg, arguments[i + 1]);
+    }
+
+    return s;
+}
 Inputmask.extendAliases({
     "vin": {
         mask: "V{13}9{4}",
@@ -69,9 +78,13 @@ Inputmask.extendAliases({
 });
 $(document).ready(function () {
     if ($.fn.selectpicker) {
-
-        $("select:not(.ui-pg-selbox)").selectpicker().on('hide.bs.select', function () {
-            $(this).trigger("focusout");
+        var refresh = '<i class="fa fa-refresh" aria-hidden="true" onclick="{0}"></i>'
+        $("select:not(.ui-pg-selbox)").each(function () {
+            $(this).selectpicker({
+                header: this.dataset && this.dataset.refresh ? refresh.format(this.dataset.refresh) : null
+            }).on('hide.bs.select', function () {
+                $(this).trigger("focusout");
+            });
         });
     }
     //$('[data-toggle="tooltip"]').tooltip();

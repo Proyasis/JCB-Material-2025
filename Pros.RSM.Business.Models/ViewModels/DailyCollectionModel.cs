@@ -112,7 +112,7 @@ namespace Pros.RSM.Business.Models.ViewModels
         public long ExpenseKey { get; set; }
         public string ExpenseName { get; set; }
         public decimal? Amount { get; set; }
-
+        public bool IsPayment { get; set; }
 
         public bool IsSelected { get; set; }
 

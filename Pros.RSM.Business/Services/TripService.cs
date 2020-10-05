@@ -499,6 +499,7 @@ namespace Pros.RSM.Business.Services
                     trip = dbContext.Trip.SingleOrDefault(row => row.RowKey == model.RowKey);
                     //trip.TripName = model.TripName;
                     var OldTaxRateTypeKey = trip.TaxRateTypeKey;
+                    var OldCustomerTypeKey = trip.CustomerTypeKey;
                     trip.TripDate = model.TripDate;
                     trip.VehicleKey = model.VehicleKey;
                     trip.DriverKey = model.DriverKey;
@@ -583,6 +584,13 @@ namespace Pros.RSM.Business.Services
                         {
                             CreateSite(model);
                         }
+                        trip.CustomerKey = model.CustomerKey;
+                        trip.SiteKey = model.SiteKey;
+                    }
+                    if(OldCustomerTypeKey!=trip.CustomerTypeKey)
+                    {
+                        List<TripReceipt> tripReceipts = dbContext.TripReceipt.Where(x => x.TripKey == trip.RowKey).ToList();
+                        tripReceipts.ForEach(tripReceipt => tripReceipt.TripKeyNavigation.CustomerKey = trip.CustomerKey);
                     }
 
                     UpdateOtherCharge(model.OtherCharges.Where(row => row.RowKey != 0 && row.OtherChargeKey != null).ToList());

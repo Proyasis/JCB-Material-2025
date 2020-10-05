@@ -8,6 +8,7 @@ namespace Pros.RSM.Data.DBContext
         public Vehicle()
         {
             Expense = new HashSet<Expense>();
+            PurchaseInvoiceDetail = new HashSet<PurchaseInvoiceDetail>();
             Trip = new HashSet<Trip>();
             VehicleRent = new HashSet<VehicleRent>();
         }
@@ -33,6 +34,7 @@ namespace Pros.RSM.Data.DBContext
         public virtual RentType RentTypeKeyNavigation { get; set; }
         public virtual VehicleType VehicleTypeKeyNavigation { get; set; }
         public virtual ICollection<Expense> Expense { get; set; }
+        public virtual ICollection<PurchaseInvoiceDetail> PurchaseInvoiceDetail { get; set; }
         public virtual ICollection<Trip> Trip { get; set; }
         public virtual ICollection<VehicleRent> VehicleRent { get; set; }
     }

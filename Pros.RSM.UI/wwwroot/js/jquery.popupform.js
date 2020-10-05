@@ -131,7 +131,7 @@
                 currentDailog = $(modalDailog);
                 $(modal).append($(modalDailog))
                 currentModal = $(modal);
-               
+
                 try {
                     $(modal).one('show.bs.modal', function () {
                         $(modalLoadForm).mLoading();
@@ -158,10 +158,14 @@
 
                                         if (form)
                                             $.validator.unobtrusive.parse($(form)[0]);
-                                        load(modalDailog);
-                                        $('select:not(.ui-pg-selbox)').selectpicker().on('hide.bs.select', function () {
-                                            $(this).trigger("focusout");
-                                        });
+                                        setTimeout(function () {
+                                            load(modalDailog);
+                                            $('select:not(.ui-pg-selbox)').selectpicker().on('hide.bs.select', function () {
+                                                $(this).trigger("focusout");
+                                            });
+                                        }, 500)
+
+
 
 
                                         bindFormDailog(modalDailog);
@@ -187,7 +191,7 @@
                         }
 
                     }).one('shown.bs.modal', function () {
-                        
+
                         if (fig.html) {
                             load(modalDailog);
                         }
@@ -197,7 +201,7 @@
                         $(currentDailog).remove();
 
                     }).one('shown.bs.modal', function () {
-                        
+
 
                     }).modal({
                         backdrop: 'static',

@@ -28,7 +28,7 @@ namespace Pros.RSM.Business.Models.ViewModels
         //[Required(ErrorMessageResourceType = typeof(ModelResources), ErrorMessageResourceName = "RequiredErrorMessage")]
         [RegularExpression(RegularExpressionConstants.MobileNumber, ErrorMessageResourceType = typeof(ModelResources), ErrorMessageResourceName = "PhoneNumberExpressionErrorMessage")]
         [Remote("CheckMobileNumberExists", "Supplier", AdditionalFields = "RowKey", ErrorMessageResourceType = typeof(ModelResources), ErrorMessageResourceName = "ExistErrorMessage")]
-        [Display(Name = "PhoneNumber", ResourceType = typeof(UIResources))]
+        [Display(Name = "PhoneNo", ResourceType = typeof(UIResources))]
         public string MobileNumber { get; set; }
 
         [StringLength(500, ErrorMessageResourceType = typeof(ModelResources), ErrorMessageResourceName = "LengthErrorMessage")]
@@ -67,7 +67,7 @@ namespace Pros.RSM.Business.Models.ViewModels
         {
             get
             {
-                return (TotalAmount ?? 0) + (TotalPaidAmount ?? 0) - (TotalReceivedAmount ?? 0) - (TotalDiscount ?? 0);
+                return (TotalAmount ?? 0) - (TotalPaidAmount ?? 0) + (TotalReceivedAmount ?? 0) - (TotalDiscount ?? 0);
             }
             set { }
         }

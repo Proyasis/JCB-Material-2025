@@ -7,8 +7,12 @@ namespace Pros.RSM.Data.DBContext
     {
         public SupplierPayment()
         {
+            DailCollectionPayment = new HashSet<DailCollectionPayment>();
             PurchaseInvoice = new HashSet<PurchaseInvoice>();
             PurchaseInvoicePayment = new HashSet<PurchaseInvoicePayment>();
+            StaffReimbursement = new HashSet<StaffReimbursement>();
+            SupplierRepaymentAdvanceKeyNavigation = new HashSet<SupplierRepayment>();
+            SupplierRepaymentPaymentKeyNavigation = new HashSet<SupplierRepayment>();
         }
 
         public long RowKey { get; set; }
@@ -25,9 +29,17 @@ namespace Pros.RSM.Data.DBContext
         public DateTime? ModifiedDate { get; set; }
         public int? ModifiedBy { get; set; }
         public bool? IsDeductionAutomatic { get; set; }
+        public bool? IsCleared { get; set; }
+        public int? SpentByStaffKey { get; set; }
+        public bool? IsSpentByStaff { get; set; }
 
+        public virtual StaffDetails SpentByStaffKeyNavigation { get; set; }
         public virtual Supplier SupplierKeyNavigation { get; set; }
+        public virtual ICollection<DailCollectionPayment> DailCollectionPayment { get; set; }
         public virtual ICollection<PurchaseInvoice> PurchaseInvoice { get; set; }
         public virtual ICollection<PurchaseInvoicePayment> PurchaseInvoicePayment { get; set; }
+        public virtual ICollection<StaffReimbursement> StaffReimbursement { get; set; }
+        public virtual ICollection<SupplierRepayment> SupplierRepaymentAdvanceKeyNavigation { get; set; }
+        public virtual ICollection<SupplierRepayment> SupplierRepaymentPaymentKeyNavigation { get; set; }
     }
 }

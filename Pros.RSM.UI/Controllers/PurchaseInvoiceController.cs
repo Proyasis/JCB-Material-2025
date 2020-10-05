@@ -11,12 +11,13 @@ namespace Pros.RSM.UI.Controllers
     public class PurchaseInvoiceController : BaseController
     {
         private IPurchaseInvoiceService PurchaseInvoiceService;
-
+        private ISupplierAccountService supplierAccountService;
         public ISelectListService selectListService;
 
-        public PurchaseInvoiceController(IPurchaseInvoiceService objPurchaseInvoiceService, ISelectListService objSelectListService, IStaffService objStaffService, IToastNotification objToastNotification) : base(objStaffService, objToastNotification)
+        public PurchaseInvoiceController(IPurchaseInvoiceService objPurchaseInvoiceService, ISupplierAccountService objSupplierAccountService, ISelectListService objSelectListService, IStaffService objStaffService, IToastNotification objToastNotification) : base(objStaffService, objToastNotification)
         {
             this.PurchaseInvoiceService = objPurchaseInvoiceService;
+            this.supplierAccountService = objSupplierAccountService;
             this.selectListService = objSelectListService;
         }
         [ActionAuthenticationAttribute(MenuCode = MenuConstants.PurchaseInvoice, ActionCode = ActionConstants.MenuAccess)]
@@ -142,6 +143,25 @@ namespace Pros.RSM.UI.Controllers
             return Json(PurchaseInvoiceService.GetExpenseTypeDetailById(id ?? 0));
         }
 
+        [HttpGet]
+        public IActionResult AddEditSupplierPayment(long? id, long? SupplierKey, long? PurchaseInvoiceKey, decimal? DueAmount)
+        {
+            var supPayment = supplierAccountService.GetSupplierPaymentById(id ?? 0, SupplierKey);
+            if (supPayment.DueAmount == null)
+                supPayment.DueAmount = DueAmount;
+            supPayment.PurchaseInvoiceKey = PurchaseInvoiceKey;
+            return PartialView("~/Views/SupplierAccount/AddEditSupplierPayment.cshtml", supPayment);
+        }
+        [HttpGet]
+        public IActionResult PaymentList(long id, long? SupplierKey)
+        {
+            SupplierPaymentModel model = new SupplierPaymentModel();
+            model = PurchaseInvoiceService.GetInvoicePayments(id);
+            model.SupplierKey = SupplierKey;
+
+            return PartialView(model);
+
+        }
         private void FillDropdownList(PurchaseInvoiceModel model)
         {
             model.SupplierTypes = selectListService.FillCustomerTypes();
@@ -150,6 +170,8 @@ namespace Pros.RSM.UI.Controllers
             model.States = selectListService.FillStates();
             model.UnitOfMeasures = selectListService.FillUnitOfMeasures();
             model.TaxRateTypes = selectListService.FillTaxRateTypes();
+            model.Staffs = selectListService.FillStaffs();
+            model.Vehicles = selectListService.FillVehicle();
         }
     }
 }

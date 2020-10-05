@@ -939,4 +939,10 @@
   <data name="AmountPaid" xml:space="preserve">
     <value>Amount Paid</value>
   </data>
+  <data name="GST" xml:space="preserve">
+    <value>GST</value>
+  </data>
+  <data name="NonTaxableAmount" xml:space="preserve">
+    <value>Non Taxable Amount</value>
+  </data>
 </root>

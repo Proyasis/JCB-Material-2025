@@ -322,6 +322,24 @@ namespace Pros.RSM.Business.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to You can&apos;t delete this Supplier . Because it is tagged to users..
+        /// </summary>
+        internal static string CantDeleteSupplier {
+            get {
+                return ResourceManager.GetString("CantDeleteSupplier", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to You can&apos;t delete this Supplier Payment. Because it is tagged to users..
+        /// </summary>
+        internal static string CantDeleteSupplierPayment {
+            get {
+                return ResourceManager.GetString("CantDeleteSupplierPayment", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to You can&apos;t delete this Trip. Because it is tagged to users..
         /// </summary>
         internal static string CantDeleteTrip {
@@ -561,6 +579,15 @@ namespace Pros.RSM.Business.Resources {
         internal static string ErrorStaffNameExists {
             get {
                 return ResourceManager.GetString("ErrorStaffNameExists", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Supplier already exists.
+        /// </summary>
+        internal static string ErrorSupplierExists {
+            get {
+                return ResourceManager.GetString("ErrorSupplierExists", resourceCulture);
             }
         }
         
@@ -898,6 +925,24 @@ namespace Pros.RSM.Business.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Failed to delete the Supplier .Please contact administrator.
+        /// </summary>
+        internal static string FailedToDeleteSupplier {
+            get {
+                return ResourceManager.GetString("FailedToDeleteSupplier", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Failed to delete the Supplier Payment.Please contact administrator.
+        /// </summary>
+        internal static string FailedToDeleteSupplierPayment {
+            get {
+                return ResourceManager.GetString("FailedToDeleteSupplierPayment", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Failed to delete the Trip.Please contact administrator.
         /// </summary>
         internal static string FailedToDeleteTrip {
@@ -1200,6 +1245,24 @@ namespace Pros.RSM.Business.Resources {
         internal static string FailedToSaveStaffWage {
             get {
                 return ResourceManager.GetString("FailedToSaveStaffWage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Failed to save Supplier. Please contact administrator.
+        /// </summary>
+        internal static string FailedToSaveSupplier {
+            get {
+                return ResourceManager.GetString("FailedToSaveSupplier", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Failed to save Supplier Payment. Please contact administrator.
+        /// </summary>
+        internal static string FailedToSaveSupplierPayment {
+            get {
+                return ResourceManager.GetString("FailedToSaveSupplierPayment", resourceCulture);
             }
         }
         

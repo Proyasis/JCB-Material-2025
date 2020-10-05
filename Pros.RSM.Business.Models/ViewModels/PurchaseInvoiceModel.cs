@@ -17,6 +17,8 @@ namespace Pros.RSM.Business.Models.ViewModels
             UnitOfMeasures = new List<UnitOfMeasureModel>();
             SupplierTypes = new List<SelectListModel>();
             TaxRateTypes = new List<SelectListModel>();
+            Staffs = new List<SelectListModel>();
+            Vehicles = new List<SelectListModel>();
         }
         public long RowKey { get; set; }
 
@@ -58,6 +60,14 @@ namespace Pros.RSM.Business.Models.ViewModels
         [Display(Name = "GSTINUIN", ResourceType = typeof(UIResources))]
         public string GSTINNumber { get; set; }
 
+        [Display(Name = "TaxableAmount", ResourceType = typeof(UIResources))]
+        public decimal? TaxableAmount { get; set; }
+        [Display(Name = "NonTaxableAmount", ResourceType = typeof(UIResources))]
+        public decimal? NonTaxableAmount { get; set; }
+
+        [Display(Name = "GST", ResourceType = typeof(UIResources))]
+        public decimal? GSTAmount { get; set; }
+
         [Display(Name = "TotalAmount", ResourceType = typeof(UIResources))]
         public decimal? TotalAmount { get; set; }
 
@@ -88,13 +98,26 @@ namespace Pros.RSM.Business.Models.ViewModels
         public string Remarks { get; set; }
         public int ItemCount { get; set; }
         public bool IsGSTIN { get { return DbConstants.User.IsGSTIN; } set { } }
+        public byte CashFlowTypeKey { get; set; }
+        public string OtherDetails { get; set; }
+
+
+        [Display(Name = "Reimburse", ResourceType = typeof(UIResources))]
+        public bool IsSpentByStaff { get; set; }
+
+        [RequiredIf("IsSpentByStaff", true, ErrorMessageResourceType = typeof(ModelResources), ErrorMessageResourceName = "RequiredErrorMessage")]
+        [Display(Name = "SpendBy", ResourceType = typeof(UIResources))]
+        public int? SpentByStaffKey { get; set; }
+
         public List<PurchaseInvoiceDetailModel> PurchaseInvoiceDetails { get; set; }
         public List<SelectListModel> SupplierTypes { get; set; }
         public List<SelectListModel> Suppliers { get; set; }
         public List<SelectListModel> ExpenseTypes { get; set; }
         public List<SelectListModel> States { get; set; }
+        public List<SelectListModel> Staffs { get; set; }
         public List<UnitOfMeasureModel> UnitOfMeasures { get; set; }
         public List<SelectListModel> TaxRateTypes { get; set; }
+        public List<SelectListModel> Vehicles { get; set; }
         public int PageIndex { get; set; }
         public int PageSize { get; set; }
         public string SortBy { get; set; }
@@ -103,6 +126,7 @@ namespace Pros.RSM.Business.Models.ViewModels
     }
     public class PurchaseInvoiceDetailModel
     {
+       
         public long RowKey { get; set; }
 
         [Required(ErrorMessageResourceType = typeof(ModelResources), ErrorMessageResourceName = "RequiredErrorMessage")]
@@ -150,6 +174,12 @@ namespace Pros.RSM.Business.Models.ViewModels
         [StringLength(250, ErrorMessageResourceType = typeof(ModelResources), ErrorMessageResourceName = "LengthErrorMessage")]
         [Display(Name = "Remarks", ResourceType = typeof(UIResources))]
         public string Remarks { get; set; }
+        [RequiredIfTrue("IsVehicleExpense", ErrorMessageResourceType = typeof(ModelResources), ErrorMessageResourceName = "RequiredErrorMessage")]
+        [Display(Name = "Vehicle", ResourceType = typeof(UIResources))]
+        public int? VehicleKey { get; set; }
+        public string VehicleName { get; set; }
+
+        public bool IsVehicleExpense { get; set; }
 
     }
 }

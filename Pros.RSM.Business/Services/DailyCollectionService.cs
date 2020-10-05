@@ -151,7 +151,7 @@ namespace Pros.RSM.Business.Services
                         //  ActivityLog.CreateActivityLog(MenuConstants.DailyCollection, ActionConstants.Delete, DbConstants.LogType.Error, model.RowKey, ex.GetBaseException().Message);
                     }
                 }
-                catch (Exception ex)
+                catch (Exception)
                 {
                     transaction.Rollback();
                     model.Message = ApplicationResources.FailedToDeleteDailyCollection;
@@ -192,7 +192,7 @@ namespace Pros.RSM.Business.Services
                         //  ActivityLog.CreateActivityLog(MenuConstants.DailyCollection, ActionConstants.Delete, DbConstants.LogType.Error, model.RowKey, ex.GetBaseException().Message);
                     }
                 }
-                catch (Exception ex)
+                catch (Exception)
                 {
                     transaction.Rollback();
                     objViewModel.Message = ApplicationResources.FailedToDeleteDailyCollectionDetail;
@@ -343,7 +343,7 @@ namespace Pros.RSM.Business.Services
                 model.TotalRecords = Convert.ToInt64((TotalRecordsParam.Value ?? 0));
                 return lstCollection;
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 return new List<DailyCollectionModel>();
             }
@@ -444,6 +444,7 @@ namespace Pros.RSM.Business.Services
                 ExpenseKey = y.ExpenseKey ?? 0,
                 ExpenseName = y.ExpenseKeyNavigation.ExpenseTypeKeyNavigation.ExpenseTypeName,
                 Amount = y.ExpenseKeyNavigation.Amount,
+                IsPayment = false,
                 IsSelected = true
             }).Union(dbContext.Expense.Where(row => row.IsSpentByStaff == true && row.SpentByStaffKey == model.StaffKey && !row.StaffReimbursement.Any() && !row.DailyCollectionExpense.Any()).Select(y => new DailyCollectionExpenseModel
             {
@@ -452,6 +453,25 @@ namespace Pros.RSM.Business.Services
                 ExpenseKey = y.RowKey,
                 ExpenseName = y.ExpenseTypeKeyNavigation.ExpenseTypeName,
                 Amount = y.Amount,
+                IsPayment = false,
+                IsSelected = false
+            })).Union(dbContext.DailCollectionPayment.Where(row => row.DailyCollectionKey == model.RowKey).Select(y => new DailyCollectionExpenseModel
+            {
+                RowKey = y.RowKey,
+                ExpenseDate = y.SupplierPaymentKeyNavigation.PaymentDate,
+                ExpenseKey = y.SupplierPaymentKey,
+                ExpenseName = string.Join(",", y.SupplierPaymentKeyNavigation.PurchaseInvoicePayment.Select(x => x.Remarks)),
+                Amount = y.SupplierPaymentKeyNavigation.AmountPaid,
+                IsPayment = true,
+                IsSelected = true
+            })).Union(dbContext.SupplierPayment.Where(row => row.IsSpentByStaff == true && row.SpentByStaffKey == model.StaffKey && !row.StaffReimbursement.Any() && !row.DailCollectionPayment.Any()).Select(y => new DailyCollectionExpenseModel
+            {
+                RowKey = 0,
+                ExpenseDate = y.PaymentDate,
+                ExpenseKey = y.RowKey,
+                ExpenseName = string.Join(",", y.PurchaseInvoicePayment.Select(x => x.Remarks)),
+                Amount = y.AmountPaid,
+                IsPayment = true,
                 IsSelected = false
             })).ToList();
             model.DailyCollectionExpenses = model.DailyCollectionExpenses.GroupBy(x => x.ExpenseKey).Select(x => x.First()).ToList();

@@ -48,7 +48,24 @@ namespace Pros.RSM.Business.Services
                     CreateInvoiceDetail(model);
                     dbContext.PurchaseInvoice.Add(Invoice);
                     model.RowKey = Invoice.RowKey;
+                    if ((model.AmountPaid ?? 0) > 0 || (model.Discount ?? 0) > 0)
+                    {
+                        SupplierPaymentModel paymentModel = new SupplierPaymentModel();
+                        paymentModel.SupplierKey = Invoice.SupplierKey;
+                        paymentModel.Discount = model.Discount;
+                        paymentModel.DueAmount = model.DueAmount;
+                        paymentModel.PaymentDate = Invoice.InvoiceDate;
+                        paymentModel.AmountPaid = model.AmountPaid;
+                        paymentModel.BalanceAmount = (model.DueAmount ?? 0) - (model.AmountPaid ?? 0);
+                        if (paymentModel.BalanceAmount < 0)
+                        {
+                            paymentModel.AdvanceAmount = Math.Abs(paymentModel.BalanceAmount ?? 0);
+                            paymentModel.BalanceAmount = 0;
+                        }
+                        paymentModel.Remarks = Invoice.VoucherNumber;
+                        Invoice.PaymentKey = CreatePayment(paymentModel, Invoice.RowKey);
 
+                    }
 
 
                     dbContext.SaveChanges();
@@ -118,7 +135,36 @@ namespace Pros.RSM.Business.Services
 
                     model.RowKey = Invoice.RowKey;
 
+                    if ((model.AmountPaid ?? 0) > 0 || (model.Discount ?? 0) > 0)
+                    {
+                        SupplierPaymentModel paymentModel = new SupplierPaymentModel();
+                        paymentModel.RowKey = Invoice.PaymentKey ?? 0;
+                        paymentModel.SupplierKey = Invoice.SupplierKey;
+                        paymentModel.Discount = model.Discount;
+                        paymentModel.PaymentDate = Invoice.InvoiceDate;
+                        paymentModel.DueAmount = model.DueAmount;
+                        paymentModel.AmountPaid = model.AmountPaid;
+                        paymentModel.BalanceAmount = (model.DueAmount ?? 0) - ((model.TotalPaid ?? 0) + (model.AmountPaid ?? 0));
+                        if (paymentModel.BalanceAmount < 0)
+                        {
+                            paymentModel.AdvanceAmount = Math.Abs(paymentModel.BalanceAmount ?? 0);
+                            paymentModel.BalanceAmount = 0;
+                        }
+                        paymentModel.Remarks = Invoice.VoucherNumber;
+                        Invoice.PaymentKey = UpdatePayment(paymentModel, Invoice.RowKey);
 
+
+                    }
+                    else
+                    {
+                        SupplierPayment paymentModel = dbContext.SupplierPayment.SingleOrDefault(row => row.RowKey == Invoice.PaymentKey);
+                        if (paymentModel != null)
+                        {
+                            Invoice.PaymentKey = null;
+                            dbContext.PurchaseInvoicePayment.RemoveRange(dbContext.PurchaseInvoicePayment.Where(x => x.SupplierPaymentKey == paymentModel.RowKey));
+                            dbContext.SupplierPayment.Remove(paymentModel);
+                        }
+                    }
 
                     dbContext.SaveChanges();
                     transaction.Commit();
@@ -164,9 +210,13 @@ namespace Pros.RSM.Business.Services
                             RowKey = row.RowKey,
                             VoucherNumber = row.VoucherNumber,
                             InvoiceDate = row.InvoiceDate,
+                            SupplierKey = row.SupplierKey,
                             SupplierName = row.SupplierKeyNavigation.SupplierName,
                             InvoiceNumber = row.InvoiceNumber,
-                            ItemCount = row.PurchaseInvoiceDetail.Count
+                            ItemCount = row.PurchaseInvoiceDetail.Count,
+                            TotalAmount = row.TotalAmount,
+                            DueAmount = row.DueAmount - (row.Discount ?? 0),
+                            TotalPaid = row.PurchaseInvoicePayment.Select(x => x.PaidAmount).DefaultIfEmpty().Sum()
                         });
 
 
@@ -223,6 +273,7 @@ namespace Pros.RSM.Business.Services
                     TaxRateTypeKey = row.TaxRateTypeKey,
                     Remarks = row.Remarks,
                     VoucherNumber = row.VoucherNumber,
+                    TotalPaid = row.PurchaseInvoicePayment.Where(x => x.PurchaseInvoiceKey != row.PaymentKey).Select(x => x.PaidAmount).DefaultIfEmpty().Sum(),
                     PurchaseInvoiceDetails = row.PurchaseInvoiceDetail.Select(x => new PurchaseInvoiceDetailModel
                     {
                         RowKey = x.RowKey,
@@ -254,6 +305,10 @@ namespace Pros.RSM.Business.Services
 
                     }).SingleOrDefault();
                 }
+                else
+                {
+                    model.CompanyStateKey = dbContext.Company.Where(row => row.RowKey == DbConstants.User.CompanyKey).Select(row => row.StateKey).SingleOrDefault();
+                }
                 if (model.PurchaseInvoiceDetails.Count == 0)
                 {
                     model.PurchaseInvoiceDetails.Add(new PurchaseInvoiceDetailModel());
@@ -277,7 +332,84 @@ namespace Pros.RSM.Business.Services
                 SGSTPer = x.GstmasterKeyNavigation.Sgstper,
                 IGSTPer = x.GstmasterKeyNavigation.Igstper,
                 UnitOfMeasureKey = x.DefaultUnitKey,
+                IsVehicleExpense = x.IsVehicleExpense
             }).FirstOrDefault();
+        }
+
+        public SupplierPaymentModel GetInvoicePayments(long id)
+        {
+            SupplierPaymentModel model = new SupplierPaymentModel();
+            model.PurchaseInvoicePayments = dbContext.PurchaseInvoicePayment.Where(row => row.PurchaseInvoiceKey == id)
+                                     .Select(row => new PurchaseInvoicePaymentModel
+                                     {
+                                         RowKey = row.SupplierPaymentKey,
+                                         PaymentDate = row.PaymentDate,
+                                         PurchaseInvoiceKey = row.PurchaseInvoiceKey,
+                                         AmountPaid = row.PaidAmount != (row.SupplierPaymentKeyNavigation.AmountPaid - (row.SupplierPaymentKeyNavigation.AdvanceAmount ?? 0)) ? row.PaidAmount : row.SupplierPaymentKeyNavigation.AmountPaid,
+                                         IsReadOnly = row.SupplierPaymentKeyNavigation.PurchaseInvoice.Any(),
+                                         IsEditDisabled = row.SupplierPaymentKeyNavigation.SupplierRepaymentAdvanceKeyNavigation.Any()
+                                     }).ToList();
+
+            return model;
+        }
+
+        private long CreatePayment(SupplierPaymentModel model, long InvoiceKey)
+        {
+            SupplierPayment supplierPayment = new SupplierPayment();
+            Int64 maxKey = dbContext.SupplierPayment.Select(p => p.RowKey).DefaultIfEmpty().Max();
+            supplierPayment.RowKey = maxKey + 1;
+            supplierPayment.PaymentDate = Convert.ToDateTime(model.PaymentDate);
+            supplierPayment.SupplierKey = model.SupplierKey;
+            supplierPayment.DueAmount = model.DueAmount ?? 0;
+            supplierPayment.AmountPaid = model.AmountPaid ?? 0;
+            supplierPayment.AdvanceAmount = model.AdvanceAmount ?? 0;
+            supplierPayment.BalanceAmount = model.BalanceAmount ?? 0;
+            if ((new List<short> { DbConstants.Designation.Driver, DbConstants.Designation.Operator, DbConstants.Designation.Cleaner }).Contains(DbConstants.User.DesignationKey))
+            {
+                supplierPayment.IsCleared = false;
+
+            }
+            dbContext.SupplierPayment.Add(supplierPayment);
+            PurchaseInvoicePayment purchaseInvoicePayment = new PurchaseInvoicePayment();
+            maxKey = dbContext.TripReceipt.Select(p => p.RowKey).DefaultIfEmpty().Max();
+            purchaseInvoicePayment.RowKey = maxKey + 1;
+            purchaseInvoicePayment.PaymentDate = Convert.ToDateTime(model.PaymentDate);
+            purchaseInvoicePayment.SupplierPaymentKey = supplierPayment.RowKey;
+            purchaseInvoicePayment.PurchaseInvoiceKey = InvoiceKey;
+            purchaseInvoicePayment.PaidAmount = (model.AmountPaid ?? 0) > ((model.DueAmount ?? 0) - (model.Discount ?? 0)) && (model.DueAmount ?? 0) > 0 ? ((model.DueAmount ?? 0) - (model.Discount ?? 0)) : (model.AmountPaid ?? 0);
+            purchaseInvoicePayment.Discount = model.Discount;
+            purchaseInvoicePayment.Remarks = model.Remarks;
+            dbContext.PurchaseInvoicePayment.Add(purchaseInvoicePayment);
+            return supplierPayment.RowKey;
+        }
+        private long UpdatePayment(SupplierPaymentModel model, long InvoiceKey)
+        {
+            SupplierPayment supplierPayment = dbContext.SupplierPayment.FirstOrDefault(row => row.RowKey == model.RowKey);
+            if (supplierPayment == null)
+            {
+                return CreatePayment(model, InvoiceKey);
+            }
+            else
+            {
+                supplierPayment.PaymentDate = Convert.ToDateTime(model.PaymentDate);
+                supplierPayment.DueAmount = model.DueAmount ?? 0;
+
+                supplierPayment.AmountPaid = model.AmountPaid ?? 0;
+                supplierPayment.BalanceAmount = model.BalanceAmount ?? 0;
+                supplierPayment.AdvanceAmount = model.AdvanceAmount ?? 0;
+
+                PurchaseInvoicePayment purchaseInvoicePayment = dbContext.PurchaseInvoicePayment.FirstOrDefault(row => row.SupplierPaymentKey == model.RowKey);
+                purchaseInvoicePayment.PaymentDate = Convert.ToDateTime(model.PaymentDate);
+                purchaseInvoicePayment.SupplierPaymentKey = supplierPayment.RowKey;
+                purchaseInvoicePayment.PurchaseInvoiceKey = InvoiceKey;
+                purchaseInvoicePayment.PaidAmount = (model.AmountPaid ?? 0) > ((model.DueAmount ?? 0) - (model.Discount ?? 0)) && (model.DueAmount ?? 0) > 0 ? ((model.DueAmount ?? 0) - (model.Discount ?? 0)) : (model.AmountPaid ?? 0);
+                purchaseInvoicePayment.Discount = model.Discount;
+                purchaseInvoicePayment.Remarks = model.Remarks;
+
+
+                return supplierPayment.RowKey;
+            }
+
         }
 
         private void CreateSupplier(PurchaseInvoiceModel model)
@@ -299,7 +431,7 @@ namespace Pros.RSM.Business.Services
         private void CreateInvoiceDetail(PurchaseInvoiceModel masterModel)
         {
             Int64 maxKey = dbContext.PurchaseInvoiceDetail.Select(p => p.RowKey).DefaultIfEmpty().Max();
-            foreach (PurchaseInvoiceDetailModel model in masterModel.PurchaseInvoiceDetails.Where(row => row.RowKey != 0))
+            foreach (PurchaseInvoiceDetailModel model in masterModel.PurchaseInvoiceDetails.Where(row => row.RowKey == 0))
             {
                 PurchaseInvoiceDetail InvoiceDetail = new PurchaseInvoiceDetail();
 
@@ -387,7 +519,7 @@ namespace Pros.RSM.Business.Services
         {
             if (invoiceModel != null)
             {
-                long MaxKey = dbContext.Trip.Where(row => row.CompanyKey == DbConstants.User.CompanyKey).Select(p => p.TripSerialNumber ?? 0).DefaultIfEmpty().Max(); ;
+                long MaxKey = dbContext.PurchaseInvoice.Where(row => row.CompanyKey == DbConstants.User.CompanyKey).Select(p => p.SerialNumber).DefaultIfEmpty().Max(); ;
                 AutoNumberConfig config = dbContext.AutoNumberConfig.Where(row => (row.CompanyKey ?? DbConstants.User.CompanyKey) == DbConstants.User.CompanyKey && row.AutoNumberTypeKey == DbConstants.AutoNumberType.Voucher && row.IsActive && row.AutoNumberTypeKeyNavigation.IsActive).OrderByDescending(row => row.CompanyKey ?? 0).FirstOrDefault();
 
                 string TripNumber = "";

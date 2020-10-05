@@ -46,9 +46,9 @@
                 $("#dvIncomeStatement").html("");
                 var response = this;
                 if (response.length > 0) {
-                    response = response.filter(function (item) {
-                        return item.VehicleKey
-                    });
+                    //response = response.filter(function (item) {
+                    //    return item.VehicleKey
+                    //});
                     var result = {
                         IncomeStatements: $.extend(true, [], response)
                     };

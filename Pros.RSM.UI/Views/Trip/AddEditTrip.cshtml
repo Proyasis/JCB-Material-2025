@@ -123,7 +123,7 @@
                                 <div class="col-lg-4 col-sm-6 col-12">
                                     <div class="form-group">
                                         @Html.LabelFor(m => m.VehicleKey, htmlAttributes: new { @class = "form-label" })
-                                        @Html.DropDownListFor(m => m.VehicleKey, new SelectList(Model.Vehicles, "RowKey", "Text"), UIResources.Select + UIResources.BlankSpace + UIResources.Vehicle, new { @class = "input-control form-control form-control-sm", @onchange = "Trip.GetVehicleDetailById()", @data_live_search = "true" })
+                                        @Html.DropDownListFor(m => m.VehicleKey, new SelectList(Model.Vehicles, "RowKey", "Text"), UIResources.Select + UIResources.BlankSpace + UIResources.Vehicle, new { @class = "input-control form-control form-control-sm", @onchange = "Trip.GetVehicleDetailById()", @data_live_search = "true", @data_refresh = "Trip.GetVehicleById()", @data_addnew=Url.Action("VehicleList", "Vehicle") })
                                         <span class="form-control-error-text">
                                             @Html.ValidationMessageFor(m => m.VehicleKey)
                                         </span>
@@ -209,7 +209,7 @@
                                     <div class="form-group">
                                         @Html.LabelFor(m => m.CustomerName, htmlAttributes: new { @class = "form-label" })
                                         <div class="required-icon"><div class="text">*</div></div>
-                                        @Html.TextBoxFor(m => m.CustomerName, new { @class = "input-control form-control form-control-sm",@autocomplete="off" })
+                                        @Html.TextBoxFor(m => m.CustomerName, new { @class = "input-control form-control form-control-sm", @autocomplete = "off" })
                                         <span class="form-control-error-text">
                                             @Html.ValidationMessageFor(m => m.CustomerName)
                                         </span>
@@ -1063,7 +1063,8 @@
              $('select').on('hide.bs.select', function () {
                 $(this).trigger("focusout");
             });
-            AppCommon.FormatDateInput();
+             AppCommon.FormatDateInput();
+             AppCommon.FormatInputCase();
              AppCommon.CustomRepeaterRemoteMethod();
 
              if (@Model.RowKey != 0 && @Model.TripStatusKey==@DbConstants.TripStatus.Finished) {

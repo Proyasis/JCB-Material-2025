@@ -20,6 +20,7 @@ namespace Pros.RSM.Data.DBContext
         public decimal? Sgstamount { get; set; }
         public decimal? Igstper { get; set; }
         public decimal? Igstamount { get; set; }
+        public int? VehicleKey { get; set; }
         public string Remarks { get; set; }
         public DateTime CreatedDate { get; set; }
         public int CreatedBy { get; set; }
@@ -28,5 +29,6 @@ namespace Pros.RSM.Data.DBContext
 
         public virtual ExpenseType ExpenseTypeKeyNavigation { get; set; }
         public virtual PurchaseInvoice PurchaseInvoiceKeyNavigation { get; set; }
+        public virtual Vehicle VehicleKeyNavigation { get; set; }
     }
 }

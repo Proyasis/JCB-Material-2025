@@ -301,7 +301,7 @@ if(this.value){
     var formatSelect2 = function () {
         $('select[data-plugin-type=select2]').each(function () {
             $(this).select2({
-                multiple: true
+                multiple: true,
             });
         })
 
@@ -1196,6 +1196,7 @@ if(this.value){
             dataType: "json",
             contentType: "application/json; charset=utf-8",
             beforeSend: function () {
+
                 if (!$(dropdDownControl).hasClass("multiselect")) {
                     $(dropdDownControl).empty();
                     $(dropdDownControl).append($("<option loading></option>").val("").html("<span class='spinner-border spinner-border-sm' role='status' aria-hidden='true'></span>  Loading...</span>"));
@@ -2384,6 +2385,7 @@ if(this.value){
         if (obj.isPopup) {
             Appender = $(obj.printContainer).closest("div");
         }
+  var currRow ;
         for (var i = 0; i < pages; i++) {
             var pageContainer = $(obj.printContainer).clone(true);
             $(pageContainer).css({ "page-break-after": "always" })
@@ -2398,21 +2400,15 @@ if(this.value){
             var remainingHeight = $(pageContainer).find("[reportheader],[reportfooter],[pageheader],[pagefooter]").toArray().reduce(function (sum, item) {
                 return sum + (parseFloat($(item).height()) ? parseFloat($(item).height()) : 0);
             }, 0);
-            var contentHeight = containerHeight - remainingHeight;
-            var checkHeight = contentHeight;
+            var checkHeight = containerHeight - remainingHeight;
             var newHeight = 0;
             calculateItemHeight();
             if (rows[currCount]) {
                 pages++;
+                var parent=$(pageContainer).find("[reportfooter]").parent();
                 $(pageContainer).find("[reportfooter]").remove();
-                var remainingHeight = $(pageContainer).find("[reportheader],[reportfooter],[pageheader],[pagefooter]").toArray().reduce(function (sum, item) {
-                    return sum + (parseFloat($(item).height()) ? parseFloat($(item).height()) : 0);
-                }, 0);
-                contentHeight = containerHeight - remainingHeight;
-                checkHeight = contentHeight;
-                calculateItemHeight();
-
-
+          
+               $(currRow).find("td").eq(0).removeAttr("rowspan")
             }
 
         }
@@ -2422,7 +2418,7 @@ if(this.value){
         function calculateItemHeight() {
             var j = 0;
             while (newHeight < (checkHeight) && ((obj.rowheight + 1) <= (checkHeight - newHeight))) {
-                var currRow = $(rows[currCount]).clone(true);
+                currRow = $(rows[currCount]).clone(true);
                 if (i > 0 && j == 0 && currCount && rows[currCount - 1] && $(rows[currCount - 1]).find("td").length != $(rows[currCount]).find("td").length) {
                     $(currRow).prepend($(rows[currCount - 1]).find("td").eq(0).removeAttr("rowspan"))
                 }
@@ -2440,7 +2436,7 @@ if(this.value){
                     rowheight = $(currRow).height();
                     IsExtra = true;
                 }
-                newHeight = $(pageBody).height()
+                newHeight += $(currRow).height()
                 currCount++;
                 j++;
             }

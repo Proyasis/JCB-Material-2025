@@ -1,0 +1,44 @@
+﻿@model Pros.RSM.Business.Models.ViewModels.SupplierPaymentModel
+
+
+<input type="hidden" id="hdnDeleteSupplierPayment" value="@Url.Action("DeleteSupplierPayment", "SupplierAccount")" />
+
+<table class="table  table-sm mt-2">
+    <thead>
+        <tr>
+            <th>@UIResources.Date</th>
+            <th>@UIResources.Amount</th>
+            <th></th>
+
+
+        </tr>
+    </thead>
+
+    @for (var i = 0; i < Model.PurchaseInvoicePayments.Count; i++)
+    {
+
+        <tr>
+            <td>@string.Format("{0:dd/MM/yyyy}", Model.PurchaseInvoicePayments[i].PaymentDate)</td>
+            <td>@string.Format("{0:G29}", Model.PurchaseInvoicePayments[i].AmountPaid)</td>
+
+            <td>
+                @if (!Model.PurchaseInvoicePayments[i].IsReadOnly)
+                {
+                    <div class="btn-group">
+
+                        @if (!Model.PurchaseInvoicePayments[i].IsEditDisabled)
+                        {
+                            <button onclick="SupplierAccount.SupplierPaymentPopup('@Model.PurchaseInvoicePayments[i].RowKey','@Model.SupplierKey','@Model.PurchaseInvoicePayments[i].PurchaseInvoiceKey')" type="button" class="btn btn-primary btn-sm mx-1">
+                                <span class="glyphicon glyphicon-pencil"></span>
+                            </button>
+                        }
+                        <button onclick="deleteSupplierPayment('@Model.PurchaseInvoicePayments[i].RowKey')" type="button" class="btn btn-danger btn-sm mx-1">
+                            <span class="glyphicon glyphicon-trash"></span>
+                        </button>
+                    </div>
+                }
+            </td>
+        </tr>
+    }
+</table>
+

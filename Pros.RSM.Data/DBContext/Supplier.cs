@@ -8,6 +8,7 @@ namespace Pros.RSM.Data.DBContext
         public Supplier()
         {
             PurchaseInvoice = new HashSet<PurchaseInvoice>();
+            SupplierOpening = new HashSet<SupplierOpening>();
             SupplierPayment = new HashSet<SupplierPayment>();
         }
 
@@ -28,6 +29,7 @@ namespace Pros.RSM.Data.DBContext
 
         public virtual State StateKeyNavigation { get; set; }
         public virtual ICollection<PurchaseInvoice> PurchaseInvoice { get; set; }
+        public virtual ICollection<SupplierOpening> SupplierOpening { get; set; }
         public virtual ICollection<SupplierPayment> SupplierPayment { get; set; }
     }
 }

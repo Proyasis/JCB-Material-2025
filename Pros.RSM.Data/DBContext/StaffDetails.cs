@@ -18,6 +18,7 @@ namespace Pros.RSM.Data.DBContext
             StaffPayment = new HashSet<StaffPayment>();
             StaffReceipt = new HashSet<StaffReceipt>();
             StaffSalary = new HashSet<StaffSalary>();
+            SupplierPayment = new HashSet<SupplierPayment>();
             TripCleanerKeyNavigation = new HashSet<Trip>();
             TripDriverKeyNavigation = new HashSet<Trip>();
         }
@@ -57,6 +58,7 @@ namespace Pros.RSM.Data.DBContext
         public virtual ICollection<StaffPayment> StaffPayment { get; set; }
         public virtual ICollection<StaffReceipt> StaffReceipt { get; set; }
         public virtual ICollection<StaffSalary> StaffSalary { get; set; }
+        public virtual ICollection<SupplierPayment> SupplierPayment { get; set; }
         public virtual ICollection<Trip> TripCleanerKeyNavigation { get; set; }
         public virtual ICollection<Trip> TripDriverKeyNavigation { get; set; }
     }

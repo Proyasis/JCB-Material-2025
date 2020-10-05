@@ -1069,6 +1069,15 @@ namespace Pros.RSM.Business.Models.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to GST.
+        /// </summary>
+        public static string GST {
+            get {
+                return ResourceManager.GetString("GST", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to GST Amount.
         /// </summary>
         public static string GSTAmount {
@@ -1452,6 +1461,15 @@ namespace Pros.RSM.Business.Models.Resources {
         public static string NoExpiry {
             get {
                 return ResourceManager.GetString("NoExpiry", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Non Taxable Amount.
+        /// </summary>
+        public static string NonTaxableAmount {
+            get {
+                return ResourceManager.GetString("NonTaxableAmount", resourceCulture);
             }
         }
         

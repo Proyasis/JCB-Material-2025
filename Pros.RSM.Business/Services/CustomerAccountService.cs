@@ -844,7 +844,7 @@ namespace Pros.RSM.Business.Services
                                         TotalAmount = row.DueAmount,
                                         PaidAmount = row.TripReceipt.Select(x => x.ReceivedAmount + (x.Discount ?? 0)).DefaultIfEmpty().Sum()
                                     })).ToList();
-            model.TripReceipts = model.TripReceipts.GroupBy(x => x.TripKey).Select(x => x.OrderByDescending(y => y.RowKey).FirstOrDefault()).ToList();
+            model.TripReceipts = model.TripReceipts.GroupBy(x => new { x.TripKey, x.IsOpening }).Select(x => x.OrderByDescending(y => y.RowKey).FirstOrDefault()).ToList();
 
 
         }
@@ -875,7 +875,7 @@ namespace Pros.RSM.Business.Services
                                         AmountReceived = row.PaidAmount,
                                         TotalAmount = row.AdvanceKeyNavigation.AdvanceAmount,
                                         PaidAmount = dbContext.CustomerRepayment.Where(x => x.RowKey != row.RowKey && x.AdvanceKey == row.AdvanceKey).Select(x => x.PaidAmount).DefaultIfEmpty().Sum()
-                                    })).Union(dbContext.CustomerReceipt.Where(row => row.ReceiptDate.Date <= model.ReceiptDate.Value.Date && row.CustomerKey == model.CustomerKey && (row.AdvanceAmount - (dbContext.CustomerRepayment.Any(x => x.AdvanceKey == row.RowKey) ? dbContext.CustomerRepayment.Where(x => x.AdvanceKey == row.RowKey).Select(x => x.PaidAmount).DefaultIfEmpty().Sum() : 0) > 0))
+                                    })).Union(dbContext.CustomerReceipt.Where(row => row.RowKey != model.RowKey && row.ReceiptDate.Date <= model.ReceiptDate.Value.Date && row.CustomerKey == model.CustomerKey && (row.AdvanceAmount - (dbContext.CustomerRepayment.Any(x => x.AdvanceKey == row.RowKey) ? dbContext.CustomerRepayment.Where(x => x.AdvanceKey == row.RowKey).Select(x => x.PaidAmount).DefaultIfEmpty().Sum() : 0) > 0))
                                     .Select(row => new CustomerRepaymentModel
                                     {
                                         RowKey = 0,

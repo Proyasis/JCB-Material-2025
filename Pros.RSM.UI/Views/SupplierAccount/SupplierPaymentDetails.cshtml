@@ -1,0 +1,113 @@
+﻿@model Pros.RSM.Business.Models.ViewModels.SupplierPaymentModel
+
+@if (Model.PurchaseInvoicePayments.Count > 0)
+{
+    <table id="dvAdvances" class="table w-100 no-border-bottom no-margin-bottom">
+        <thead>
+            <tr>
+                <td colspan="6">
+                    <div class="switch-check my-2 float-right">
+
+                        @Html.CheckBoxFor(m => m.IsDeductionAutomatic, new { @class = "switch-input", @onchange = "SupplierAccount.EnableDisableCheckbox($('#dvAdvances'))", @data_automatic = true })
+                        <div class="switch-label redgreen" data-on="@UIResources.Automatic" data-off="@UIResources.Manual"></div>
+                        <div class="switch-handle"></div>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <th>@UIResources.VoucherNumber</th>
+                <th>@UIResources.Date</th>
+                <th>@UIResources.DueAmount</th>
+                <th>@UIResources.Discount</th>
+                <th>@UIResources.Amount</th>
+                <th>
+
+                    <div class="custom-control custom-checkbox text-center">
+                        @Html.CheckBox("chkSelectAll", new { @class = "custom-control-input", onchange = "SupplierAccount.CheckUncheckAllCheckBox(true);" })
+                        <label class="custom-control-label" for="chkSelectAll"></label>
+                    </div>
+                </th>
+            </tr>
+        </thead>
+        <tbody data-repeater-list>
+            @for (var i = 0; i < Model.PurchaseInvoicePayments.Count; i++)
+            {
+
+                <tr data-repeater-item>
+
+                    <td>
+                        @Html.TextBoxFor(m => m.PurchaseInvoicePayments[i].VoucherNumber, new { @class = "input-control form-control form-control-sm", @readonly = true })
+                        @Html.HiddenFor(m => m.PurchaseInvoicePayments[i].RowKey)
+                        @Html.HiddenFor(m => m.PurchaseInvoicePayments[i].PurchaseInvoiceKey)
+                        @Html.HiddenFor(m => m.PurchaseInvoicePayments[i].IsOpening)
+                    </td>
+                    <td>
+                        @Html.TextBoxFor(m => m.PurchaseInvoicePayments[i].InvoiceDate, "{0:dd/MM/yyyy}", new { @class = "input-control form-control form-control-sm", @disabled = true, @data_input_type = "date", @data_inputmask = "'alias': 'dd/mm/yyyy'" })
+                    </td>
+                    <td>
+                        @Html.TextBoxFor(m => m.PurchaseInvoicePayments[i].DueAmount, "{0:G29}", new { @class = "input-control form-control form-control-sm", @readonly = true })
+                        <span class="form-control-error-text">
+                            @Html.ValidationMessageFor(m => m.PurchaseInvoicePayments[i].DueAmount)
+                        </span>
+
+                    </td>
+                    <td>
+                        @Html.TextBoxFor(m => m.PurchaseInvoicePayments[i].Discount, "{0:G29}", new { @class = "input-control form-control form-control-sm", @oninput = "SupplierAccount.PreventDiscountExcess(this);", @onchange = "SupplierAccount.PreventDiscountExcess(this)" })
+                        <span class="form-control-error-text">
+                            @Html.ValidationMessageFor(m => m.PurchaseInvoicePayments[i].Discount)
+                        </span>
+
+                    </td>
+                    <td>
+                        @Html.TextBoxFor(m => m.PurchaseInvoicePayments[i].AmountPaid, "{0:G29}", new { @class = "input-control form-control form-control-sm", @readonly = true })
+                        <span class="form-control-error-text">
+                            @Html.ValidationMessageFor(m => m.PurchaseInvoicePayments[i].AmountPaid)
+                        </span>
+
+                    </td>
+                    <td>
+                        <div class="custom-control custom-checkbox text-center">
+                            @Html.CheckBoxFor(m => m.PurchaseInvoicePayments[i].IsSelected, new { @class = "custom-control-input", onchange = "SupplierAccount.CheckUncheckAllCheckBox();" })
+                            <label class="custom-control-label" for="@("PurchaseInvoicePayments_"+i.ToString()+"__IsSelected")"></label>
+                        </div>
+                    </td>
+                </tr>
+
+            }
+        </tbody>
+        <tfoot>
+            <tr>
+
+                <td colspan="2"></td>
+                <td>
+                    @Html.TextBox("txtTotalDueAmount", String.Format("{0:G29}", Model.PurchaseInvoicePayments.Select(x => x.DueAmount ?? 0).DefaultIfEmpty().Sum()), new { @class = "input-control form-control form-control-sm", @readonly = true })
+
+                </td>
+                <td></td>
+                <td>
+                    @Html.TextBoxFor(m => m.SupplierOldBalance, new { @class = "input-control form-control form-control-sm", @readonly = true })
+
+
+                </td>
+                <td></td>
+            </tr>
+        </tfoot>
+    </table>
+}
+<div id="dvAdvanceDetails">
+
+    @if (Model.SupplierRepayments.Count > 0)
+    {
+        @for (var i = 0; i < Model.SupplierRepayments.Count; i++)
+        {
+            <div data-repeater-item>
+
+                @Html.HiddenFor(m => m.SupplierRepayments[i].RowKey)
+                @Html.HiddenFor(m => m.SupplierRepayments[i].AdvanceKey)
+                @Html.HiddenFor(m => m.SupplierRepayments[i].AmountPaid)
+                @Html.HiddenFor(m => m.SupplierRepayments[i].DueAmount)
+            </div>
+        }
+
+    }
+</div>

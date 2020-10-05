@@ -29,6 +29,7 @@ namespace Pros.RSM.Data.DBContext
         public virtual DbSet<CustomerReceipt> CustomerReceipt { get; set; }
         public virtual DbSet<CustomerRepayment> CustomerRepayment { get; set; }
         public virtual DbSet<CustomerType> CustomerType { get; set; }
+        public virtual DbSet<DailCollectionPayment> DailCollectionPayment { get; set; }
         public virtual DbSet<DailyCollection> DailyCollection { get; set; }
         public virtual DbSet<DailyCollectionDetail> DailyCollectionDetail { get; set; }
         public virtual DbSet<DailyCollectionExpense> DailyCollectionExpense { get; set; }
@@ -44,6 +45,7 @@ namespace Pros.RSM.Data.DBContext
         public virtual DbSet<MenuAccess> MenuAccess { get; set; }
         public virtual DbSet<MenuAction> MenuAction { get; set; }
         public virtual DbSet<MenuType> MenuType { get; set; }
+        public virtual DbSet<OpeningPayment> OpeningPayment { get; set; }
         public virtual DbSet<OpeningReceipt> OpeningReceipt { get; set; }
         public virtual DbSet<OtherAmountType> OtherAmountType { get; set; }
         public virtual DbSet<OtherCharge> OtherCharge { get; set; }
@@ -72,7 +74,9 @@ namespace Pros.RSM.Data.DBContext
         public virtual DbSet<State> State { get; set; }
         public virtual DbSet<Status> Status { get; set; }
         public virtual DbSet<Supplier> Supplier { get; set; }
+        public virtual DbSet<SupplierOpening> SupplierOpening { get; set; }
         public virtual DbSet<SupplierPayment> SupplierPayment { get; set; }
+        public virtual DbSet<SupplierRepayment> SupplierRepayment { get; set; }
         public virtual DbSet<SupplierType> SupplierType { get; set; }
         public virtual DbSet<Trip> Trip { get; set; }
         public virtual DbSet<TripOtherCharge> TripOtherCharge { get; set; }
@@ -443,6 +447,29 @@ namespace Pros.RSM.Data.DBContext
                     .HasMaxLength(50);
 
                 entity.Property(e => e.ModifiedDate).HasColumnType("datetime");
+            });
+
+            modelBuilder.Entity<DailCollectionPayment>(entity =>
+            {
+                entity.HasKey(e => e.RowKey);
+
+                entity.Property(e => e.RowKey).ValueGeneratedNever();
+
+                entity.Property(e => e.CreatedDate).HasColumnType("datetime");
+
+                entity.Property(e => e.ModifiedDate).HasColumnType("datetime");
+
+                entity.HasOne(d => d.DailyCollectionKeyNavigation)
+                    .WithMany(p => p.DailCollectionPayment)
+                    .HasForeignKey(d => d.DailyCollectionKey)
+                    .OnDelete(DeleteBehavior.ClientSetNull)
+                    .HasConstraintName("FK_DailCollectionPayment_DailyCollection");
+
+                entity.HasOne(d => d.SupplierPaymentKeyNavigation)
+                    .WithMany(p => p.DailCollectionPayment)
+                    .HasForeignKey(d => d.SupplierPaymentKey)
+                    .OnDelete(DeleteBehavior.ClientSetNull)
+                    .HasConstraintName("FK_DailCollectionPayment_SupplierPayment");
             });
 
             modelBuilder.Entity<DailyCollection>(entity =>
@@ -849,6 +876,36 @@ namespace Pros.RSM.Data.DBContext
                     .HasMaxLength(50);
             });
 
+            modelBuilder.Entity<OpeningPayment>(entity =>
+            {
+                entity.HasKey(e => e.RowKey);
+
+                entity.Property(e => e.RowKey).ValueGeneratedNever();
+
+                entity.Property(e => e.CreatedDate).HasColumnType("datetime");
+
+                entity.Property(e => e.Discount).HasColumnType("decimal(18, 3)");
+
+                entity.Property(e => e.ModifiedDate).HasColumnType("datetime");
+
+                entity.Property(e => e.PaidAmount).HasColumnType("decimal(18, 2)");
+
+                entity.Property(e => e.PaymentDate).HasColumnType("datetime");
+
+                entity.Property(e => e.Remarks).HasMaxLength(1000);
+
+                entity.HasOne(d => d.PaymentKeyNavigation)
+                    .WithMany(p => p.OpeningPayment)
+                    .HasForeignKey(d => d.PaymentKey)
+                    .HasConstraintName("FK_OpeningPayment_StaffPayment");
+
+                entity.HasOne(d => d.SupplierOpeningKeyNavigation)
+                    .WithMany(p => p.OpeningPayment)
+                    .HasForeignKey(d => d.SupplierOpeningKey)
+                    .OnDelete(DeleteBehavior.ClientSetNull)
+                    .HasConstraintName("FK_OpeningPayment_SupplierOpening");
+            });
+
             modelBuilder.Entity<OpeningReceipt>(entity =>
             {
                 entity.HasKey(e => e.RowKey);
@@ -1074,6 +1131,11 @@ namespace Pros.RSM.Data.DBContext
                     .HasForeignKey(d => d.PurchaseInvoiceKey)
                     .OnDelete(DeleteBehavior.ClientSetNull)
                     .HasConstraintName("FK_PurchaseInvoiceDetail_PurchaseInvoice");
+
+                entity.HasOne(d => d.VehicleKeyNavigation)
+                    .WithMany(p => p.PurchaseInvoiceDetail)
+                    .HasForeignKey(d => d.VehicleKey)
+                    .HasConstraintName("FK_PurchaseInvoiceDetail_Vehicle");
             });
 
             modelBuilder.Entity<PurchaseInvoicePayment>(entity =>
@@ -1410,7 +1472,6 @@ namespace Pros.RSM.Data.DBContext
                 entity.HasOne(d => d.ExpenseKeyNavigation)
                     .WithMany(p => p.StaffReimbursement)
                     .HasForeignKey(d => d.ExpenseKey)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
                     .HasConstraintName("FK_StaffReimbursement_Expense");
 
                 entity.HasOne(d => d.StaffPaymentKeyNavigation)
@@ -1422,6 +1483,11 @@ namespace Pros.RSM.Data.DBContext
                     .WithMany(p => p.StaffReimbursement)
                     .HasForeignKey(d => d.StaffSalaryKey)
                     .HasConstraintName("FK_StaffReimbursement_StaffSalary");
+
+                entity.HasOne(d => d.SupplierPaymentKeyNavigation)
+                    .WithMany(p => p.StaffReimbursement)
+                    .HasForeignKey(d => d.SupplierPaymentKey)
+                    .HasConstraintName("FK_StaffReimbursement_SupplierPayment");
             });
 
             modelBuilder.Entity<StaffRepayment>(entity =>
@@ -1627,6 +1693,27 @@ namespace Pros.RSM.Data.DBContext
                     .HasConstraintName("FK_Supplier_State");
             });
 
+            modelBuilder.Entity<SupplierOpening>(entity =>
+            {
+                entity.HasKey(e => e.RowKey);
+
+                entity.Property(e => e.RowKey).ValueGeneratedNever();
+
+                entity.Property(e => e.CreatedDate).HasColumnType("datetime");
+
+                entity.Property(e => e.ModifiedDate).HasColumnType("datetime");
+
+                entity.Property(e => e.OpeningBalance).HasColumnType("decimal(18, 3)");
+
+                entity.Property(e => e.OpeningDate).HasColumnType("datetime");
+
+                entity.HasOne(d => d.SupplierKeyNavigation)
+                    .WithMany(p => p.SupplierOpening)
+                    .HasForeignKey(d => d.SupplierKey)
+                    .OnDelete(DeleteBehavior.ClientSetNull)
+                    .HasConstraintName("FK_SupplierOpening_Supplier");
+            });
+
             modelBuilder.Entity<SupplierPayment>(entity =>
             {
                 entity.HasKey(e => e.RowKey);
@@ -1651,10 +1738,42 @@ namespace Pros.RSM.Data.DBContext
 
                 entity.Property(e => e.Remarks).HasMaxLength(1000);
 
+                entity.HasOne(d => d.SpentByStaffKeyNavigation)
+                    .WithMany(p => p.SupplierPayment)
+                    .HasForeignKey(d => d.SpentByStaffKey)
+                    .HasConstraintName("FK_SupplierPayment_StaffDetails");
+
                 entity.HasOne(d => d.SupplierKeyNavigation)
                     .WithMany(p => p.SupplierPayment)
                     .HasForeignKey(d => d.SupplierKey)
                     .HasConstraintName("FK_SupplierPayment_Supplier");
+            });
+
+            modelBuilder.Entity<SupplierRepayment>(entity =>
+            {
+                entity.HasKey(e => e.RowKey);
+
+                entity.Property(e => e.RowKey).ValueGeneratedNever();
+
+                entity.Property(e => e.CreatedDate).HasColumnType("datetime");
+
+                entity.Property(e => e.ModifiedDate).HasColumnType("datetime");
+
+                entity.Property(e => e.PaidAmount).HasColumnType("decimal(18, 2)");
+
+                entity.Property(e => e.PaymentDate).HasColumnType("datetime");
+
+                entity.Property(e => e.Remarks).HasMaxLength(1000);
+
+                entity.HasOne(d => d.AdvanceKeyNavigation)
+                    .WithMany(p => p.SupplierRepaymentAdvanceKeyNavigation)
+                    .HasForeignKey(d => d.AdvanceKey)
+                    .HasConstraintName("FK_SupplierRepayment_SupplierPayment1");
+
+                entity.HasOne(d => d.PaymentKeyNavigation)
+                    .WithMany(p => p.SupplierRepaymentPaymentKeyNavigation)
+                    .HasForeignKey(d => d.PaymentKey)
+                    .HasConstraintName("FK_SupplierRepayment_SupplierPayment2");
             });
 
             modelBuilder.Entity<SupplierType>(entity =>

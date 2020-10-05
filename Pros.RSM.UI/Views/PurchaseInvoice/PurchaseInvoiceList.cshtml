@@ -6,6 +6,8 @@
 <input type="hidden" id="hdnDeletePurchaseInvoice" value="@Url.Action("DeletePurchaseInvoice", "PurchaseInvoice")" />
 <input type="hidden" id="hdnGetTripDetailById" value="@Url.Action("GetTripDetailById", "PurchaseInvoice")" />
 <input type="hidden" id="hdnAddEditPurchaseInvoice" value="@Url.Action("AddEditPurchaseInvoice", "PurchaseInvoice")" />
+<input type="hidden" id="hdnAddEditSupplierPayment" value="@Url.Action("AddEditSupplierPayment", "PurchaseInvoice")" />
+<input type="hidden" id="hdnPaymentList" value="@Url.Action("PaymentList", "PurchaseInvoice")" />
 <header class="section-header">
     <div class="row justify-content-between px-1">
         <div class="col-sm-6 col-12">
@@ -39,7 +41,7 @@
                 </div>
             </div>
 
-          
+
             <div class="col-6">
                 <button type="button" class="btn btn-info btn-sm float-right" onclick='PurchaseInvoice.GetAllPurchaseInvoice()'>
                     <i class="fa fa-refresh"></i> @UIResources.Refresh
@@ -60,7 +62,7 @@
 
 @section devscripts{
     <script src="~/modules/PurchaseInvoice.js" asp-append-version="true"></script>
-
+    <script src="~/modules/SupplierAccount.js" asp-append-version="true" ></script>
 }
 @section scripts{
 

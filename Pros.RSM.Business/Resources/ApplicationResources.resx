@@ -587,4 +587,32 @@
     <value>Failed to save GST Master. Please contact administrator</value>
     <comment>GST Master</comment>
   </data>
+  <data name="CantDeleteSupplier" xml:space="preserve">
+    <value>You can't delete this Supplier . Because it is tagged to users.</value>
+    <comment>Supplier</comment>
+  </data>
+  <data name="CantDeleteSupplierPayment" xml:space="preserve">
+    <value>You can't delete this Supplier Payment. Because it is tagged to users.</value>
+    <comment>Supplier Payment</comment>
+  </data>
+  <data name="ErrorSupplierExists" xml:space="preserve">
+    <value>Supplier already exists</value>
+    <comment>Supplier</comment>
+  </data>
+  <data name="FailedToDeleteSupplier" xml:space="preserve">
+    <value>Failed to delete the Supplier .Please contact administrator</value>
+    <comment>Supplier</comment>
+  </data>
+  <data name="FailedToDeleteSupplierPayment" xml:space="preserve">
+    <value>Failed to delete the Supplier Payment.Please contact administrator</value>
+    <comment>Supplier Payment</comment>
+  </data>
+  <data name="FailedToSaveSupplier" xml:space="preserve">
+    <value>Failed to save Supplier. Please contact administrator</value>
+    <comment>Supplier</comment>
+  </data>
+  <data name="FailedToSaveSupplierPayment" xml:space="preserve">
+    <value>Failed to save Supplier Payment. Please contact administrator</value>
+    <comment>Supplier Payment</comment>
+  </data>
 </root>

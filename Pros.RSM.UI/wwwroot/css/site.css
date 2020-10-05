@@ -86,14 +86,14 @@
         margin: 8px 0 0 10px;
     }
 
-.label:empty,.input-group-text:empty {
+.label:empty, .input-group-text:empty {
     display: none;
 }
 
-    .btn .label {
-        position: relative;
-        top: -1px;
-    }
+.btn .label {
+    position: relative;
+    top: -1px;
+}
 
 a.label:focus, a.label:hover {
     color: #fff;
@@ -17390,7 +17390,13 @@ body.sidebar-hidden .side-menu-addl {
     display: block;
 }
 
+.bootstrap-select .popover-header {
+    padding: 3px 10px;
+}
 
+    .bootstrap-select .popover-header .close {
+        display: none;
+    }
 
 /* Colors */
 .w3-amber, .w3-hover-amber:hover {
@@ -18733,15 +18739,16 @@ input[type=date], input[type=datetime-local], input[type=date]:focus, input[type
     position: relative;
     display: block;
     min-height: 1.5rem;
-    padding-left: 1.5rem;
+    padding-left: 1.75rem;
+    border: 1px solid #ced4da;
 }
 
     .lock-checkbox .lock-checkbox-label {
         position: relative;
         margin-bottom: 0;
         vertical-align: top;
-        font-size:18px;
-        font-weight:600;
+        font-size: 18px;
+        font-weight: 600;
     }
 
         .lock-checkbox .lock-checkbox-label::before {

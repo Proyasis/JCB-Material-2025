@@ -14,5 +14,7 @@ namespace Pros.RSM.Business.Interfaces
         PurchaseInvoiceModel DeletePurchaseInvoice(PurchaseInvoiceModel model);
         PurchaseInvoiceModel DeletePurchaseInvoiceDetail(PurchaseInvoiceDetailModel model);
         PurchaseInvoiceDetailModel GetExpenseTypeDetailById(int id);
+        SupplierPaymentModel GetInvoicePayments(long id);
+
     }
 }

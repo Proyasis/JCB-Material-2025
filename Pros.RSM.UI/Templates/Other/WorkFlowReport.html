@@ -4,11 +4,12 @@
         <tr>
             <th class="red-margin">Date</th>
             <th class="text-left">Customer</th>
+   <th class="text-left">Site</th>
             <th class="text-left">Driver</th>
             <th class="text-left">Cleaner</th>
             <th class="text-left">Start</th>
-            <th class="text-left">Hours</th>
             <th class="text-left">End</th>
+            <th class="text-left">Hours</th>
             <th class="text-left">Amount</th>
         </tr>
         
@@ -40,11 +41,12 @@
             <td class="text-left">
                 {{G29 MeterStart}}
             </td>
-            <td class="text-left">
-                {{G29 RentUnit}}
-            </td>
+           
             <td class="text-left">
                 {{G29 MeterEnd}}
+            </td>
+           <td class="text-left">
+                {{G29 RentUnit}}
             </td>
             <td class="text-left">
                 {{G29 RentTotal}}
@@ -58,9 +60,8 @@
     <tfoot>
         <tr>
             <th class="red-margin"></th>
-            <th class="text-left" colspan="5">Total</th>
+            <th class="text-left" colspan="6">Total</th>
             <th class="text-right">{{G29 TotalRentUnit}}</th>
-            <th class="text-right"></th>
             <th class="text-right">{{G29 TotalRent}}</th>
         </tr>
        

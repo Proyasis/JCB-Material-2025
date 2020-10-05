@@ -7,6 +7,7 @@ namespace Pros.RSM.Data.DBContext
     {
         public StaffPayment()
         {
+            OpeningPayment = new HashSet<OpeningPayment>();
             SalaryPayment = new HashSet<SalaryPayment>();
             StaffBattaPayment = new HashSet<StaffBattaPayment>();
             StaffReimbursement = new HashSet<StaffReimbursement>();
@@ -25,6 +26,7 @@ namespace Pros.RSM.Data.DBContext
         public bool? IsPaymentAutomatic { get; set; }
 
         public virtual StaffDetails StaffKeyNavigation { get; set; }
+        public virtual ICollection<OpeningPayment> OpeningPayment { get; set; }
         public virtual ICollection<SalaryPayment> SalaryPayment { get; set; }
         public virtual ICollection<StaffBattaPayment> StaffBattaPayment { get; set; }
         public virtual ICollection<StaffReimbursement> StaffReimbursement { get; set; }

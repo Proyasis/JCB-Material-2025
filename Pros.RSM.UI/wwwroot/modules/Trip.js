@@ -558,8 +558,6 @@ var Trip = (function () {
         Trip.CalculateBalanceAmount(ev, _this);
 
     }
-
-
     var rentTypeChange = function (_this) {
         var text = $(_this).find("option:selected").data("code");
         text = text ? text.replace("Per", "/") : text;
@@ -586,7 +584,6 @@ var Trip = (function () {
 
 
     }
-
     var setDriverCleanerName = function () {
         var DriverName = $("#DriverKey").find("option:selected").text();
         var CleanerName = $("#CleanerKey").find("option:selected").text();

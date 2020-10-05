@@ -441,6 +441,7 @@ namespace Pros.RSM.Business.Models.ViewModels
 
         public string Remarks { get; set; }
 
+        public bool IsPayment { get; set; }
 
     }
 }

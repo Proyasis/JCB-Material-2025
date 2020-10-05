@@ -1,5 +1,4 @@
 ﻿var PurchaseInvoice = (function () {
-
     var getAllPurchaseInvoice = function () {
         $("#grid").jqGrid('setGridParam', { datatype: 'json' }).trigger('reloadGrid');
         $("#grid").jqGrid({
@@ -14,13 +13,16 @@
                     return $('#txtsearch').val();
                 }
             },
-            colNames: [Resources.RowKey, Resources.Supplier, Resources.VoucherNumber, Resources.InvoiceNumber, Resources.InvoiceDate, Resources.ItemCount, Resources.Action],
+            colNames: [Resources.RowKey, Resources.RowKey, Resources.Supplier, Resources.VoucherNumber, Resources.InvoiceNumber, Resources.InvoiceDate, Resources.TotalAmount, Resources.PaidAmount, Resources.ItemCount, Resources.Action],
             colModel: [
                 { key: true, hidden: true, name: 'RowKey', index: 'RowKey', editable: true },
+                { key: false, hidden: true, name: 'SupplierKey', index: 'SupplierKey', editable: true },
                 { key: false, name: 'SupplierName', index: 'SupplierName', editable: true, cellEdit: true, sortable: true, resizable: false },
                 { key: false, name: 'VoucherNumber', index: 'VoucherNumber', editable: true, cellEdit: true, sortable: true, resizable: false },
                 { key: false, name: 'InvoiceNumber', index: 'InvoiceNumber', editable: true, cellEdit: true, sortable: true, resizable: false },
                 { key: false, name: 'InvoiceDate', index: 'InvoiceDate', editable: true, cellEdit: true, sortable: true, resizable: false, formatter: 'date', formatoptions: { newformat: 'd/m/Y' } },
+                { key: false, name: 'DueAmount', index: 'DueAmount', editable: true, cellEdit: true, sortable: true, resizable: false },
+                { key: false, name: 'TotalPaid', index: 'TotalPaid', editable: true, cellEdit: true, sortable: true, resizable: false },
                 { key: false, name: 'ItemCount', index: 'ItemCount', editable: true, cellEdit: true, sortable: true, resizable: false },
                 { name: 'edit', search: false, index: 'RowKey', sortable: false, formatter: editLink, resizable: false },
             ],
@@ -48,21 +50,75 @@
             altclass: 'jqgrid-altrow',
             sortname: 'RowKey',
             sortorder: 'desc',
+            subGrid: true,
+            subGridWidth: 50,
+            subGridRowExpanded: function (parentRowID, parentRowKey) {
+                var item = $("#grid").jqGrid("getRowData", parentRowID);
+                var childGridID = parentRowID + "_div";
 
-        })
+                $('#' + parentRowID).append('<div id=' + childGridID + '></div>');
+
+
+                $("#" + childGridID).mLoading();
+                var obj = {};
+                obj.id = parentRowKey;
+                obj.SupplierKey = item.SupplierKey;
+                var url = $("#hdnPaymentList").val() + "?" + $.param(obj);
+
+                $("#" + childGridID).load(url, function () { });
+            },
+            subGridOptions: {
+                reloadOnExpand: false,
+                selectOnExpand: true
+            },
+        }).contextMenu({
+            selector: ".jqgrow .context-menu",
+            trigger: 'left',
+            build: function ($trigger, e) {
+                var $tr = $(e.target).closest("tr.jqgrow"),
+                    rowid = $tr.attr("id"),
+                    item = $("#grid").jqGrid("getRowData", rowid);
+                return {
+                    callback: function (key, options) {
+
+                        var href = "";
+                        switch (key) {
+                            case "E":
+                                href = "AddEditPurchaseInvoice/" + rowid
+                                window.location.href = href;
+                                break;
+
+                            case "D":
+                                deletePurchaseInvoice(rowid);
+                                break;
+                            case "P":
+                                PurchaseInvoice.SupplierOldReceiptPopup(item.SupplierKey, item.RowKey, null);
+                                break;
+                            default:
+                                href = "";
+
+                        }
+                    },
+                    items: {
+                        E: { name: Resources.Edit, icon: "fa-edit" },
+                        P: { name: Resources.Pay, icon: "fa-credit-card" },
+                        D: { name: Resources.Delete, icon: "fa-trash" },
+
+                    }
+                }
+
+            }
+        });
     }
-
-
-
-
     function editLink(cellValue, options, rowdata, action) {
         var temp = "'" + rowdata.RowKey + "'";
         var tempPrint = "this,'" + rowdata.RowKey + "','" + DbConstants.PrintType.PurchaseInvoice + "'";
-        return '<button type="button" class="btn btn-primary btn-sm mx-1" onclick="PurchaseInvoice.EditPopup(this)" data-href="' + $("#hdnAddEditPurchaseInvoice").val() + '/' + rowdata.RowKey + '"><i class="fa fa-pencil" aria-hidden="true"></i></button>'
-            + '<button type="button" class="btn btn-danger btn-sm mx-1" onclick="javascript:deletePurchaseInvoice(' + temp + ');return false;" ><i class="fa fa-trash pointer" aria-hidden="true"></i></button>'
+        //return '<a class="btn btn-primary btn-sm mx-1" href="' + $("#hdnAddEditPurchaseInvoice").val() + '/' + rowdata.RowKey + '"><i class="fa fa-pencil" aria-hidden="true"></i></a>'
+        //    + '<button type="button" class="btn btn-danger btn-sm mx-1" onclick="javascript:deletePurchaseInvoice(' + temp + ');return false;" ><i class="fa fa-trash pointer" aria-hidden="true"></i></button>'
+        //    + '<button type="button" class="btn btn-danger btn-sm mx-1" onclick=" "><i class="fa fa-credit-card" aria-hidden="true"></i>' + Resources.Pay + '</button>'
+        return '<button type="button" class="btn btn-outline-primary btn-sm context-menu"><i class="fa fa-bars" />' + Resources.Action + '</button>'
 
     }
-
     var editPopup = function (_this) {
 
 
@@ -80,17 +136,18 @@
             }
         }, url);
     }
-
-    var invoiceDetails = function () {
+    var purchaseInvoiceDetails = function () {
         $('#dvPurchaseInvoiceDetails').repeater(
             {
                 show: function () {
                     $(this).slideDown();
                     AppCommon.FormatInputCase();
                     AppCommon.CustomRepeaterRemoteMethod();
-                    PurchaseInvoice.GetTripById(this);
-                    $("[id*=RowKey]", this).val(0)
-                    $("[id*=TripKey]", this).removeAttr("disabled");
+                    PurchaseInvoice.ShowHideRateColumns();
+                    $("[data-repeater-create]", this).remove()
+                    $("[id*=RowKey]", this).val(0);
+                    $("[id*=UnitOfMeasureKey]", this).val(DbConstants.UnitOfMeasure.Others);
+                    $("[data-repeater-create]").insertAfter($(this).find("[data-repeater-delete"));
                 },
                 hide: function (remove) {
                     var self = $(this).closest('[data-repeater-item]').get(0);
@@ -100,6 +157,7 @@
                     }
                     else {
                         $(this).slideUp(function () {
+                            $("[data-repeater-create]").insertAfter($(this).prev().find("[data-repeater-delete"));
                             $(this).remove()
 
                         });
@@ -110,30 +168,6 @@
                 repeatlist: 'PurchaseInvoiceDetails',
 
             });
-    }
-    var getTripById = function (item) {
-        var ddls = $("[id*=TripKey]", item);
-        var obj = {};
-        obj.SupplierKey = $("#SupplierKey").val();
-        AppCommon.BindDropDownbyId(obj, $("#hdnFillPurchaseInvoiceTripById").val(), ddls, Resources.Trip);
-    }
-    var getTripDetailById = function (item) {
-        var obj = {};
-        obj.id = $("[id*=TripKey]", item).val();
-        $.ajax({
-            url: $("#hdnGetTripDetailById").val(),
-            type: "GET",
-            dataType: "JSON",
-            data: obj,
-            success: function (result) {
-                if (result) {
-                    $("[id*=TaxableAmount]", item).val(result.TaxableAmount);
-                    $("[id*=GSTAmount]", item).val(result.GSTAmount)
-                }
-
-
-            }
-        });
     }
     var formPurchaseInvoiceSubmit = function () {
         var form = $('form');
@@ -149,7 +183,7 @@
             $.ajax({
                 url: $(form)[0].action,
                 type: $(form)[0].method,
-                data: { model: obj },
+                data: { PurchaseInvoice: obj },
                 success: function (result) {
                     if (result.IsSuccessful) {
                         var url = $("#hdnPurchaseInvoiceList").val();
@@ -170,9 +204,8 @@
         var ddl = $("#SupplierKey");
         var obj = {};
         PurchaseInvoice.ShowHideSupplierTypeColumns();
-        if (obj.SupplierTypeKey == DbConstants.CustomerType.Regular) {
-            AppCommon.BindDropDownbyId(obj, $("#hdnFillSuppliers").val(), ddl, Resources.Supplier);
-        }
+        AppCommon.BindDropDownbyId(obj, $("#hdnFillSuppliers").val(), ddl, Resources.Supplier);
+
 
 
     }
@@ -204,6 +237,10 @@
                 //Trip.ShowHideOldBalance();
                 $("#SupplierStateKey").selectpicker("refresh");
                 $("#SupplierKey").closest(".form-row").mLoading("destroy");
+                PurchaseInvoice.ShowHideRateColumns();
+                $("#dvPurchaseInvoiceDetails [data-repeater-item]").each(function (i) {
+                    PurchaseInvoice.CalculateItemAmount($(this).closest('[data-repeater-item]'), true);
+                })
             }
         });
 
@@ -217,17 +254,18 @@
             dataType: "JSON",
             data: obj,
             success: function (result) {
-                $("#spnGSTPercent").html("")
+                $("#spnGSTPercent", item).html("")
                 if (result.IGSTPer) {
                     $("[id*=CGSTPer]", item).val(result.CGSTPer);
                     $("[id*=SGSTPer]", item).val(result.SGSTPer);
                     $("[id*=IGSTPer]", item).val(result.IGSTPer);
-                    $("#spnGSTPercent").html(Resources.AtSymbol + AppCommon.RoundTo(result.IGSTPer, GlobalResources.RoundToDecimalPoint) + Resources.PercentageSymbol)
+                    $("#spnGSTPercent", item).html(Resources.AtSymbol + AppCommon.RoundTo(result.IGSTPer, GlobalResources.RoundToDecimalPoint) + Resources.PercentageSymbol)
 
                 }
                 if (result.UnitOfMeasureKey)
                     $("[id*=UnitOfMeasureKey]", item).val(result.UnitOfMeasureKey).selectpicker("refresh");
                 PurchaseInvoice.CalculateItemAmount(item);
+                PurchaseInvoice.CalculateTotalAmount()
             }
         });
 
@@ -249,6 +287,9 @@
         if (SupplierTypeKey == DbConstants.CustomerType.Regular) {
             $("#SupplierKey").closest("[data-hidden]").show();
             $("[data-site]").show();
+            if ($("#SupplierKey").val()) {
+                $("#SupplierName,#SupplierPhone,#SupplierAddress,#SupplierStateKey,#GSTINNumber").attr("disabled", true);
+            }
         } else {
             $("#SupplierKey").closest("[data-hidden]").hide();
             $("[data-site]").hide();
@@ -260,6 +301,7 @@
             $("#SupplierStateKey").selectpicker("refresh");
 
         }
+
     }
     var supplierAutoComplete = function (_this) {
 
@@ -344,7 +386,8 @@
         obj.Rate = parseFloat(obj.Rate) ? parseFloat(obj.Rate) : 0;
         obj.InclusiveRate = $("[id*=InclusiveRate]", item).val();
         obj.InclusiveRate = parseFloat(obj.InclusiveRate) ? parseFloat(obj.InclusiveRate) : 0;
-
+        obj.TaxRateKey = $("#TaxRateTypeKey:checked").val();
+        obj.TaxRateKey = $("#CompanyStateKey").val() ? obj.TaxRateKey : DbConstants.TaxRateType.NoTax;
         if (IsAmount) {
             var Amount = $("[id*=ExclusiveAmount]", item).val();
             Amount = parseFloat(Amount) ? parseFloat(Amount) : 0;
@@ -374,18 +417,19 @@
             }
             var Amount = Rate * obj.Quantity;
             if (DbConstants.TaxRateType.Inclusive == obj.TaxRateKey) {
-                $("[id*=InclusiveAmount]", item).val(AppCommon.RoundTo(Amount, GlobalResources.RoundToDecimalPoint))
+                $("[id*=InclusiveAmount]", item).val(Amount ? AppCommon.RoundTo(Amount, GlobalResources.RoundToDecimalPoint) : "")
             } else {
-                $("[id*=ExclusiveAmount]", item).val(AppCommon.RoundTo(Amount, GlobalResources.RoundToDecimalPoint))
+                $("[id*=ExclusiveAmount]", item).val(Amount ? AppCommon.RoundTo(Amount, GlobalResources.RoundToDecimalPoint) : "")
             }
 
         }
+        obj.Quantity = $("[id*=PurchasedUnit]", item).val();
+        obj.Quantity = parseFloat(obj.Quantity) ? parseFloat(obj.Quantity) : 0;
         obj.Rate = $("[id*=ExclusiveRate]", item).val();
         obj.Rate = parseFloat(obj.Rate) ? parseFloat(obj.Rate) : 0;
         obj.InclusiveRate = $("[id*=InclusiveRate]", item).val();
         obj.InclusiveRate = parseFloat(obj.InclusiveRate) ? parseFloat(obj.InclusiveRate) : 0;
-        obj.TaxRateKey = $("#TaxRateTypeKey:checked").val();
-        obj.TaxRateKey = $("#CompanyStateKey").val() ? obj.TaxRateKey : DbConstants.TaxRateType.NoTax;
+
         obj.TaxableAmount = $("[id*=ExclusiveAmount]", item).val();
         obj.TaxableAmount = parseFloat(obj.TaxableAmount) ? parseFloat(obj.TaxableAmount) : 0;
         obj.TotalAmount = $("[id*=InclusiveAmount]", item).val();
@@ -434,9 +478,9 @@
         Quantity = parseFloat(Quantity) ? parseFloat(Quantity) : 0;
 
         var Rate = obj.Rate;
-        var TotalAmount = Quantity * Rate;
-        TotalAmount = AppCommon.RoundTo(TotalAmount, GlobalResources.RoundToDecimalPoint);
-        TotalAmount = parseFloat(TotalAmount) ? parseFloat(TotalAmount) : 0;
+        //var TotalAmount = Quantity * Rate;
+        //TotalAmount = AppCommon.RoundTo(TotalAmount, GlobalResources.RoundToDecimalPoint);
+        //TotalAmount = parseFloat(TotalAmount) ? parseFloat(TotalAmount) : 0;
         obj.Rate = Quantity ? obj.Rate : obj.TotalAmount;
         obj.IsIgst = $("#SupplierStateKey").val() != $("#CompanyStateKey").val();
 
@@ -580,13 +624,136 @@
         obj.TotalAmount = parseFloat(obj.TotalAmount) ? parseFloat(obj.TotalAmount) : 0;
 
     }
+    var calculateTotalAmount = function (ev, _this) {
+        var TotalAmountList = $("[data-amount]");
+        var DiscountCntrl = $("#Discount")[0];
+        var RoundOffCntrl = $("#RoundOff")[0];
+        var TaxableAmount = 0;
+        var NonTaxableAmount = 0;
+        var GSTAmount = 0;
+        var TotalAmount = $(TotalAmountList).toArray().reduce(function (sum, item) {
+            var closestitem = $(item).closest("[data-repeater-item]");
+            var Taxable = $("[id*=ExclusiveAmount]", closestitem).val();
+            Taxable = parseFloat(Taxable) ? parseFloat(Taxable) : 0;
+            var GST = $("[id*=TotalGSTAmount]", closestitem).val();
+            GST = parseFloat(GST) ? parseFloat(GST) : 0;
+
+            TaxableAmount += (GST ? Taxable : 0);
+            NonTaxableAmount += (GST ? 0 : Taxable);
+            GSTAmount += GST;
+
+            var value = $(item).val();
+            value = parseFloat(value) ? parseFloat(value) : 0;
+            return sum + value;
+        }, 0);
+        $("#TaxableAmount").val(AppCommon.RoundTo(TaxableAmount, GlobalResources.RoundToDecimalPoint));
+        $("#NonTaxableAmount").val(AppCommon.RoundTo(NonTaxableAmount, GlobalResources.RoundToDecimalPoint));
+        $("#GSTAmount").val(AppCommon.RoundTo(GSTAmount, GlobalResources.RoundToDecimalPoint));
+        $("#TotalAmount").val(AppCommon.RoundTo(TotalAmount, GlobalResources.RoundToDecimalPoint));
+
+        var rounded = Math.round(TotalAmount);
+        var roundOff = AppCommon.RoundTo(TotalAmount.toFixed(GlobalResources.RoundToDecimalPoint) - rounded.toFixed(GlobalResources.RoundToDecimalPoint), GlobalResources.RoundToDecimalPoint);
+        if (_this && _this.id == RoundOffCntrl.id) {
+            roundOff = $(RoundOffCntrl).val();
+            roundOff = parseFloat(roundOff) ? parseFloat(roundOff) : 0;
+        } else if (parseFloat(roundOff)) {
+            $(RoundOffCntrl).val(roundOff);
+        } else {
+            $(RoundOffCntrl).val("");
+        }
+        TotalAmount = TotalAmount - roundOff;
+        $("#DueAmount").val(AppCommon.RoundTo(TotalAmount, GlobalResources.RoundToDecimalPoint));
+        PurchaseInvoice.CalculateBalanceAmount(ev, _this);
+
+    }
+    var calculateBalanceAmount = function (ev, _this) {
+
+        var SupplierTypeKey = $("#SupplierTypeKey").val();
+        SupplierTypeKey = parseInt(SupplierTypeKey) ? parseInt(SupplierTypeKey) : 0;
+
+        var DueAmount = $("#DueAmount").val();
+        DueAmount = parseFloat(DueAmount) ? parseFloat(DueAmount) : 0;
+        var CustomerOldBalance = 0;// $("#CustomerOldBalance").val();
+        CustomerOldBalance = parseFloat(CustomerOldBalance) ? parseFloat(CustomerOldBalance) : 0;
+        var OldTotalPaid = $("#OldTotalPaid").val();
+        OldTotalPaid = parseFloat(OldTotalPaid) ? parseFloat(OldTotalPaid) : 0;
+        var AmountPaid = $("#AmountPaid").val();
+        AmountPaid = parseFloat(AmountPaid) ? parseFloat(AmountPaid) : 0;
+        var Discount = $("#Discount").val();
+        Discount = parseFloat(Discount) ? parseFloat(Discount) : 0;
+        DueAmount = DueAmount + CustomerOldBalance;
+        var BalanceAmount = DueAmount - Discount - AmountPaid - OldTotalPaid;
+        if ((!ev || ($(ev.currentTarget).data("discount")))) {
+            if (SupplierTypeKey == DbConstants.CustomerType.OneTime) {
+                if (BalanceAmount < 0) {
+                    Discount = (DueAmount - AmountPaid - OldTotalPaid);
+                    $("#Discount").val(Discount > 0 ? AppCommon.RoundTo(Discount, GlobalResources.RoundToDecimalPoint) : "");
+                    Discount = 0;
+                } else {
+                    BalanceAmount = BalanceAmount;
+
+                }
+            } else if (Discount > DueAmount) {
+                Discount = DueAmount;
+                $("#Discount").val(Discount > 0 ? AppCommon.RoundTo(Discount, GlobalResources.RoundToDecimalPoint) : "");
+            }
+        }
+        BalanceAmount = DueAmount - Discount - AmountPaid - OldTotalPaid;
+
+        if (BalanceAmount < 0 && SupplierTypeKey == DbConstants.CustomerType.OneTime) {
+            AmountPaid = (DueAmount - Discount - OldTotalPaid);
+            $("#AmountPaid:not([disabled])").val(AmountPaid > 0 ? AppCommon.RoundTo(AmountPaid, GlobalResources.RoundToDecimalPoint) : "");
+            BalanceAmount = 0;
+        } else {
+            BalanceAmount = BalanceAmount;
+        }
+        if (OldTotalPaid >= 0)
+            OldTotalPaid = OldTotalPaid + AmountPaid;
+        if (OldTotalPaid > (DueAmount - Discount)) {
+            OldTotalPaid = (DueAmount - Discount);
+        }
+        $("#TotalPaid").val(AppCommon.RoundTo(OldTotalPaid, GlobalResources.RoundToDecimalPoint));
+        BalanceAmount = BalanceAmount < 0 ? 0 : BalanceAmount;
+        $("#BalanceAmount").val(AppCommon.RoundTo(BalanceAmount, GlobalResources.RoundToDecimalPoint));
+    }
+    var supplierOldReceiptPopup = function (SupplierKey, PurchaseInvoiceKey) {
+        var obj = {};
+        obj.SupplierKey = SupplierKey ? SupplierKey : $("#SupplierKey").val();
+        obj.PurchaseInvoiceKey = PurchaseInvoiceKey;
+        //obj.DueAmount = $("#CustomerOldBalance").val();
+        var url = $("#hdnAddEditSupplierPayment").val() + "?" + $.param(obj);
+
+        $.customPopupform.CustomPopup({
+            modalsize: "modal-lg",
+            load: function (dailog) {
+                SupplierAccount.SupplierPaymentDetails();
+                setTimeout(function () {
+                    AppCommon.FormatDateInput();
+                    if (PurchaseInvoiceKey) {
+                        $("#IsDeductionAutomatic", dailog).prop("checked", false);
+                        $("[name*=PurchaseInvoiceKey]", $("#dvAdvances", dailog)).each(function (i, item) {
+                            var closestItem = $(item).closest("[data-repeater-item]");
+                            $("[id*=IsSelected]", closestItem).prop("checked", $(item).val() == PurchaseInvoiceKey);
+
+
+                        });
+                        SupplierAccount.CalculateDeductionTotal($('#dvAdvances'));
+                    }
+                }, 500);
+            },
+            rebind: function (result) {
+                if ($("#grid")[0])
+                    $("#grid").jqGrid('setGridParam', { datatype: 'json' }).trigger('reloadGrid');
+                else
+                    PurchaseInvoice.GetSupplierDetailById();
+            }
+        }, url);
+    }
 
     return {
         GetAllPurchaseInvoice: getAllPurchaseInvoice,
         EditPopup: editPopup,
-        PurchaseInvoiceDetails: invoiceDetails,
-        GetTripById: getTripById,
-        GetTripDetailById: getTripDetailById,
+        PurchaseInvoiceDetails: purchaseInvoiceDetails,
         FormPurchaseInvoiceSubmit: formPurchaseInvoiceSubmit,
         GetSupplierById: getSupplierById,
         GetSupplierDetailById: getSupplierDetailById,
@@ -595,7 +762,10 @@
         ShowHideSupplierTypeColumns: showHideSupplierTypeColumns,
         SupplierAutoComplete: supplierAutoComplete,
         CalculateItemAmount: calculateItemAmount,
-        CalculateTaxAmount: calculateTaxAmount
+        CalculateTaxAmount: calculateTaxAmount,
+        CalculateTotalAmount: calculateTotalAmount,
+        CalculateBalanceAmount: calculateBalanceAmount,
+        SupplierOldReceiptPopup: supplierOldReceiptPopup
 
     }
 }());
@@ -619,7 +789,9 @@ function deletePurchaseInvoiceDetail(rowkey, _this, remove) {
         actionValue: rowkey,
         dataRefresh: function () {
             $(_this).slideUp(function () {
+                $("[data-repeater-create]").insertAfter($(_this).prev().find("[data-repeater-delete"));
                 $(_this).remove()
+
             });
         }
     });

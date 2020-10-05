@@ -41,6 +41,8 @@ namespace Pros.RSM.Business.Models.ViewModels
 		public const string WorkReport = "WKRT";
         public const string GSTMaster = "GSTM";
         public const string PurchaseInvoice = "PINV";
+        public const string SupplierAccount = "SUPPACC";
+        public const string Supplier = "SUPPLR";
         //public const string Employee = "EMP";
 
         //public const string Department = "DPT";

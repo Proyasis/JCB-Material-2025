@@ -195,13 +195,17 @@
                 } else {
                     result.OpeningBalanceText = "Old Balance";
                 }
-                result.CustomerStatements = result.CustomerStatements.filter(function (item, i) {
+                result.Party = result.Customer;
+                result.TransactionName = "Received";
+                if (result.Party && result.Customer.CustomerName)
+                    result.Party.PartyName = result.Customer.CustomerName;
+                result.Statements = result.CustomerStatements.filter(function (item, i) {
                     return item.TotalAmount
                 });
 
-                result.CustomerStatements = result.CustomerStatements.map(function (item, i) {
-                    if (i == 0 || !moment(result.CustomerStatements[i].StartDate).isSame(moment(result.CustomerStatements[i - 1].StartDate), "day")) {
-                        item.RowSpan = result.CustomerStatements.filter(function (filteritem) {
+                result.Statements = result.Statements.map(function (item, i) {
+                    if (i == 0 || !moment(result.Statements[i].StartDate).isSame(moment(result.Statements[i - 1].StartDate), "day")) {
+                        item.RowSpan = result.Statements.filter(function (filteritem) {
                             return moment(item.StartDate).isSame(moment(filteritem.StartDate), "day")
                         }).length;
 
@@ -210,15 +214,15 @@
                     item.DebitAmount = item.TotalAmount < 0 ? Math.abs(item.TotalAmount) : null;
                     return item;
                 })
-                result.TotalCreditAmount = result.CustomerStatements.reduce(function (sum, item) {
+                result.TotalCreditAmount = (result.CreditAmount ? result.CreditAmount : 0) +result.Statements.reduce(function (sum, item) {
                     return sum + (parseFloat(item.CreditAmount) ? parseFloat(item.CreditAmount) : 0);
                 }, 0)
-                result.TotalDebitAmount = result.CustomerStatements.reduce(function (sum, item) {
+                result.TotalDebitAmount = (result.DebitAmount ? result.DebitAmount : 0) + result.Statements.reduce(function (sum, item) {
                     return sum + (parseFloat(item.DebitAmount) ? parseFloat(item.DebitAmount) : 0);
                 }, 0)
                 result.TotalCreditAmount = AppCommon.RoundTo(result.TotalCreditAmount, GlobalResources.RoundToDecimalPoint);
                 result.TotalDebitAmount = AppCommon.RoundTo(result.TotalDebitAmount, GlobalResources.RoundToDecimalPoint)
-                if (result.CustomerStatements.length > 0) {
+                if (result.Statements.length > 0) {
                     url = $("#hdnStatementPath").val() + "?no-cache=" + new Date().getTime();
                     $.ajax({
                         type: 'GET',
@@ -412,7 +416,7 @@
     var enableDisableCheckbox = function (item, IsLoad) {
         var form = $("#frmCustomerReceipt");
         var IsAutomatic = $("[data-automatic]", item).prop("checked");
-        var chks = $("[id*=IsSelected],#chkSelectAll", item).filter(function (i,_this) {
+        var chks = $("[id*=IsSelected],#chkSelectAll", item).filter(function (i, _this) {
             var closestitem = $(_this).closest("[data-repeater-item]");
             var checkTrip = $("[name*=TripKey]", closestitem).val() != $("#TripKey", form).val();
             if (!checkTrip)

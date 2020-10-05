@@ -775,12 +775,16 @@
                         newName = newName.replace(repeatlist + "[" + oldIndex + "]", repeatlist + "[" + index + "]")
                         $(this).attr('name', newName);
                         var val = this.dataset.val;
-                        if (JSON.parse(val)) {
+                        if (val && JSON.parse(val)) {
                             var span = $('span[data-valmsg-for="' + oldName + '"]', item)[0];
 
                             $(this).attr("id", newName);
                             $(span).attr("data-valmsg-for", newName);
-                            $(this).parent().find('label').attr("for", newName);
+                            var closest = $(this).closest(".input-group");
+                            if (closest[0])
+                                closest.parent().children('label').attr("for", newName);
+                            else
+                                $(this).parent().children('label').attr("for", newName);
                         }
                     }
                 });

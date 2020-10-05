@@ -237,7 +237,7 @@ namespace Pros.RSM.Business.Models.ViewModels
             public const byte B2C = 1;
             public const byte B2B = 2;
             public const byte Trip = 3;
-            public const byte Voucher = 3;
+            public const byte Voucher = 4;
         }
         public static class PrintType
         {
@@ -256,8 +256,9 @@ namespace Pros.RSM.Business.Models.ViewModels
         {
             public const byte Advance = 1;
             public const byte Reimbursement = 2;
-            public const byte Batta = 3;
-            public const byte SalaryDue = 4;
+            public const byte PaymentReimbursement = 3;
+            public const byte Batta = 4;
+            public const byte SalaryDue = 5;
         }
         public static class CustomerType
         {
@@ -269,6 +270,10 @@ namespace Pros.RSM.Business.Models.ViewModels
             public const byte Fixed = 1;
             public const byte PerUnit = 2;
             public const byte Percentage = 3;
+        }
+        public static class UnitOfMeasure
+        {
+            public const byte Others = 44;
         }
     }
 }

@@ -7,6 +7,7 @@ namespace Pros.RSM.Data.DBContext
     {
         public DailyCollection()
         {
+            DailCollectionPayment = new HashSet<DailCollectionPayment>();
             DailyCollectionDetail = new HashSet<DailyCollectionDetail>();
             DailyCollectionExpense = new HashSet<DailyCollectionExpense>();
         }
@@ -23,6 +24,7 @@ namespace Pros.RSM.Data.DBContext
         public int? ModifiedBy { get; set; }
 
         public virtual StaffDetails StaffKeyNavigation { get; set; }
+        public virtual ICollection<DailCollectionPayment> DailCollectionPayment { get; set; }
         public virtual ICollection<DailyCollectionDetail> DailyCollectionDetail { get; set; }
         public virtual ICollection<DailyCollectionExpense> DailyCollectionExpense { get; set; }
     }
