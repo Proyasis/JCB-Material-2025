@@ -131,7 +131,8 @@ var Trip = (function () {
                     $("[id*=VehicleKey]", this).val($("#VehicleKey").val());
                     $("input[id*=IsSpentByStaff][type=checkbox]", this).removeAttr("disabled")
                     $("input[id*=SpentByStaffKey]", this).val(GlobalResources.StaffKey);
-
+                    if (!parseInt($("#RowKey").val()))
+                        Trip.FillSpentByStaff(this);
 
                     AppCommon.CustomRepeaterRemoteMethod();
                 },
@@ -558,6 +559,8 @@ var Trip = (function () {
         Trip.CalculateBalanceAmount(ev, _this);
 
     }
+
+
     var rentTypeChange = function (_this) {
         var text = $(_this).find("option:selected").data("code");
         text = text ? text.replace("Per", "/") : text;
@@ -584,6 +587,7 @@ var Trip = (function () {
 
 
     }
+
     var setDriverCleanerName = function () {
         var DriverName = $("#DriverKey").find("option:selected").text();
         var CleanerName = $("#CleanerKey").find("option:selected").text();
@@ -610,7 +614,7 @@ var Trip = (function () {
             $("#spnCleanerName").closest("[data-hidden]").hide();
         }
         Trip.CalculateTotalAmount();
-
+        Trip.FillSpentByStaff();
 
     }
     var formTripSubmit = function () {
@@ -1051,6 +1055,175 @@ var Trip = (function () {
             }
         });
     }
+    var fillSpentByStaff = function (item) {
+        var options = $("select#DriverKey option:selected,select#CleanerKey option:selected").filter(function (i, item) {
+            return item.value
+        }).map(function (i, item) {
+            return $(item).clone(true)[0]
+        });
+        item = item ? item : $("#dvTripExpenses");
+        if($("select#DriverKey option:selected,select#CleanerKey option:selected").length){
+        $("select[id*=SpentByStaffKey]", item).each(function () {
+            $(this).children('option:not(:first)').remove();
+            $(this).append(options).selectpicker('refresh');
+        });
+}
+    }
+
+    var printWork = function (TripKey, CustomerKey) {
+
+        var obj = {};
+        obj.RowKey = CustomerKey ? CustomerKey : 0;
+        obj.FilterTypeKey = 4;
+        obj.PeriodOnly = false;
+
+        AjaxHelper.ajaxAsync("POST", $("#hdnCustomerAccountStatement").val(), { model: obj, TripKey: TripKey }, function () {
+
+            var result = this;
+            result.FromDate = obj.FromDate;
+            result.ToDate = moment(obj.FromDate).isSame(moment(obj.ToDate)) ? null : obj.ToDate;
+            if (result.Company.CompanyLogo)
+                result.Company.CompanyLogo = GlobalResources.FullPath + "/UploadFiles/Company/" + GlobalResources.CompanyKey + "/" + result.Company.CompanyLogo + "?no-cache=" + new Date().getTime();
+            result.OpeningBalance = result.OpeningBalance ? result.OpeningBalance : null;
+            result.DebitAmount = result.OpeningBalance < 0 ? Math.abs(result.OpeningBalance) : null;
+            result.CreditAmount = result.OpeningBalance >= 0 ? Math.abs(result.OpeningBalance) : null;
+            if (result.OpeningBalance < 0) {
+                result.OpeningBalanceText = "Old Advance";
+            } else {
+                result.OpeningBalanceText = "Old Balance";
+            }
+            result.Party = result.Customer;
+            result.TransactionName = "Received";
+            result.PrintHeading = "Statement of Work";
+            if (result.Party && result.Customer.CustomerName)
+                result.Party.PartyName = result.Customer.CustomerName;
+
+            var Statements = [];
+            $(result.CustomerStatements).filter(function (i, item) {
+                return item.TotalAmount
+            }).each(function (i, item) {
+                var newItem = $.extend(true, {}, item);
+                var xmlString = item.OtherDetails;
+                if (xmlString) {
+                    xmlString = "<Root>" + xmlString + "</Root>"
+                    var xmlDoc = $.parseXML(xmlString);
+                    var OtherDetails = AppCommon.Xml2Json(xmlDoc)
+                    OtherDetails = OtherDetails.Root.OtherDetails;
+                    $(OtherDetails).each(function (index) {
+                        if (index) {
+                            newItem.Remarks = this.Remarks;
+                            newItem.RentAmount = null;
+                            newItem.RentTypeUnit = null;
+                            newItem.RentTypeName = null;
+
+                            newItem.RemarkIndent = 15;
+                        } else {
+                            newItem.Remarks = item.Remarks;
+                            newItem.RentAmount = item.RentAmount;
+                            newItem.RentTypeUnit = item.RentTypeUnit;
+                            newItem.RentTypeName = item.RentTypeName;
+                            newItem.RemarkIndent = null;
+                        }
+                        newItem.StartDate = item.StartDate;
+                        newItem.RentTotal = parseFloat(this.TotalAmount);
+                        newItem.TotalAmount = null;
+                        newItem.CreditAmount = null;
+                        newItem.DebitAmount = null;
+                        newItem.IsSubItem = true;
+                        Statements.push(newItem);
+                        newItem = $.extend(true, {}, item);
+
+                    });
+                    if (OtherDetails && OtherDetails.length) {
+                        newItem.Remarks = "Total";
+                        newItem.RentAmount = null;
+                        newItem.RentTypeUnit = null;
+                        newItem.RentTypeName = null;
+                    }
+                    Statements.push(newItem);
+                }
+                else {
+                    Statements.push(newItem);
+                }
+
+
+            });
+            result.Statements = Statements;
+            var filterStatements = result.Statements.map(function (item, i) {
+
+
+                if (i == 0 || !moment(result.Statements[i].StartDate).isSame(moment(result.Statements[i - 1].StartDate), "day")) {
+                    item.RowSpan = result.Statements.filter(function (filteritem) {
+                        if (i == 7) {
+                            console.log(moment(filteritem.StartDate).format('YYYY-MM-DD'))
+                            console.log('\n')
+                        }
+                        return moment(item.StartDate).format('YYYY-MM-DD') == moment(filteritem.StartDate).format('YYYY-MM-DD')
+                    }).length;
+
+                }
+                if (item.TotalAmount) {
+                    item.CreditAmount = item.TotalAmount >= 0 ? Math.abs(item.TotalAmount) : null;
+                    item.DebitAmount = item.TotalAmount < 0 ? Math.abs(item.TotalAmount) : null;
+                }
+                return item;
+            });
+            result.Statements = filterStatements;
+            result.TotalCreditAmount = (result.CreditAmount ? result.CreditAmount : 0) + result.Statements.reduce(function (sum, item) {
+                return sum + (parseFloat(item.CreditAmount) ? parseFloat(item.CreditAmount) : 0);
+            }, 0)
+            result.TotalDebitAmount = (result.DebitAmount ? result.DebitAmount : 0) + result.Statements.reduce(function (sum, item) {
+                return sum + (parseFloat(item.DebitAmount) ? parseFloat(item.DebitAmount) : 0);
+            }, 0)
+            result.TotalCreditAmount = AppCommon.RoundTo(result.TotalCreditAmount, GlobalResources.RoundToDecimalPoint);
+            result.TotalDebitAmount = AppCommon.RoundTo(result.TotalDebitAmount, GlobalResources.RoundToDecimalPoint)
+            if (result.Statements.length > 0) {
+                url = $("#hdnStatementPath").val() + "?no-cache=" + new Date().getTime();
+                $.ajax({
+                    type: 'GET',
+
+                    crossDomain: true,
+                    url: url,
+                    success: function (response) {
+
+                        AppCommon.HandleBarHelpers();
+                        var template = Handlebars.compile(response);
+                        html = template(result);
+                        $("").printArea({
+                            html: html,
+                            load: function (body) {
+
+                                obj.printContainer = $("#dvPrintContainer", body);
+                                CustomerAccount.CalculateStatementBalance(obj.printContainer);
+                                var dataSet = $(obj.printContainer)[0].dataset;
+                                obj.maxHeight = dataSet.maxheight ? parseInt(dataSet.maxheight) : null;
+                                obj.Rotate = dataSet.rotate;
+
+                                obj.showFooter = dataSet.footer ? true : false;
+                                obj.rowheight = 30;
+                                obj.PaperSize = dataSet.paper ? dataSet.paper : "A4";
+                                AppCommon.ChangeSizeOrientation(obj)
+                                AppCommon.PrintPaging(obj)
+                                $("#dvCustomerStatement").mLoading("destroy");
+                            }
+                        });
+
+                    },
+                    error: function (xhr) {
+
+                    },
+                    complete: function () {
+                    }
+                })
+            } else {
+                $("#dvCustomerStatement").mLoading("destroy");
+            }
+
+        });
+
+
+
+    }
     return {
         GetTripDetails: getTripDetails,
         StartTrip: startTrip,
@@ -1086,7 +1259,9 @@ var Trip = (function () {
         ClearBattaAmount: clearBattaAmount,
         CustomerOldReceiptPopup: customerOldReceiptPopup,
         TripReceiptDetails: tripReceiptDetails,
-        CustomerAutoComplete: customerAutoComplete
+        CustomerAutoComplete: customerAutoComplete,
+        FillSpentByStaff: fillSpentByStaff,
+        PrintWork: printWork
     }
 }());
 

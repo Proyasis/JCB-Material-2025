@@ -1,0 +1,84 @@
+﻿<table id="ledgerTable" class="table table-bordered papers">
+
+    <thead>
+        <tr class="ledgerSubHead">
+            <td>
+                Particulars
+            </td>
+            <td>
+                SGST
+            </td>
+            <td>
+                CGST
+            </td>
+            <td>
+                IGST
+            </td>
+
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+                Total Input
+            </td>
+            <td>{{currency TotalInputSGST}}</td>
+            <td>{{currency TotalInputCGST}}</td>
+            <td>{{currency TotalInputIGST}}</td>
+        </tr>
+        <tr>
+            <td>
+                Output Liability
+            </td>
+            <td>{{currency TotalOutputSGST}}</td>
+            <td>{{currency TotalOutputCGST}}</td>
+            <td>{{currency TotalOutputIGST}}</td>
+        </tr>
+        <tr>
+            <td colspan="4">
+                Less: Input GST Credit
+            </td>
+          
+        </tr>
+        <tr>
+            <td>
+                SGST
+            </td>
+            <td>{{currency SGSTFromSGST}}</td>
+            <td>{{currency SGSTFromCGST}}</td>
+            <td>{{currency SGSTFromIGST}}</td>
+        </tr>
+        <tr>
+            <td>
+                CGST
+            </td>
+            <td>{{currency CGSTFromSGST}}</td>
+            <td>{{currency CGSTFromCGST}}</td>
+            <td>{{currency CGSTFromIGST}}</td>
+        </tr>
+        <tr>
+            <td>
+                IGST
+            </td>
+            <td>{{currency IGSTFromSGST}}</td>
+            <td>{{currency IGSTFromCGST}}</td>
+            <td>{{currency IGSTFromIGST}}</td>
+        </tr>
+        <tr>
+            <td>
+                Amount Payable
+            </td>
+            <td>{{currency SGSTPayable}}</td>
+            <td>{{currency CGSTPayable}}</td>
+            <td>{{currency IGSTPayable}}</td>
+        </tr>
+        <tr>
+            <td>
+                Amount Receivable
+            </td>
+            <td>{{currency SGSTReceivable}}</td>
+            <td>{{currency CGSTReceivable}}</td>
+            <td>{{currency IGSTReceivable}}</td>
+        </tr>
+    </tbody>
+</table>

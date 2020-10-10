@@ -139,12 +139,85 @@
                 result = AppCommon.Xml2Json(xmlDoc)
                 result = result.GSTEFiling;
 
-                var url = $("#hdnGSTEFilingPath").val();
-                if (obj.GSTType == DbConstants.GSTFilingType.GSTR1) {
-                    url = $("#hdnGSTR1Path").val();
-                }
-                else if (obj.GSTType == DbConstants.GSTFilingType.KeralaFloodCess) {
-                    url = $("#hdnFloodCessPath").val();
+                if (parseInt(obj.GSTType)) {
+                    var url = $("#hdnGSTEFilingPath").val();
+                    if (obj.GSTType == DbConstants.GSTFilingType.GSTR1) {
+                        url = $("#hdnGSTR1Path").val();
+                    } else if (obj.GSTType == DbConstants.GSTFilingType.GSTR2) {
+                        url = $("#hdnGSTR2Path").val();
+                    }
+                    else if (obj.GSTType == DbConstants.GSTFilingType.KeralaFloodCess) {
+                        url = $("#hdnFloodCessPath").val();
+                    }
+                } else {
+                    var url = $("#hdnOverviewPath").val();
+                    result.TotalInputSGST = 0;
+                    result.TotalInputCGST = 0;
+                    result.TotalInputIGST = 0;
+                    result.TotalOutputSGST = 0;
+                    result.TotalOutputCGST = 0;
+                    result.TotalOutputIGST = 0;
+                    $(result.InvoiceTypes).each(function (i, item) {
+                        if (item.InvoiceDetails) {
+
+                            result.TotalInputSGST += item.InvoiceDetails.reduce(function (sum, subitem) {
+                                return sum + (subitem.GSTFlow == 2 && subitem.SGSTAmount ? parseFloat(subitem.SGSTAmount) : 0);
+                            }, 0);
+                            result.TotalInputCGST += item.InvoiceDetails.reduce(function (sum, subitem) {
+                                return sum + (subitem.GSTFlow == 2 && subitem.CGSTAmount ? parseFloat(subitem.CGSTAmount) : 0);
+                            }, 0);
+                            result.TotalInputIGST += item.InvoiceDetails.reduce(function (sum, subitem) {
+                                return sum + (subitem.GSTFlow == 2 && subitem.IGSTAmount ? parseFloat(subitem.IGSTAmount) : 0);
+                            }, 0);
+                            result.TotalOutputSGST += item.InvoiceDetails.reduce(function (sum, subitem) {
+                                return sum + (subitem.GSTFlow == 1 && subitem.SGSTAmount ? parseFloat(subitem.SGSTAmount) : 0);
+                            }, 0);
+                            result.TotalOutputCGST += item.InvoiceDetails.reduce(function (sum, subitem) {
+                                return sum + (subitem.GSTFlow == 1 && subitem.CGSTAmount ? parseFloat(subitem.CGSTAmount) : 0);
+                            }, 0);
+                            result.TotalOutputIGST += item.InvoiceDetails.reduce(function (sum, subitem) {
+                                return sum + (subitem.GSTFlow == 1 && subitem.IGSTAmount ? parseFloat(subitem.IGSTAmount) : 0);
+                            }, 0);
+                        }
+                    });
+                    result.SGSTFromSGST = 0;
+                    result.SGSTReceivable = result.TotalInputSGST;
+                    result.IGSTReceivable = result.TotalInputIGST;
+                    result.CGSTReceivable = result.TotalInputCGST;
+                    result.SGSTPayable = result.TotalOutputSGST;
+                    result.IGSTPayable = result.TotalOutputIGST;
+                    result.CGSTPayable = result.TotalOutputCGST;
+                    if (result.TotalInputSGST || result.TotalOutputSGST) {
+                        result.SGSTFromSGST = result.TotalInputSGST - result.TotalOutputSGST
+                        result.SGSTFromSGST = result.SGSTFromSGST < 0 ? result.TotalInputSGST : result.TotalOutputSGST;
+                        result.SGSTReceivable -= result.SGSTFromSGST;
+                        result.SGSTPayable -= result.SGSTFromSGST;
+                    }
+                    if (result.TotalInputIGST) {
+                        if (result.TotalOutputIGST) {
+                            result.IGSTFromIGST = result.TotalInputIGST - result.TotalOutputIGST
+                            result.IGSTFromIGST = result.IGSTFromIGST < 0 ? result.TotalInputIGST : result.TotalOutputIGST;
+                            result.IGSTReceivable -= result.IGSTFromIGST;
+                            result.IGSTPayable -= result.IGSTFromIGST;
+                        }
+                    }
+                    if (result.TotalInputIGST && result.IGSTReceivable) {
+                        if (result.TotalOutputIGST) {
+                            result.IGSTFromIGST = result.TotalInputIGST - result.TotalOutputCGST
+                            result.CGSTFromIGST = result.IGSTFromIGST < 0 ? result.TotalInputIGST : result.TotalOutputCGST;
+                            result.IGSTReceivable -= result.IGSTFromIGST;
+                            result.CGSTPayable -= result.CGSTFromIGST;
+                        }
+                    }
+                    if (result.TotalInputCGST) {
+                        if (result.TotalOutputCGST) {
+                            result.CGSTFromCGST = result.TotalInputCGST - result.TotalOutputCGST
+                            result.CGSTFromCGST = result.CGSTFromCGST < 0 ? result.TotalInputCGST : result.TotalOutputCGST;
+                            result.CGSTReceivable -= result.CGSTFromCGST;
+                            result.CGSTPayable -= result.CGSTFromCGST;
+                        }
+                    }
+
                 }
                 url = url + "?no-cache=" + new Date().getTime();
                 $.ajax({
@@ -389,10 +462,46 @@
         AjaxHelper.ajaxAsync("GET", $("#hdnGetWorkReport").val(), obj, function () {
             var response = this;
             $("#dvWorkReport").html(response);
+            Report.AppendStatmentDetails();
             Report.CalculateDaybookBalance();
 
         });
 
+    }
+
+    var appendStatmentDetails = function () {
+
+        var url = $("#hdnStatementDetailPath").val() + "?no-cache=" + new Date().getTime();
+        $.ajax({
+            type: 'GET',
+            crossDomain: true,
+            url: url,
+            success: function (response) {
+
+                AppCommon.HandleBarHelpers();
+                $("[data-details]").each(function () {
+                    var xmlString = $(this).data("details");
+                    if (xmlString) {
+                        xmlString = "<Root>" + xmlString + "</Root>"
+                        var xmlDoc = $.parseXML(xmlString);
+                        var result = AppCommon.Xml2Json(xmlDoc)
+                        result = result.Root;
+                        var template = Handlebars.compile(response);
+                        html = template(result);
+                        $(this).append(html);
+                        $(this).removeAttr("data-details");
+                    }
+                })
+
+
+            },
+            error: function (xhr) {
+
+            },
+            complete: function () {
+
+            }
+        })
     }
     return {
         GetDaybook: getDaybook,
@@ -402,6 +511,7 @@
         CalculateDaybookBalance: calculateDaybookBalance,
         GetBattaSummary: getBattaSummary,
         GetWorkFlowReport: getWorkFlowReport,
-        GetWorkReport: getWorkReport
+        GetWorkReport: getWorkReport,
+        AppendStatmentDetails: appendStatmentDetails
     }
 }());

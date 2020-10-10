@@ -587,10 +587,10 @@ namespace Pros.RSM.Business.Services
                         trip.CustomerKey = model.CustomerKey;
                         trip.SiteKey = model.SiteKey;
                     }
-                    if(OldCustomerTypeKey!=trip.CustomerTypeKey)
+                    if (OldCustomerTypeKey != trip.CustomerTypeKey)
                     {
-                        List<TripReceipt> tripReceipts = dbContext.TripReceipt.Where(x => x.TripKey == trip.RowKey).ToList();
-                        tripReceipts.ForEach(tripReceipt => tripReceipt.TripKeyNavigation.CustomerKey = trip.CustomerKey);
+                        List<CustomerReceipt> tripReceipts = dbContext.TripReceipt.Where(x => x.TripKey == trip.RowKey).Select(x=>x.ReceiptKeyNavigation).ToList();
+                        tripReceipts.ForEach(tripReceipt => tripReceipt.CustomerKey = trip.CustomerKey);
                     }
 
                     UpdateOtherCharge(model.OtherCharges.Where(row => row.RowKey != 0 && row.OtherChargeKey != null).ToList());

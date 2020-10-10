@@ -1,4 +1,5 @@
-﻿using Pros.RSM.Business.Interfaces;
+﻿using Microsoft.EntityFrameworkCore;
+using Pros.RSM.Business.Interfaces;
 using Pros.RSM.Business.Models.ViewModels;
 using Pros.RSM.Business.Resources;
 using Pros.RSM.Data.DBContext;
@@ -57,6 +58,8 @@ namespace Pros.RSM.Business.Services
                         paymentModel.PaymentDate = Invoice.InvoiceDate;
                         paymentModel.AmountPaid = model.AmountPaid;
                         paymentModel.BalanceAmount = (model.DueAmount ?? 0) - (model.AmountPaid ?? 0);
+                        paymentModel.IsSpentByStaff = model.IsSpentByStaff;
+                        paymentModel.SpentByStaffKey = model.SpentByStaffKey;
                         if (paymentModel.BalanceAmount < 0)
                         {
                             paymentModel.AdvanceAmount = Math.Abs(paymentModel.BalanceAmount ?? 0);
@@ -145,6 +148,8 @@ namespace Pros.RSM.Business.Services
                         paymentModel.DueAmount = model.DueAmount;
                         paymentModel.AmountPaid = model.AmountPaid;
                         paymentModel.BalanceAmount = (model.DueAmount ?? 0) - ((model.TotalPaid ?? 0) + (model.AmountPaid ?? 0));
+                        paymentModel.IsSpentByStaff = model.IsSpentByStaff;
+                        paymentModel.SpentByStaffKey = model.SpentByStaffKey;
                         if (paymentModel.BalanceAmount < 0)
                         {
                             paymentModel.AdvanceAmount = Math.Abs(paymentModel.BalanceAmount ?? 0);
@@ -188,12 +193,94 @@ namespace Pros.RSM.Business.Services
         }
         public PurchaseInvoiceModel DeletePurchaseInvoice(PurchaseInvoiceModel model)
         {
-            throw new NotImplementedException();
+            using (var transaction = dbContext.Database.BeginTransaction())
+            {
+                try
+                {
+                    PurchaseInvoice InvoiceModel = dbContext.PurchaseInvoice.SingleOrDefault(row => row.RowKey == model.RowKey);
+                    List<PurchaseInvoiceDetail> InvoiceDetails = dbContext.PurchaseInvoiceDetail.Where(row => row.PurchaseInvoiceKey == model.RowKey).ToList();
+                    dbContext.PurchaseInvoiceDetail.RemoveRange(InvoiceDetails);
+                    SupplierPayment paymentModel = dbContext.SupplierPayment.SingleOrDefault(row => row.RowKey == InvoiceModel.PaymentKey);
+                    if (paymentModel != null)
+                    {
+                        InvoiceModel.PaymentKey = null;
+                        dbContext.PurchaseInvoicePayment.RemoveRange(dbContext.PurchaseInvoicePayment.Where(x => x.SupplierPaymentKey == paymentModel.RowKey));
+                        dbContext.SupplierPayment.Remove(paymentModel);
+                    }
+                    dbContext.PurchaseInvoice.Remove(InvoiceModel);
+                    dbContext.SaveChanges();
+                    transaction.Commit();
+                    model.Message = ApplicationResources.Success;
+                    model.IsSuccessful = true;
+                    // ActivityLog.CreateActivityLog(MenuConstants.Invoice, ActionConstants.Delete, DbConstants.LogType.Info, model.RowKey, model.Message);
+
+
+                }
+                catch (DbUpdateException ex)
+                {
+                    transaction.Rollback();
+                    if (ex.GetBaseException().Message.ToUpper().Contains(ApplicationResources.ForeignKeyError.ToUpper()))
+                    {
+                        model.Message = ApplicationResources.CantDeleteInvoice;
+                        model.IsSuccessful = false;
+
+                        ActivityLog.CreateActivityLog(MenuConstants.Invoice, ActionConstants.Delete, DbConstants.LogType.Error, model.RowKey, ex.GetBaseException().Message);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    transaction.Rollback();
+                    model.Message = ApplicationResources.FailedToDeleteInvoice;
+                    model.IsSuccessful = false;
+
+                    ActivityLog.CreateActivityLog(MenuConstants.Invoice, ActionConstants.Delete, DbConstants.LogType.Error, model.RowKey, ex.GetBaseException().Message);
+                }
+            }
+
+            return model;
         }
 
         public PurchaseInvoiceModel DeletePurchaseInvoiceDetail(PurchaseInvoiceDetailModel model)
         {
-            throw new NotImplementedException();
+            PurchaseInvoiceModel objViewModel = new PurchaseInvoiceModel();
+
+            using (var transaction = dbContext.Database.BeginTransaction())
+            {
+                try
+                {
+                    PurchaseInvoiceDetail InvoiceDetail = dbContext.PurchaseInvoiceDetail.SingleOrDefault(row => row.RowKey == model.RowKey);
+                    dbContext.PurchaseInvoiceDetail.Remove(InvoiceDetail);
+
+                    dbContext.SaveChanges();
+                    transaction.Commit();
+                    objViewModel.Message = ApplicationResources.Success;
+                    objViewModel.IsSuccessful = true;
+                    // ActivityLog.CreateActivityLog(MenuConstants.Invoice, ActionConstants.Delete, DbConstants.LogType.Info, model.RowKey, objViewModel.Message);
+
+
+                }
+                catch (DbUpdateException ex)
+                {
+                    transaction.Rollback();
+                    if (ex.GetBaseException().Message.ToUpper().Contains(ApplicationResources.ForeignKeyError.ToUpper()))
+                    {
+                        objViewModel.Message = ApplicationResources.CantDeleteInvoice;
+                        objViewModel.IsSuccessful = false;
+
+                        ActivityLog.CreateActivityLog(MenuConstants.Invoice, ActionConstants.Delete, DbConstants.LogType.Error, model.RowKey, ex.GetBaseException().Message);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    transaction.Rollback();
+                    objViewModel.Message = ApplicationResources.FailedToDeleteInvoice;
+                    objViewModel.IsSuccessful = false;
+
+                    ActivityLog.CreateActivityLog(MenuConstants.Invoice, ActionConstants.Delete, DbConstants.LogType.Error, model.RowKey, ex.GetBaseException().Message);
+                }
+            }
+
+            return objViewModel;
         }
 
         public List<PurchaseInvoiceModel> GetAllPurchaseInvoice(PurchaseInvoiceModel model)
@@ -274,10 +361,14 @@ namespace Pros.RSM.Business.Services
                     Remarks = row.Remarks,
                     VoucherNumber = row.VoucherNumber,
                     TotalPaid = row.PurchaseInvoicePayment.Where(x => x.PurchaseInvoiceKey != row.PaymentKey).Select(x => x.PaidAmount).DefaultIfEmpty().Sum(),
+                    AmountPaid = row.PaymentKeyNavigation.AmountPaid,
+                    IsReimbursed = row.PaymentKeyNavigation.StaffReimbursement.Any(),
                     PurchaseInvoiceDetails = row.PurchaseInvoiceDetail.Select(x => new PurchaseInvoiceDetailModel
                     {
                         RowKey = x.RowKey,
                         ExpenseTypeKey = x.ExpenseTypeKey,
+                        IsVehicleExpense = x.ExpenseTypeKeyNavigation.IsVehicleExpense,
+                        VehicleKey = x.VehicleKey,
                         PurchasedUnit = x.PurchasedUnit,
                         UnitOfMeasureKey = x.UnitOfMeasureKey,
                         ExclusiveRate = x.Rate,
@@ -364,6 +455,8 @@ namespace Pros.RSM.Business.Services
             supplierPayment.AmountPaid = model.AmountPaid ?? 0;
             supplierPayment.AdvanceAmount = model.AdvanceAmount ?? 0;
             supplierPayment.BalanceAmount = model.BalanceAmount ?? 0;
+            supplierPayment.IsSpentByStaff = model.IsSpentByStaff;
+            supplierPayment.SpentByStaffKey = model.SpentByStaffKey;
             if ((new List<short> { DbConstants.Designation.Driver, DbConstants.Designation.Operator, DbConstants.Designation.Cleaner }).Contains(DbConstants.User.DesignationKey))
             {
                 supplierPayment.IsCleared = false;
@@ -378,6 +471,7 @@ namespace Pros.RSM.Business.Services
             purchaseInvoicePayment.PurchaseInvoiceKey = InvoiceKey;
             purchaseInvoicePayment.PaidAmount = (model.AmountPaid ?? 0) > ((model.DueAmount ?? 0) - (model.Discount ?? 0)) && (model.DueAmount ?? 0) > 0 ? ((model.DueAmount ?? 0) - (model.Discount ?? 0)) : (model.AmountPaid ?? 0);
             purchaseInvoicePayment.Discount = model.Discount;
+
             purchaseInvoicePayment.Remarks = model.Remarks;
             dbContext.PurchaseInvoicePayment.Add(purchaseInvoicePayment);
             return supplierPayment.RowKey;
@@ -397,6 +491,8 @@ namespace Pros.RSM.Business.Services
                 supplierPayment.AmountPaid = model.AmountPaid ?? 0;
                 supplierPayment.BalanceAmount = model.BalanceAmount ?? 0;
                 supplierPayment.AdvanceAmount = model.AdvanceAmount ?? 0;
+                supplierPayment.IsSpentByStaff = model.IsSpentByStaff;
+                supplierPayment.SpentByStaffKey = model.SpentByStaffKey;
 
                 PurchaseInvoicePayment purchaseInvoicePayment = dbContext.PurchaseInvoicePayment.FirstOrDefault(row => row.SupplierPaymentKey == model.RowKey);
                 purchaseInvoicePayment.PaymentDate = Convert.ToDateTime(model.PaymentDate);
@@ -446,6 +542,7 @@ namespace Pros.RSM.Business.Services
                 InvoiceDetail.RateWithGst = model.InclusiveRate;
                 InvoiceDetail.Amount = model.ExclusiveAmount;
                 InvoiceDetail.AmountWithGst = model.InclusiveAmount;
+                InvoiceDetail.VehicleKey = model.VehicleKey;
                 InvoiceDetail.Remarks = model.Remarks;
                 if (masterModel.CompanyStateKey != null)
                 {
@@ -488,6 +585,7 @@ namespace Pros.RSM.Business.Services
                 InvoiceDetail.RateWithGst = model.InclusiveRate;
                 InvoiceDetail.Amount = model.ExclusiveAmount;
                 InvoiceDetail.AmountWithGst = model.InclusiveAmount;
+                InvoiceDetail.VehicleKey = model.VehicleKey;
                 InvoiceDetail.Remarks = model.Remarks;
                 if (masterModel.CompanyStateKey != null)
                 {

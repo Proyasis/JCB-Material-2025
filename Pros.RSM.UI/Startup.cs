@@ -178,6 +178,7 @@ namespace Pros.RSM.UI
             AppSettings.ActivationAPI = appSettings.GetSection("ActivationAPI").Value;
             AppSettings.Mode = Convert.ToByte(appSettings.GetSection("Mode").Value ?? "0");
            
+
         }
 
 

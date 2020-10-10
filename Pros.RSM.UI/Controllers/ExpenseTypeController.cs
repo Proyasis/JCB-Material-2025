@@ -14,10 +14,11 @@ namespace Pros.RSM.UI.Controllers
     public class ExpenseTypeController : BaseController
     {
         private IExpenseTypeService ExpenseTypeService;
-
-        public ExpenseTypeController(IExpenseTypeService objExpenseTypeService, IStaffService objStaffService, IToastNotification objToastNotification) : base(objStaffService, objToastNotification)
+        public ISelectListService selectListService;
+        public ExpenseTypeController(IExpenseTypeService objExpenseTypeService, ISelectListService objSelectListService, IStaffService objStaffService, IToastNotification objToastNotification) : base(objStaffService, objToastNotification)
         {
             this.ExpenseTypeService = objExpenseTypeService;
+            this.selectListService = objSelectListService;
         }
 
         [ActionAuthenticationAttribute(MenuCode = MenuConstants.ExpenseType, ActionCode = ActionConstants.MenuAccess)]
@@ -36,6 +37,7 @@ namespace Pros.RSM.UI.Controllers
             {
                 ExpenseType = new ExpenseTypeModel();
             }
+            FillDropdownList(ExpenseType);
             return PartialView(ExpenseType);
         }
 
@@ -60,14 +62,17 @@ namespace Pros.RSM.UI.Controllers
                 }
                 else
                 {
+                    FillDropdownList(ExpenseType);
                     return Json(ExpenseType);
                 }
 
                 ExpenseType.Message = "";
+                FillDropdownList(ExpenseType);
                 return PartialView(ExpenseType);
             }
 
             ExpenseType.Message = RSMResourceManager.GetApplicationString(AppConstants.Common.FAILED);
+            FillDropdownList(ExpenseType);
             return PartialView(ExpenseType);
 
         }
@@ -117,6 +122,13 @@ namespace Pros.RSM.UI.Controllers
             model.ExpenseTypeName = ExpenseTypeName;
             model = ExpenseTypeService.CheckExpenseTypeNameExists(model);
             return Json(model.IsSuccessful);
+        }
+
+        private void FillDropdownList(ExpenseTypeModel model)
+        {
+
+            model.UnitOfMeasures = selectListService.FillUnitOfMeasures();
+            model.GSTMasters = selectListService.FillGSTMasters();
         }
     }
 }

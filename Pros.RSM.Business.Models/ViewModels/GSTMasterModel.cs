@@ -1,4 +1,5 @@
 ﻿using Pros.RSM.Business.Models.Resources;
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 
 namespace Pros.RSM.Business.Models.ViewModels
@@ -7,6 +8,7 @@ namespace Pros.RSM.Business.Models.ViewModels
     {
         public GSTMasterModel()
         {
+          
             IsActive = true;
         }
         public long RowKey { get; set; }
@@ -40,5 +42,7 @@ namespace Pros.RSM.Business.Models.ViewModels
 
         [Display(Name = "IsActive", ResourceType = typeof(UIResources))]
         public bool IsActive { get; set; }
+
+    
     }
 }

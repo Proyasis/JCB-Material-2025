@@ -472,12 +472,12 @@ namespace Pros.RSM.Business.Services
 
             if (Login != null)
             {
-                if (!dbContext.UserPermission.Where(row => row.MenuKeyNavigation.MenuCode == model.MenuCode && row.ActionKeyNavigation.ActionCode == model.ActionCode && row.StaffDetailsKey == Login.StaffDetailsKey && row.IsActive).Any())
+                if (!dbContext.UserPermission.Where(row => row.MenuKeyNavigation.MenuCode == model.MenuCode && row.ActionKeyNavigation.ActionCode == model.ActionCode && (!row.MenuKeyNavigation.CompanyMenu.Any() || row.MenuKeyNavigation.CompanyMenu.Any(x => x.CompanyKey == DbConstants.User.CompanyKey)) && row.StaffDetailsKey == Login.StaffDetailsKey && row.IsActive).Any())
                 {
                     StaffDetails Staff = dbContext.StaffDetails.Where(row => row.RowKey == Login.StaffDetailsKey).FirstOrDefault();
-                    if (Staff != null && !dbContext.DesignationPermission.Where(row => row.CompanyKey == DbConstants.User.CompanyKey && row.MenuKeyNavigation.MenuCode == model.MenuCode && row.ActionKeyNavigation.ActionCode == model.ActionCode && row.DesignationKey == Staff.DesignationKey && row.IsActive).Any())
+                    if (Staff != null && !dbContext.DesignationPermission.Where(row => row.CompanyKey == DbConstants.User.CompanyKey && row.MenuKeyNavigation.MenuCode == model.MenuCode && (!row.MenuKeyNavigation.CompanyMenu.Any() || row.MenuKeyNavigation.CompanyMenu.Any(x => x.CompanyKey == DbConstants.User.CompanyKey)) && row.ActionKeyNavigation.ActionCode == model.ActionCode && row.DesignationKey == Staff.DesignationKey && row.IsActive).Any())
                     {
-                        model = dbContext.MenuAction.Where(row => row.MenuKeyNavigation.MenuCode == model.MenuCode && row.ActionKeyNavigation.ActionCode == model.ActionCode).Select(row => new UserPermissionViewModel
+                        model = dbContext.MenuAction.Where(row => row.MenuKeyNavigation.MenuCode == model.MenuCode && row.ActionKeyNavigation.ActionCode == model.ActionCode && (!row.MenuKeyNavigation.CompanyMenu.Any() || row.MenuKeyNavigation.CompanyMenu.Any(x => x.CompanyKey == DbConstants.User.CompanyKey))).Select(row => new UserPermissionViewModel
                         {
                             MenuName = row.MenuKeyNavigation.MenuName,
                             ActionName = row.ActionKeyNavigation.ActionName
@@ -516,19 +516,20 @@ namespace Pros.RSM.Business.Services
                 StaffDetails employee = dbContext.StaffDetails.SingleOrDefault(row => row.RowKey == StaffDetailsKey);
                 string[] TaxMenus = { MenuConstants.Invoice, MenuConstants.GSTFiling };
                 model.UserPermissions =
-                    (from M in dbContext.Menu.Where(row => DbConstants.User.IsGSTIN || (!DbConstants.User.IsGSTIN && !TaxMenus.Contains(row.MenuCode)))
+                    (from M in dbContext.Menu.Where(row => (!row.CompanyMenu.Any() || row.CompanyMenu.Any(x => x.CompanyKey == DbConstants.User.CompanyKey)) && (DbConstants.User.IsGSTIN || (!DbConstants.User.IsGSTIN && !TaxMenus.Contains(row.MenuCode))))
                      select new UserPermissionViewModel
                      {
                          RowKey = null,
-                         //MenTypeKey=M.MenuTypeKey,
+                         //MenuTypeKey = M.MenuTypeKey,
                          //MenuTypeName=M.MenuType.MenuTypeName,
                          MenuKey = M.RowKey,
                          MenuName = M.MenuName,
                          ActionKey = null,
                          ActionName = null,
                          IsActive = false,
-                         DisplayOrder = M.MenuTypeKeyNavigation.DisplayOrder
-                     }).Union(from MA in dbContext.MenuAction.Where(row => DbConstants.User.IsGSTIN || (!DbConstants.User.IsGSTIN && !TaxMenus.Contains(row.MenuKeyNavigation.MenuCode)))
+                         DisplayOrder = M.MenuTypeKeyNavigation.DisplayOrder,
+                         MenuTypeDisplayOrder = M.MenuTypeKeyNavigation.DisplayOrder
+                     }).Union(from MA in dbContext.MenuAction.Where(row => (!row.MenuKeyNavigation.CompanyMenu.Any() || row.MenuKeyNavigation.CompanyMenu.Any(x => x.CompanyKey == DbConstants.User.CompanyKey)) && (DbConstants.User.IsGSTIN || (!DbConstants.User.IsGSTIN && !TaxMenus.Contains(row.MenuKeyNavigation.MenuCode))))
                               join UP in dbContext.UserPermission.Where(x => x.StaffDetailsKey == StaffDetailsKey)
                               on new { MA.MenuKey, MA.ActionKey } equals new { MenuKey = UP.MenuKey ?? 0, ActionKey = UP.ActionKey ?? 0 }
                               into UPL
@@ -536,15 +537,16 @@ namespace Pros.RSM.Business.Services
                               select new UserPermissionViewModel
                               {
                                   RowKey = UP.RowKey,
-                                  //MenTypeKey=UP.MenuTypeKey,
+                                  //MenuTypeKey = UP.RowKey != null ? UP.MenuKeyNavigation.MenuTypeKey : MA.MenuKeyNavigation.MenuTypeKey,
                                   //MenuTypeName=M.MenuType.MenuTypeName,
                                   MenuKey = UP.RowKey != null ? UP.MenuKey : MA.MenuKey,
                                   MenuName = MA.MenuKeyNavigation.MenuName,
                                   ActionKey = UP.RowKey != null ? UP.ActionKey : MA.ActionKey,
                                   ActionName = MA.ActionKeyNavigation.ActionName,
                                   IsActive = UP.IsActive != null ? UP.IsActive : dbContext.DesignationPermission.Any(x => x.MenuKey == MA.MenuKey && x.ActionKey == MA.ActionKey && x.CompanyKey == DbConstants.User.CompanyKey && x.DesignationKey == employee.DesignationKey && x.IsActive),
-                                  DisplayOrder = 0
-                              }).ToList();
+                                  DisplayOrder = 0,
+                                  MenuTypeDisplayOrder = 0
+                              }).OrderBy(x => x.MenuTypeDisplayOrder).ThenBy(x => x.DisplayOrder).ToList();
                 FillActions(model);
                 FillMenus(model);
                 return model;
@@ -633,7 +635,7 @@ namespace Pros.RSM.Business.Services
         }
         private void FillMenus(StaffUserPermissionViewModel model)
         {
-            model.Menus = dbContext.Menu.Where(row => row.IsActive && row.MenuTypeKeyNavigation.IsActive).Select(row => new SelectListModel
+            model.Menus = dbContext.Menu.OrderBy(x => x.MenuTypeKeyNavigation.DisplayOrder).ThenBy(x => x.DisplayOrder).Where(row => row.IsActive && (!row.CompanyMenu.Any() || row.CompanyMenu.Any(x => x.CompanyKey == DbConstants.User.CompanyKey)) && row.MenuTypeKeyNavigation.IsActive).Select(row => new SelectListModel
             {
                 RowKey = row.RowKey,
                 Text = row.MenuName

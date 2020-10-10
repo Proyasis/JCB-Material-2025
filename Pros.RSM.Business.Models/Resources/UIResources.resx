@@ -945,4 +945,25 @@
   <data name="NonTaxableAmount" xml:space="preserve">
     <value>Non Taxable Amount</value>
   </data>
+  <data name="SpendTo" xml:space="preserve">
+    <value>Spend To</value>
+  </data>
+  <data name="GSTR2" xml:space="preserve">
+    <value>GSTR2</value>
+  </data>
+  <data name="DefaultUnit" xml:space="preserve">
+    <value>Default Unit</value>
+  </data>
+  <data name="Overview" xml:space="preserve">
+    <value>Overview</value>
+  </data>
+  <data name="BillDate" xml:space="preserve">
+    <value>Bill Date</value>
+  </data>
+  <data name="BillNumber" xml:space="preserve">
+    <value>Bill Number</value>
+  </data>
+  <data name="PurchaseBill" xml:space="preserve">
+    <value>Purchase Bill</value>
+  </data>
 </root>

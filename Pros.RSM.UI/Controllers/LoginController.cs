@@ -80,8 +80,8 @@ namespace Pros.RSM.UI.Controllers
                     var principal = new ClaimsPrincipal(Identity);
                     await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, principal, new AuthenticationProperties
                     {
-                        ExpiresUtc = DateTime.MaxValue,
-                        IsPersistent = false,
+                        ExpiresUtc = DateTimeOffset.UtcNow.AddDays(7),
+                        IsPersistent = true,
                         AllowRefresh = false
                     });
 

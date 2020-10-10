@@ -2,16 +2,17 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
-using System.Text;
 
 namespace Pros.RSM.Business.Models.ViewModels
 {
-    public class ExpenseTypeModel: BaseModel
+    public class ExpenseTypeModel : BaseModel
     {
         public ExpenseTypeModel()
         {
-            
-            IsActive=true;
+            GSTMasters = new List<SelectListModel>();
+            UnitOfMeasures = new List<UnitOfMeasureModel>();
+
+            IsActive = true;
         }
 
         public int RowKey { get; set; }
@@ -27,11 +28,20 @@ namespace Pros.RSM.Business.Models.ViewModels
         public bool IsActive { get; set; }
         [Display(Name = "IsVehicleExpense", ResourceType = typeof(UIResources))]
         public bool IsVehicleExpense { get; set; }
+
+        [Display(Name = "HSNSACCode", ResourceType = typeof(UIResources))]
+        public long? GSTMasterKey { get; set; }
+        public string GSTMasterName { get; set; }
+
+        [Display(Name = "DefaultUnit", ResourceType = typeof(UIResources))]
+        public byte? DefaultUnitKey { get; set; }
+
         public DateTime CreatedDate { get; set; }
         public int CreatedBy { get; set; }
         public DateTime? ModifiedDate { get; set; }
         public int? ModifiedBy { get; set; }
-        
+        public List<SelectListModel> GSTMasters { get; set; }
+        public List<UnitOfMeasureModel> UnitOfMeasures { get; set; }
 
     }
 }

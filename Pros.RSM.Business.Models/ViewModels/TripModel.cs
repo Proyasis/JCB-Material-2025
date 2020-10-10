@@ -71,6 +71,7 @@ namespace Pros.RSM.Business.Models.ViewModels
         [Display(Name = "CustomerType", ResourceType = typeof(UIResources))]
         public byte CustomerTypeKey { get; set; }
         public string CustomerTypeName { get; set; }
+
         [Display(Name = "Customer", ResourceType = typeof(UIResources))]
         public Int64? CustomerKey { get; set; }
 
@@ -83,6 +84,7 @@ namespace Pros.RSM.Business.Models.ViewModels
         //[RequiredIf("CustomerKey", null, ErrorMessageResourceType = typeof(ModelResources), ErrorMessageResourceName = "RequiredErrorMessage")]
         [RegularExpression(RegularExpressionConstants.MobileNumber, ErrorMessageResourceType = typeof(ModelResources), ErrorMessageResourceName = "PhoneNumberExpressionErrorMessage")]
         [Remote("CheckMobileNumberExists", "Trip", AdditionalFields = "CustomerKey", ErrorMessageResourceType = typeof(ModelResources), ErrorMessageResourceName = "ExistErrorMessage")]
+        [StringLength(20, ErrorMessageResourceType = typeof(ModelResources), ErrorMessageResourceName = "LengthErrorMessage")]
         [Display(Name = "CustomerPhone", ResourceType = typeof(UIResources))]
         public string CustomerPhone { get; set; }
 

@@ -143,13 +143,13 @@ var AppCommon = (function () {
                     $(this).val(val);
 
                 } else {
-if(this.value){
-                    this.setAttribute(
-                        "data-date",
-                        moment(this.value)
-                            .format(this.getAttribute("data-date-format"))
-                    )
-}
+                    if (this.value) {
+                        this.setAttribute(
+                            "data-date",
+                            moment(this.value)
+                                .format(this.getAttribute("data-date-format"))
+                        )
+                    }
                 }
             });
             $("input[data-input-type=datetime]").each(function () {
@@ -159,13 +159,13 @@ if(this.value){
                     $(this).val(val);
 
                 } else {
-if(this.value){
-                    this.setAttribute(
-                        "data-date",
-                        moment(this.value)
-                            .format(this.getAttribute("data-date-format"))
-                    )
-}
+                    if (this.value) {
+                        this.setAttribute(
+                            "data-date",
+                            moment(this.value)
+                                .format(this.getAttribute("data-date-format"))
+                        )
+                    }
                 }
             })
             $("input[data-input-type=date]").attr("type", "date");
@@ -298,12 +298,26 @@ if(this.value){
             autoclose: true
         })
     }
-    var formatSelect2 = function () {
-        $('select[data-plugin-type=select2]').each(function () {
-            $(this).select2({
-                multiple: true,
+    var formatSelect2 = function (item) {
+        var mobile = agent.toLowerCase().search("mobile") > 0;
+
+        $("select:not(.ui-pg-selbox)", item).each(function () {
+            var header = "";
+            if (this.dataset && this.dataset.refresh) {
+                header += '<i class="fa fa-refresh" aria-hidden="true" onclick="{0}"></i>'
+                header = header.format(this.dataset.refresh);
+            }
+            if (this.dataset && this.dataset.add) {
+                header += '<i class="fa fa-plus float-right" aria-hidden="true" onclick="{0}"></i>'
+                header = header.format(this.dataset.add)
+            }
+            $(this).selectpicker({
+                header: header,
+                mobile: mobile
+            }).on('hide.bs.select', function () {
+                $(this).trigger("focusout");
             });
-        })
+        });
 
     }
 
@@ -1186,7 +1200,7 @@ if(this.value){
 
     var bindDropDownbyId = function (obj, url, dropdDownControl, labelName, ListName, selected, PrefText, success) {
         url = url + "?" + $.param(obj);
-        var dataset = dropdDownControl[0].dataset;
+
         var values = $(dropdDownControl).toArray().map(function (item) {
             return { key: $(item).prop("id"), value: $(item).val() }
         });
@@ -1196,7 +1210,6 @@ if(this.value){
             dataType: "json",
             contentType: "application/json; charset=utf-8",
             beforeSend: function () {
-
                 if (!$(dropdDownControl).hasClass("multiselect")) {
                     $(dropdDownControl).empty();
                     $(dropdDownControl).append($("<option loading></option>").val("").html("<span class='spinner-border spinner-border-sm' role='status' aria-hidden='true'></span>  Loading...</span>"));
@@ -1210,17 +1223,16 @@ if(this.value){
                 $.each(response, function () {
                     $(dropdDownControl).append($("<option></option>").val(this['RowKey']).html(this['Text']));
                 });
-                if (response.length == 1 && (dataset.valRequired || dataset.valRequiredif)) {
-                    $(dropdDownControl).val(response[0].RowKey);
 
-                }
-                if (selected) {
-                    $(values).each(function () {
-                        $("select[id='" + this.key + "']").val(this.value);
-                    })
-
-
-                }
+                $(values).each(function () {
+                    var dropdown = $("select[id='" + this.key + "']");
+                    var dataset = dropdown[0].dataset;
+                    if (response.length == 1 && (dataset.valRequired || dataset.valRequiredif)) {
+                        $(dropdown).val(response[0].RowKey);
+                    } else {
+                        dropdown.val(this.value);
+                    }
+                })
                 if ($(dropdDownControl).hasClass("multiselect")) {
                     $(dropdDownControl).find("option:not([loading])").eq(0).remove();
                 }
@@ -2385,7 +2397,12 @@ if(this.value){
         if (obj.isPopup) {
             Appender = $(obj.printContainer).closest("div");
         }
-  var currRow ;
+        var currRow;
+        var totalCols = Math.max.apply(Math, rows.map(function (i, item) {
+            return $(item).find("td").length;
+        }).toArray());
+        var isRowSpan = false;
+        var lastRowSpanIndex = 0;
         for (var i = 0; i < pages; i++) {
             var pageContainer = $(obj.printContainer).clone(true);
             $(pageContainer).css({ "page-break-after": "always" })
@@ -2405,10 +2422,10 @@ if(this.value){
             calculateItemHeight();
             if (rows[currCount]) {
                 pages++;
-                var parent=$(pageContainer).find("[reportfooter]").parent();
+                var parent = $(pageContainer).find("[reportfooter]").parent();
                 $(pageContainer).find("[reportfooter]").remove();
-          
-               $(currRow).find("td").eq(0).removeAttr("rowspan")
+
+                $(currRow).find("td").eq(0).removeAttr("rowspan")
             }
 
         }
@@ -2419,9 +2436,7 @@ if(this.value){
             var j = 0;
             while (newHeight < (checkHeight) && ((obj.rowheight + 1) <= (checkHeight - newHeight))) {
                 currRow = $(rows[currCount]).clone(true);
-                if (i > 0 && j == 0 && currCount && rows[currCount - 1] && $(rows[currCount - 1]).find("td").length != $(rows[currCount]).find("td").length) {
-                    $(currRow).prepend($(rows[currCount - 1]).find("td").eq(0).removeAttr("rowspan"))
-                }
+
                 if (rows[currCount]) {
                     $(pageBody).append(currRow);
                     $(currRow).find("td").height(obj.rowheight)
@@ -2436,10 +2451,32 @@ if(this.value){
                     rowheight = $(currRow).height();
                     IsExtra = true;
                 }
+
+                var currentColLength = $(currRow).find("td").length;
+                if (totalCols > currentColLength) {
+                    if (j == 0) {
+                        isRowSpan = true;
+                        var cloneCol = $(rows[lastRowSpanIndex]).find("td").eq(0).clone(true);
+                        var rowSpan = $(cloneCol).attr("rowspan");
+                        if (rowSpan) {
+                            $(cloneCol).attr("rowspan", parseInt(rowSpan) - (lastRowSpanIndex ? (currCount - lastRowSpanIndex) : 0))
+                        }
+
+                        $(currRow).prepend(cloneCol)
+                    }
+
+                }
+                else if (totalCols == currentColLength) {
+
+                    isRowSpan = false;
+                    lastRowSpanIndex = currCount;
+                }
                 newHeight += $(currRow).height()
                 currCount++;
                 j++;
             }
+
+
         }
     }
     function changeSizeOrientation(obj) {

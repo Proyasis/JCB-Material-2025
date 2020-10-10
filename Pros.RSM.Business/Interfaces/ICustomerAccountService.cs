@@ -6,7 +6,7 @@ namespace Pros.RSM.Business.Interfaces
     public interface ICustomerAccountService
     {
         List<CustomerModel> GetAllCustomerAccount(CustomerModel model);
-        List<TripModel> GetCustomerAccountById(CustomerModel model);
+        List<TripModel> GetCustomerAccountById(CustomerModel model,long? TripKey);
         List<CustomerPaymentModel> GetAllCustomerReceipt(CustomerModel model);
         List<CustomerPaymentModel> GetAllCustomerPayment(CustomerModel model);
         CustomerModel GetCustomerDetailById(long? id);

@@ -219,7 +219,7 @@ namespace Pros.RSM.UI.Controllers
             EmployeeUserPermissionModel = staffService.GetUserPermissionsById(id);
             var tree = new
             {
-                UserPermission = EmployeeUserPermissionModel.UserPermissions.Where(row => row.ActionKey == null).OrderBy(row => row.DisplayOrder).Select(row => new
+                UserPermission = EmployeeUserPermissionModel.UserPermissions.Where(row => row.ActionKey == null).OrderBy(row => new { row.MenuTypeDisplayOrder, row.DisplayOrder }).Select(row => new
                 {
                     id = row.MenuKey,
                     text = row.MenuName,

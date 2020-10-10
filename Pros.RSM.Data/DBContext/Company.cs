@@ -7,6 +7,7 @@ namespace Pros.RSM.Data.DBContext
     {
         public Company()
         {
+            CompanyMenu = new HashSet<CompanyMenu>();
             Login = new HashSet<Login>();
         }
 
@@ -28,6 +29,7 @@ namespace Pros.RSM.Data.DBContext
         public int? LoginLimit { get; set; }
 
         public virtual State StateKeyNavigation { get; set; }
+        public virtual ICollection<CompanyMenu> CompanyMenu { get; set; }
         public virtual ICollection<Login> Login { get; set; }
     }
 }

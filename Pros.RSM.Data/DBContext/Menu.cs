@@ -7,6 +7,7 @@ namespace Pros.RSM.Data.DBContext
     {
         public Menu()
         {
+            CompanyMenu = new HashSet<CompanyMenu>();
             DesignationPermission = new HashSet<DesignationPermission>();
             MenuAccess = new HashSet<MenuAccess>();
             MenuAction = new HashSet<MenuAction>();
@@ -29,6 +30,7 @@ namespace Pros.RSM.Data.DBContext
         public int? ModifiedBy { get; set; }
 
         public virtual MenuType MenuTypeKeyNavigation { get; set; }
+        public virtual ICollection<CompanyMenu> CompanyMenu { get; set; }
         public virtual ICollection<DesignationPermission> DesignationPermission { get; set; }
         public virtual ICollection<MenuAccess> MenuAccess { get; set; }
         public virtual ICollection<MenuAction> MenuAction { get; set; }

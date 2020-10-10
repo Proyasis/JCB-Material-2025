@@ -221,6 +221,7 @@ namespace Pros.RSM.Business.Models.ViewModels
         public bool? IsActive { get; set; }
 
         public long DisplayOrder { get; set; }
+        public short MenuTypeDisplayOrder { get; set; }
     }
 
 }

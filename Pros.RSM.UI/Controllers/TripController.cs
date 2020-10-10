@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Mvc;
 using NToastNotify;
 using Pros.RSM.Business.Common;
 using Pros.RSM.Business.Interfaces;
@@ -17,19 +18,22 @@ namespace Pros.RSM.UI.Controllers
         private ICustomerService customerService;
         private ICustomerAccountService customerAccountService;
         private ISiteService siteService;
+        public IHostingEnvironment hostingEnvironment;
         public TripController(ITripService objTripService,
             ISelectListService objSelectListService,
              ICustomerService objCustomerService,
              ICustomerAccountService objCustomerAccountService,
              ISiteService objSiteService,
             IStaffService objStaffService,
-            IToastNotification objToastNotification) : base(objStaffService, objToastNotification)
+            IToastNotification objToastNotification,
+            IHostingEnvironment objHostingEnvironment) : base(objStaffService, objToastNotification)
         {
             this.tripService = objTripService;
             this.selectListService = objSelectListService;
             this.customerService = objCustomerService;
             this.customerAccountService = objCustomerAccountService;
             this.siteService = objSiteService;
+            this.hostingEnvironment = objHostingEnvironment;
         }
 
         [ActionAuthenticationAttribute(MenuCode = MenuConstants.Trip, ActionCode = ActionConstants.MenuAccess)]
@@ -40,6 +44,16 @@ namespace Pros.RSM.UI.Controllers
             model.TripStatusKey = id ?? DbConstants.TripStatus.Started;
             FillDropdowns(model);
             model.Vehicles = selectListService.FillVehicle();
+            var StatementURL = string.Format(UrlConstants.CustomInvoiceURL + "Statement.html", DbConstants.User.CompanyKey);
+
+            string StatementFile = System.IO.Path.Combine(hostingEnvironment.ContentRootPath, StatementURL);
+            StatementFile = StatementFile.Replace("~", "");
+            if (!System.IO.File.Exists(StatementFile))
+            {
+                StatementURL = UrlConstants.CommonInvoiceURL + "Statement.html";
+            }
+
+            ViewBag.StatementURL = StatementURL;
             return View(model);
         }
 

@@ -199,22 +199,79 @@
                 result.TransactionName = "Received";
                 if (result.Party && result.Customer.CustomerName)
                     result.Party.PartyName = result.Customer.CustomerName;
-                result.Statements = result.CustomerStatements.filter(function (item, i) {
-                    return item.TotalAmount
-                });
 
-                result.Statements = result.Statements.map(function (item, i) {
+                var Statements = [];
+                $(result.CustomerStatements).filter(function (i, item) {
+                    return item.TotalAmount
+                }).each(function (i, item) {
+                    var newItem = $.extend(true, {}, item);
+                    var xmlString = item.OtherDetails;
+                    if (xmlString) {
+                        xmlString = "<Root>" + xmlString + "</Root>"
+                        var xmlDoc = $.parseXML(xmlString);
+                        var OtherDetails = AppCommon.Xml2Json(xmlDoc)
+                        OtherDetails = OtherDetails.Root.OtherDetails;
+                        $(OtherDetails).each(function (index) {
+                            if (index) {
+                                newItem.Remarks = this.Remarks;
+                                newItem.RentAmount = null;
+                                newItem.RentTypeUnit = null;
+                                newItem.RentTypeName = null;
+
+                                newItem.RemarkIndent = 15;
+                            } else {
+                                newItem.Remarks = item.Remarks;
+                                newItem.RentAmount = item.RentAmount;
+                                newItem.RentTypeUnit = item.RentTypeUnit;
+                                newItem.RentTypeName = item.RentTypeName;
+                                newItem.RemarkIndent = null;
+                            }
+                            newItem.StartDate = item.StartDate;
+                            newItem.RentTotal = parseFloat(this.TotalAmount);
+                            newItem.TotalAmount = null;
+                            newItem.CreditAmount = null;
+                            newItem.DebitAmount = null;
+                            newItem.IsSubItem = true;
+                            Statements.push(newItem);
+                            newItem = $.extend(true, {}, item);
+
+                        });
+                        if (OtherDetails && OtherDetails.length) {
+                            newItem.Remarks = "Total";
+                            newItem.RentAmount = null;
+                            newItem.RentTypeUnit = null;
+                            newItem.RentTypeName = null;
+                        }
+                        Statements.push(newItem);
+                    }
+                    else {
+                        Statements.push(newItem);
+                    }
+
+
+                });
+                result.Statements = Statements;
+                var filterStatements = result.Statements.map(function (item, i) {
+
+
                     if (i == 0 || !moment(result.Statements[i].StartDate).isSame(moment(result.Statements[i - 1].StartDate), "day")) {
                         item.RowSpan = result.Statements.filter(function (filteritem) {
-                            return moment(item.StartDate).isSame(moment(filteritem.StartDate), "day")
+                            if (i == 7) {
+                                console.log(moment(filteritem.StartDate).format('YYYY-MM-DD'))
+                                console.log('\n')
+                            }
+                            return moment(item.StartDate).format('YYYY-MM-DD') == moment(filteritem.StartDate).format('YYYY-MM-DD')
                         }).length;
 
                     }
-                    item.CreditAmount = item.TotalAmount >= 0 ? Math.abs(item.TotalAmount) : null;
-                    item.DebitAmount = item.TotalAmount < 0 ? Math.abs(item.TotalAmount) : null;
+                    if (item.TotalAmount) {
+                        item.CreditAmount = item.TotalAmount >= 0 ? Math.abs(item.TotalAmount) : null;
+                        item.DebitAmount = item.TotalAmount < 0 ? Math.abs(item.TotalAmount) : null;
+                    }
                     return item;
-                })
-                result.TotalCreditAmount = (result.CreditAmount ? result.CreditAmount : 0) +result.Statements.reduce(function (sum, item) {
+                });
+                result.Statements = filterStatements;
+                result.TotalCreditAmount = (result.CreditAmount ? result.CreditAmount : 0) + result.Statements.reduce(function (sum, item) {
                     return sum + (parseFloat(item.CreditAmount) ? parseFloat(item.CreditAmount) : 0);
                 }, 0)
                 result.TotalDebitAmount = (result.DebitAmount ? result.DebitAmount : 0) + result.Statements.reduce(function (sum, item) {

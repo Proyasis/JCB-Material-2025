@@ -331,6 +331,24 @@ namespace Pros.RSM.Business.Models.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Bill Date.
+        /// </summary>
+        public static string BillDate {
+            get {
+                return ResourceManager.GetString("BillDate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Bill Number.
+        /// </summary>
+        public static string BillNumber {
+            get {
+                return ResourceManager.GetString("BillNumber", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to  .
         /// </summary>
         public static string BlankSpace {
@@ -606,6 +624,15 @@ namespace Pros.RSM.Business.Models.Resources {
         public static string Deductions {
             get {
                 return ResourceManager.GetString("Deductions", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Default Unit.
+        /// </summary>
+        public static string DefaultUnit {
+            get {
+                return ResourceManager.GetString("DefaultUnit", resourceCulture);
             }
         }
         
@@ -1123,6 +1150,15 @@ namespace Pros.RSM.Business.Models.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to GSTR2.
+        /// </summary>
+        public static string GSTR2 {
+            get {
+                return ResourceManager.GetString("GSTR2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to History.
         /// </summary>
         public static string History {
@@ -1582,6 +1618,15 @@ namespace Pros.RSM.Business.Models.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Overview.
+        /// </summary>
+        public static string Overview {
+            get {
+                return ResourceManager.GetString("Overview", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Paid.
         /// </summary>
         public static string Paid {
@@ -1740,6 +1785,15 @@ namespace Pros.RSM.Business.Models.Resources {
         public static string PreviousAdvance {
             get {
                 return ResourceManager.GetString("PreviousAdvance", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Purchase Bill.
+        /// </summary>
+        public static string PurchaseBill {
+            get {
+                return ResourceManager.GetString("PurchaseBill", resourceCulture);
             }
         }
         
@@ -2001,6 +2055,15 @@ namespace Pros.RSM.Business.Models.Resources {
         public static string SpendBy {
             get {
                 return ResourceManager.GetString("SpendBy", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Spend To.
+        /// </summary>
+        public static string SpendTo {
+            get {
+                return ResourceManager.GetString("SpendTo", resourceCulture);
             }
         }
         

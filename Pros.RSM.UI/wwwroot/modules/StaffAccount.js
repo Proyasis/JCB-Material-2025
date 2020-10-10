@@ -949,18 +949,22 @@
     var enableDisableCheckbox = function (item, IsLoad) {
         var IsAutomatic = $("[data-automatic]", item).prop("checked");
         var chks = $("[id*=chkSelected]", item);
-        var AmountReceived = $("[name*=AmountReceived]", item).val();
-        AmountReceived = parseFloat(AmountReceived) ? parseFloat(AmountReceived) : 0;
-        if (AmountReceived && IsLoad) {
-            chks.prop("checked", true)
-        }
+
+        $(chks).each(function () {
+            var closest = $(this).closest("[data-repeater-item]")
+            var AmountReceived = $("[name*=AmountReceived]", closest).val();
+            AmountReceived = parseFloat(AmountReceived) ? parseFloat(AmountReceived) : 0;
+            if (AmountReceived && IsLoad) {
+                $(this).prop("checked", true)
+            }
+
+        });
         if (IsAutomatic) {
             chks.prop("checked", true).attr("disabled", true);
         }
         else {
             chks.removeAttr("disabled");
         }
-
         StaffAccount.CalculateRepaymentTotal(item)
     }
     var calculateRepaymentTotal = function (container) {
@@ -1213,6 +1217,7 @@
             }
         })
     }
+
     return {
 
         GetAllStaffAccount: getAllStaffAccount,

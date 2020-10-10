@@ -78,7 +78,7 @@ namespace Pros.RSM.Business.Services
                 return new List<CustomerModel>();
             }
         }
-        public List<TripModel> GetCustomerAccountById(CustomerModel model)
+        public List<TripModel> GetCustomerAccountById(CustomerModel model, long? TripKey)
         {
             try
             {
@@ -101,6 +101,7 @@ namespace Pros.RSM.Business.Services
           dbParam.Value = (model.ToDate != null ? model.ToDate.Value.ToString("yyyy-MM-dd") : null);
       }).WithSqlParam("PeriodOnly", model.PeriodOnly)
        .WithSqlParam("filterType", model.FilterTypeKey)
+       .WithSqlParam("TripKey", TripKey)
        .WithSqlParam("OpeningBalance", (dbParam) =>
        {
            dbParam.Direction = System.Data.ParameterDirection.Output;

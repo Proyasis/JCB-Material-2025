@@ -133,7 +133,7 @@ namespace Pros.RSM.UI.Controllers
         [HttpPost]
         public IActionResult CustomerAccountDetails(CustomerModel model)
         {
-            var paymentList = CustomerAccountService.GetCustomerAccountById(model);
+            var paymentList = CustomerAccountService.GetCustomerAccountById(model, null);
             ViewBag.OpeningBalance = model.OpeningBalance;
             ViewBag.ClosingBalance = model.ClosingBalance;
             return PartialView(paymentList);
@@ -142,14 +142,22 @@ namespace Pros.RSM.UI.Controllers
 
 
         [HttpPost]
-        public IActionResult CustomerAccountStatement(CustomerModel model)
+        public IActionResult CustomerAccountStatement(CustomerModel model, long? TripKey)
         {
-            var paymentList = CustomerAccountService.GetCustomerAccountById(model);
+            var paymentList = CustomerAccountService.GetCustomerAccountById(model, TripKey);
             ViewBag.OpeningBalance = model.OpeningBalance;
             ViewBag.ClosingBalance = model.ClosingBalance;
             CompanyModel Company = companyService.GetCompanyById(DbConstants.User.CompanyKey);
             Company.CompanyLogo = Company.CompanyLogo;
-            CustomerModel Customer = customerService.GetCustomerById(model.RowKey);
+            CustomerModel Customer = new CustomerModel();
+            if (model.RowKey != 0)
+            {
+                Customer = customerService.GetCustomerById(model.RowKey);
+            }
+            else
+            {
+                Customer = selectListService.FillWalkinCustomerDetailById(TripKey ?? 0);
+            }
             var json = new
             {
                 model.OpeningBalance,

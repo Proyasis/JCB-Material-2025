@@ -860,7 +860,7 @@ namespace Pros.RSM.Business.Services
                 }
                 else
                 {
-                    StaffReimbursement.StaffPaymentKey = model.StaffAdvanceKey;
+                    StaffReimbursement.SupplierPaymentKey = model.StaffAdvanceKey;
                 }
                 StaffReimbursement.StaffPaymentKey = masterModel.RowKey;
                 StaffReimbursement.ReimburseAmount = model.AmountReceived ?? 0;
@@ -970,19 +970,19 @@ namespace Pros.RSM.Business.Services
                                     {
                                         RowKey = row.RowKey,
                                         StaffTransactionTypeKey = DbConstants.StaffPaymentType.PaymentReimbursement,
-                                        StaffTransactionTypeName = row.ExpenseKeyNavigation.ExpenseTypeKeyNavigation.ExpenseTypeName + ApplicationResources.BlankSpace + UIResources.Reimburse,
-                                        PaymentDate = row.ExpenseKeyNavigation.ExpenseDate,
-                                        StaffAdvanceKey = row.ExpenseKey ?? 0,
+                                        StaffTransactionTypeName = UIResources.Supplier + ApplicationResources.BlankSpace+ UIResources.Payment + ApplicationResources.BlankSpace + UIResources.Reimburse,
+                                        PaymentDate = row.StaffPaymentKeyNavigation.PaymentDate,
+                                        StaffAdvanceKey = row.StaffPaymentKey ?? 0,
                                         AmountReceived = row.ReimburseAmount,
-                                        TotalAmount = row.ExpenseKeyNavigation.Amount,
-                                        PaidAmount = row.ExpenseKeyNavigation.StaffReimbursement.Where(x => x.RowKey != row.RowKey).Select(x => x.ReimburseAmount).DefaultIfEmpty().Sum(),
+                                        TotalAmount = row.StaffPaymentKeyNavigation.PaidAmount,
+                                        PaidAmount = row.SupplierPaymentKeyNavigation.StaffReimbursement.Where(x => x.RowKey != row.RowKey).Select(x => x.ReimburseAmount).DefaultIfEmpty().Sum(),
                                         CreatedDate = row.CreatedDate,
                                         DisplayOrder = 1
-                                    })).Union(dbContext.SupplierPayment.Where(row => row.IsSpentByStaff == true && row.SpentByStaffKey == model.StaffKey && !row.DailCollectionPayment.Any() && (row.AmountPaid - (row.StaffReimbursement.Any() ? row.StaffReimbursement.Select(x => x.ReimburseAmount).DefaultIfEmpty().Sum() : 0) > 0) && row.PaymentDate.Date <= (model.PaymentDate ?? row.PaymentDate.Date)).Select(row => new StaffRepaymentModel
+                                    })).Union(dbContext.SupplierPayment.Where(row => row.IsSpentByStaff == true && row.SpentByStaffKey == model.StaffKey && !row.DailyCollectionPayment.Any() && (row.AmountPaid - (row.StaffReimbursement.Any() ? row.StaffReimbursement.Select(x => x.ReimburseAmount).DefaultIfEmpty().Sum() : 0) > 0) && row.PaymentDate.Date <= (model.PaymentDate ?? row.PaymentDate.Date)).Select(row => new StaffRepaymentModel
                                     {
                                         RowKey = 0,
                                         StaffTransactionTypeKey = DbConstants.StaffPaymentType.PaymentReimbursement,
-                                        StaffTransactionTypeName = UIResources.Reimburse,
+                                        StaffTransactionTypeName = UIResources.Supplier + ApplicationResources.BlankSpace + UIResources.Payment + ApplicationResources.BlankSpace + UIResources.Reimburse,
                                         PaymentDate = row.PaymentDate,
                                         StaffAdvanceKey = row.RowKey,
                                         AmountReceived = null,
@@ -1356,7 +1356,7 @@ namespace Pros.RSM.Business.Services
                 StaffReimbursement.ReimburseDate = Convert.ToDateTime(masterModel.PaymentDate);
                 if (model.IsPayment)
                 {
-                    StaffReimbursement.StaffPaymentKey = model.ExpenseKey;
+                    StaffReimbursement.SupplierPaymentKey = model.ExpenseKey;
                 }
                 else
                 {
@@ -1736,14 +1736,14 @@ namespace Pros.RSM.Business.Services
                                         TotalAmount = row.ExpenseKeyNavigation.Amount,
                                         IsPayment = true,
                                         PaidAmount = row.ExpenseKeyNavigation.StaffReimbursement.Where(x => x.RowKey != row.RowKey).Select(x => x.ReimburseAmount).DefaultIfEmpty().Sum()
-                                    })).Union(dbContext.Expense.Where(row => row.IsSpentByStaff == true && row.SpentByStaffKey == model.StaffKey && !row.DailyCollectionExpense.Any() && (row.Amount - (row.StaffReimbursement.Any() ? row.StaffReimbursement.Select(x => x.ReimburseAmount).DefaultIfEmpty().Sum() : 0) > 0) && row.ExpenseDate.Date <= (model.ToDate ?? row.ExpenseDate.Date)).Select(row => new StaffReimbursementModel
+                                    })).Union(dbContext.SupplierPayment.Where(row => row.IsSpentByStaff == true && row.SpentByStaffKey == model.StaffKey && !row.DailyCollectionPayment.Any() && (row.AmountPaid - (row.StaffReimbursement.Any() ? row.StaffReimbursement.Select(x => x.ReimburseAmount).DefaultIfEmpty().Sum() : 0) > 0) && row.PaymentDate.Date <= (model.ToDate ?? row.PaymentDate.Date)).Select(row => new StaffReimbursementModel
                                     {
                                         RowKey = 0,
-                                        PaymentDate = row.ExpenseDate,
+                                        PaymentDate = row.PaymentDate,
                                         ExpenseKey = row.RowKey,
-                                        ExpenseTypeName = row.ExpenseTypeKeyNavigation.ExpenseTypeName,
+                                        ExpenseTypeName = UIResources.Supplier + ApplicationResources.BlankSpace + UIResources.Payment + ApplicationResources.BlankSpace + UIResources.Reimburse,
                                         AmountPaid = null,
-                                        TotalAmount = row.Amount,
+                                        TotalAmount = row.AmountPaid,
                                         IsPayment = true,
                                         PaidAmount = row.StaffReimbursement.Select(x => x.ReimburseAmount).DefaultIfEmpty().Sum()
                                     })).ToList();

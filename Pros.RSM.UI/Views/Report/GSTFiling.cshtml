@@ -5,7 +5,9 @@
 <input type="hidden" id="hdnGetGSTFiling" value="@Url.Action("GetGSTFiling", "Report")" />
 <input type="hidden" id="hdnGSTEFilingPath" value=@Url.Content("~/Templates/GSTFiling/GSTEFiling.html") />
 <input type="hidden" id="hdnGSTR1Path" value=@Url.Content("~/Templates/GSTFiling/GSTR1.html") />
+<input type="hidden" id="hdnGSTR2Path" value=@Url.Content("~/Templates/GSTFiling/GSTR2.html") />
 <input type="hidden" id="hdnFloodCessPath" value=@Url.Content("~/Templates/GSTFiling/FloodCess.html") />
+<input type="hidden" id="hdnOverviewPath" value=@Url.Content("~/Templates/GSTFiling/Overview.html") />
 <header class="section-header">
     <div class="row justify-content-between px-1">
         <div class="col-12">
@@ -57,10 +59,30 @@
                                 <div class="tabs-section-nav mt-3">
                                     <ul id="tab-gstfiling" class="nav" role="tablist">
                                         <li class="nav-item">
-                                            <a data-toggle="tab" data-val="@DbConstants.GSTFilingType.Output" href="#" aria-controls="discover" role="tab" class="nav-link active">
+                                            <a data-toggle="tab" data-val="0" href="#" aria-controls="discover" role="tab" class="nav-link active">
+                                                <span class="nav-link-in">
+
+                                                    @UIResources.Overview
+
+                                                </span>
+
+                                            </a>
+                                        </li>
+                                        <li class="nav-item">
+                                            <a data-toggle="tab" data-val="@DbConstants.GSTFilingType.Output" href="#" aria-controls="discover" role="tab" class="nav-link">
                                                 <span class="nav-link-in">
 
                                                     @UIResources.Output
+
+                                                </span>
+
+                                            </a>
+                                        </li>
+                                        <li class="nav-item">
+                                            <a data-toggle="tab" data-val="@DbConstants.GSTFilingType.Input" href="#" aria-controls="discover" role="tab" class="nav-link">
+                                                <span class="nav-link-in">
+
+                                                    @UIResources.Input
 
                                                 </span>
 
@@ -71,6 +93,15 @@
                                                 <span class="nav-link-in">
 
                                                     @UIResources.GSTR1
+                                                </span>
+
+                                            </a>
+                                        </li>
+                                        <li class="nav-item">
+                                            <a data-toggle="tab" data-val="@DbConstants.GSTFilingType.GSTR2" href="#" aria-controls="discover" role="tab" class="nav-link">
+                                                <span class="nav-link-in">
+
+                                                    @UIResources.GSTR2
                                                 </span>
 
                                             </a>

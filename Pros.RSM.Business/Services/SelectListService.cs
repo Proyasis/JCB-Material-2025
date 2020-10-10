@@ -128,7 +128,17 @@ namespace Pros.RSM.Business.Services
                 GSTINNumber = row.Gstinnumber
             }).FirstOrDefault();
         }
-
+        public CustomerModel FillWalkinCustomerDetailById(long TripKey)
+        {
+            return dbContext.Trip.Where(row => row.RowKey == TripKey).Select(row => new CustomerModel
+            {
+                CustomerName = row.OneTimeCustomerName,
+                MobileNumber = row.OneTimeCustomerPhone,
+                ContactAddress = row.OneTimeCustomerAddress,
+                StateKey = row.OneTimeCustomerStateKey,
+                GSTINNumber = row.OneTimeCustomerGstinnumber
+            }).FirstOrDefault();
+        }
         public List<CustomerModel> FillCustomersByText(string text)
         {
             return dbContext.Customer.Where(row => row.CompanyKey == DbConstants.User.CompanyKey && row.IsActive && (row.CustomerName.Contains(text) || (row.MobileNumber ?? "").Contains(text))).OrderBy(row => row.CustomerName).Select(row => new CustomerModel
@@ -373,7 +383,16 @@ namespace Pros.RSM.Business.Services
                 IsSecond = row.IsAddition
             }).ToList();
         }
+        public List<SelectListModel> FillGSTMasters()
+        {
+            return dbContext.Gstmaster.Where(row => (row.CompanyKey ?? DbConstants.User.CompanyKey) == DbConstants.User.CompanyKey && row.IsActive).Select(row => new SelectListModel
+            {
 
+                RowKey = row.RowKey,
+                Text = row.Description + " (" + row.Hsnsaccode + ")"
+
+            }).ToList();
+        }
         public TripModel FillGSTDetails()
         {
             return dbContext.Gstmaster.Where(row => (row.CompanyKey ?? DbConstants.User.CompanyKey) == DbConstants.User.CompanyKey && row.IsActive).Select(row => new TripModel
@@ -431,6 +450,7 @@ namespace Pros.RSM.Business.Services
 
             }).ToList();
         }
+
 
 
 

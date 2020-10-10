@@ -7,7 +7,7 @@ namespace Pros.RSM.Data.DBContext
     {
         public SupplierPayment()
         {
-            DailCollectionPayment = new HashSet<DailCollectionPayment>();
+            DailyCollectionPayment = new HashSet<DailyCollectionPayment>();
             PurchaseInvoice = new HashSet<PurchaseInvoice>();
             PurchaseInvoicePayment = new HashSet<PurchaseInvoicePayment>();
             StaffReimbursement = new HashSet<StaffReimbursement>();
@@ -35,7 +35,7 @@ namespace Pros.RSM.Data.DBContext
 
         public virtual StaffDetails SpentByStaffKeyNavigation { get; set; }
         public virtual Supplier SupplierKeyNavigation { get; set; }
-        public virtual ICollection<DailCollectionPayment> DailCollectionPayment { get; set; }
+        public virtual ICollection<DailyCollectionPayment> DailyCollectionPayment { get; set; }
         public virtual ICollection<PurchaseInvoice> PurchaseInvoice { get; set; }
         public virtual ICollection<PurchaseInvoicePayment> PurchaseInvoicePayment { get; set; }
         public virtual ICollection<StaffReimbursement> StaffReimbursement { get; set; }

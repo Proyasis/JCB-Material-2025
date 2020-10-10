@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace Pros.RSM.Data.DBContext
 {
-    public partial class DailCollectionPayment
+    public partial class DailyCollectionPayment
     {
         public long RowKey { get; set; }
         public long DailyCollectionKey { get; set; }

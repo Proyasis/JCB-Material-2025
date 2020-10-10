@@ -45,7 +45,7 @@ var PrintInvoice = (function () {
                                     obj.printContainer = $("#dvPrintContainer", body)
                                     obj.Rotate = $(obj.printContainer).data("rotate");
                                     ChangeSizeOrientation(obj)
-
+                                    
                                 },
                                 rebind: rebind,
                                 paperSize: obj.PaperSize,

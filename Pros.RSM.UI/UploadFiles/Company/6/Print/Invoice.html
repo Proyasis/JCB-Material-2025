@@ -1,12 +1,14 @@
 ﻿
 <div id="dvPrintContainer" class="maindiv">
-    <div printheader>
+    <div reportheader>
         <fieldset>
 
             <table class="table-100">
                 <tr>
                     <td class="print-logo">
+                        {{#if CompanyLogo}}
                         <img alt="" src="{{CompanyLogo}}" />
+                        {{/if}}
                     </td>
 
                     <td class="table-40">
@@ -121,7 +123,7 @@
                 <tr>
                     <td colspan="2" class="lblControlHead print-control">PO No:</td>
                 </tr>
-             
+
                 <tr>
                     <td colspan="2" class="lblControlHead print-control">
                         <span>State :{{CompanyState}} </span>
@@ -135,7 +137,7 @@
     </div>
     <fieldset>
         <table class="table-100">
-            <tr class="bottomLine tableColHead">
+            <tr pageheader class="bottomLine tableColHead">
                 <td class="lblControlHead width5">
                     S.No
                 </td>
@@ -160,9 +162,9 @@
                     Total
                 </td>
             </tr>
-            <tbody printitem>
+            <tbody pagebody>
                 {{#InvoiceDetails}}
-                <tr>
+                <tr reportitem>
                     <td class="print-control">
                         {{math @index "+"1}}
                     </td>
@@ -196,7 +198,7 @@
                 </tr>
                 {{/InvoiceDetails}}
             </tbody>
-            <tr printitemtotal>
+            <tr reportfooter>
 
                 <td colspan="{{#if IsExclusive}}6{{else}}5{{/if}}" class="print-control text-center">Total</td>
                 <td class="print-control text-right">
@@ -207,7 +209,7 @@
 
     </fieldset>
 
-    <fieldset printtotal>
+    <fieldset reportfooter>
         <table class="table-100">
             {{#if IsExclusive}}
             <tr>
@@ -697,49 +699,20 @@
 
 
         @media print {
-            body {
-                margin: 0;
-                padding: 0;
-            }
-
-            .spantd {
-                line-height: 25px !important;
-                display: inline-block;
-            }
-
-            .text-right {
-                font-weight: 600;
-                font-size: 22px !important;
+            fieldset {
+                border: none;
             }
 
             .maindiv {
+                font-family: "Verdana, Geneva, sans-serif";
                 min-height: 50px;
                 background-color: white;
             }
 
-
-            .spanPaddingLeft {
-                padding-left: 3pt;
-            }
-
-            .print-row {
-                margin-top: 0px;
-                padding: 11px 0px;
-                padding-top: 4px;
-                margin-bottom: 0px;
-            }
-
-            .bottomLine.print-row {
-                border-bottom: solid #f2f2f2 1px;
-            }
-
-            body {
-            }
-
-            .maindiv {
-                min-height: 50px;
-                background-color: #e6e6e6;
-                margin: auto;
+            .lblControlHead {
+                color: black;
+                padding-left: 2px;
+                font-size: 18px;
             }
 
             .lblControlHeadBold {
@@ -749,30 +722,28 @@
                 font-weight: 600;
             }
 
-            .lblControlHead {
-                color: black;
-                padding-left: 2px;
-                font-size: 18px;
+            .address {
+                font-size: 18px !important;
             }
 
             .print-control {
                 background-color: #fff;
                 -o-transition: border-color ease-in-out .15s,box-shadow ease-in-out .15s;
+                height: 30px;
                 padding: 0px;
                 text-indent: 5px;
                 color: black;
                 outline: none !important;
-                box-shadow: none !important;
-                font-size: 18px;
+                font-size: 13px;
                 width: 30mm;
                 display: table-cell !important;
                 border: solid 1px black;
             }
 
-
-            .print-controlborderNone {
+            .print-controlwithoutbottom {
                 background-color: #fff;
                 -o-transition: border-color ease-in-out .15s,box-shadow ease-in-out .15s;
+                height: 30px;
                 padding: 0px;
                 text-indent: 5px;
                 color: black;
@@ -781,11 +752,14 @@
                 font-size: 18px;
                 width: 30mm;
                 display: table-cell !important;
+                border-left: solid 1px black;
+                border-right: solid 1px black;
             }
 
             .print-controlbottom {
                 background-color: #fff;
                 -o-transition: border-color ease-in-out .15s,box-shadow ease-in-out .15s;
+                height: 30px;
                 padding: 0px;
                 text-indent: 5px;
                 color: black;
@@ -797,9 +771,24 @@
                 border-bottom: solid 1px black;
             }
 
+            .print-controlborderNone {
+                background-color: #fff;
+                -o-transition: border-color ease-in-out .15s,box-shadow ease-in-out .15s;
+                height: 30px;
+                padding: 0px;
+                text-indent: 5px;
+                color: black;
+                outline: none !important;
+                box-shadow: none !important;
+                font-size: 18px;
+                width: 30mm;
+                display: table-cell !important;
+            }
+
             .print-controlBold {
                 background-color: #fff;
                 -o-transition: border-color ease-in-out .15s,box-shadow ease-in-out .15s;
+                height: 30px;
                 padding: 0px;
                 text-indent: 5px;
                 color: black;
@@ -811,15 +800,13 @@
                 border: solid 3px black;
             }
 
+
+
             .print-row {
                 margin-top: 0px;
                 padding: 11px 0px;
                 padding-top: 4px;
                 margin-bottom: 0px;
-            }
-
-            .maindiv .print-row:before, .maindiv .print-row:after {
-                content: '' !important;
             }
 
             .bottomLine.print-row {
@@ -847,6 +834,19 @@
                 width: 40%;
             }
 
+            .table-35 {
+                width: 35%;
+            }
+
+            .table-30 {
+                width: 30%;
+            }
+
+            .table-20 {
+                width: 20%;
+            }
+
+
             .table-70 {
                 width: 70%;
             }
@@ -861,16 +861,18 @@
 
             .text-center {
                 text-align: center;
+                padding-right: 5px;
             }
 
             .text-right {
                 text-align: right;
-                padding-right: 5px;
             }
 
             .text-left {
                 text-align: left;
             }
+
+
 
             .pull-left {
                 float: left;
@@ -879,8 +881,6 @@
             .pull-right {
                 float: right;
             }
-
-
 
             .print-logo img {
                 height: 100px;
@@ -913,19 +913,13 @@
                     font-size: 21px;
                 }
 
-
-
             .tableColHead td {
-                box-shadow: 0px 1px 9px;
                 height: 30px;
                 text-align: center;
                 font-weight: 700;
-                box-shadow: none !important;
                 border: solid 1px black;
                 background-color: #988500 !important;
                 color: white !important;
-                -webkit-print-color-adjust: exact;
-                -moz-print-color-adjust: exact;
             }
 
             .borderBottomBold {
@@ -942,6 +936,11 @@
 
             .width20 {
                 width: 20%;
+            }
+
+            .spantd {
+                line-height: 25px !important;
+                display: inline-block;
             }
 
             .autorizedSignatory {
@@ -965,47 +964,28 @@
                 height: auto !important;
             }
 
-                .GstSubHead .print-control {
-                    height: auto !important;
-                }
-
-
             .table-inner {
                 height: 100% !important;
             }
 
-                .table-inner tr:first-child td {
-                    border-top: none;
-                }
+            .text-right {
+                font-weight: 600;
+                font-size: 22px;
+            }
 
-                .table-inner tr:last-child td {
-                    border-bottom: none;
-                }
+            .print-logo-title {
+                padding: 0px !important;
+                padding-top: 0px !important;
+                font-size: 30px !important;
+                color: rebeccapurple;
+                font-weight: bold;
+                letter-spacing: 1px;
+                word-spacing: 3px;
+            }
 
-                .table-inner tr td:first-child {
-                    border-left: none;
-                }
-
-                .table-inner tr td:last-child {
-                    border-right: none;
-                }
-
-                .table-inner td {
-                    color: black;
-                }
-
-            fieldset {
-                display: inline-block;
-                margin-left: 0px;
-                margin-right: 0px;
-                padding-top: 0.35em;
-                padding-bottom: 0.625em;
-                padding-left: 0.75em;
-                padding-right: 0.75em;
-                -webkit-box-sizing: initial;
-                -moz-box-sizing: initial;
-                box-sizing: initial;
-                width: 95%;
+            .table-100 {
+                width: 100%;
+                border-collapse: collapse;
             }
         }
 

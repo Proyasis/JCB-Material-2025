@@ -1,8 +1,8 @@
 ﻿@model Pros.RSM.Business.Models.ViewModels.SupplierPaymentModel
-
+@using Pros.RSM.Business.Models.ViewModels
 <div class="modal-header">
     <button type="button" class="modal-close" data-dismiss="modal" aria-label="Close"><i class="fa fa-close"></i></button>
-    <h4 class="modal-title" id="myModalLabel">@UIResources.AddEdit @UIResources.Receipt</h4>
+    <h4 class="modal-title" id="myModalLabel">@UIResources.AddEdit @UIResources.Payment</h4>
 </div>
 <input type="hidden" id="hdnSupplierPaymentDetails" value="@Url.Action("SupplierPaymentDetails", "SupplierAccount")" />
 
@@ -71,6 +71,9 @@
                         </span>
                     </div>
                 </div>
+
+
+
                 <div class="col-lg-2 col-sm-3 col-6" data-hidden>
                     <div class="form-group">
                         @Html.LabelFor(m => m.BalanceAmount, htmlAttributes: new { @class = "form-label" })
@@ -89,7 +92,46 @@
                         </span>
                     </div>
                 </div>
+                <div class="col-lg-2 col-sm-3 col-6 text-lg-center">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.IsSpentByStaff, new { @class = "form-label" })
 
+                        <div class="switch-check my-2">
+                            @if (Model.IsReimbursed)
+                            {
+                                @Html.CheckBoxFor(m => m.IsSpentByStaff, new { @class = "switch-input", @disabled = true })
+                            }
+                            else
+                            {
+                                @Html.CheckBoxFor(m => m.IsSpentByStaff, new { @class = "switch-input", @onchange = "SupplierAccount.ShowHideSpendByStaff($('#frmSupplierPayment'))" })
+                            }
+                            <div class="switch-label redgreen" data-on="@UIResources.Yes" data-off="@UIResources.No"></div>
+                            <div class="switch-handle"></div>
+                        </div>
+                        <span class="form-control-error-text">
+                            @Html.ValidationMessageFor(m => m.IsSpentByStaff)
+                        </span>
+                    </div>
+                </div>
+                @if (!(new List<short> { DbConstants.Designation.Driver, DbConstants.Designation.Operator, DbConstants.Designation.Cleaner }).Contains(DbConstants.User.DesignationKey))
+                {
+                    <div class="col-sm-3 col-6" data-hidden>
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.SpentByStaffKey, htmlAttributes: new { @class = "form-label" })<div class="required-icon"><div class="text">*</div></div>
+                            @Html.DropDownListFor(m => m.SpentByStaffKey, new SelectList(Model.Staffs, "RowKey", "Text"), UIResources.Select + UIResources.BlankSpace + UIResources.Staff, new { @class = "form-control input-control " })
+                            <span class="form-control-error-text">
+                                @Html.ValidationMessageFor(m => m.SpentByStaffKey)
+                            </span>
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    {
+                        Model.SpentByStaffKey = DbConstants.User.StaffKey ?? 0;
+                    }
+                    @Html.HiddenFor(m => m.SpentByStaffKey)
+                }
                 <div class="col-sm-4 col-6">
                     <div class="form-group">
                         @Html.LabelFor(m => m.Remarks, htmlAttributes: new { @class = "form-label" })

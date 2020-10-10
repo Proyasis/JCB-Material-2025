@@ -4,6 +4,7 @@
 
 <input type="hidden" id="hdnGetAllPurchaseInvoice" value="@Url.Action("GetAllPurchaseInvoice", "PurchaseInvoice")" />
 <input type="hidden" id="hdnDeletePurchaseInvoice" value="@Url.Action("DeletePurchaseInvoice", "PurchaseInvoice")" />
+
 <input type="hidden" id="hdnGetTripDetailById" value="@Url.Action("GetTripDetailById", "PurchaseInvoice")" />
 <input type="hidden" id="hdnAddEditPurchaseInvoice" value="@Url.Action("AddEditPurchaseInvoice", "PurchaseInvoice")" />
 <input type="hidden" id="hdnAddEditSupplierPayment" value="@Url.Action("AddEditSupplierPayment", "PurchaseInvoice")" />
@@ -14,14 +15,14 @@
             <div class="tbl">
                 <div class="tbl-row">
                     <div class="tbl-cell">
-                        <h3>@UIResources.PurchaseInvoice</h3>
+                        <h3>@UIResources.PurchaseBill</h3>
 
                     </div>
                 </div>
             </div>
         </div>
         <div class="col-6 text-right">
-            <a id="addEditPurchaseInvoice" href="@Url.Action("AddEditPurchaseInvoice", "PurchaseInvoice")" class="btn btn-success btn-sm "><i class="fa fa-plus-square-o"></i> <span>@UIResources.AddNew @UIResources.BlankSpace @UIResources.PurchaseInvoice</span></a>
+            <a id="addEditPurchaseInvoice" href="@Url.Action("AddEditPurchaseInvoice", "PurchaseInvoice")" class="btn btn-success btn-sm "><i class="fa fa-plus-square-o"></i> <span>@UIResources.AddNew @UIResources.BlankSpace @UIResources.PurchaseBill</span></a>
         </div>
     </div>
 </header>
@@ -32,9 +33,9 @@
             <div class="col-lg-3 col-6">
                 <div class="form-group">
 
-                    @Html.Label(" ", UIResources.Search + UIResources.BlankSpace + UIResources.PurchaseInvoice, htmlAttributes: new { @id = "lblsearch", @class = "form-label" })
+                    @Html.Label(" ", UIResources.Search + UIResources.BlankSpace + UIResources.PurchaseBill, htmlAttributes: new { @id = "lblsearch", @class = "form-label" })
                     <div class="form-group">
-                        <input id="txtsearch" type="text" name="focus" class="form-control" placeholder="@UIResources.Search@UIResources.BlankSpace@UIResources.PurchaseInvoice" /> @* Change Search TextBox Placeholder*@
+                        <input id="txtsearch" type="text" name="focus" class="form-control" placeholder="@UIResources.Search@UIResources.BlankSpace@UIResources.PurchaseBill" /> @* Change Search TextBox Placeholder*@
                         <span id="iconSpan" class="iconSpan"><i class="fa fa-times-circle" aria-hidden="true"></i></span>
                     </div>
 
@@ -62,7 +63,7 @@
 
 @section devscripts{
     <script src="~/modules/PurchaseInvoice.js" asp-append-version="true"></script>
-    <script src="~/modules/SupplierAccount.js" asp-append-version="true" ></script>
+    <script src="~/modules/SupplierAccount.js" asp-append-version="true"></script>
 }
 @section scripts{
 

@@ -24,14 +24,14 @@ namespace Pros.RSM.Business.Models.ViewModels
 
         public byte? CompanyStateKey { get; set; }
 
-        [Display(Name = "InvoiceNumber", ResourceType = typeof(UIResources))]
+        [Display(Name = "BillNumber", ResourceType = typeof(UIResources))]
         public string InvoiceNumber { get; set; }
 
         [Required(ErrorMessageResourceType = typeof(ModelResources), ErrorMessageResourceName = "RequiredErrorMessage")]
-        [Display(Name = "InvoiceDate", ResourceType = typeof(UIResources))]
+        [Display(Name = "BillDate", ResourceType = typeof(UIResources))]
         public DateTime? InvoiceDate { get; set; }
 
-        [Required(ErrorMessageResourceType = typeof(ModelResources), ErrorMessageResourceName = "RequiredErrorMessage")]
+        //[Required(ErrorMessageResourceType = typeof(ModelResources), ErrorMessageResourceName = "RequiredErrorMessage")]
         [Display(Name = "SupplierType", ResourceType = typeof(UIResources))]
         public byte SupplierTypeKey { get; set; }
 
@@ -39,11 +39,13 @@ namespace Pros.RSM.Business.Models.ViewModels
         [Display(Name = "Supplier", ResourceType = typeof(UIResources))]
         public long? SupplierKey { get; set; }
 
+        [RequiredIf("SupplierKey", null, ErrorMessageResourceType = typeof(ModelResources), ErrorMessageResourceName = "RequiredErrorMessage")]
         [StringLength(50, ErrorMessageResourceType = typeof(ModelResources), ErrorMessageResourceName = "LengthErrorMessage")]
         [Display(Name = "SupplierName", ResourceType = typeof(UIResources))]
         public string SupplierName { get; set; }
 
         [RegularExpression(RegularExpressionConstants.MobileNumber, ErrorMessageResourceType = typeof(ModelResources), ErrorMessageResourceName = "PhoneNumberExpressionErrorMessage")]
+        [StringLength(20, ErrorMessageResourceType = typeof(ModelResources), ErrorMessageResourceName = "LengthErrorMessage")]
         [Display(Name = "PhoneNo", ResourceType = typeof(UIResources))]
         public string SupplierPhone { get; set; }
 
@@ -108,7 +110,7 @@ namespace Pros.RSM.Business.Models.ViewModels
         [RequiredIf("IsSpentByStaff", true, ErrorMessageResourceType = typeof(ModelResources), ErrorMessageResourceName = "RequiredErrorMessage")]
         [Display(Name = "SpendBy", ResourceType = typeof(UIResources))]
         public int? SpentByStaffKey { get; set; }
-
+        public bool IsReimbursed { get; set; }
         public List<PurchaseInvoiceDetailModel> PurchaseInvoiceDetails { get; set; }
         public List<SelectListModel> SupplierTypes { get; set; }
         public List<SelectListModel> Suppliers { get; set; }
@@ -126,7 +128,7 @@ namespace Pros.RSM.Business.Models.ViewModels
     }
     public class PurchaseInvoiceDetailModel
     {
-       
+
         public long RowKey { get; set; }
 
         [Required(ErrorMessageResourceType = typeof(ModelResources), ErrorMessageResourceName = "RequiredErrorMessage")]

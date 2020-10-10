@@ -52,3 +52,76 @@ ok
 ok
 ok
 ok
+ok
+ok
+ok
+ok
+ok
+ok
+CompanyKey :6, UserKey :26, Menu Code:DLCL,  Action Code : A,  Message: The INSERT statement conflicted with the FOREIGN KEY constraint "FK_DailyCollectionExpense_Expense". The conflict occurred in database "RSM", table "dbo.Expense", column 'RowKey'.
+The statement has been terminated.
+ok
+CompanyKey :6, UserKey :26, Menu Code:DLCL,  Action Code : V,  Message: Invalid object name 'DailyCollectionPayment'.
+CompanyKey :6, UserKey :26, Menu Code:DLCL,  Action Code : V,  Message: Invalid object name 'DailyCollectionPayment'.
+ok
+ok
+CompanyKey :6, UserKey :26, Menu Code:DLCL,  Action Code : A,  Message: The INSERT statement conflicted with the FOREIGN KEY constraint "FK_DailyCollectionExpense_Expense". The conflict occurred in database "RSM", table "dbo.Expense", column 'RowKey'.
+The statement has been terminated.
+ok
+CompanyKey :6, UserKey :26, Menu Code:DLCL,  Action Code : A,  Message: The INSERT statement conflicted with the FOREIGN KEY constraint "FK_DailyCollectionExpense_Expense". The conflict occurred in database "RSM", table "dbo.Expense", column 'RowKey'.
+The statement has been terminated.
+ok
+ok
+ok
+ok
+CompanyKey :6, UserKey :26, Menu Code:SUPPACC,  Action Code : D,  Message: The DELETE statement conflicted with the REFERENCE constraint "FK_StaffReimbursement_SupplierPayment". The conflict occurred in database "RSM", table "dbo.StaffReimbursement", column 'SupplierPaymentKey'.
+The statement has been terminated.
+CompanyKey :6, UserKey :26, Menu Code:STSLR,  Action Code : A,  Message: The INSERT statement conflicted with the FOREIGN KEY constraint "FK_StaffReimbursement_Expense". The conflict occurred in database "RSM", table "dbo.Expense", column 'RowKey'.
+The statement has been terminated.
+ok
+CompanyKey :6, UserKey :26, Menu Code:STSLR,  Action Code : A,  Message: The INSERT statement conflicted with the FOREIGN KEY constraint "FK_StaffReimbursement_Expense". The conflict occurred in database "RSM", table "dbo.Expense", column 'RowKey'.
+The statement has been terminated.
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+CompanyKey :6, UserKey :26, Menu Code:STFD,  Action Code : E,  Message: At least one object must implement IComparable.
+CompanyKey :6, UserKey :26, Menu Code:STFD,  Action Code : E,  Message: At least one object must implement IComparable.
+ok
+CompanyKey :6, UserKey :26, Menu Code:STFD,  Action Code : E,  Message: At least one object must implement IComparable.
+ok
+CompanyKey :6, UserKey :26, Menu Code:STFD,  Action Code : E,  Message: At least one object must implement IComparable.
+ok
+ok
+ok
+ok
+ok
+CompanyKey :6, UserKey :26, Menu Code:INVC,  Action Code : D,  Message: The DELETE statement conflicted with the REFERENCE constraint "FK_PurchaseInvoicePayment_PurchaseInvoice". The conflict occurred in database "DB_A62BD4_jcbUserV2", table "dbo.PurchaseInvoicePayment", column 'PurchaseInvoiceKey'.
+The statement has been terminated.
+ok
+CompanyKey :6, UserKey :26, Menu Code:SUPPLR,  Action Code : A,  Message: SqlDateTime overflow. Must be between 1/1/1753 12:00:00 AM and 12/31/9999 11:59:59 PM.
+ok
+ok
+ok
+CompanyKey :6, UserKey :26, Menu Code:TRP,  Action Code : A,  Message: Object reference not set to an instance of an object.
+CompanyKey :6, UserKey :26, Menu Code:TRP,  Action Code : A,  Message: Object reference not set to an instance of an object.
+CompanyKey :6, UserKey :26, Menu Code:TRP,  Action Code : A,  Message: Object reference not set to an instance of an object.
+ok
+ok
+ok

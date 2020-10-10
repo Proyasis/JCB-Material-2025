@@ -63,7 +63,7 @@ namespace Pros.RSM.Business.Models.ViewModels
         [Display(Name = "SpendBy", ResourceType = typeof(UIResources))]
         public int? SpentByStaffKey { get; set; }
 
-
+        public bool IsReimbursed { get; set; }
         public List<PurchaseInvoicePaymentModel> PurchaseInvoicePayments { get; set; }
         public List<SupplierRepaymentModel> SupplierRepayments { get; set; }
         public List<SelectListModel> Staffs { get; set; }

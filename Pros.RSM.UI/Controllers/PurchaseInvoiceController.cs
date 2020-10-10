@@ -150,6 +150,7 @@ namespace Pros.RSM.UI.Controllers
             if (supPayment.DueAmount == null)
                 supPayment.DueAmount = DueAmount;
             supPayment.PurchaseInvoiceKey = PurchaseInvoiceKey;
+            FillDropdownList(supPayment);
             return PartialView("~/Views/SupplierAccount/AddEditSupplierPayment.cshtml", supPayment);
         }
         [HttpGet]
@@ -172,6 +173,11 @@ namespace Pros.RSM.UI.Controllers
             model.TaxRateTypes = selectListService.FillTaxRateTypes();
             model.Staffs = selectListService.FillStaffs();
             model.Vehicles = selectListService.FillVehicle();
+        }
+        private void FillDropdownList(SupplierPaymentModel model)
+        {
+
+            model.Staffs = selectListService.FillStaffs();
         }
     }
 }

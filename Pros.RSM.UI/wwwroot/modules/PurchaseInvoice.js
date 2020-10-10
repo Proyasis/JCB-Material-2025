@@ -53,7 +53,7 @@
             subGrid: true,
             subGridWidth: 50,
             subGridRowExpanded: function (parentRowID, parentRowKey) {
-                var item = $("#grid").jqGrid("getRowData", parentRowID);
+                var item = $("#grid").jqGrid("getRowData", parentRowKey);
                 var childGridID = parentRowID + "_div";
 
                 $('#' + parentRowID).append('<div id=' + childGridID + '></div>');
@@ -228,12 +228,15 @@
                     $("#SupplierStateKey").val(result.StateKey);
                     $("#GSTINNumber").val(result.GSTINNumber);
                     $("#SupplierOldBalance").val(result.OpeningBalance);
-                    $("#SupplierName,#SupplierPhone,#SupplierAddress,#SupplierStateKey,#GSTINNumber").attr("disabled", true);
+                    //$("#SupplierName,#SupplierPhone,#SupplierAddress,#SupplierStateKey,#GSTINNumber").attr("disabled", true);
+                    //$("#SupplierName").closest("[data-hidden]").hide();
 
                 } else {
                     $("#SupplierStateKey").val($("#CompanyStateKey").val());
-                    $("#SupplierName,#SupplierPhone,#SupplierAddress,#SupplierStateKey,#GSTINNumber").removeAttr("disabled");
+                    //$("#SupplierName,#SupplierPhone,#SupplierAddress,#SupplierStateKey,#GSTINNumber").removeAttr("disabled");
+                    //$("#SupplierName").closest("[data-hidden]").hide();
                 }
+                PurchaseInvoice.ShowHideSupplierTypeColumns();
                 //Trip.ShowHideOldBalance();
                 $("#SupplierStateKey").selectpicker("refresh");
                 $("#SupplierKey").closest(".form-row").mLoading("destroy");
@@ -261,11 +264,15 @@
                     $("[id*=IGSTPer]", item).val(result.IGSTPer);
                     $("#spnGSTPercent", item).html(Resources.AtSymbol + AppCommon.RoundTo(result.IGSTPer, GlobalResources.RoundToDecimalPoint) + Resources.PercentageSymbol)
 
+                } else {
+                    $("[id*=CGSTPer],[id*=SGSTPer],[id*=IGSTPer]", item).val("");
                 }
                 if (result.UnitOfMeasureKey)
                     $("[id*=UnitOfMeasureKey]", item).val(result.UnitOfMeasureKey).selectpicker("refresh");
+                $("[id*=IsVehicleExpense]", item).val(result.IsVehicleExpense);
                 PurchaseInvoice.CalculateItemAmount(item);
                 PurchaseInvoice.CalculateTotalAmount()
+                PurchaseInvoice.ShowHideVehicle($("[id*=VehicleKey]", item))
             }
         });
 
@@ -289,9 +296,11 @@
             $("[data-site]").show();
             if ($("#SupplierKey").val()) {
                 $("#SupplierName,#SupplierPhone,#SupplierAddress,#SupplierStateKey,#GSTINNumber").attr("disabled", true);
+                $("#SupplierName").closest("[data-hidden]").hide();
             }
         } else {
             $("#SupplierKey").closest("[data-hidden]").hide();
+            $("#SupplierName").closest("[data-hidden]").show();
             $("[data-site]").hide();
             if (!IsLoad) {
                 $("#SupplierName,#SupplierPhone,#SupplierAddress,#SupplierStateKey,#GSTINNumber").removeAttr("disabled");
@@ -749,7 +758,54 @@
             }
         }, url);
     }
+    var showHideVehicle = function (_this) {
+        var div = $(_this).closest("[data-repeater-item]");
+        var IsVehicle = $("[id*=IsVehicleExpense]", div).val();
+        IsVehicle = IsVehicle ? JSON.parse(IsVehicle.toLowerCase()) : false;
+        if (IsVehicle) {
+            $(_this).removeAttr("disabled");
 
+        } else {
+            $(_this).attr("disabled", true);
+            $(_this).val("");
+        }
+        $(_this).selectpicker("refresh");
+    };
+    var addSupplierPopup = function () {
+        var url = $("#hdnAddEditSupplier").val();
+        $.customPopupform.CustomPopup({
+            modalsize: "modal-md",
+            load: function () {
+
+                setTimeout(function () {
+                    SupplierPopupLoad()
+                }, 500);
+            },
+            rebind: function (result) {
+                PurchaseInvoice.GetSupplierById();
+            }
+        }, url);
+    }
+    var addExpenseTypePopup = function () {
+        var url = $("#hdnAddEditExpenseType").val();
+        $.customPopupform.CustomPopup({
+            modalsize: "modal-md",
+            load: function () {
+
+                setTimeout(function () {
+                    ExpenseTypePopupLoad()
+                }, 500);
+            },
+            rebind: function (result) {
+                PurchaseInvoice.FillExpenseTypes();
+            }
+        }, url);
+    }
+    var fillExpenseTypes = function (item) {
+        var ddl = $("select[id*=ExpenseTypeKey]", item);
+        var obj = {};
+        AppCommon.BindDropDownbyId(obj, $("#hdnFillExpenseTypes").val(), ddl, Resources.Supplier);
+    }
     return {
         GetAllPurchaseInvoice: getAllPurchaseInvoice,
         EditPopup: editPopup,
@@ -765,7 +821,11 @@
         CalculateTaxAmount: calculateTaxAmount,
         CalculateTotalAmount: calculateTotalAmount,
         CalculateBalanceAmount: calculateBalanceAmount,
-        SupplierOldReceiptPopup: supplierOldReceiptPopup
+        SupplierOldReceiptPopup: supplierOldReceiptPopup,
+        ShowHideVehicle: showHideVehicle,
+        AddSupplierPopup: addSupplierPopup,
+        AddExpenseTypePopup: addExpenseTypePopup,
+        FillExpenseTypes: fillExpenseTypes
 
     }
 }());

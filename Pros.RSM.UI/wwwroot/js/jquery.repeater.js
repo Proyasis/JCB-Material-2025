@@ -879,9 +879,7 @@
         };
         if (data)
             applyData();
-        $("select", $list.find('[data-repeater-item]').first()).selectpicker().on('hide.bs.select', function () {
-            $(this).trigger("focusout");
-        });
+        AppCommon.FormatSelect2($list.find('[data-repeater-item]').first())
         var formSubmit = (function () {
 
             var applyValidation = function () {
@@ -1051,9 +1049,7 @@
                 $("form").removeData("unobtrusiveValidation");
                 $.validator.unobtrusive.parse("form");
                 changeValidateItem();
-                $("select", $item).selectpicker().on('hide.bs.select', function () {
-                    $(this).trigger("focusout");
-                });
+                AppCommon.FormatSelect2($item)
 
             }
 

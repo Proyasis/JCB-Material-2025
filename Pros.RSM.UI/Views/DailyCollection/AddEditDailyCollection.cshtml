@@ -106,6 +106,7 @@
                                     @Html.HiddenFor(m => m.DailyCollectionDetails[i].ReceiptKey)
                                     @Html.HiddenFor(m => m.DailyCollectionDetails[i].ReceiptAmount)
                                     @Html.HiddenFor(m => m.DailyCollectionDetails[i].AmountCollected)
+                     
                                 </td>
 
                                 <td>
@@ -187,6 +188,7 @@
                                                 @Html.TextBoxFor(m => m.DailyCollectionExpenses[j].ExpenseDate, "{0:dd/MM/yyyy}", new { @class = "input-control form-control form-control-sm  text-right", @readonly = true })
                                                 @Html.HiddenFor(m => m.DailyCollectionExpenses[j].RowKey)
                                                 @Html.HiddenFor(m => m.DailyCollectionExpenses[j].ExpenseKey)
+                                                @Html.HiddenFor(m => m.DailyCollectionExpenses[j].IsPayment)
                                             </td>
                                             <td>
                                                 @Html.TextBoxFor(m => m.DailyCollectionExpenses[j].ExpenseName, new { @class = "input-control form-control form-control-sm  text-right", @readonly = true })

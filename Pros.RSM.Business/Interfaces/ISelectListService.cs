@@ -17,6 +17,7 @@ namespace Pros.RSM.Business.Interfaces
         List<SelectListModel> FillB2BCustomers();
         List<SelectListModel> FillCustomerById(byte CustomerTypeKey);
         CustomerModel FillCustomerDetailById(long CustomerKey);
+        CustomerModel FillWalkinCustomerDetailById(long TripKey);
         List<CustomerModel> FillCustomersByText(string text);
         decimal FillCustomerBalanceById(long CustomerKey);
         List<SelectListModel> FillSiteById(long CustomerKey);
@@ -42,6 +43,7 @@ namespace Pros.RSM.Business.Interfaces
         List<WageTypeModel> FillWageTypes();
         List<SelectListModel> FillSalaryTypes();
         List<SelectListModel> FillOtherAmountTypes();
+        List<SelectListModel> FillGSTMasters();
         TripModel FillGSTDetails();
         List<SelectListModel> FillInvoiceTripById(long CustomerKey);
         List<SelectListModel> FillTripById(long CustomerKey);

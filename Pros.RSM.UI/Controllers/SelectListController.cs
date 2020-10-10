@@ -26,6 +26,11 @@ namespace Pros.RSM.UI.Controllers
             return Json(selectListService.FillVehicleTypes());
         }
 
+        [HttpGet]
+        public JsonResult FillExpenseTypes()
+        {
+            return Json(selectListService.FillExpenseTypes());
+        }
         //[HttpGet]
         //public JsonResult FillVehicleSubTypeById(byte? VehicleTypeKey)
         //{

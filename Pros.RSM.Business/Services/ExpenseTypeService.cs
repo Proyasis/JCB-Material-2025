@@ -1,12 +1,11 @@
-﻿using Pros.RSM.Business.Interfaces;
-using Pros.RSM.Business.Resources;
+﻿using Microsoft.EntityFrameworkCore;
+using Pros.RSM.Business.Interfaces;
 using Pros.RSM.Business.Models.ViewModels;
+using Pros.RSM.Business.Resources;
 using Pros.RSM.Data.DBContext;
 using System;
 using System.Collections.Generic;
-using System.Text;
 using System.Linq;
-using Microsoft.EntityFrameworkCore;
 
 namespace Pros.RSM.Business.Services
 {
@@ -43,6 +42,8 @@ namespace Pros.RSM.Business.Services
                     ExpenseType.ExpenseTypeName = model.ExpenseTypeName;
                     ExpenseType.IsActive = model.IsActive;
                     ExpenseType.IsVehicleExpense = model.IsVehicleExpense;
+                    ExpenseType.GstmasterKey = model.GSTMasterKey;
+                    ExpenseType.DefaultUnitKey = model.DefaultUnitKey;
                     dbContext.ExpenseType.Add(ExpenseType);
 
                     dbContext.SaveChanges();
@@ -88,6 +89,8 @@ namespace Pros.RSM.Business.Services
                     ExpenseType.ExpenseTypeName = model.ExpenseTypeName;
                     ExpenseType.IsActive = model.IsActive;
                     ExpenseType.IsVehicleExpense = model.IsVehicleExpense;
+                    ExpenseType.GstmasterKey = model.GSTMasterKey;
+                    ExpenseType.DefaultUnitKey = model.DefaultUnitKey;
                     dbContext.SaveChanges();
                     transaction.Commit();
 
@@ -112,7 +115,7 @@ namespace Pros.RSM.Business.Services
         {
             try
             {
-                var lstExpenseType = dbContext.ExpenseType.Where(row => (row.CompanyKey ?? DbConstants.User.CompanyKey) == DbConstants.User.CompanyKey&& row.ExpenseTypeName.Contains(searchText ?? ""))
+                var lstExpenseType = dbContext.ExpenseType.Where(row => (row.CompanyKey ?? DbConstants.User.CompanyKey) == DbConstants.User.CompanyKey && row.ExpenseTypeName.Contains(searchText ?? ""))
                         .Select(row => new ExpenseTypeModel
                         {
                             RowKey = row.RowKey,
@@ -123,7 +126,7 @@ namespace Pros.RSM.Business.Services
 
                 return lstExpenseType;
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 return new List<ExpenseTypeModel>();
             }
@@ -139,7 +142,9 @@ namespace Pros.RSM.Business.Services
                     RowKey = row.RowKey,
                     ExpenseTypeName = row.ExpenseTypeName,
                     IsVehicleExpense = row.IsVehicleExpense,
-                    IsActive = row.IsActive
+                    IsActive = row.IsActive,
+                    GSTMasterKey = row.GstmasterKey,
+                    DefaultUnitKey = row.DefaultUnitKey
                 }).Where(x => x.RowKey == id).FirstOrDefault();
                 if (model == null)
                 {
@@ -147,7 +152,7 @@ namespace Pros.RSM.Business.Services
                 }
                 return model;
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 // ActivityLog.CreateActivityLog(MenuConstants.ExpenseType, ActionConstants.View, DbConstants.LogType.Error, id, ex.GetBaseException().Message);
                 return new ExpenseTypeModel();
@@ -181,7 +186,7 @@ namespace Pros.RSM.Business.Services
                         //  ActivityLog.CreateActivityLog(MenuConstants.ExpenseType, ActionConstants.Delete, DbConstants.LogType.Error, model.RowKey, ex.GetBaseException().Message);
                     }
                 }
-                catch (Exception ex)
+                catch (Exception)
                 {
                     transaction.Rollback();
                     model.Message = ApplicationResources.FailedToDeleteExpenseType;
@@ -195,7 +200,7 @@ namespace Pros.RSM.Business.Services
         }
         public ExpenseTypeModel CheckExpenseTypeNameExists(ExpenseTypeModel model)
         {
-            if (dbContext.ExpenseType.Where(x => x.ExpenseTypeName.ToLower() == model.ExpenseTypeName.ToLower() && x.RowKey != model.RowKey && (x.CompanyKey?? DbConstants.User.CompanyKey) == DbConstants.User.CompanyKey).Any())
+            if (dbContext.ExpenseType.Where(x => x.ExpenseTypeName.ToLower() == model.ExpenseTypeName.ToLower() && x.RowKey != model.RowKey && (x.CompanyKey ?? DbConstants.User.CompanyKey) == DbConstants.User.CompanyKey).Any())
             {
                 model.IsSuccessful = false;
                 model.Message = ApplicationResources.ErrorExpenseTypeNameExists;

@@ -1,6 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Pros.RSM.Business.Extensions;
 using Pros.RSM.Business.Interfaces;
+using Pros.RSM.Business.Models.Resources;
 using Pros.RSM.Business.Models.ViewModels;
 using Pros.RSM.Business.Resources;
 using Pros.RSM.Data.DBContext;
@@ -16,6 +17,7 @@ namespace Pros.RSM.Business.Services
 
         private RSMContext dbContext;
         private long maxExpenseKey = 0;
+        private long maxPaymentKey = 0;
         public DailyCollectionService(RSMContext objDB)
         {
             this.dbContext = objDB;
@@ -38,6 +40,7 @@ namespace Pros.RSM.Business.Services
                     model.RowKey = DailyCollection.RowKey;
                     CreateDailyCollectionDetail(model);
                     CreateDailyCollectionExpense(model);
+                    CreateDailyCollectionPayment(model);
                     dbContext.DailyCollection.Add(DailyCollection);
 
 
@@ -81,6 +84,8 @@ namespace Pros.RSM.Business.Services
                     CreateDailyCollectionDetail(model);
                     UpdateDailyCollectionExpense(model);
                     CreateDailyCollectionExpense(model);
+                    UpdateDailyCollectionPayment(model);
+                    CreateDailyCollectionPayment(model);
 
                     dbContext.SaveChanges();
                     transaction.Commit();
@@ -111,6 +116,8 @@ namespace Pros.RSM.Business.Services
                     DailyCollection DailyCollectionModel = dbContext.DailyCollection.SingleOrDefault(row => row.RowKey == model.RowKey);
                     List<DailyCollectionExpense> DailyCollectionExpenses = dbContext.DailyCollectionExpense.Where(row => row.DailyCollectionKey == model.RowKey).ToList();
                     dbContext.DailyCollectionExpense.RemoveRange(DailyCollectionExpenses);
+                    List<DailyCollectionPayment> DailyCollectionPayments = dbContext.DailyCollectionPayment.Where(row => row.DailyCollectionKey == model.RowKey).ToList();
+                    dbContext.DailyCollectionPayment.RemoveRange(DailyCollectionPayments);
                     List<DailyCollectionDetail> DailyCollectionDetails = dbContext.DailyCollectionDetail.Where(row => row.DailyCollectionKey == model.RowKey).ToList();
 
                     foreach (DailyCollectionDetail DailyCollectionDetail in DailyCollectionDetails)
@@ -274,7 +281,7 @@ namespace Pros.RSM.Business.Services
             {
                 maxExpenseKey = dbContext.DailyCollectionExpense.Select(p => p.RowKey).DefaultIfEmpty().Max();
             }
-            foreach (DailyCollectionExpenseModel model in masterModel.DailyCollectionExpenses.Where(row => row.RowKey == 0 && row.IsSelected))
+            foreach (DailyCollectionExpenseModel model in masterModel.DailyCollectionExpenses.Where(row => row.RowKey == 0&&!row.IsPayment && row.IsSelected))
 
             {
                 DailyCollectionExpense DailyCollectionExpense = new DailyCollectionExpense();
@@ -287,11 +294,40 @@ namespace Pros.RSM.Business.Services
         }
         private void UpdateDailyCollectionExpense(DailyCollectionModel masterModel)
         {
-            foreach (DailyCollectionExpenseModel model in masterModel.DailyCollectionExpenses.Where(row => row.RowKey != 0 && !row.IsSelected))
+            foreach (DailyCollectionExpenseModel model in masterModel.DailyCollectionExpenses.Where(row => row.RowKey != 0 && !row.IsPayment && !row.IsSelected))
             {
 
                 DailyCollectionExpense DailyCollectionExpense = dbContext.DailyCollectionExpense.SingleOrDefault(row => row.RowKey == model.RowKey);
                 dbContext.DailyCollectionExpense.Remove(DailyCollectionExpense);
+
+            }
+
+        }
+
+        private void CreateDailyCollectionPayment(DailyCollectionModel masterModel)
+        {
+            if (maxPaymentKey == 0)
+            {
+                maxPaymentKey = dbContext.DailyCollectionPayment.Select(p => p.RowKey).DefaultIfEmpty().Max();
+            }
+            foreach (DailyCollectionExpenseModel model in masterModel.DailyCollectionExpenses.Where(row => row.RowKey == 0 && row.IsPayment && row.IsSelected))
+
+            {
+                DailyCollectionPayment DailyCollectionPayment = new DailyCollectionPayment();
+
+                DailyCollectionPayment.RowKey = ++maxPaymentKey;
+                DailyCollectionPayment.DailyCollectionKey = masterModel.RowKey;
+                DailyCollectionPayment.SupplierPaymentKey = model.ExpenseKey;
+                dbContext.DailyCollectionPayment.Add(DailyCollectionPayment);
+            }
+        }
+        private void UpdateDailyCollectionPayment(DailyCollectionModel masterModel)
+        {
+            foreach (DailyCollectionExpenseModel model in masterModel.DailyCollectionExpenses.Where(row => row.RowKey != 0 && row.IsPayment && !row.IsSelected))
+            {
+
+                DailyCollectionPayment DailyCollectionPayment = dbContext.DailyCollectionPayment.SingleOrDefault(row => row.RowKey == model.RowKey);
+                dbContext.DailyCollectionPayment.Remove(DailyCollectionPayment);
 
             }
 
@@ -455,21 +491,21 @@ namespace Pros.RSM.Business.Services
                 Amount = y.Amount,
                 IsPayment = false,
                 IsSelected = false
-            })).Union(dbContext.DailCollectionPayment.Where(row => row.DailyCollectionKey == model.RowKey).Select(y => new DailyCollectionExpenseModel
+            })).Union(dbContext.DailyCollectionPayment.Where(row => row.DailyCollectionKey == model.RowKey).Select(y => new DailyCollectionExpenseModel
             {
                 RowKey = y.RowKey,
                 ExpenseDate = y.SupplierPaymentKeyNavigation.PaymentDate,
                 ExpenseKey = y.SupplierPaymentKey,
-                ExpenseName = string.Join(",", y.SupplierPaymentKeyNavigation.PurchaseInvoicePayment.Select(x => x.Remarks)),
+                ExpenseName = UIResources.SpendTo + UIResources.BlankSpace + string.Join(",", y.SupplierPaymentKeyNavigation.PurchaseInvoicePayment.Select(x => x.Remarks)),
                 Amount = y.SupplierPaymentKeyNavigation.AmountPaid,
                 IsPayment = true,
                 IsSelected = true
-            })).Union(dbContext.SupplierPayment.Where(row => row.IsSpentByStaff == true && row.SpentByStaffKey == model.StaffKey && !row.StaffReimbursement.Any() && !row.DailCollectionPayment.Any()).Select(y => new DailyCollectionExpenseModel
+            })).Union(dbContext.SupplierPayment.Where(row => row.IsSpentByStaff == true && row.SpentByStaffKey == model.StaffKey && !row.StaffReimbursement.Any() && !row.DailyCollectionPayment.Any()).Select(y => new DailyCollectionExpenseModel
             {
                 RowKey = 0,
                 ExpenseDate = y.PaymentDate,
                 ExpenseKey = y.RowKey,
-                ExpenseName = string.Join(",", y.PurchaseInvoicePayment.Select(x => x.Remarks)),
+                ExpenseName = UIResources.SpendTo + UIResources.BlankSpace + string.Join(",", y.PurchaseInvoicePayment.Select(x => x.Remarks)),
                 Amount = y.AmountPaid,
                 IsPayment = true,
                 IsSelected = false

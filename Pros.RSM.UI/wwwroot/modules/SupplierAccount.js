@@ -614,6 +614,15 @@
         }
         SupplierAccount.CalculateDeductionTotal($("#dvAdvances"));
     }
+    var showHideSpendByStaff = function (form) {
+        var IsSpentByStaff = $("#IsSpentByStaff", form).prop("checked");
+        if (IsSpentByStaff) {
+            $("#SpentByStaffKey,[for=SpentByStaffKey]", form).closest("[data-hidden]").show();
+        }
+        else {
+            $("#SpentByStaffKey,[for=SpentByStaffKey]", form).closest("[data-hidden]").hide();
+        }
+    }
     return {
 
         GetAllSupplierAccount: getAllSupplierAccount,
@@ -632,7 +641,8 @@
         PreventDiscountExcess: preventDiscountExcess,
         ResetSearch: resetSearch,
         AppendStatmentDetails: appendStatmentDetails,
-        CheckUncheckAllCheckBox: checkUncheckAllCheckBox
+        CheckUncheckAllCheckBox: checkUncheckAllCheckBox,
+        ShowHideSpendByStaff: showHideSpendByStaff
     }
 }());
 
@@ -682,4 +692,5 @@ function deleteSupplierTransaction(id) {
 }
 function SupplierAccountPopupLoad() {
     AppCommon.FormatInputCase();
+    SupplierAccount.ShowHideSpendByStaff($('#frmSupplierPayment'));
 }

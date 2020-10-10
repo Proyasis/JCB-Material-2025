@@ -371,7 +371,7 @@
 @if (Model.StaffAdvanceRepayments.Count > 0)
 {
     <div id='salaryAdvanceModal' class='modal fade in'>
-        <div class="modal-dialog">
+        <div class="modal-dialog modal-lg">
             <div class="modal-content">
                 <div class="modal-header">
                     <button type="button" class="modal-close" data-dismiss="modal" aria-label="Close"><i class="fa fa-close"></i></button>
@@ -445,7 +445,7 @@
 @if (Model.StaffBattaPayments.Count > 0)
 {
     <div id='salaryBattaModal' class='modal fade in'>
-        <div class="modal-dialog">
+        <div class="modal-dialog modal-lg">
             <div class="modal-content">
                 <div class="modal-header">
                     <button type="button" class="modal-close" data-dismiss="modal" aria-label="Close"><i class="fa fa-close"></i></button>
@@ -524,7 +524,7 @@
 @if (Model.StaffReimbursements.Count > 0)
 {
     <div id='salaryReimburseModal' class='modal fade in'>
-        <div class="modal-dialog">
+        <div class="modal-dialog modal-lg">
             <div class="modal-content">
                 <div class="modal-header">
                     <button type="button" class="modal-close" data-dismiss="modal" aria-label="Close"><i class="fa fa-close"></i></button>
@@ -554,6 +554,7 @@
                                         @Html.TextBoxFor(m => m.StaffReimbursements[i].PaymentDate, "{0:dd/MM/yyyy}", new { @class = "input-control form-control form-control-sm", @disabled = true, @data_input_type = "date", @data_inputmask = "'alias': 'dd/mm/yyyy'" })
                                         @Html.HiddenFor(m => m.StaffReimbursements[i].RowKey)
                                         @Html.HiddenFor(m => m.StaffReimbursements[i].ExpenseKey)
+                                        @Html.HiddenFor(m => m.StaffReimbursements[i].IsPayment)
                                     </td>
                                     <td>
                                         @Html.LabelForModel(Model.StaffReimbursements[i].ExpenseTypeName, new { @class = "input-control form-control form-control-sm" })

@@ -23,16 +23,17 @@ namespace Pros.RSM.Data.DBContext
         public virtual DbSet<BloodGroup> BloodGroup { get; set; }
         public virtual DbSet<City> City { get; set; }
         public virtual DbSet<Company> Company { get; set; }
+        public virtual DbSet<CompanyMenu> CompanyMenu { get; set; }
         public virtual DbSet<Customer> Customer { get; set; }
         public virtual DbSet<CustomerOpening> CustomerOpening { get; set; }
         public virtual DbSet<CustomerPayment> CustomerPayment { get; set; }
         public virtual DbSet<CustomerReceipt> CustomerReceipt { get; set; }
         public virtual DbSet<CustomerRepayment> CustomerRepayment { get; set; }
         public virtual DbSet<CustomerType> CustomerType { get; set; }
-        public virtual DbSet<DailCollectionPayment> DailCollectionPayment { get; set; }
         public virtual DbSet<DailyCollection> DailyCollection { get; set; }
         public virtual DbSet<DailyCollectionDetail> DailyCollectionDetail { get; set; }
         public virtual DbSet<DailyCollectionExpense> DailyCollectionExpense { get; set; }
+        public virtual DbSet<DailyCollectionPayment> DailyCollectionPayment { get; set; }
         public virtual DbSet<Designation> Designation { get; set; }
         public virtual DbSet<DesignationPermission> DesignationPermission { get; set; }
         public virtual DbSet<Expense> Expense { get; set; }
@@ -292,6 +293,29 @@ namespace Pros.RSM.Data.DBContext
                     .HasConstraintName("FK_Company_State");
             });
 
+            modelBuilder.Entity<CompanyMenu>(entity =>
+            {
+                entity.HasKey(e => e.RowKey);
+
+                entity.Property(e => e.RowKey).ValueGeneratedNever();
+
+                entity.Property(e => e.DateAdded).HasColumnType("datetime");
+
+                entity.Property(e => e.DateModified).HasColumnType("datetime");
+
+                entity.HasOne(d => d.CompanyKeyNavigation)
+                    .WithMany(p => p.CompanyMenu)
+                    .HasForeignKey(d => d.CompanyKey)
+                    .OnDelete(DeleteBehavior.ClientSetNull)
+                    .HasConstraintName("FK_CompanyMenu_Company");
+
+                entity.HasOne(d => d.MenuKeyNavigation)
+                    .WithMany(p => p.CompanyMenu)
+                    .HasForeignKey(d => d.MenuKey)
+                    .OnDelete(DeleteBehavior.ClientSetNull)
+                    .HasConstraintName("FK_CompanyMenu_Menu");
+            });
+
             modelBuilder.Entity<Customer>(entity =>
             {
                 entity.HasKey(e => e.RowKey);
@@ -449,29 +473,6 @@ namespace Pros.RSM.Data.DBContext
                 entity.Property(e => e.ModifiedDate).HasColumnType("datetime");
             });
 
-            modelBuilder.Entity<DailCollectionPayment>(entity =>
-            {
-                entity.HasKey(e => e.RowKey);
-
-                entity.Property(e => e.RowKey).ValueGeneratedNever();
-
-                entity.Property(e => e.CreatedDate).HasColumnType("datetime");
-
-                entity.Property(e => e.ModifiedDate).HasColumnType("datetime");
-
-                entity.HasOne(d => d.DailyCollectionKeyNavigation)
-                    .WithMany(p => p.DailCollectionPayment)
-                    .HasForeignKey(d => d.DailyCollectionKey)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK_DailCollectionPayment_DailyCollection");
-
-                entity.HasOne(d => d.SupplierPaymentKeyNavigation)
-                    .WithMany(p => p.DailCollectionPayment)
-                    .HasForeignKey(d => d.SupplierPaymentKey)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK_DailCollectionPayment_SupplierPayment");
-            });
-
             modelBuilder.Entity<DailyCollection>(entity =>
             {
                 entity.HasKey(e => e.RowKey);
@@ -544,6 +545,30 @@ namespace Pros.RSM.Data.DBContext
                     .WithMany(p => p.DailyCollectionExpense)
                     .HasForeignKey(d => d.ExpenseKey)
                     .HasConstraintName("FK_DailyCollectionExpense_Expense");
+            });
+
+            modelBuilder.Entity<DailyCollectionPayment>(entity =>
+            {
+                entity.HasKey(e => e.RowKey)
+                    .HasName("PK_DailCollectionPayment");
+
+                entity.Property(e => e.RowKey).ValueGeneratedNever();
+
+                entity.Property(e => e.CreatedDate).HasColumnType("datetime");
+
+                entity.Property(e => e.ModifiedDate).HasColumnType("datetime");
+
+                entity.HasOne(d => d.DailyCollectionKeyNavigation)
+                    .WithMany(p => p.DailyCollectionPayment)
+                    .HasForeignKey(d => d.DailyCollectionKey)
+                    .OnDelete(DeleteBehavior.ClientSetNull)
+                    .HasConstraintName("FK_DailCollectionPayment_DailyCollection");
+
+                entity.HasOne(d => d.SupplierPaymentKeyNavigation)
+                    .WithMany(p => p.DailyCollectionPayment)
+                    .HasForeignKey(d => d.SupplierPaymentKey)
+                    .OnDelete(DeleteBehavior.ClientSetNull)
+                    .HasConstraintName("FK_DailCollectionPayment_SupplierPayment");
             });
 
             modelBuilder.Entity<Designation>(entity =>

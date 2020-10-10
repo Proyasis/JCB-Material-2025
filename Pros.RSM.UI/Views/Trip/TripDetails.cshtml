@@ -169,7 +169,10 @@
                         </div>
                         <ul class="export-buttons">
                             <li class="btn-group d-block">
-
+                                @if (item.TripStatusKey == DbConstants.TripStatus.Finished)
+                                {
+                                    <button type="button" class="btn btn-info  btn-sm  mr-2" onclick="Trip.PrintWork(@item.RowKey,@item.CustomerKey)"><i class="glyphicon glyphicon-print"></i></button>
+                                }
                                 <button type="button" class="btn btn-success  btn-sm  mr-2" onclick="Shared.ViewTrip(this)" data-href="@Url.Action("ViewTrip", "Trip",new {id=item.RowKey })"><i class="glyphicon glyphicon-eye-open"></i></button>
                                 <button type="button" class="btn btn-primary btn-sm mr-2" onclick="window.location.href='@Url.Action("AddEditTrip", "Trip",new {id=item.RowKey })'"><i class="glyphicon glyphicon-edit"></i></button>
                                 <button type="button" class="btn btn-danger  btn-sm" onclick="deleteTrip('@item.RowKey')"><i class="glyphicon glyphicon-trash"></i></button>

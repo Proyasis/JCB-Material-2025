@@ -1,4 +1,5 @@
 ﻿@model Pros.RSM.Business.Models.ViewModels.ExpenseTypeModel
+@using Pros.RSM.Business.Models.ViewModels
 
 <div class="modal-header">
     <button type="button" class="modal-close" data-dismiss="modal" aria-label="Close"><i class="fa fa-close"></i></button>
@@ -41,7 +42,54 @@
                         </span>
                     </div>
                 </div>
+                @if (DbConstants.User.IsGSTIN)
+                {
+                    <div class="col-sm-4 col-6">
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.GSTMasterKey, htmlAttributes: new { @id = "lblVehicleTypeKey", @class = "form-label" })
+                            @Html.DropDownListFor(m => m.GSTMasterKey, new SelectList(Model.GSTMasters, "RowKey", "Text"), UIResources.Select + UIResources.BlankSpace + UIResources.HSNSACCode, new { @class = "form-control input-control selectpicker" })
+                            <span>
+                                @Html.ValidationMessageFor(m => m.GSTMasterKey)
+                            </span>
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    @Html.HiddenFor(m => m.GSTMasterKey)
+                }
+                <div class="col-sm-4 col-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.DefaultUnitKey, htmlAttributes: new { @class = "form-label" })
+                        <select name="@Html.NameFor(m => m.DefaultUnitKey)"
+                                id="@Html.IdFor(m => m.DefaultUnitKey)"
+                                class="input-control form-control form-control-sm" data-live-search="true">
+                            <option value="" selected data-code="">
+                                @UIResources.Select  @UIResources.Unit
+                            </option>
+                            @foreach (var UnitOfMeasure in Model.UnitOfMeasures)
+                            {
 
+                                if (UnitOfMeasure.RowKey == Model.DefaultUnitKey)
+                                {
+                                    <option value="@UnitOfMeasure.RowKey" selected data-code="@UnitOfMeasure.UOMCode">
+                                        @UnitOfMeasure.UOMCode  @UIResources.Hyphen @UnitOfMeasure.UOMName
+                                    </option>
+                                }
+                                else
+                                {
+                                    <option value="@UnitOfMeasure.RowKey" data-code="@UnitOfMeasure.UOMCode">
+                                        @UnitOfMeasure.UOMCode  @UIResources.Hyphen @UnitOfMeasure.UOMName
+                                    </option>
+                                }
+
+                            }
+                        </select>
+                        <span>
+                            @Html.ValidationMessageFor(m => m.DefaultUnitKey)
+                        </span>
+                    </div>
+                </div>
                 <div class="col-lg-4 col-6 text-lg-center">
                     <div class="form-group">
                         @Html.LabelFor(m => m.IsActive, new { @class = "form-label" })

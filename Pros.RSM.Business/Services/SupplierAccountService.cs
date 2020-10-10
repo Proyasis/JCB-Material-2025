@@ -280,6 +280,8 @@ namespace Pros.RSM.Business.Services
                     supplierPayment.BalanceAmount = model.BalanceAmount ?? 0;
                     supplierPayment.AdvanceAmount = model.AdvanceAmount;
                     supplierPayment.AdvanceAdjusted = model.AdvanceAdjusted;
+                    supplierPayment.IsSpentByStaff = model.IsSpentByStaff;
+                    supplierPayment.SpentByStaffKey = model.SpentByStaffKey;
                     supplierPayment.Remarks = model.Remarks;
                     model.RowKey = supplierPayment.RowKey;
                     CreateInvoicePayment(model);
@@ -321,6 +323,8 @@ namespace Pros.RSM.Business.Services
                     supplierPayment.BalanceAmount = model.BalanceAmount ?? 0;
                     supplierPayment.AdvanceAmount = model.AdvanceAmount;
                     supplierPayment.AdvanceAdjusted = model.AdvanceAdjusted;
+                    supplierPayment.IsSpentByStaff = model.IsSpentByStaff;
+                    supplierPayment.SpentByStaffKey = model.SpentByStaffKey;
                     supplierPayment.Remarks = model.Remarks;
                     UpdateInvoicePayment(model);
                     CreateInvoicePayment(model);
