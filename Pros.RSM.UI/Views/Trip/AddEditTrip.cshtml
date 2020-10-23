@@ -70,7 +70,8 @@
                                 <div class="col-lg-4 col-sm-6 col-12">
                                     <div class="form-group">
                                         @Html.LabelFor(m => m.TripDate, htmlAttributes: new { @class = "form-label" })
-                                        @Html.TextBoxFor(m => m.TripDate, "{0:dd/MM/yyyy}", new { @class = "input-control form-control form-control-sm date", @data_input_type = "date", @data_inputmask = "'alias': 'dd/mm/yyyy'", @onchange = "Trip.ShowHideStatusColumns(this)" })
+                                        <div class="required-icon"><div class="text">*</div></div>
+                                        @Html.TextBoxFor(m => m.TripDate, "{0:dd/MM/yyyy}", new { @class = "input-control form-control form-control-sm date", @data_input_type = "date", @data_inputmask = "'alias': 'dd/mm/yyyy'", @onchange = "Trip.GetVehicleDetailById()" })
                                         <span class="form-control-error-text">
                                             @Html.ValidationMessageFor(m => m.TripDate)
                                         </span>
@@ -113,6 +114,7 @@
                                 <div class="col-lg-4 col-sm-6 col-12">
                                     <div class="form-group">
                                         @Html.LabelFor(m => m.VehicleTypeKey, htmlAttributes: new { @class = "form-label" })
+                                        <div class="required-icon"><div class="text">*</div></div>
                                         @Html.DropDownListFor(m => m.VehicleTypeKey, new SelectList(Model.VehicleTypes, "RowKey", "Text"), UIResources.Select + UIResources.BlankSpace + UIResources.VehicleType, new { @class = "input-control form-control form-control-sm", @onchange = "Trip.GetVehicleById()" })
                                         <span class="form-control-error-text">
                                             @Html.ValidationMessageFor(m => m.VehicleTypeKey)
@@ -123,7 +125,8 @@
                                 <div class="col-lg-4 col-sm-6 col-12">
                                     <div class="form-group">
                                         @Html.LabelFor(m => m.VehicleKey, htmlAttributes: new { @class = "form-label" })
-                                        @Html.DropDownListFor(m => m.VehicleKey, new SelectList(Model.Vehicles, "RowKey", "Text"), UIResources.Select + UIResources.BlankSpace + UIResources.Vehicle, new { @class = "input-control form-control form-control-sm", @onchange = "Trip.GetVehicleDetailById()", @data_live_search = "true", @data_refresh = "Trip.GetVehicleById()", @data_addnew=Url.Action("VehicleList", "Vehicle") })
+                                        <div class="required-icon"><div class="text">*</div></div>
+                                        @Html.DropDownListFor(m => m.VehicleKey, new SelectList(Model.Vehicles, "RowKey", "Text"), UIResources.Select + UIResources.BlankSpace + UIResources.Vehicle, new { @class = "input-control form-control form-control-sm", @onchange = "Trip.GetVehicleDetailById()", @data_live_search = "true", @data_refresh = "Trip.GetVehicleById()", @data_addnew = Url.Action("VehicleList", "Vehicle") })
                                         <span class="form-control-error-text">
                                             @Html.ValidationMessageFor(m => m.VehicleKey)
                                         </span>
@@ -136,7 +139,7 @@
                                 <div class="col-lg-4 col-sm-6 col-12">
                                     <div class="form-group">
                                         @Html.LabelFor(m => m.DriverKey, htmlAttributes: new { @class = "form-label" })
-
+                                        <div class="required-icon"><div class="text">*</div></div>
                                         @if (Model.Drivers.Any(row => row.RowKey == DbConstants.User.StaffKey))
                                         {
                                             {
@@ -180,7 +183,7 @@
 
 
                             </div>
-                            <hr class="my-2">
+                            <hr class="my-2 hr-thick">
                             <div class="form-row">
                                 <div class="col-sm-6 col-12">
                                     <div class="form-group">
@@ -201,9 +204,9 @@
                                         </span>
                                     </div>
                                     @*@{
-                                            Model.CustomerTypeKey = 1;
-                                        }
-                                        @Html.HiddenFor(m => m.CustomerTypeKey)*@
+                    Model.CustomerTypeKey = 1;
+                }
+                @Html.HiddenFor(m => m.CustomerTypeKey)*@
                                 </div>
                                 <div class="col-sm-6 col-12">
                                     <div class="form-group">
@@ -278,7 +281,7 @@
                                 </div>
 
                             </div>
-                            <hr class="my-2">
+                            <hr class="my-2 hr-thick">
                             <div class="form-row">
                                 <div class="col-sm-6 col-12" data-hidden>
                                     <div class="form-group">
@@ -313,7 +316,7 @@
                             <h6 class="m-0 dvFinished"><strong>@UIResources.Expense</strong></h6>
                             <hr class="my-2 dvFinished">
 
-                            <table id="dvTripExpenses" class="table w-100 no-border-bottom no-margin-bottom dvFinished">
+                            <table id="dvTripExpenses" class="table no-border-bottom no-margin-bottom dvFinished">
                                 <tbody data-repeater-list>
                                     @for (var i = 0; i < Model.TripExpenses.Count; i++)
                                     {
@@ -428,22 +431,23 @@
                                     </tr>
                                 </tfoot>
                             </table>
-                            <hr class="my-2">
-
-                        </div>
-                    </div>
-
-                    <div class="form-row">
-                        <div class="col-12">
-                            <div class="form-group">
-                                @Html.LabelFor(m => m.Remarks, htmlAttributes: new { @class = "form-label" })
-                                @Html.TextAreaFor(m => m.Remarks, new { @class = "input-control form-control form-control-sm" })
-                                <span class="form-control-error-text">
-                                    @Html.ValidationMessageFor(m => m.Remarks)
-                                </span>
+                            <hr class="my-2 hr-thick">
+                            <div class="form-row">
+                                <div class="col-12">
+                                    <div class="form-group">
+                                        @Html.LabelFor(m => m.Remarks, htmlAttributes: new { @class = "form-label" })
+                                        @Html.TextAreaFor(m => m.Remarks, new { @class = "input-control form-control form-control-sm" })
+                                        <span class="form-control-error-text">
+                                            @Html.ValidationMessageFor(m => m.Remarks)
+                                        </span>
+                                    </div>
+                                </div>
                             </div>
                         </div>
+                       
                     </div>
+
+                    
 
                 </div>
                 <div class="col-sm-6 col-12">
@@ -486,6 +490,7 @@
                                 <div class="col-lg-5 col-sm-6 col dvStarted" data-hidden>
                                     <div class="form-group">
                                         @Html.LabelFor(m => m.StartDate, htmlAttributes: new { @class = "form-label" })
+                                          <div class="required-icon"><div class="text">*</div></div>
                                         @Html.TextBoxFor(m => m.StartDate, "{0:dd/MM/yyyy HH:mm:ss tt}", new { @class = "input-control form-control form-control-sm date", @data_input_type = "datetime", @data_inputmask = "'alias': 'datetime12'" })
                                         <span class="form-control-error-text">
                                             @Html.ValidationMessageFor(m => m.StartDate)
@@ -495,7 +500,7 @@
                                 <div class="col-lg-5 col-sm-6 col dvFinished" data-hidden>
                                     <div class="form-group">
                                         @Html.LabelFor(m => m.EndDate, htmlAttributes: new { @class = "form-label" })
-
+                                        <div class="required-icon"><div class="text">*</div></div>
                                         @Html.TextBoxFor(m => m.EndDate, "{0:dd/MM/yyyy HH:mm:ss tt}", new { @class = "input-control form-control form-control-sm date", @data_input_type = "datetime", @data_inputmask = "'alias': 'datetime12'" })
                                         <span class="form-control-error-text">
                                             @Html.ValidationMessageFor(m => m.EndDate)
@@ -672,7 +677,7 @@
                             @if (DbConstants.User.IsGSTIN)
                             {
                                 <div class="form-row justify-content-end dvFinished">
-                                    <div class="col-sm-4 col">
+                                    <div class="col-sm-4  col-6">
                                         <div class="form-group">
                                             <div class="input-group input-group-sm">
                                                 <div class="input-group-prepend">
@@ -690,7 +695,7 @@
                                             </span>
                                         </div>
                                     </div>
-                                    <div class="col-sm-4 col">
+                                    <div class="col-sm-4  col-6">
                                         <div class="form-group">
                                             <div class="input-group input-group-sm">
                                                 <div class="input-group-prepend">
@@ -710,7 +715,7 @@
                                     </div>
                                     @if (Model.CessPer != null)
                                     {
-                                        <div class="col-sm-4 col">
+                                        <div class="col-sm-4 col-6">
                                             <div class="form-group">
                                                 <div class="input-group input-group-sm">
                                                     <div class="input-group-prepend">
@@ -732,7 +737,7 @@
                                     }
                                 </div>
                                 <div class="form-row justify-content-end dvFinished">
-                                    <div class="col-sm-4 col">
+                                    <div class="col-sm-4  col-6">
                                         <div class="form-group">
                                             <div class="input-group input-group-sm">
                                                 <div class="input-group-prepend">
@@ -760,7 +765,7 @@
                                     @Html.LabelFor(m => m.IsBattaIncluded, htmlAttributes: new { @class = "custom-control-label form-label m-0 pt-1" })
                                 </div>
                             </h6>
-                            <hr class="my-2">
+                            <hr class="my-2 hr-thick">
                             <div data-hidden>
                                 <div class="form-row justify-content-between">
                                     <div class="col-sm-4 col">
@@ -841,9 +846,9 @@
                                     }
                                 </div>
                             </div>
-                            <hr class="my-2">
+                            <hr class="my-2 hr-thick">
 
-                            <table id="dvTripOtherCharges" class="table w-100 no-border-bottom no-margin-bottom">
+                            <table id="dvTripOtherCharges" class="table no-border-bottom no-margin-bottom">
                                 <thead>
                                     <tr>
 
@@ -893,7 +898,7 @@
                                     </tr>
                                 </tfoot>
                             </table>
-                            <hr class="my-2">
+                            <hr class="my-2 hr-thick">
                             <div class="dvFinished">
 
                                 <div class="form-row justify-content-between">

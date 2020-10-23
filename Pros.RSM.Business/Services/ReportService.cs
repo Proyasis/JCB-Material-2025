@@ -242,7 +242,7 @@ namespace Pros.RSM.Business.Services
 
                 return lstTrip;
             }
-            catch (Exception)
+            catch (Exception ex)
             {
                 return new List<TripModel>();
             }

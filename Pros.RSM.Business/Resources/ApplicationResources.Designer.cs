@@ -592,6 +592,15 @@ namespace Pros.RSM.Business.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to This vehicle is already allocated to &lt;strong&gt; {0}&lt;/strong&gt;. do you want allocated new one ?..
+        /// </summary>
+        internal static string ErrorTripVehicleExists {
+            get {
+                return ResourceManager.GetString("ErrorTripVehicleExists", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to User not Active. Please Contact Admin.
         /// </summary>
         internal static string ErrorUserNotActive {

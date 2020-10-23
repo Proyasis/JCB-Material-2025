@@ -363,6 +363,8 @@ namespace Pros.RSM.Business.Services
                     TotalPaid = row.PurchaseInvoicePayment.Where(x => x.PurchaseInvoiceKey != row.PaymentKey).Select(x => x.PaidAmount).DefaultIfEmpty().Sum(),
                     AmountPaid = row.PaymentKeyNavigation.AmountPaid,
                     IsReimbursed = row.PaymentKeyNavigation.StaffReimbursement.Any(),
+                    IsSpentByStaff = row.PaymentKeyNavigation.IsSpentByStaff??false,
+                    SpentByStaffKey = row.PaymentKeyNavigation.SpentByStaffKey,
                     PurchaseInvoiceDetails = row.PurchaseInvoiceDetail.Select(x => new PurchaseInvoiceDetailModel
                     {
                         RowKey = x.RowKey,
@@ -464,7 +466,7 @@ namespace Pros.RSM.Business.Services
             }
             dbContext.SupplierPayment.Add(supplierPayment);
             PurchaseInvoicePayment purchaseInvoicePayment = new PurchaseInvoicePayment();
-            maxKey = dbContext.TripReceipt.Select(p => p.RowKey).DefaultIfEmpty().Max();
+            maxKey = dbContext.PurchaseInvoicePayment.Select(p => p.RowKey).DefaultIfEmpty().Max();
             purchaseInvoicePayment.RowKey = maxKey + 1;
             purchaseInvoicePayment.PaymentDate = Convert.ToDateTime(model.PaymentDate);
             purchaseInvoicePayment.SupplierPaymentKey = supplierPayment.RowKey;

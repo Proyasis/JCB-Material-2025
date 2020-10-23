@@ -236,36 +236,53 @@ var Trip = (function () {
     var getVehicleDetailById = function () {
         var obj = {};
         obj.id = $("#VehicleKey").val();
+        obj.TripDate = $("#TripDate").val();
+        obj.TripDate = (obj.TripDate && moment(obj.TripDate.toUpperCase(), ["DD/MM/YYYY"]).isValid() ? moment(obj.TripDate.toUpperCase(), ["DD/MM/YYYY"]).format("YYYY-MM-DD") : obj.TripDate);
+        var IsAllocated = $("#IsAllocated").val();
+        IsAllocated = IsAllocated ? JSON.parse(IsAllocated.toLowerCase()) : false;
         $.ajax({
             url: $("#hdnGetVehicleDetailById").val(),
             type: "GET",
             dataType: "JSON",
             data: obj,
             success: function (result) {
-                var TaxRateKey = $("#TaxRateTypeKey:checked").val();
-                if (DbConstants.TaxRateType.Inclusive == TaxRateKey) {
-                    if (result.RentWithGSTAmount)
-                        $("#RentWithGSTAmount").val(AppCommon.RoundTo(result.RentWithGSTAmount, GlobalResources.RoundToDecimalPoint));
-                } else {
-                    if (result.RentAmount)
-                        $("#RentAmount").val(AppCommon.RoundTo(result.RentAmount, GlobalResources.RoundToDecimalPoint));
-                }
-                if (result.IsMinimum)
-                    $("#IsMinimum").val(result.IsMinimum);
-                if (!parseInt($("#RowKey").val()) && $("[id*=TripStatusKey]:checked").val() == DbConstants.TripStatus.Finished) {
-                    $("#MeterStart").val(result.MeterStart ? result.MeterStart : 0);
-                    if (!result.ShowMeterReading) {
-                        $("#MeterStart,#MeterEnd").closest("[data-hidden]").hide();
-                    } else {
-                        $("#MeterStart,#MeterEnd").closest("[data-hidden]").show();
-                    }
-                }
-                $("#RentTypeKey").val(result.RentTypeKey).selectpicker("refresh");
-                var text = $("#RentTypeKey").find("option:selected").data("code");
-                text = text ? text.replace("Per", "/") : text;
-                $("#spnRentType").html(text);
+                if (obj.TripDate && IsAllocated && result.IsSuccessful) {
+                    $.confirm({
 
-                Trip.CalculateItemAmount(event)
+                        animation: 'zoom',
+                        closeAnimation: 'left',
+
+                        title: Resources.Confirmation,
+                        content: result.Message,
+                        type: 'orange',
+                        icon: 'fa fa-exclamation-circle',
+                        buttons: {
+
+                            confirm:
+                            {
+                                btnClass: "btn btn-success",
+                                text: Resources.Yes,
+                                action: function () {
+                                    AssignVehicleDetails(result);
+                                    event.preventDefault();
+                                }
+                            },
+
+                            cancel:
+                            {
+                                btnClass: "btn btn-danger",
+                                text: Resources.No,
+                                action: function () {
+
+                                    $("#VehicleKey").val("").trigger("change").selectpicker("refresh");
+                                }
+                            }
+                        }
+                    });
+                }
+                else {
+                    AssignVehicleDetails(result);
+                }
             }
         });
     }
@@ -622,6 +639,7 @@ var Trip = (function () {
 
         var TotalReceived = $("#TotalReceived").val() ? $("#TotalReceived").val() : $("#AmountReceived").val();
         var DueAmount = $("#DueAmount").val();
+        var validator = $(form).validate();
         var validate = $(form).valid();
         if (validate) {
 
@@ -663,6 +681,8 @@ var Trip = (function () {
 
                 }
             });
+        } else {
+            validator.focusInvalid();
         }
 
 
@@ -671,6 +691,7 @@ var Trip = (function () {
     var formUpdateTrip = function () {
         var form = $('form[id]');
 
+        var validator = $(form).validate();
         var validate = $(form).valid();
         if (validate) {
 
@@ -714,6 +735,8 @@ var Trip = (function () {
             });
 
 
+        } else {
+            validator.focusInvalid();
         }
         return false;
     }
@@ -1062,12 +1085,12 @@ var Trip = (function () {
             return $(item).clone(true)[0]
         });
         item = item ? item : $("#dvTripExpenses");
-        if($("select#DriverKey option:selected,select#CleanerKey option:selected").length){
-        $("select[id*=SpentByStaffKey]", item).each(function () {
-            $(this).children('option:not(:first)').remove();
-            $(this).append(options).selectpicker('refresh');
-        });
-}
+        if ($("select#DriverKey option:selected,select#CleanerKey option:selected").length) {
+            $("select[id*=SpentByStaffKey]", item).each(function () {
+                $(this).children('option:not(:first)').remove();
+                $(this).append(options).selectpicker('refresh');
+            });
+        }
     }
 
     var printWork = function (TripKey, CustomerKey) {
@@ -1152,12 +1175,9 @@ var Trip = (function () {
             var filterStatements = result.Statements.map(function (item, i) {
 
 
-                if (i == 0 || !moment(result.Statements[i].StartDate).isSame(moment(result.Statements[i - 1].StartDate), "day")) {
+                if (i == 0 || (moment(result.Statements[i].StartDate).format('YYYY-MM-DD') != moment(result.Statements[i - 1].StartDate).format('YYYY-MM-DD'))){
                     item.RowSpan = result.Statements.filter(function (filteritem) {
-                        if (i == 7) {
-                            console.log(moment(filteritem.StartDate).format('YYYY-MM-DD'))
-                            console.log('\n')
-                        }
+                      
                         return moment(item.StartDate).format('YYYY-MM-DD') == moment(filteritem.StartDate).format('YYYY-MM-DD')
                     }).length;
 
@@ -1383,3 +1403,29 @@ function TripExpensePopupLoad(tripKey, vehicleKey, driverKey, cleanerKey) {
 
 }
 
+function AssignVehicleDetails(result) {
+    var TaxRateKey = $("#TaxRateTypeKey:checked").val();
+    if (DbConstants.TaxRateType.Inclusive == TaxRateKey) {
+        if (result.RentWithGSTAmount)
+            $("#RentWithGSTAmount").val(AppCommon.RoundTo(result.RentWithGSTAmount, GlobalResources.RoundToDecimalPoint));
+    } else {
+        if (result.RentAmount)
+            $("#RentAmount").val(AppCommon.RoundTo(result.RentAmount, GlobalResources.RoundToDecimalPoint));
+    }
+    if (result.IsMinimum)
+        $("#IsMinimum").val(result.IsMinimum);
+    if (!parseInt($("#RowKey").val()) && $("[id*=TripStatusKey]:checked").val() == DbConstants.TripStatus.Finished) {
+        $("#MeterStart").val(result.MeterStart ? result.MeterStart : 0);
+        if (!result.ShowMeterReading) {
+            $("#MeterStart,#MeterEnd").closest("[data-hidden]").hide();
+        } else {
+            $("#MeterStart,#MeterEnd").closest("[data-hidden]").show();
+        }
+    }
+    $("#RentTypeKey").val((result.RentTypeKey ? result.RentTypeKey : "")).selectpicker("refresh");
+    var text = $("#RentTypeKey").find("option:selected").data("code");
+    text = text ? text.replace("Per", "/") : text;
+    $("#spnRentType").html(text);
+
+    Trip.CalculateItemAmount(event)
+}

@@ -254,12 +254,9 @@
                 var filterStatements = result.Statements.map(function (item, i) {
 
 
-                    if (i == 0 || !moment(result.Statements[i].StartDate).isSame(moment(result.Statements[i - 1].StartDate), "day")) {
+                    if (i == 0 || (moment(result.Statements[i].StartDate).format('YYYY-MM-DD') != moment(result.Statements[i - 1].StartDate).format('YYYY-MM-DD'))) {
                         item.RowSpan = result.Statements.filter(function (filteritem) {
-                            if (i == 7) {
-                                console.log(moment(filteritem.StartDate).format('YYYY-MM-DD'))
-                                console.log('\n')
-                            }
+
                             return moment(item.StartDate).format('YYYY-MM-DD') == moment(filteritem.StartDate).format('YYYY-MM-DD')
                         }).length;
 

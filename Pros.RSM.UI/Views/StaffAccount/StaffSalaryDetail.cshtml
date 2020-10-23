@@ -141,19 +141,19 @@
                 {
                     <li class="list-group-item d-flex justify-content-between  border-0 p-1 form-row">
 
-                        <div class="col-4 font-weight-bold">
+                        <div class="col-4 p-0 font-weight-bold  pt-4">
                             @UIResources.BattaAmount
                         </div>
-                        <div class="col-2">
+                        <div class="col-2 p-0">
                             @Html.LabelForModel(UIResources.Amount, htmlAttributes: new { @class = "form-label" })
                             @Html.TextBox("TotalBattaAmount", string.Format("{0:G29}", Model.StaffBattaPayments.Select(x => x.TotalAmount ?? 0).DefaultIfEmpty().Sum()), new { @class = "input-control form-control form-control-sm", @readonly = true })
 
                         </div>
-                        <div class="col-2">
+                        <div class="col-2 p-0">
                             @Html.LabelForModel(UIResources.Paid, htmlAttributes: new { @class = "form-label" })
                             @Html.TextBox("PaidBattaAmount", string.Format("{0:G29}", Model.StaffBattaPayments.Select(x => x.PaidAmount ?? 0).DefaultIfEmpty().Sum()), new { @class = "input-control form-control form-control-sm", @readonly = true })
                         </div>
-                        <div class="col-3 font-weight-bold">
+                        <div class="col-3 p-0 font-weight-bold">
                             @Html.LabelForModel(UIResources.Due, htmlAttributes: new { @class = "form-label" })
                             @Html.TextBoxFor(m => m.BattaPaid, "{0:G29}", new { @class = "input-control form-control form-control-sm text-success  font-weight-bold float-right text-right", @data_earnings = "true", @readonly = true, @data_toggle = "modal", @data_target = "#salaryBattaModal" })
                             <span class="form-control-error-text">
@@ -168,20 +168,20 @@
                 {
                     <li class="list-group-item d-flex justify-content-between  border-0 p-1 form-row">
 
-                        <div class="col-4 font-weight-bold">
+                        <div class="col-4 p-0 font-weight-bold  pt-4">
                             @UIResources.Reimburse
 
                         </div>
-                        <div class="col-2">
+                        <div class="col-2 p-0">
                             @Html.LabelForModel(UIResources.Amount, htmlAttributes: new { @class = "form-label" })
                             @Html.TextBox("TotalReimburseAmount", string.Format("{0:G29}", Model.StaffReimbursements.Select(x => x.TotalAmount ?? 0).DefaultIfEmpty().Sum()), new { @class = "input-control form-control form-control-sm", @readonly = true })
 
                         </div>
-                        <div class="col-2">
+                        <div class="col-2 p-0">
                             @Html.LabelForModel(UIResources.Paid, htmlAttributes: new { @class = "form-label" })
                             @Html.TextBox("PaidReimburseAmount", string.Format("{0:G29}", Model.StaffReimbursements.Select(x => x.PaidAmount ?? 0).DefaultIfEmpty().Sum()), new { @class = "input-control form-control form-control-sm", @readonly = true })
                         </div>
-                        <div class="col-3 font-weight-bold">
+                        <div class="col-3 p-0 font-weight-bold">
                             @Html.LabelForModel(UIResources.Due, htmlAttributes: new { @class = "form-label" })
                             @Html.TextBoxFor(m => m.ReimbursePaid, "{0:G29}", new { @class = "input-control form-control form-control-sm text-success  font-weight-bold float-right text-right", @data_earnings = "true", @readonly = true, @data_toggle = "modal", @data_target = "#salaryReimburseModal" })
                             <span class="form-control-error-text">
@@ -206,7 +206,7 @@
                             <div class="col-1">
                                 <span data-repeater-delete="" class=" fa fa-remove w3-text-red mt-2"></span>
                             </div>
-                            <div class="col-4 font-weight-bold">
+                        <div class="col-sm-8 col-6 font-weight-bold">
                                 @Html.DropDownListFor(m => m.OtherEarnings[i].OtherAmountTypeKey, new SelectList(Model.OtherAmountTypes.Where(x => x.IsSecond).ToList(), "RowKey", "Text"), UIResources.Select, new { @class = "input-control form-control form-control-sm form-control-sm" })
                                 <span class="form-control-error-text">
                                     @Html.ValidationMessageFor(m => m.OtherEarnings[i].OtherAmountTypeKey)
@@ -245,7 +245,7 @@
                         @UIResources.TotalEarnings
 
                     </div>
-                    <div class="col-3">
+                    <div class="col-4">
                         @Html.TextBox("TotalEarnings", "", new { @class = "input-control form-control form-control-sm text-success  font-weight-bold float-right text-right", @readonly = true })
 
                     </div>
@@ -264,7 +264,7 @@
                 @if (Model.SalaryTypeKey == DbConstants.SalaryType.Salary)
                 {
                     <li class="list-group-item d-flex justify-content-between  border-0 p-1 form-row">
-                        <div class="col-8 font-weight-bold">
+                        <div class="col-8 font-weight-bold  pt-4">
                             @UIResources.LOP
 
                         </div>
@@ -278,20 +278,20 @@
                 {
                     <li class="list-group-item d-flex justify-content-between  border-0 p-1 form-row">
 
-                        <div class="col-4 font-weight-bold">
+                        <div class="col-4 p-0 font-weight-bold pt-4">
                             @UIResources.Advance
 
                         </div>
-                        <div class="col-2">
+                        <div class="col-2 p-0">
                             @Html.LabelForModel(UIResources.Amount, htmlAttributes: new { @class = "form-label" })
                             @Html.TextBox("TotalAdvanceAmount", string.Format("{0:G29}", Model.StaffAdvanceRepayments.Select(x => x.TotalAmount ?? 0).DefaultIfEmpty().Sum()), new { @class = "input-control form-control form-control-sm", @readonly = true })
 
                         </div>
-                        <div class="col-2">
+                        <div class="col-2 p-0">
                             @Html.LabelForModel(UIResources.Received, htmlAttributes: new { @class = "form-label" })
                             @Html.TextBox("PaidAdvanceAmount", string.Format("{0:G29}", Model.StaffAdvanceRepayments.Select(x => x.PaidAmount ?? 0).DefaultIfEmpty().Sum()), new { @class = "input-control form-control form-control-sm", @readonly = true })
                         </div>
-                        <div class="col-3 font-weight-bold">
+                        <div class="col-4 p-0 font-weight-bold">
                             @Html.LabelForModel(UIResources.Due, htmlAttributes: new { @class = "form-label" })
                             @Html.TextBoxFor(m => m.AdvanceDeducted, "{0:G29}", new { @class = "input-control form-control form-control-sm text-danger  font-weight-bold float-right text-right", @data_deductions = "true", @readonly = true, @data_toggle = "modal", @data_target = "#salaryAdvanceModal" })
                             <span class="form-control-error-text">
@@ -356,7 +356,7 @@
                         @UIResources.TotalDeductions
 
                     </div>
-                    <div class="col-3">
+                    <div class="col-4">
                         @Html.TextBox("TotalDeductions", "", new { @class = "input-control form-control form-control-sm text-danger  font-weight-bold float-right text-right", @readonly = true })
 
                     </div>

@@ -589,7 +589,7 @@ namespace Pros.RSM.Business.Services
                     }
                     if (OldCustomerTypeKey != trip.CustomerTypeKey)
                     {
-                        List<CustomerReceipt> tripReceipts = dbContext.TripReceipt.Where(x => x.TripKey == trip.RowKey).Select(x=>x.ReceiptKeyNavigation).ToList();
+                        List<CustomerReceipt> tripReceipts = dbContext.TripReceipt.Where(x => x.TripKey == trip.RowKey).Select(x => x.ReceiptKeyNavigation).ToList();
                         tripReceipts.ForEach(tripReceipt => tripReceipt.CustomerKey = trip.CustomerKey);
                     }
 
@@ -908,6 +908,8 @@ namespace Pros.RSM.Business.Services
                 model.ShowMeterReading = dbContext.VehicleType.Where(row => row.RowKey == vehicle.VehicleTypeKey).Select(row => row.ShowMeterReading).FirstOrDefault();
                 if (model.RentAmount == null)
                     GetVehicleRentById(model);
+
+                GetExistingTripById(model);
             }
 
         }
@@ -1326,7 +1328,7 @@ namespace Pros.RSM.Business.Services
             if (tripModel != null)
             {
                 bool IsB2B = (GSTNumber ?? "") != "";
-                long MaxKey = dbContext.Trip.Where(row => row.CompanyKey == DbConstants.User.CompanyKey && (row.CustomerKeyNavigation.Gstinnumber ?? "") == "" && row.RowKey != tripModel.RowKey).Select(p => p.SerialNumber ?? 0).DefaultIfEmpty().Max();
+                long MaxKey = dbContext.Trip.Where(row => row.CompanyKey == DbConstants.User.CompanyKey && ((row.CustomerKeyNavigation.Gstinnumber ?? row.OneTimeCustomerGstinnumber)) == null && row.RowKey != tripModel.RowKey).Select(p => p.SerialNumber ?? 0).DefaultIfEmpty().Max();
 
 
 
@@ -1376,7 +1378,19 @@ namespace Pros.RSM.Business.Services
             }
         }
 
+        private void GetExistingTripById(TripModel model)
+        {
+            if (model.TripDate != null)
+            {
+                string tripNumber = dbContext.Trip.Where(x => x.TripStatusKey != DbConstants.TripStatus.Finished && x.VehicleKey == model.VehicleKey && x.TripDate.Value.Date == model.TripDate.Value.Date).Select(x => x.TripNumber).FirstOrDefault();
+                if (tripNumber != null)
+                {
+                    model.IsSuccessful = true;
+                    model.Message = string.Format(ApplicationResources.ErrorTripVehicleExists, tripNumber);
+                }
 
+            }
+        }
     }
 
 

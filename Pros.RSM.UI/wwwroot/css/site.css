@@ -2725,7 +2725,7 @@ ul {
     list-style: none;
 }
 
-hr {
+hr.hr-thick {
     display: block;
     height: 1px;
     border: 0;
@@ -2735,6 +2735,7 @@ hr {
     /*Style changed by khaleefa on 15 Jul 2019*/
     border-top: 3px solid #9eb0bf;
 }
+
 
 textarea {
     resize: vertical;
@@ -5460,7 +5461,6 @@ a, button {
 }
 
 h1, h2, h3, h4, h5, h6 {
-    font-weight: 400;
     margin-bottom: 1.2em;
 }
 
@@ -7755,10 +7755,9 @@ pre + .form-group {
 }
 
 hr {
-    /*border-top-color: #d8e2e7;*/
+    border-top-color: #d8e2e7;
     margin: 2em 0;
     /*Style changed by khaleefa on 15 Jul 2019*/
-    border-top-color: #9eb0bf;
 }
 
     hr.dashed {
@@ -13310,10 +13309,27 @@ body {
 
     .section-content {
         margin-top: 0px;
+        padding: 0;
     }
 
     .section-header .breadcrumb {
         margin-top: 10px;
+    }
+
+    .table-wrapper {
+        margin-bottom: 100px;
+    }
+
+    .form-row > .col, .form-row > [class*="col-"] {
+        padding-right: 1px;
+        padding-left: 1px;
+    }
+
+    [data-repeater-item] td {
+        padding: 1px;
+    }
+    .section-content .GridBody{
+        padding:5px 10px;
     }
 }
 

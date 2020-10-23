@@ -412,17 +412,41 @@
                 result.TotalRent = result.WorkFlows.reduce(function (sum, item) {
                     return sum + item.RentTotal
                 }, 0);
-                result.WorkFlows = result.WorkFlows.map(function (item, i) {
-                    if (i == 0 || !moment(response[i].EndDate).isSame(moment(response[i - 1].EndDate), "day"))
-                        item.RowSpan = result.WorkFlows.filter(function (filteritem) {
-                            return moment(item.EndDate).isSame(moment(filteritem.EndDate), "day")
-                        }).length;
-                    else
-                        item.EndDate = null;
-
-
-
-                    return item;
+                var vehicles = result.WorkFlows.map(function (item) {
+                    return item.VehicleKey
+                }).unique();
+                result.Vehicles = vehicles.map(function (vehicle, index) {
+                    var vehcileitem = {};
+                    vehcileitem.Style = !index ? "display: table-row-group;" : null;
+                    vehcileitem.MeterEnd = result.WorkFlows.filter(function (item) {
+                        return item.VehicleKey == vehicle;
+                    }).map(function (item) {
+                        return item.MeterEnd;
+                    }).sort((a, b) => (a > b ? -1 : 1))[0];
+                    vehcileitem.VehicleName = result.WorkFlows.filter(function (item) {
+                        return item.VehicleKey == vehicle;
+                    }).map(function (item) {
+                        return item.VehicleName + (item.RegistrationNumber ? " " + item.RegistrationNumber : "");
+                    })[0];
+                    var vehicleItems = result.WorkFlows.filter(function (item) {
+                        return item.VehicleKey == vehicle
+                    });
+                    vehcileitem.WorkFlows = vehicleItems.map(function (item, i) {
+                        var MeterStart = item.MeterStart;
+                        var MeterEnd = vehicleItems[i - 1] ? vehicleItems[i - 1].MeterEnd : 0;
+                        MeterEnd = MeterEnd ? MeterEnd : 0;
+                        item.Difference = MeterEnd ? MeterStart - MeterEnd : null;
+                        //item.CheckDate = item.EndDate;
+                        //if (i == 0 || !(moment(vehicleItems[i].CheckDate).date() == moment(vehicleItems[i - 1].CheckDate).date() && moment(vehicleItems[i].EndDate).month() == moment(vehicleItems[i - 1].CheckDate).month() && moment(vehicleItems[i].CheckDate).year() == moment(vehicleItems[i - 1].CheckDate).year()))
+                        //    item.RowSpan = vehicleItems.filter(function (filteritem) {
+                        //        return filteritem.VehicleKey == vehicle
+                        //            && moment(item.CheckDate).date() == moment(filteritem.EndDate).date() && moment(item.CheckDate).month() == moment(filteritem.EndDate).month() && moment(item.CheckDate).year() == moment(filteritem.EndDate).year()
+                        //    }).length;
+                        //else
+                        //    item.EndDate = null;
+                        return item;
+                    })
+                    return vehcileitem;
                 });
                 var url = $("#hdnWorkFlowReportPath").val() + "?no-cache=" + new Date().getTime();
                 $.ajax({
@@ -459,11 +483,15 @@
         obj.ToDate = $("#ToDate").val();
         obj.FromDate = (obj.FromDate && moment(obj.FromDate.toUpperCase(), ["DD/MM/YYYY"]).isValid() ? moment(obj.FromDate.toUpperCase(), ["DD/MM/YYYY"]).format("YYYY-MM-DD") : obj.FromDate);
         obj.ToDate = (obj.ToDate && moment(obj.ToDate.toUpperCase(), ["DD/MM/YYYY"]).isValid() ? moment(obj.ToDate.toUpperCase(), ["DD/MM/YYYY"]).format("YYYY-MM-DD") : obj.ToDate);
-        AjaxHelper.ajaxAsync("GET", $("#hdnGetWorkReport").val(), obj, function () {
-            var response = this;
-            $("#dvWorkReport").html(response);
-            Report.AppendStatmentDetails();
-            Report.CalculateDaybookBalance();
+        $.ajax({
+            type: "Get",
+            url: $("#hdnGetWorkReport").val(),
+            data: obj,
+            success: function (response) {
+                $("#dvWorkReport").html(response);
+                Report.AppendStatmentDetails();
+                Report.CalculateDaybookBalance();
+            }
 
         });
 

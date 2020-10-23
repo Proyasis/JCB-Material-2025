@@ -438,6 +438,7 @@ namespace Pros.RSM.Business.Services
             loginModel.IsActive = model.LoginActive;
             loginModel.RoleKey = DbConstants.Role.Staff;
             loginModel.StaffDetailsKey = model.RowKey;
+            loginModel.CompanyKey = DbConstants.User.CompanyKey;
             dbContext.Login.Add(loginModel);
 
         }

@@ -42,8 +42,11 @@
                         <div class="work-info">
                             <div class="work-name">
                                 <span class="badge badge-primary">@item.TripNumber</span>
-                                <h3 class="work-name"><a href="#">@item.CustomerName @item.CustomerPhone</a></h3>
-
+                                <h3 class="work-name"><a href="#">@item.CustomerName</a></h3>
+                                @if (item.CustomerPhone != null)
+                                {
+                                    <h3 class="work-name"><a href="#">@item.CustomerPhone</a></h3>
+                                }
                             </div>
                             <div class="work-description">
                                 @item.SiteName

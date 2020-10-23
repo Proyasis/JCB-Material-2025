@@ -12,7 +12,7 @@ namespace Pros.RSM.Data.DBContext
 
         public long RowKey { get; set; }
         public short? CompanyKey { get; set; }
-        public long CustomerKey { get; set; }
+        public long? CustomerKey { get; set; }
         public string InvoiceNumber { get; set; }
         public DateTime InvoiceDate { get; set; }
         public long? SerialNumber { get; set; }

@@ -7,7 +7,8 @@
         <tr>
             <th class="red-margin">Date</th>
             <th class="text-left">Description</th>
-            <th class="text-center">Amount</th>
+            <th class="text-center">Income</th>
+            <th class="text-center">Expense</th>
         </tr>
     </thead>
     <tbody>
@@ -16,44 +17,76 @@
 
         @foreach (var item in Model)
         {
-        <tr>
-            @if (lastDate == null || lastDate.Value.Date != item.ExpenseDate.Value.Date)
-            {
-                lastDate = item.ExpenseDate;
-                <td class="align-top red-margin" rowspan="@Model.Where(row=>row.ExpenseDate!=null&&item.ExpenseDate!=null&&row.ExpenseDate.Value.Date==item.ExpenseDate.Value.Date).Count()">
-                    <strong>@item.ExpenseDate.Value.ToString("dd MMM yyyy")</strong> 
+            <tr>
+                @if (lastDate == null || lastDate.Value.Date != item.ExpenseDate.Value.Date)
+                {
+                    lastDate = item.ExpenseDate;
+                    <td class="align-top red-margin" rowspan="@Model.Where(row=>row.ExpenseDate!=null&&item.ExpenseDate!=null&&row.ExpenseDate.Value.Date==item.ExpenseDate.Value.Date).Count()">
+                        <strong>@item.ExpenseDate.Value.ToString("dd MMM yyyy")</strong>
+
+                    </td>
+                }
+
+                <td class="text-left">
+                    <strong>  @item.ExpenseName</strong>
+                    <span class="d-block">@(item.DisplayOrder == 1 ? "From :" : "By :") @item.SpentByStaffName</span>
+                    <span class="d-block">@item.Remarks</span>
 
                 </td>
-            }
+                @if (item.Amount >= 0)
+                {
+                    <td class="unit text-right w3-text-green">
 
-            <td class="text-left">
-                <strong>  @item.ExpenseName</strong>
-                <span class="d-block">@(item.DisplayOrder == 1 ? "From :" : "By :") @item.SpentByStaffName</span>
-                <span class="d-block">@item.Remarks</span>
+                        @string.Format("{0:G29}", item.Amount)
+                    </td>
+                    <td></td>
+                }
+                else
+                {
+                    <td></td>
+                    <td class="unit text-right w3-text-red">
 
-            </td>
+                        @string.Format("{0:G29}", Math.Abs(item.Amount ?? 0))
+                    </td>
 
-            <td class='@(item.Amount>=0 ?"unit text-right w3-text-green":"unit text-right w3-text-red")'>
-
-                @string.Format("{0:+#.##;-#.##;(0)}", item.Amount)
-            </td>
-        </tr>
+                }
+            </tr>
         }
-        <tr>
+        <tr class="w3-sand">
             <td class="red-margin"></td>
             <td class="text-left">
-                Closing Balance
+                <strong>  Total</strong>  
+            </td>
+
+            <td class="unit text-right w3-text-green">
+
+                @string.Format("{0:G29}", Model.Where(x => x.Amount > 0).Select(x => x.Amount).DefaultIfEmpty().Sum())
+            </td>
+
+            <td class="unit text-right w3-text-red">
+
+                @string.Format("{0:G29}", Math.Abs(Model.Where(x => x.Amount < 0).Select(x => x.Amount??0).DefaultIfEmpty().Sum()))
+            </td>
+
+
+
+        </tr>
+        <tr >
+            <td class="red-margin"></td>
+            <td class="text-left">
+              
+                <strong>   Closing Balance</strong>
             </td>
             @if (Convert.ToDecimal(ViewBag.ClosingBalance) >= 0)
             {
-                <td class="unit text-right w3-text-green">
+                <td class="unit text-right w3-text-green" colspan="2">
 
                     @string.Format("{0:G29}", Convert.ToDecimal(ViewBag.ClosingBalance))
                 </td>
             }
             else
             {
-                <td class="unit text-right w3-text-red">
+                <td class="unit text-right w3-text-red" colspan="2">
 
                     @string.Format("{0:G29}", Convert.ToDecimal(ViewBag.ClosingBalance))
                 </td>

@@ -352,8 +352,8 @@ namespace Pros.RSM.Business.Services
                 Trip trip = dbContext.Trip.SingleOrDefault(row => row.RowKey == model.TripKey);
                 if (trip != null)
                 {
-                    trip.InvoiceNumber = masterModel.InvoiceNumber;
-                    trip.SerialNumber = masterModel.SerialNumber;
+                    //trip.InvoiceNumber = masterModel.InvoiceNumber;
+                    //trip.SerialNumber = masterModel.SerialNumber;
                     trip.InvoiceDate = masterModel.InvoiceDate;
                 }
                 //Trip oldTrip = dbContext.Trip.SingleOrDefault(row => row.RowKey == OldTripKey);

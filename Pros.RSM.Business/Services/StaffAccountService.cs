@@ -1013,8 +1013,8 @@ namespace Pros.RSM.Business.Services
                     Int64 maxKey = dbContext.StaffSalary.Select(p => p.RowKey).DefaultIfEmpty().Max();
                     StaffSalary.RowKey = maxKey + 1;
                     StaffSalary.SalaryTypeKey = model.SalaryTypeKey;
-                    StaffSalary.SalaryMonth = (byte)model.SalaryMonth.Value.Month;
-                    StaffSalary.SalaryYear = (short)model.SalaryMonth.Value.Year;
+                    StaffSalary.SalaryMonth = (byte)model.FromDate.Value.Month;
+                    StaffSalary.SalaryYear = (short)model.FromDate.Value.Year;
                     StaffSalary.FromDate = model.FromDate;
                     StaffSalary.ToDate = model.ToDate;
                     StaffSalary.StaffKey = model.StaffKey;
@@ -1075,7 +1075,7 @@ namespace Pros.RSM.Business.Services
         }
         public StaffSalaryModel UpdateStaffSalary(StaffSalaryModel model)
         {
-            if (dbContext.StaffSalary.Where(row => row.RowKey != model.RowKey && row.StaffKey == model.StaffKey && row.SalaryMonth == (model.SalaryMonth ?? DateTimeUTC.Now).Month && row.SalaryYear == (model.SalaryMonth ?? DateTimeUTC.Now).Year).Any())
+            if (dbContext.StaffSalary.Where(row => row.StaffKey == model.StaffKey && ((row.FromDate.Value.Date <= (model.FromDate ?? DateTimeUTC.Now).Date && row.ToDate.Value.Date >= (model.FromDate ?? DateTimeUTC.Now).Date) || (row.FromDate.Value.Date <= (model.ToDate ?? DateTimeUTC.Now).Date && row.ToDate.Value.Date >= (model.ToDate ?? DateTimeUTC.Now).Date))).Any())
             {
                 model.Message = ApplicationResources.ErrorSalaryMonthExists;
                 model.IsSuccessful = false;
@@ -1089,8 +1089,8 @@ namespace Pros.RSM.Business.Services
 
                     StaffSalary StaffSalary = dbContext.StaffSalary.SingleOrDefault(row => row.RowKey == model.RowKey);
                     StaffSalary.SalaryTypeKey = model.SalaryTypeKey;
-                    StaffSalary.SalaryMonth = (byte)model.SalaryMonth.Value.Month;
-                    StaffSalary.SalaryYear = (short)model.SalaryMonth.Value.Year;
+                    StaffSalary.SalaryMonth = (byte)model.FromDate.Value.Month;
+                    StaffSalary.SalaryYear = (short)model.FromDate.Value.Year;
                     StaffSalary.FromDate = model.FromDate;
                     StaffSalary.ToDate = model.ToDate;
                     StaffSalary.StaffKey = model.StaffKey;

@@ -131,14 +131,14 @@ namespace Pros.RSM.Business.Models.ViewModels
         //public string EndTime { get; set; } //VP TO DO - Change the data type as Time
         [RequiredIfNot("TripStatusKey", DbConstants.TripStatus.Pending, ErrorMessageResourceType = typeof(ModelResources), ErrorMessageResourceName = "RequiredErrorMessage")]
         [RegularExpression(RegularExpressionConstants.Decimal2, ErrorMessageResourceType = typeof(ModelResources), ErrorMessageResourceName = "Decimal2ErrorMessage")]
-        [Remote("CheckMeterStartExists", "Trip", AdditionalFields = "RowKey,VehicleKey", ErrorMessageResourceType = typeof(ModelResources), ErrorMessageResourceName = "ExistErrorMessage")]
+        //[Remote("CheckMeterStartExists", "Trip", AdditionalFields = "RowKey,VehicleKey", ErrorMessageResourceType = typeof(ModelResources), ErrorMessageResourceName = "ExistErrorMessage")]
         [Display(Name = "MeterStart", ResourceType = typeof(UIResources))]
         public decimal MeterStart { get; set; }
 
 
         [RequiredIf("TripStatusKey", DbConstants.TripStatus.Finished, ErrorMessageResourceType = typeof(ModelResources), ErrorMessageResourceName = "RequiredErrorMessage")]
         [RegularExpression(RegularExpressionConstants.Decimal2, ErrorMessageResourceType = typeof(ModelResources), ErrorMessageResourceName = "Decimal2ErrorMessage")]
-        [Remote("CheckMeterEndExists", "Trip", AdditionalFields = "RowKey,VehicleKey", ErrorMessageResourceType = typeof(ModelResources), ErrorMessageResourceName = "ExistErrorMessage")]
+        //[Remote("CheckMeterEndExists", "Trip", AdditionalFields = "RowKey,VehicleKey", ErrorMessageResourceType = typeof(ModelResources), ErrorMessageResourceName = "ExistErrorMessage")]
         [Display(Name = "MeterEnd", ResourceType = typeof(UIResources))]
         public decimal? MeterEnd { get; set; }
 

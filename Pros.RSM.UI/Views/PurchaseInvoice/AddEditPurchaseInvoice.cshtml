@@ -609,7 +609,9 @@
                     PurchaseInvoice.CalculateItemAmount($(this).closest('[data-repeater-item]'), true);
                 })
             });
-
+            $("input[type=hidden][id*=GSTAmount][id*=GSTPer]").each(function () {
+                $(this).val($(this).val() ? parseFloat($(this).val()).toString() : "");
+            });
             PurchaseInvoice.ShowHideSupplierTypeColumns();
             //PurchaseInvoice.ShowHideOldBalance();
             PurchaseInvoice.SupplierAutoComplete($("#SupplierName"))

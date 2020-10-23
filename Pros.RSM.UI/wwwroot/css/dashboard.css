@@ -1,0 +1,119 @@
+﻿.table-card {
+    height: 100%;
+}
+
+    .table-card .row-table {
+        font-family: "Mada", sans-serif;
+        display: flex;
+        align-items: center;
+        table-layout: fixed;
+        height: 100%;
+        width: 100%;
+        margin: 0;
+    }
+
+        .table-card .row-table:first-child {
+            border-bottom: 1px solid #ddd;
+        }
+
+        .table-card .row-table .br {
+            border-right: 1px solid #ccc;
+        }
+
+        .table-card .row-table i {
+            font-size: 28px;
+        }
+
+            .table-card .row-table i[data-day]:after {
+                content: attr(data-day);
+                position: absolute;
+                left: 20px;
+                top: 10px;
+                font-size: 16px;
+            }
+
+        .table-card .row-table span {
+            text-transform: uppercase;
+            font-size: 12px;
+        }
+
+        .table-card .row-table h5 {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 0.3em;
+            margin-right: 0;
+        }
+
+        .table-card .row-table > [class*=col-] {
+            display: table-cell;
+            float: none;
+            table-layout: fixed;
+            vertical-align: middle;
+        }
+
+            .table-card .row-table > [class*=col-] .row {
+                display: flex;
+                align-items: center;
+            }
+
+    .table-card .bg-barchart:after {
+        content: "\f080";
+        font-family: 'FontAwesome';
+        position: absolute;
+        right: 0;
+        bottom: 15px;
+        font-size: 60px;
+        opacity: 0.3;
+        color: #1b3e70;
+        width: 40%;
+        text-align: left;
+    }
+
+    .table-card .bg-linehart:after {
+        content: "\f201";
+        font-family: 'FontAwesome';
+        position: absolute;
+        right: 0;
+        bottom: 15px;
+        font-size: 60px;
+        opacity: 0.3;
+        color: #1b3e70;
+        width: 40%;
+        text-align: left;
+    }
+
+    .table-card .bg-money:after {
+        content: "\f0d6";
+        font-family: 'FontAwesome';
+        position: absolute;
+        right: 0;
+        bottom: 15px;
+        font-size: 60px;
+        opacity: 0.3;
+        color: #1b3e70;
+        width: 40%;
+        text-align: left;
+    }
+
+    .table-card .bg-rupee:after {
+        content: "\f156";
+        font-family: 'FontAwesome';
+        position: absolute;
+        right: 0;
+        bottom: 15px;
+        font-size: 60px;
+        opacity: 0.3;
+        color: #1b3e70;
+        width: 40%;
+        text-align: left;
+    }
+
+
+/***Expense Group***/
+.traffic-source-legend .legend-label span {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    display: inline-block;
+    margin-right: .5rem;
+}

@@ -966,4 +966,7 @@
   <data name="PurchaseBill" xml:space="preserve">
     <value>Purchase Bill</value>
   </data>
+  <data name="EqualToSymbol" xml:space="preserve">
+    <value>=</value>
+  </data>
 </root>

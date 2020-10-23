@@ -52,7 +52,7 @@
                 <div class="col-sm-4 col-6">
                     <div class="form-group">
                         @Html.LabelFor(m => m.EmailId, htmlAttributes: new { @class = "form-label" })
-                        @Html.TextBoxFor(m => m.EmailId, new { @class = "input-control form-control form-control-sm" })
+                        @Html.TextBoxFor(m => m.EmailId, new { @class = "input-control form-control form-control-sm", @data_convert = "lowercase" })
                         <span class="form-control-error-text">
                             @Html.ValidationMessageFor(m => m.EmailId)
                         </span>
@@ -70,7 +70,7 @@
                 <div class="col-sm-4 col-6">
                     <div class="form-group">
                         @Html.LabelFor(m => m.GSTINNumber, htmlAttributes: new { @class = "form-label" })
-                        @Html.TextBoxFor(m => m.GSTINNumber, new { @class = "input-control form-control form-control-sm" })
+                        @Html.TextBoxFor(m => m.GSTINNumber, new { @class = "input-control form-control form-control-sm", @data_convert = "uppercase" })
                         <span class="form-control-error-text">
                             @Html.ValidationMessageFor(m => m.GSTINNumber)
                         </span>
@@ -132,7 +132,7 @@
                 <div class="col-sm-4 col-6">
                     <div class="form-group">
                         @Html.LabelFor(m => m.LoginId, htmlAttributes: new { @class = "form-label" })
-                        @Html.TextBoxFor(m => m.LoginId, new { @class = "input-control form-control form-control-sm" })
+                        @Html.TextBoxFor(m => m.LoginId, new { @class = "input-control form-control form-control-sm",@data_convert= "lowercase" })
                         <span class="form-control-error-text">
                             @Html.ValidationMessageFor(m => m.LoginId)
                         </span>

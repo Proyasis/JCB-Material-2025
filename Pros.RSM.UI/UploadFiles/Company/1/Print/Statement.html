@@ -115,9 +115,9 @@ Phone : {{Customer.MobileNumber}}
                         </tr>
                         {{/if}}
                         <tbody pagebody>
-                            {{#CustomerStatements}}
+                            {{#Statements}}
                             <tr reportitem>
-                  
+
                                 {{#if RowSpan}}
                                 <td rowspan="{{RowSpan}}">
                                     <strong>{{dateformat StartDate 'DD/MM/YYYY'}}</strong>
@@ -147,7 +147,7 @@ Phone : {{Customer.MobileNumber}}
                                     {{currency BalanceAmount}}
                                 </td>
                             </tr>
-                            {{/CustomerStatements}}
+                            {{/Statements}}
                         </tbody>
                         <tr reportfooter>
                             <th colspan="4">Total</th>
@@ -174,15 +174,16 @@ Phone : {{Customer.MobileNumber}}
 </div>
 <style>
     [id*=dvPrintContainer] {
-    position:relative;
+        position: relative;
     }
-    [id*=dvPrintContainer] .water-mark {
-        position: absolute;
-        opacity: 0.1;
-        transform: rotate(-30deg);
-        top: 40%;
-        left: 30%;
-    }
+
+        [id*=dvPrintContainer] .water-mark {
+            position: absolute;
+            opacity: 0.1;
+            transform: rotate(-30deg);
+            top: 40%;
+            left: 30%;
+        }
 
     #tblInvoice, #tblInvoiceDetails {
         width: 100%;
@@ -208,8 +209,8 @@ Phone : {{Customer.MobileNumber}}
     #tblInvoiceDetails td {
         border: solid #4F81BD 1.0pt;
         border-top: none;
-        padding: 0px 3px;;
-
+        padding: 0px 3px;
+        ;
     }
 
     #tblInvoiceDetails tr:nth-child(2n+1) td {
@@ -223,9 +224,11 @@ Phone : {{Customer.MobileNumber}}
     @page {
         size: A4;
     }
-tbody:empty{
-display:none;
-}
+
+    tbody:empty {
+        display: none;
+    }
+
     @media print {
 
         #tblInvoice, #tblInvoiceDetails {
@@ -236,7 +239,7 @@ display:none;
 
         #tblInvoice {
             width: 99%;
-height:100%
+            height: 100%
         }
 
             #tblInvoice > thead > tr > td, #tblInvoice > tbody > tr > td {
@@ -246,7 +249,7 @@ height:100%
         #tblInvoiceDetails th {
             border: solid #4F81BD 1.0pt;
             border-bottom: solid #4F81BD 2.25pt;
-            padding: 5px!important;
+            padding: 5px !important;
             text-align: left;
         }
 

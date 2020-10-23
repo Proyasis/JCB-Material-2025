@@ -42,7 +42,7 @@
                 Id: "0"
             },
             multiselect: false,
-            loadonce: false,
+            loadonce: true,
             ignoreCase: true,
             altRows: true,
             sortname: 'RowKey',
@@ -74,7 +74,7 @@
                                 break;
 
                             case "D":
-                                deleteCompany(rowcid);
+                                deleteCompany(rowid);
                                 break;
                             case "AC":
                                 var obj = {};

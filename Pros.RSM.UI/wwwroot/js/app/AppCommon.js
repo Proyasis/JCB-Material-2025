@@ -2581,7 +2581,7 @@ var AppCommon = (function () {
                 var total = item.reduce(function (sum, item) {
                     return sum + (parseFloat(item[key]) ? parseFloat(item[key]) : 0);
                 }, 0);
-                return (total ? parseFloat(total).toFixed(GlobalResources.RoundToDecimalPoint) : total)
+                return (total ? parseFloat(parseFloat(total).toFixed(GlobalResources.RoundToDecimalPoint)).toString() : total)
             } else {
                 return 0;
             }

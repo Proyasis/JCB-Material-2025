@@ -615,4 +615,7 @@
     <value>Failed to save Supplier Payment. Please contact administrator</value>
     <comment>Supplier Payment</comment>
   </data>
+  <data name="ErrorTripVehicleExists" xml:space="preserve">
+    <value>This vehicle is already allocated to &lt;strong&gt; {0}&lt;/strong&gt;. do you want allocated new one ?.</value>
+  </data>
 </root>

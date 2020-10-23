@@ -952,6 +952,15 @@ namespace Pros.RSM.Business.Models.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to =.
+        /// </summary>
+        public static string EqualToSymbol {
+            get {
+                return ResourceManager.GetString("EqualToSymbol", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to ETR.
         /// </summary>
         public static string ETR {

@@ -302,10 +302,11 @@ namespace Pros.RSM.UI.Controllers
 
 
         [HttpGet]
-        public IActionResult GetVehicleDetailById(int id)
+        public IActionResult GetVehicleDetailById(int id, DateTime? TripDate)
         {
             TripModel model = new TripModel();
             model.VehicleKey = id;
+            model.TripDate = TripDate;
             tripService.GetVehicleDetailById(model);
             return Ok(model);
         }

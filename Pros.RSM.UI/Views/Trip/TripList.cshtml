@@ -49,23 +49,23 @@
 
         <div class="grid-nav-bar form-row mb-2">
 
-            <div class="col-lg-2 col-sm-3 col-4">
+            <div class="col-lg-2 col-sm-3 col-6">
                 <fieldset class="form-group">
                     @Html.TextBoxFor(m => m.CustomerName, new { @class = "input-control form-control form-control-sm", @placeholder = UIResources.Name, @id = "txtCustomerName" })
                 </fieldset>
             </div>
 
-            <div class="col-lg-2 col-sm-3 col-4" data-hidden>
+            <div class="col-lg-2 col-sm-3 col-6" data-hidden>
                 <fieldset class="form-group">
                     @Html.TextBoxFor(m => m.FromDate, "{0:dd/MM/yyyy}", new { @class = "input-control form-control form-control-sm", @data_input_type = "date", @data_inputmask = "'alias': 'dd/mm/yyyy'", @placeholder = UIResources.FromDate })
                 </fieldset>
             </div>
-            <div class="col-lg-2 col-sm-3 col-4" data-hidden>
+            <div class="col-lg-2 col-sm-3 col-6" data-hidden>
                 <fieldset class="form-group">
                     @Html.TextBoxFor(m => m.ToDate, "{0:dd/MM/yyyy}", new { @class = "input-control form-control form-control-sm", @data_input_type = "date", @data_inputmask = "'alias': 'dd/mm/yyyy'", @placeholder = UIResources.ToDate })
                 </fieldset>
             </div>
-            <div class="col-lg-2 col-sm-3 col-4">
+            <div class="col-lg-2 col-sm-3 col-6">
                 <fieldset class="form-group">
                     @Html.DropDownListFor(m => m.VehicleKey, new SelectList(Model.Vehicles, "RowKey", "Text"), UIResources.Vehicle, new { @class = "input-control form-control form-control-sm form-control-smselectpicker", @id = "ddlVehicle" })
                 </fieldset>
@@ -80,7 +80,7 @@
             }
             else
             {
-                <div class="col-lg-2 col-sm-3 col-4">
+                <div class="col-lg-2 col-sm-3 col-6">
                     <fieldset class="form-group">
                         @Html.DropDownListFor(m => m.DriverKey, new SelectList(Model.Drivers, "RowKey", "Text"), UIResources.Driver, new { @class = "input-control form-control form-control-sm form-control-smselectpicker", @id = "ddlDriver" })
                     </fieldset>
@@ -96,7 +96,7 @@
             }
             else
             {
-                <div class="col-lg-2 col-sm-3 col-4">
+                <div class="col-lg-2 col-sm-3 col-6">
                     <fieldset class="form-group">
                         @Html.DropDownListFor(m => m.CleanerKey, new SelectList(Model.Cleaners, "RowKey", "Text"), UIResources.Cleaner, new { @class = "input-control form-control form-control-sm form-control-smselectpicker", @id = "ddlCleaner" })
                     </fieldset>

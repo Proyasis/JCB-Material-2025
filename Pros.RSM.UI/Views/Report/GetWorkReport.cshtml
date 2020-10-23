@@ -1,119 +1,125 @@
 ﻿@model List<Pros.RSM.Business.Models.ViewModels.TripModel>
-    <table class="account" border="0" cellspacing="0" cellpadding="0">
-        @{
+<table class="account" border="0" cellspacing="0" cellpadding="0">
+    @{
         DateTime? lastDate = null;
-        }
-        <thead>
-            <tr>
-                <th class="red-margin">Date</th>
-                <th class="text-left">Customer</th>
-                <th class="text-left">Description</th>
-                <th class="text-center">Rate</th>
-                <th class="text-center">Unit</th>
-                <th class="text-right">
-                    <i class="glyphicon glyphicon-arrow-up w3-text-red"></i>  Amount
+    }
+    <thead>
+        <tr>
+            <th class="red-margin">Date</th>
+            <th class="text-left">Customer</th>
+            <th class="text-left">Description</th>
+            <th class="text-center">Rate</th>
+            <th class="text-center">Unit</th>
+            <th class="text-right">
+                <i class="glyphicon glyphicon-arrow-up w3-text-red"></i>  Amount
 
-                </th>
-                <th class="text-right">
-                    <i class="glyphicon glyphicon-arrow-down w3-text-green"></i>  Received
+            </th>
+            <th class="text-right">
+                <i class="glyphicon glyphicon-arrow-down w3-text-green"></i>  Received
 
-                </th>
+            </th>
 
-            </tr>
-        </thead>
-        <tbody>
-
-
+        </tr>
+    </thead>
+    <tbody>
 
 
-            @foreach (var item in Model)
+
+
+        @foreach (var item in Model)
         {
             <tr>
                 @if (lastDate == null || lastDate.Value.Date != item.StartDate.Value.Date)
                 {
                     lastDate = item.StartDate;
-                <td class="red-margin" rowspan="@Model.Where(row=>row.StartDate!=null&&item.StartDate!=null&&row.StartDate.Value.Date==item.StartDate.Value.Date).Count()">
-                    <strong>@item.StartDate.Value.ToString("dd MMM yyyy")</strong>
+                    <td class="red-margin" rowspan="@Model.Where(row=>row.StartDate!=null&&item.StartDate!=null&&row.StartDate.Value.Date==item.StartDate.Value.Date).Count()">
+                        <strong>@item.StartDate.Value.ToString("dd MMM yyyy")</strong>
 
-                </td>
+                    </td>
                 }
-                <td class="text-left"> @item.CustomerName</td>
+                <td class="text-left unit"> @item.CustomerName</td>
 
-                <td class="text-left" data-details="@item.OtherDetails">
+                <td class="text-left unit" data-details="@item.OtherDetails">
                     @item.Remarks
+                    @if ((item.MeterEnd ?? 0) != 0)
+                    {
+                        <hr class="my-1">
+                        @UIResources.MeterReading@UIResources.BlankSpace @UIResources.FullColon@UIResources.BlankSpace<strong>@string.Format("{0:G29}", item.MeterStart) @UIResources.Hyphen @string.Format("{0:G29}", item.MeterEnd)</strong>
+                    }
+
                     @*@if (item.RowKey > 0)
-            {
-                <span class="float-right">
-                    @if ((item.TotalAmount ?? 0) <= 0)
-                    {
-                        <i class="fa fa-pencil text-primary mx-1 d-print-none" onclick="CustomerAccount.CustomerReceiptPopup(@item.RowKey,0)"></i>
-                        <i class="fa fa-trash text-danger d-print-none" onclick="deleteCustomerReceipt(@item.RowKey)"></i>
-                    }
-                    else
-                    {
-                        <i class="fa fa-pencil text-primary mx-1 d-print-none" onclick="CustomerAccount.CustomerPaymentPopup(@item.RowKey,0)"></i>
-                        <i class="fa fa-trash text-danger d-print-none" onclick="deleteCustomerPayment(@item.RowKey)"></i>
-                    }
-                </span>
-            }*@
+                        {
+                            <span class="float-right">
+                                @if ((item.TotalAmount ?? 0) <= 0)
+                                {
+                                    <i class="fa fa-pencil text-primary mx-1 d-print-none" onclick="CustomerAccount.CustomerReceiptPopup(@item.RowKey,0)"></i>
+                                    <i class="fa fa-trash text-danger d-print-none" onclick="deleteCustomerReceipt(@item.RowKey)"></i>
+                                }
+                                else
+                                {
+                                    <i class="fa fa-pencil text-primary mx-1 d-print-none" onclick="CustomerAccount.CustomerPaymentPopup(@item.RowKey,0)"></i>
+                                    <i class="fa fa-trash text-danger d-print-none" onclick="deleteCustomerPayment(@item.RowKey)"></i>
+                                }
+                            </span>
+                        }*@
                 </td>
                 <td class="unit text-center">@string.Format("{0:G29}", item.RentAmount)</td>
                 <td class="qty text-center">@string.Format("{0:G29}", item.RentTypeUnit) @string.Format("{0:G29}", item.RentTypeName)</td>
                 @if (item.CashFlowTypeKey == 1)
                 {
-                <td class="unit text-right w3-text-red">
+                    <td class="unit text-right w3-text-red">
 
-                    @string.Format("{0:G29}", Math.Abs(item.TotalAmount ?? 0))
-                </td>
+                        @string.Format("{0:G29}", Math.Abs(item.TotalAmount ?? 0))
+                    </td>
                 }
                 else
                 {
-                <td class=""></td>
+                    <td class=""></td>
 
                 }
                 @if (item.CashFlowTypeKey == 2)
                 {
-                <td class="unit text-right w3-text-green">
+                    <td class="unit text-right w3-text-green">
 
-                    @string.Format("{0:G29}", Math.Abs(item.TotalAmount ?? 0))
-                </td>
+                        @string.Format("{0:G29}", Math.Abs(item.TotalAmount ?? 0))
+                    </td>
                 }
                 else
                 {
-                <td class=""></td>
+                    <td class=""></td>
 
                 }
 
             </tr>
         }
-            <tr>
-                <td class="red-margin"></td>
-                <td class="text-left">
-                    <strong>Total</strong>
-                </td>
-                <td>      <strong>Total Works : @Model.Where(row => row.RentAmount!=null).Count()</strong></td>
-                <td></td>
-                <td></td>
-                <td class="unit text-right blue-doule-border">
-                    <strong>
-                        @string.Format("{0:G29}", Math.Abs(Model.Where(row => row.CashFlowTypeKey == 1).Select(row => row.TotalAmount ?? 0).DefaultIfEmpty().Sum() + Math.Abs((Convert.ToDecimal(ViewBag.OpeningBalance) > 0 ? Convert.ToDecimal(ViewBag.OpeningBalance) : 0))))
-                    </strong>
+        <tr>
+            <td class="red-margin"></td>
+            <td class="text-left">
+                <strong>Total</strong>
+            </td>
+            <td>      <strong>Total Works : @Model.Where(row => row.RentAmount != null).Count()</strong></td>
+            <td></td>
+            <td></td>
+            <td class="unit text-right blue-doule-border">
+                <strong>
+                    @string.Format("{0:G29}", Math.Abs(Model.Where(row => row.CashFlowTypeKey == 1).Select(row => row.TotalAmount ?? 0).DefaultIfEmpty().Sum() + Math.Abs((Convert.ToDecimal(ViewBag.OpeningBalance) > 0 ? Convert.ToDecimal(ViewBag.OpeningBalance) : 0))))
+                </strong>
 
 
-                </td>
-                <td class="unit text-right blue-doule-border">
+            </td>
+            <td class="unit text-right blue-doule-border">
 
-                    <strong>
-                        @string.Format("{0:G29}", Math.Abs(Model.Where(row => row.CashFlowTypeKey == 2).Select(row => (row.TotalAmount ?? 0)).DefaultIfEmpty().Sum() + Math.Abs((Convert.ToDecimal(ViewBag.OpeningBalance) < 0 ? Convert.ToDecimal(ViewBag.OpeningBalance) : 0))))
-                    </strong>
-
-
-                </td>
+                <strong>
+                    @string.Format("{0:G29}", Math.Abs(Model.Where(row => row.CashFlowTypeKey == 2).Select(row => (row.TotalAmount ?? 0)).DefaultIfEmpty().Sum() + Math.Abs((Convert.ToDecimal(ViewBag.OpeningBalance) < 0 ? Convert.ToDecimal(ViewBag.OpeningBalance) : 0))))
+                </strong>
 
 
-            </tr>
+            </td>
 
 
-        </tbody>
+        </tr>
 
-    </table>
+
+    </tbody>
+
+</table>

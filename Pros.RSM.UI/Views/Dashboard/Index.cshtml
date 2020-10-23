@@ -1,0 +1,662 @@
+﻿@using Pros.RSM.Business.Models.ViewModels
+<link href="~/css/dashboard.css" rel="stylesheet" />
+<link href="~/lib/c3/c3.css" rel="stylesheet" />
+<header class="section-header">
+    <div class="row justify-content-between px-1">
+        <div class="col-6">
+            <div class="tbl">
+                <div class="tbl-row  px-1">
+                    <div class="tbl-cell">
+                        <h3>Dashboard</h3>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</header>
+
+<section class="tabs-section section-content mx-sm-3 mx-0">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="form-row mb-1">
+                <!-- table card-1 start -->
+                <div class="col-md-4 p-1">
+                    <div class="card table-card rounded-0">
+                        <div class="row-table">
+                            <div class="col-sm-6 p-3 br">
+                                <div class="row">
+                                    <div class="col-sm-4">
+                                        <i class="fa fa-flag fa-2x w3-text-green"></i>
+                                    </div>
+                                    <div class="col-sm-8 text-md-center">
+                                        <h5>3</h5>
+                                        <span>Started</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 p-3">
+                                <div class="row">
+                                    <div class="col-sm-4">
+                                        <i class="fa fa-calendar-o fa-2x w3-text-purple" data-day="@DateTimeUTC.Now.ToString("dd")"></i>
+                                    </div>
+                                    <div class="col-sm-8 text-md-center">
+                                        <h5>5</h5>
+                                        <span>Today</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row-table">
+                            <div class="col-sm-6 p-3 br">
+                                <div class="row">
+                                    <div class="col-sm-4">
+                                        <i class="fa fa-history fa-2x w3-text-red"></i>
+                                    </div>
+                                    <div class="col-sm-8 text-md-center">
+                                        <h5>4</h5>
+                                        <span>Pending</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 p-3">
+                                <div class="row">
+                                    <div class="col-sm-4">
+                                        <i class="fa fa-calendar-o fa-2x w3-text-yellow" data-day="@DateTimeUTC.Tomorrow.ToString("dd")"></i>
+                                    </div>
+                                    <div class="col-sm-8 text-md-center">
+                                        <h5>8</h5>
+                                        <span>Tomorrow</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- table card-1 end -->
+                <!-- table card-2 start -->
+                <div class="col-md-8 p-1">
+                    <div class="card table-card rounded-0">
+                        <h6 class="pl-3 py-2 mb-2">This month ( compare to prv. month )</h6>
+                        <div class="form-row d-flex">
+                            <div class="col-md-3 pr-0">
+                                <div class="card border-left-0 rounded-0 bg-barchart">
+                                    <div class="card-body">
+                                        <h6 class="mb-2">Total Works</h6>
+                                        <h4 class="m-0">10,000<span class="w3-text-green font-11 d-block"><i class="fa fa-arrow-up mr-1"></i>0.50%</span></h4>
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3 p-0">
+                                <div class="card border-left-0 rounded-0 bg-rupee">
+                                    <div class="card-body">
+                                        <h6 class="mb-2">Income</h6>
+                                        <h4 class="m-0">15,000<span class="w3-text-red font-11 d-block"><i class="fa fa-arrow-down mr-1"></i>0.50%</span></h4>
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3 p-0">
+                                <div class="card border-left-0 rounded-0  bg-money">
+                                    <div class="card-body">
+                                        <h6 class="mb-2">Expense</h6>
+                                        <h4 class="m-0">15,000<span class="w3-text-green font-11 d-block"><i class="fa fa-arrow-up mr-1"></i>0.50%</span></h4>
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3 pl-0">
+                                <div class="card border-right-0 border-left-0 rounded-0  bg-linehart">
+                                    <div class="card-body">
+                                        <h6 class="mb-2">Profit</h6>
+                                        <h4 class="m-0">15,000<span class="w3-text-red font-11 d-block"><i class="fa fa-arrow-down mr-1"></i>0.50%</span></h4>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-row d-flex">
+                <div class="col-md-9 col-12">
+                    <div class="form-row mb-2">
+                        <div class="col-lg-5 col-md-6 equel-grid">
+                            <div class="card table-card rounded-0">
+                                <div class="card-header">
+                                    Expenses
+                                </div>
+                                <div class="card-body">
+
+                                    <div class="row">
+                                        <div class="col-sm-12">
+                                            <div class="d-flex justify-content-between mt-2 text-dark mb-2">
+                                                <div><span class="font-weight-bold">4453</span></div>
+                                            </div>
+                                            <div class="progress progress-md grouped mb-2">
+                                                <div class="progress-bar  bg-danger" role="progressbar" style="width: 30%" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"></div>
+                                                <div class="progress-bar bg-info" role="progressbar" style="width: 20%" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
+                                                <div class="progress-bar  bg-primary" role="progressbar" style="width: 10%" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"></div>
+                                                <div class="progress-bar bg-warning" role="progressbar" style="width: 10%" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
+                                                <div class="progress-bar bg-success" role="progressbar" style="width: 5%" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
+                                                <div class="progress-bar bg-light" role="progressbar" style="width: 25%" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-12">
+                                            <div class="traffic-source-legend">
+                                                <div class="d-flex justify-content-between mb-1 mt-2">
+                                                    <div class="font-weight-bold">EXPENSE</div>
+                                                    <div class="font-weight-bold">TOTAL</div>
+                                                </div>
+                                                <div class="d-flex justify-content-between legend-label">
+                                                    <div><span class="bg-danger"></span>Fuel</div>
+                                                    <div>30%</div>
+                                                </div>
+                                                <div class="d-flex justify-content-between legend-label">
+                                                    <div><span class="bg-info"></span>Maintanace</div>
+                                                    <div>20%</div>
+                                                </div>
+                                                <div class="d-flex justify-content-between legend-label">
+                                                    <div><span class="bg-primary"></span>Service</div>
+                                                    <div>10%</div>
+                                                </div>
+                                                <div class="d-flex justify-content-between legend-label">
+                                                    <div><span class="bg-warning"></span>Insurance</div>
+                                                    <div>10%</div>
+                                                </div>
+                                                <div class="d-flex justify-content-between legend-label">
+                                                    <div><span class="bg-success"></span>Salary</div>
+                                                    <div>5%</div>
+                                                </div>
+                                                <div class="d-flex justify-content-between legend-label">
+                                                    <div><span class="bg-light"></span>Wage</div>
+                                                    <div>25%</div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="col-lg-7 col-md-6">
+
+                            <div class="card table-card">
+                                <div class="card-header">
+                                    Profit/ Loss
+                                </div>
+                                <div class="card-body">
+                                    <div id="chart" class="bg-white"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+
+                        <div class="col">
+                            <div class="card table-card">
+                                <div class="card-header text-danger">
+                                    Outstanding Receipts
+
+                                </div>
+                                <div class="card-body p-2">
+                                    <ul class="list-group">
+                                        <li class="list-group-item border-0 p-1">
+
+                                            <div class="product-info">
+                                                <a href="javascript:void(0)" class="d-block">
+                                                    Received from Proyasis to W-8
+                                                    <span class="text-success pull-right ml-1 semibold">300</span>
+                                                </a>
+                                                <span class="font-11 text-muted text-fade">
+                                                    19 OCT 2020
+                                                </span>
+                                            </div>
+                                        </li>
+                                        <!-- /.item -->
+                                        <li class="list-group-item border-0 p-1">
+
+                                            <div class="product-info">
+
+                                                <a href="javascript:void(0)" class="d-block">
+                                                    Paid to Fuel in JCB KL AA 2155
+                                                    <span class="text-danger pull-right ml-1 semibold">450</span>
+                                                </a>
+                                                <span class="font-11 text-muted">
+                                                    20 OCT 2020
+                                                </span>
+                                            </div>
+                                        </li>
+                                        <!-- /.item -->
+                                        <li class="list-group-item border-0 p-1">
+
+                                            <div class="product-info">
+                                                <a href="javascript:void(0)" class="d-block">
+                                                    Received from Eduwin to W-3
+                                                    <span class="text-success pull-right ml-1 semibold">289</span>
+                                                </a>
+                                                <span class="font-11 text-muted text-fade">20 OCT 2020</span>
+                                            </div>
+                                        </li>
+                                        <!-- /.item -->
+                                        <li class="list-group-item border-0 p-1">
+
+                                            <div class="product-info">
+                                                <a href="javascript:void(0)" class="d-block">
+                                                    Paid to Rasheed Salary
+                                                    <span class="text-danger pull-right ml-1 semibold">1000</span>
+                                                </a>
+                                                <span class="font-11 text-muted text-fade">21 OCT 2020</span>
+                                            </div>
+                                        </li>
+                                        <li class="list-group-item border-0 p-1">
+
+                                            <div class="product-info">
+                                                <a href="javascript:void(0)" class="d-block">
+                                                    Received from Proyasis to W-8
+                                                    <span class="text-success pull-right ml-1 semibold">300</span>
+                                                </a>
+                                                <span class="font-11 text-muted text-fade">21 OCT 2020</span>
+                                            </div>
+                                        </li>
+                                        <!-- /.item -->
+                                        <li class="list-group-item border-0 p-1">
+
+                                            <div class="product-info">
+                                                <a href="javascript:void(0)" class="d-block">
+                                                    Paid to Fuel in JCB KL AA 2155<span class="text-danger pull-right ml-1 semibold">450</span>
+                                                </a>
+                                                <span class="font-11 text-muted">
+                                                    22 OCT 2020
+                                                </span>
+                                            </div>
+                                        </li>
+                                        <!-- /.item -->
+                                        <li class="list-group-item border-0 p-1">
+
+                                            <div class="product-info">
+                                                <a href="javascript:void(0)" class="d-block">
+                                                    Received from Eduwin to W-3
+                                                    <span class="text-success pull-right ml-1 semibold">289</span>
+                                                </a>
+                                                <span class="font-11 text-muted text-fade">
+                                                    22 OCT 2020
+                                                </span>
+                                            </div>
+                                        </li>
+                                        <!-- /.item -->
+                                        <li class="list-group-item border-0 p-1">
+
+                                            <div class="product-info">
+                                                <a href="javascript:void(0)" class="d-block">
+                                                    Paid to Rasheed Salary
+                                                    <span class="text-danger pull-right ml-1 semibold">1000</span>
+                                                </a>
+                                                <span class="font-11 text-muted text-fade"> 22 OCT 2020 </span>
+                                            </div>
+                                        </li>
+                                        <!-- /.item -->
+                                    </ul>
+                                </div>
+                                @*<a class="card-footer btn btn-flat btn-secondary" href="#">
+                                        <small class="text-center text-muted lh1">See more activities</small>
+                                    </a>*@
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card table-card">
+                                <div class="card-header text-warning">
+                                    Outstanding Payments
+
+                                </div>
+                                <div class="card-body p-2">
+                                    <ul class="list-group">
+                                        <li class="list-group-item border-0 p-1">
+
+                                            <div class="product-info">
+                                                <a href="javascript:void(0)" class="d-block">
+                                                    Received from Proyasis to W-8
+                                                    <span class="text-success pull-right ml-1 semibold">300</span>
+                                                </a>
+                                                <span class="font-11 text-muted text-fade">
+                                                    19 OCT 2020
+                                                </span>
+                                            </div>
+                                        </li>
+                                        <!-- /.item -->
+                                        <li class="list-group-item border-0 p-1">
+
+                                            <div class="product-info">
+
+                                                <a href="javascript:void(0)" class="d-block">
+                                                    Paid to Fuel in JCB KL AA 2155
+                                                    <span class="text-danger pull-right ml-1 semibold">450</span>
+                                                </a>
+                                                <span class="font-11 text-muted">
+                                                    20 OCT 2020
+                                                </span>
+                                            </div>
+                                        </li>
+                                        <!-- /.item -->
+                                        <li class="list-group-item border-0 p-1">
+
+                                            <div class="product-info">
+                                                <a href="javascript:void(0)" class="d-block">
+                                                    Received from Eduwin to W-3
+                                                    <span class="text-success pull-right ml-1 semibold">289</span>
+                                                </a>
+                                                <span class="font-11 text-muted text-fade">20 OCT 2020</span>
+                                            </div>
+                                        </li>
+                                        <!-- /.item -->
+                                        <li class="list-group-item border-0 p-1">
+
+                                            <div class="product-info">
+                                                <a href="javascript:void(0)" class="d-block">
+                                                    Paid to Rasheed Salary
+                                                    <span class="text-danger pull-right ml-1 semibold">1000</span>
+                                                </a>
+                                                <span class="font-11 text-muted text-fade">21 OCT 2020</span>
+                                            </div>
+                                        </li>
+                                        <li class="list-group-item border-0 p-1">
+
+                                            <div class="product-info">
+                                                <a href="javascript:void(0)" class="d-block">
+                                                    Received from Proyasis to W-8
+                                                    <span class="text-success pull-right ml-1 semibold">300</span>
+                                                </a>
+                                                <span class="font-11 text-muted text-fade">21 OCT 2020</span>
+                                            </div>
+                                        </li>
+                                        <!-- /.item -->
+                                        <li class="list-group-item border-0 p-1">
+
+                                            <div class="product-info">
+                                                <a href="javascript:void(0)" class="d-block">
+                                                    Paid to Fuel in JCB KL AA 2155<span class="text-danger pull-right ml-1 semibold">450</span>
+                                                </a>
+                                                <span class="font-11 text-muted">
+                                                    22 OCT 2020
+                                                </span>
+                                            </div>
+                                        </li>
+                                        <!-- /.item -->
+                                        <li class="list-group-item border-0 p-1">
+
+                                            <div class="product-info">
+                                                <a href="javascript:void(0)" class="d-block">
+                                                    Received from Eduwin to W-3
+                                                    <span class="text-success pull-right ml-1 semibold">289</span>
+                                                </a>
+                                                <span class="font-11 text-muted text-fade">
+                                                    22 OCT 2020
+                                                </span>
+                                            </div>
+                                        </li>
+                                        <!-- /.item -->
+                                        <li class="list-group-item border-0 p-1">
+
+                                            <div class="product-info">
+                                                <a href="javascript:void(0)" class="d-block">
+                                                    Paid to Rasheed Salary
+                                                    <span class="text-danger pull-right ml-1 semibold">1000</span>
+                                                </a>
+                                                <span class="font-11 text-muted text-fade"> 22 OCT 2020 </span>
+                                            </div>
+                                        </li>
+                                        <!-- /.item -->
+                                    </ul>
+                                </div>
+                                @*<a class="card-footer btn btn-flat btn-secondary" href="#">
+            <small class="text-center text-muted lh1">See more activities</small>
+        </a>*@
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card table-card">
+                                <div class="card-header">
+                                   Cash in Staff Hand
+
+                                </div>
+                                <div class="card-body p-2">
+                                    <ul class="list-group">
+                                        <li class="list-group-item border-0 p-1">
+
+                                            <div class="product-info">
+                                                <a href="javascript:void(0)" class="d-block">
+                                                    Received from Proyasis to W-8
+                                                    <span class="text-success pull-right ml-1 semibold">300</span>
+                                                </a>
+                                                <span class="font-11 text-muted text-fade">
+                                                    19 OCT 2020
+                                                </span>
+                                            </div>
+                                        </li>
+                                        <!-- /.item -->
+                                        <li class="list-group-item border-0 p-1">
+
+                                            <div class="product-info">
+
+                                                <a href="javascript:void(0)" class="d-block">
+                                                    Paid to Fuel in JCB KL AA 2155
+                                                    <span class="text-danger pull-right ml-1 semibold">450</span>
+                                                </a>
+                                                <span class="font-11 text-muted">
+                                                    20 OCT 2020
+                                                </span>
+                                            </div>
+                                        </li>
+                                        <!-- /.item -->
+                                        <li class="list-group-item border-0 p-1">
+
+                                            <div class="product-info">
+                                                <a href="javascript:void(0)" class="d-block">
+                                                    Received from Eduwin to W-3
+                                                    <span class="text-success pull-right ml-1 semibold">289</span>
+                                                </a>
+                                                <span class="font-11 text-muted text-fade">20 OCT 2020</span>
+                                            </div>
+                                        </li>
+                                        <!-- /.item -->
+                                        <li class="list-group-item border-0 p-1">
+
+                                            <div class="product-info">
+                                                <a href="javascript:void(0)" class="d-block">
+                                                    Paid to Rasheed Salary
+                                                    <span class="text-danger pull-right ml-1 semibold">1000</span>
+                                                </a>
+                                                <span class="font-11 text-muted text-fade">21 OCT 2020</span>
+                                            </div>
+                                        </li>
+                                        <li class="list-group-item border-0 p-1">
+
+                                            <div class="product-info">
+                                                <a href="javascript:void(0)" class="d-block">
+                                                    Received from Proyasis to W-8
+                                                    <span class="text-success pull-right ml-1 semibold">300</span>
+                                                </a>
+                                                <span class="font-11 text-muted text-fade">21 OCT 2020</span>
+                                            </div>
+                                        </li>
+                                        <!-- /.item -->
+                                        <li class="list-group-item border-0 p-1">
+
+                                            <div class="product-info">
+                                                <a href="javascript:void(0)" class="d-block">
+                                                    Paid to Fuel in JCB KL AA 2155<span class="text-danger pull-right ml-1 semibold">450</span>
+                                                </a>
+                                                <span class="font-11 text-muted">
+                                                    22 OCT 2020
+                                                </span>
+                                            </div>
+                                        </li>
+                                        <!-- /.item -->
+                                        <li class="list-group-item border-0 p-1">
+
+                                            <div class="product-info">
+                                                <a href="javascript:void(0)" class="d-block">
+                                                    Received from Eduwin to W-3
+                                                    <span class="text-success pull-right ml-1 semibold">289</span>
+                                                </a>
+                                                <span class="font-11 text-muted text-fade">
+                                                    22 OCT 2020
+                                                </span>
+                                            </div>
+                                        </li>
+                                        <!-- /.item -->
+                                        <li class="list-group-item border-0 p-1">
+
+                                            <div class="product-info">
+                                                <a href="javascript:void(0)" class="d-block">
+                                                    Paid to Rasheed Salary
+                                                    <span class="text-danger pull-right ml-1 semibold">1000</span>
+                                                </a>
+                                                <span class="font-11 text-muted text-fade"> 22 OCT 2020 </span>
+                                            </div>
+                                        </li>
+                                        <!-- /.item -->
+                                    </ul>
+                                </div>
+                                @*<a class="card-footer btn btn-flat btn-secondary" href="#">
+                                        <small class="text-center text-muted lh1">See more activities</small>
+                                    </a>*@
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="card table-card">
+                        <div class="card-header">
+                            Recent Transactions
+
+                        </div>
+                        <div class="card-body p-2">
+                            <ul class="list-group">
+                                <li class="list-group-item border-0 p-1">
+
+                                    <div class="product-info">
+                                        <a href="javascript:void(0)" class="d-block">
+                                            Received from Proyasis to W-8
+                                            <span class="text-success pull-right ml-1 semibold">300</span>
+                                        </a>
+                                        <span class="font-11 text-muted text-fade">
+                                            19 OCT 2020
+                                        </span>
+                                    </div>
+                                </li>
+                                <!-- /.item -->
+                                <li class="list-group-item border-0 p-1">
+
+                                    <div class="product-info">
+
+                                        <a href="javascript:void(0)" class="d-block">
+                                            Paid to Fuel in JCB KL AA 2155
+                                            <span class="text-danger pull-right ml-1 semibold">450</span>
+                                        </a>
+                                        <span class="font-11 text-muted">
+                                            20 OCT 2020
+                                        </span>
+                                    </div>
+                                </li>
+                                <!-- /.item -->
+                                <li class="list-group-item border-0 p-1">
+
+                                    <div class="product-info">
+                                        <a href="javascript:void(0)" class="d-block">
+                                            Received from Eduwin to W-3
+                                            <span class="text-success pull-right ml-1 semibold">289</span>
+                                        </a>
+                                        <span class="font-11 text-muted text-fade">20 OCT 2020</span>
+                                    </div>
+                                </li>
+                                <!-- /.item -->
+                                <li class="list-group-item border-0 p-1">
+
+                                    <div class="product-info">
+                                        <a href="javascript:void(0)" class="d-block">
+                                            Paid to Rasheed Salary
+                                            <span class="text-danger pull-right ml-1 semibold">1000</span>
+                                        </a>
+                                        <span class="font-11 text-muted text-fade">21 OCT 2020</span>
+                                    </div>
+                                </li>
+                                <li class="list-group-item border-0 p-1">
+
+                                    <div class="product-info">
+                                        <a href="javascript:void(0)" class="d-block">
+                                            Received from Proyasis to W-8
+                                            <span class="text-success pull-right ml-1 semibold">300</span>
+                                        </a>
+                                        <span class="font-11 text-muted text-fade">21 OCT 2020</span>
+                                    </div>
+                                </li>
+                                <!-- /.item -->
+                                <li class="list-group-item border-0 p-1">
+
+                                    <div class="product-info">
+                                        <a href="javascript:void(0)" class="d-block">
+                                            Paid to Fuel in JCB KL AA 2155<span class="text-danger pull-right ml-1 semibold">450</span>
+                                        </a>
+                                        <span class="font-11 text-muted">
+                                            22 OCT 2020
+                                        </span>
+                                    </div>
+                                </li>
+                                <!-- /.item -->
+                                <li class="list-group-item border-0 p-1">
+
+                                    <div class="product-info">
+                                        <a href="javascript:void(0)" class="d-block">
+                                            Received from Eduwin to W-3
+                                            <span class="text-success pull-right ml-1 semibold">289</span>
+                                        </a>
+                                        <span class="font-11 text-muted text-fade">
+                                            22 OCT 2020
+                                        </span>
+                                    </div>
+                                </li>
+                                <!-- /.item -->
+                                <li class="list-group-item border-0 p-1">
+
+                                    <div class="product-info">
+                                        <a href="javascript:void(0)" class="d-block">
+                                            Paid to Rasheed Salary
+                                            <span class="text-danger pull-right ml-1 semibold">1000</span>
+                                        </a>
+                                        <span class="font-11 text-muted text-fade"> 22 OCT 2020 </span>
+                                    </div>
+                                </li>
+                                <!-- /.item -->
+                            </ul>
+                        </div>
+                        @*<a class="card-footer btn btn-flat btn-secondary" href="#">
+                                <small class="text-center text-muted lh1">See more activities</small>
+                            </a>*@
+                    </div>
+                </div>
+            </div>
+        </div>
+</section>
+@section devscripts{
+    <script src="~/lib/c3/c3.min.js" asp-append-version="true"></script>
+    <script src="~/lib/d3/d3.min.js" asp-append-version="true"></script>
+    <script src="~/modules/Dashboard.js" asp-append-version="true"></script>
+}
+@section scripts{
+
+    <script>
+        $(document).ready(function () {
+            AppCommon.FormatDateInput();
+            Dashboard.ProfileLossCompareChart();
+            Trip.GetTripDetails(true);
+
+        });
+    </script>
+}

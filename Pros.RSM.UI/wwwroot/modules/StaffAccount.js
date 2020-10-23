@@ -614,7 +614,7 @@
                 { key: false, name: 'FromDate', index: 'FromDate', formatter: formatSalaryDate, editable: true, cellEdit: true, sortable: true, resizable: false },
                 //{ key: false, name: 'MobileNumber', index: 'MobileNumber', editable: true, cellEdit: true, sortable: true, resizable: false },
                 { key: false, name: 'TotalSalary', index: 'TotalSalary', editable: true, cellEdit: true, sortable: true, resizable: false },
-                { name: 'edit', search: false, index: 'RowKey', sortable: false, formatter: editSalaryLink, resizable: false, width: 100 },
+                { name: 'edit', search: false, index: 'RowKey', sortable: false, formatter: editSalaryLink, resizable: false},
             ],
             gridview: true,
             autoencode: true,

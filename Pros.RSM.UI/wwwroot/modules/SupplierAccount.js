@@ -620,6 +620,7 @@
             $("#SpentByStaffKey,[for=SpentByStaffKey]", form).closest("[data-hidden]").show();
         }
         else {
+            $("#SpentByStaffKey", form).val("")
             $("#SpentByStaffKey,[for=SpentByStaffKey]", form).closest("[data-hidden]").hide();
         }
     }

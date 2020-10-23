@@ -25,9 +25,9 @@ namespace Pros.RSM.Business.Models.ViewModels
         [Display(Name = "InvoiceDate", ResourceType = typeof(UIResources))]
         public DateTime? InvoiceDate { get; set; }
 
-        [Required(ErrorMessageResourceType = typeof(ModelResources), ErrorMessageResourceName = "RequiredErrorMessage")]
+        //[Required(ErrorMessageResourceType = typeof(ModelResources), ErrorMessageResourceName = "RequiredErrorMessage")]
         [Display(Name = "Customer", ResourceType = typeof(UIResources))]
-        public long CustomerKey { get; set; }
+        public long? CustomerKey { get; set; }
         public string CustomerName { get; set; }
 
         public long SerialNumber { get; set; }

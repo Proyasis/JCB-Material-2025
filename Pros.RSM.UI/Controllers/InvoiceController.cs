@@ -167,7 +167,7 @@ namespace Pros.RSM.UI.Controllers
         private void FillDropdownList(InvoiceModel model)
         {
             model.Customers = selectListService.FillB2BCustomers();
-            model.Trips = selectListService.FillTripById(model.CustomerKey);
+            model.Trips = selectListService.FillTripById(model.CustomerKey ?? 0);
             model.InvoiceDate = model.InvoiceDate == null ? DateTimeUTC.Now : model.InvoiceDate;
         }
 

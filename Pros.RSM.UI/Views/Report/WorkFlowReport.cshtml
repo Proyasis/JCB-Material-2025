@@ -55,7 +55,7 @@
                                         <div class="col-lg-2 col-sm-3 col-6">
                                             <div class="form-group">
                                                 @Html.LabelForModel(UIResources.Vehicle, htmlAttributes: new { @class = "form-label" })
-                                                @Html.DropDownList("VehicleKey", new SelectList(Model.Vehicles, "RowKey", "Text"), UIResources.Select + UIResources.BlankSpace + UIResources.Vehicle, new { @class = "input-control form-control form-control-sm"})
+                                                @Html.DropDownList("VehicleKey", new SelectList(Model.Vehicles, "RowKey", "Text"), UIResources.Select + UIResources.BlankSpace + UIResources.Vehicle, new { @class = "input-control form-control form-control-sm", @data_live_search = true })
 
                                             </div>
                                         </div>
@@ -103,7 +103,7 @@
             })
             AppCommon.FormatDateInput();
             Report.GetWorkFlowReport();
-           
+
             $('#FromDate,#ToDate,#VehicleKey').on('change', function (e) {
 
                 Report.GetWorkFlowReport();

@@ -1,10 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-
-namespace Pros.RSM.Data.DBContext
+﻿namespace Pros.RSM.Data.DBContext
 {
-    public partial class Login : IAuditable, ICompany
+    public partial class Login : IAuditable
     {
-      
+
     }
 }

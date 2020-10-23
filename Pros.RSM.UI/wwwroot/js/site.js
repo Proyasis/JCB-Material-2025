@@ -207,7 +207,7 @@ $(document).ready(function () {
         Scroll
         ========================================================================== */
 
-    if (!("ontouchstart" in document.documentElement)) {
+    //if (!("ontouchstart" in document.documentElement)) {
 
         document.documentElement.className += " no-touch";
 
@@ -221,7 +221,7 @@ $(document).ready(function () {
         $('.side-menu').jScrollPane(jScrollOptions);
         $('.side-menu-addl').jScrollPane(jScrollOptions);
         $('.scrollable-block').jScrollPane(jScrollOptions);
-    }
+    //}
 
 
 
