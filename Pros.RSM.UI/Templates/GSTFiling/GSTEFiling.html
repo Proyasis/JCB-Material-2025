@@ -67,10 +67,10 @@
                 <td>
                     {{G29 Quantity}}
                 </td>
-                <td>
+                <td data-currency>
                     {{G29 Rate}}
                 </td>
-                <td>
+                <td data-currency>
                     {{G29 Total}}
                 </td>
                 <td style="width: 55px">
@@ -79,17 +79,17 @@
                     {{/if}}
 
                 </td>
-                <td>
+                <td  data-currency>
                     {{#if SGSTAmount}}
                     {{G29 SGSTAmount}}
                     {{/if}}
                 </td>
-                <td style="width: 55px">
+                <td  style="width: 55px">
                     {{#if CGSTAmount}}
                     {{G29 CGSTPer}}%
                     {{/if}}
                 </td>
-                <td>
+                <td data-currency>
                     {{#if CGSTAmount}}
                     {{G29 CGSTAmount}}
                     {{/if}}
@@ -101,13 +101,13 @@
                     {{G29 IGSTPer}}%
                     {{/if}}
                 </td>
-                <td>
+                <td data-currency>
                     {{#if IGSTAmount}}
                     {{G29 IGSTAmount}}
                     {{/if}}
 
                 </td>
-                <td>
+                <td data-currency>
                     {{G29 NetAmount}}
                 </td>
             </tr>
@@ -132,22 +132,22 @@
                 <td>
                     {{sumsub InvoiceTypes 'InvoiceDetails' 'Quantity'}}
                 </td>
-                <td>
+                <td data-currency>
                     {{sumsub InvoiceTypes 'InvoiceDetails' 'Rate'}}
                 </td>
-                <td>
+                <td data-currency>
                     {{sumsub InvoiceTypes 'InvoiceDetails' 'Total'}}
                 </td>
                 <td style="width: 55px">
                 </td>
-                <td>
+                <td data-currency>
                    
                     {{sumsub InvoiceTypes 'InvoiceDetails' 'SGSTAmount'}}
                    
                 </td>
                 <td style="width: 55px">
                 </td>
-                <td>
+                <td data-currency>
                    
                     {{sumsub InvoiceTypes 'InvoiceDetails' 'CGSTAmount'}}
                     
@@ -155,13 +155,13 @@
                 </td>
                 <td style="width: 55px">
                 </td>
-                <td>
+                <td data-currency>
                    
                     {{sumsub InvoiceTypes 'InvoiceDetails' 'IGSTAmount'}}
                    
 
                 </td>
-                <td>
+                <td data-currency>
                     {{sumsub InvoiceTypes 'InvoiceDetails' 'NetAmount'}}
                 </td>
             </tr>

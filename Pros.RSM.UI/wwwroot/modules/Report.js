@@ -13,7 +13,7 @@
             var response = this;
             $("#dvDaybook").html(response);
             Report.CalculateDaybookBalance();
-
+            AppCommon.FormatCurrencyControl($("#dvDaybook"), GlobalResources.RoundToDecimalPoint)
         });
 
     }
@@ -39,7 +39,8 @@
         if (Type == 1) {
             AjaxHelper.ajaxAsync("GET", $("#hdnGetIncomeStatement").val(), obj, function () {
                 var response = this;
-                $("#dvIncomeStatement").html(response)
+                $("#dvIncomeStatement").html(response);
+                AppCommon.FormatCurrencyControl($("#dvIncomeStatement"), GlobalResources.RoundToDecimalPoint)
             });
         } else {
             AjaxHelper.ajaxAsync("GET", $("#hdnGetVehicleSummary").val(), obj, function () {
@@ -53,6 +54,12 @@
                         IncomeStatements: $.extend(true, [], response)
                     };
                     var ExpenseTypes = [];
+                  
+                    var vehicles = result.IncomeStatements.filter(function (item) {
+                        return item.VehicleKey
+                    }).map(function (item) {
+                        return item.VehicleKey
+                    }).unique();
                     result.ExpenseTypes = result.IncomeStatements.map(function (item) {
                         if (ExpenseTypes.indexOf(item.ExpenseTypeKey) == -1) {
                             ExpenseTypes.push(item.ExpenseTypeKey)
@@ -61,38 +68,141 @@
                             }).reduce(function (sum, totalitem) {
                                 return sum + totalitem.Amount
                             }, 0);
-                            return { key: item.ExpenseTypeKey, value: item.ExpenseTypeName, Total: Math.abs(Total) }
+                            return { key: item.ExpenseTypeKey, value: item.ExpenseTypeName, Total: Math.abs(Total), type: Total }
                         } else
                             return null;
                     }).filter(function (item) {
                         return item;
                     }).sort(function (a, b) { return a.key - b.key });;
+
                     result.ClosingBalance = result.IncomeStatements.reduce(function (sum, item) {
                         return sum + item.Amount
                     }, 0);
-                    result.ClosingText = result.ClosingBalance >= 0 ? "Profit" : "Loss";
+                    result.ClosingIconClass = result.ClosingBalance >= 0 ? 'fa-arrow-up w3-text-green' : 'fa-arrow-down w3-text-red';
                     result.ClosingClassName = result.ClosingBalance >= 0 ? "w3-text-green" : "w3-text-red";
                     result.ClosingBalance = Math.abs(result.ClosingBalance);
-                    result.ColSpan = result.ExpenseTypes.length;
-                    result.IncomeStatements = result.IncomeStatements.map(function (item, i) {
+                    result.ColSpan = result.ExpenseTypes.length + 3;
+
+                    result.Vehicles = vehicles.map(function (vehicle, index) {
+                        var vehcileitem = {};
+                        vehcileitem.TotalIncome = 0;
+                        vehcileitem.Style = !index && vehicles.length == 1 ? "display: table-row-group;" : null;
+                        vehcileitem.VehicleName = result.IncomeStatements.filter(function (item) {
+                            return item.VehicleKey == vehicle;
+                        }).map(function (item) {
+                            return item.VehicleName + (item.RegistrationNumber ? " " + item.RegistrationNumber : "");
+                        })[0];
+                        var vehicleItems = result.IncomeStatements.filter(function (item) {
+                            return item.VehicleKey && item.VehicleKey == vehicle
+                        });
+                        vehcileitem.IncomeStatements = vehicleItems.map(function (item, i) {
+                            item["ExpenseTypes"] = [];
+
+
+                            $(result.ExpenseTypes).each(function (i, _this) {
+                                var value = null;
+                                if (!_this.key) {
+                                    if (_this.key == item.ExpenseTypeKey) {
+                                        item.Income = Math.abs(item.Amount);
+                                        vehcileitem.TotalIncome += (parseFloat(item.Income) ? parseFloat(item.Income) : 0)
+                                    }
+                                }
+                                else if (_this.key == item.ExpenseTypeKey) {
+                                    value = Math.abs(item.Amount)
+                                    item["ExpenseTypes"].push(value);
+                                } else {
+                                    item["ExpenseTypes"].push("");
+                                }
+
+                            });
+
+                            return item;
+                        });
+                        vehcileitem.ExpenseTypes = result.ExpenseTypes.map(function (item) {
+
+                            var Total = vehcileitem.IncomeStatements.filter(function (totalitem) {
+                                return totalitem.ExpenseTypeKey == item.key;
+                            }).reduce(function (sum, totalitem) {
+                                return sum + totalitem.Amount
+                            }, 0);
+                            return { key: item.key, value: item.name, Total: Math.abs(Total) }
+
+                        }).filter(function (item) {
+                            return item && item.key;
+                        }).sort(function (a, b) { return a.key - b.key });
+
+                        //vehcileitem.Income = vehcileitem.IncomeStatements.filter(function (totalitem) {
+                        //    return totalitem.Amount > 0;
+                        //}).reduce(function (sum, item) {
+                        //    return sum + item.Amount
+                        //}, 0);
+
+                        vehcileitem.TotalExpense = vehcileitem.IncomeStatements.filter(function (totalitem) {
+                            return totalitem.Amount < 0;
+                        }).reduce(function (sum, item) {
+                            return sum + item.Amount
+                        }, 0);
+                        vehcileitem.TotalExpense = Math.abs(vehcileitem.TotalExpense);
+                        vehcileitem.ClosingBalance = vehcileitem.IncomeStatements.reduce(function (sum, item) {
+                            return sum + item.Amount
+                        }, 0);
+                        vehcileitem.ClosingIconClass = vehcileitem.ClosingBalance >= 0 ? 'fa-arrow-up w3-text-green' : 'fa-arrow-down w3-text-red';
+                        vehcileitem.ClosingClassName = vehcileitem.ClosingBalance >= 0 ? "w3-text-green" : "w3-text-red";
+                        vehcileitem.ClosingBalance = Math.abs(vehcileitem.ClosingBalance);
+                        return vehcileitem;
+                    });
+
+                    var nonVehicleExpense ={};
+                    nonVehicleExpense.TotalIncome = 0;
+                    nonVehicleExpense.VehicleName = "Overhead Expeses";
+                    var noVehicleItems = result.IncomeStatements.filter(function (item) {
+                        return !item.VehicleKey
+                    });
+                    nonVehicleExpense.IncomeStatements = noVehicleItems.map(function (item, i) {
                         item["ExpenseTypes"] = [];
-                        if (i == 0 || !moment(response[i].ExpenseDate).isSame(moment(response[i - 1].ExpenseDate), "day"))
-                            item.RowSpan = result.IncomeStatements.filter(function (filteritem) {
-                                return moment(item.ExpenseDate).isSame(moment(filteritem.ExpenseDate), "day")
-                            }).length;
-                        else
-                            item.ExpenseDate = null;
 
 
                         $(result.ExpenseTypes).each(function (i, _this) {
                             var value = null;
-                            if (_this.key == item.ExpenseTypeKey)
+                           
+                            if (_this.key == item.ExpenseTypeKey) {
                                 value = Math.abs(item.Amount)
+                                item["ExpenseTypes"].push(value);
+                            } else {
+                                item["ExpenseTypes"].push("");
+                            }
 
-                            item["ExpenseTypes"].push(value);
                         });
 
                         return item;
+                    });
+                    nonVehicleExpense.ExpenseTypes = result.ExpenseTypes.map(function (item) {
+
+                        var Total = nonVehicleExpense.IncomeStatements.filter(function (totalitem) {
+                            return totalitem.ExpenseTypeKey == item.key;
+                        }).reduce(function (sum, totalitem) {
+                            return sum + totalitem.Amount
+                        }, 0);
+                        return { key: item.key, value: item.name, Total: Math.abs(Total) }
+
+                    }).filter(function (item) {
+                        return item && item.key;
+                    }).sort(function (a, b) { return a.key - b.key });
+                    nonVehicleExpense.TotalExpense = nonVehicleExpense.IncomeStatements.filter(function (totalitem) {
+                        return totalitem.Amount < 0;
+                    }).reduce(function (sum, item) {
+                        return sum + item.Amount
+                    }, 0);
+                    nonVehicleExpense.TotalExpense = Math.abs(nonVehicleExpense.TotalExpense);
+                    nonVehicleExpense.ClosingBalance = nonVehicleExpense.IncomeStatements.reduce(function (sum, item) {
+                        return sum + item.Amount
+                    }, 0);
+                    nonVehicleExpense.ClosingIconClass = nonVehicleExpense.ClosingBalance >= 0 ? 'fa-arrow-up w3-text-green' : 'fa-arrow-down w3-text-red';
+                    nonVehicleExpense.ClosingClassName = nonVehicleExpense.ClosingBalance >= 0 ? "w3-text-green" : "w3-text-red";
+                    nonVehicleExpense.ClosingBalance = Math.abs(nonVehicleExpense.ClosingBalance);
+                    result.Vehicles.push(nonVehicleExpense);
+                    result.ExpenseTypes = result.ExpenseTypes.filter(function (item) {
+                        return item.key;
                     });
                     var url = $("#hdnVehicleSummaryPath").val() + "?no-cache=" + new Date().getTime();
                     $.ajax({
@@ -104,7 +214,8 @@
                             AppCommon.HandleBarHelpers();
                             var template = Handlebars.compile(response);
                             html = template(result);
-                            $("#dvIncomeStatement").html(html)
+                            $("#dvIncomeStatement").html(html);
+                            AppCommon.FormatCurrencyControl($("#dvIncomeStatement"), GlobalResources.RoundToDecimalPoint)
 
                         },
                         error: function (xhr) {
@@ -230,6 +341,7 @@
                         var template = Handlebars.compile(response);
                         html = template(result);
                         $("#dvGSTFiling").html(html);
+                        AppCommon.FormatCurrencyControl($("#dvGSTFiling"))
 
 
                     },
@@ -356,8 +468,8 @@
                 { key: false, name: 'CustomerName', index: 'CustomerName', editable: true, cellEdit: true, sortable: true, resizable: false },
                 { key: false, name: 'TripDate', index: 'TripDate', editable: true, cellEdit: true, sortable: true, resizable: false, formatter: 'date', formatoptions: { newformat: 'd/m/Y' } },
                 { key: false, name: 'SiteName', index: 'SiteName', editable: true, cellEdit: true, sortable: true, resizable: false },
-                { key: false, name: 'TotalAmount', index: 'TotalAmount', editable: true, cellEdit: true, sortable: true, resizable: false },
-                { key: false, name: 'AmountReceived', index: 'AmountReceived', editable: true, cellEdit: true, sortable: true, resizable: false },
+                { key: false, name: 'TotalAmount', index: 'TotalAmount', editable: true, cellEdit: true, sortable: true, resizable: false, align: 'right', formatter: 'currencyDecimalFmatter' },
+                { key: false, name: 'AmountReceived', index: 'AmountReceived', editable: true, cellEdit: true, sortable: true, resizable: false, align: 'right', formatter: 'currencyDecimalFmatter' },
 
 
             ],
@@ -417,7 +529,7 @@
                 }).unique();
                 result.Vehicles = vehicles.map(function (vehicle, index) {
                     var vehcileitem = {};
-                    vehcileitem.Style = !index ? "display: table-row-group;" : null;
+                    vehcileitem.Style = !index && vehicles.length == 1 ? "display: table-row-group;" : null;
                     vehcileitem.MeterEnd = result.WorkFlows.filter(function (item) {
                         return item.VehicleKey == vehicle;
                     }).map(function (item) {
@@ -458,7 +570,8 @@
                         AppCommon.HandleBarHelpers();
                         var template = Handlebars.compile(response);
                         html = template(result);
-                        $("#dvWorkFlow").html(html)
+                        $("#dvWorkFlow").html(html);
+                        AppCommon.FormatCurrencyControl($("#dvWorkFlow"), GlobalResources.RoundToDecimalPoint)
 
                     },
                     error: function (xhr) {
@@ -488,9 +601,10 @@
             url: $("#hdnGetWorkReport").val(),
             data: obj,
             success: function (response) {
-                $("#dvWorkReport").html(response);
+                $("#dvWorkReport").html(response);   
                 Report.AppendStatmentDetails();
                 Report.CalculateDaybookBalance();
+                AppCommon.FormatCurrencyControl($("#dvWorkReport"), GlobalResources.RoundToDecimalPoint)
             }
 
         });
@@ -517,7 +631,9 @@
                         var template = Handlebars.compile(response);
                         html = template(result);
                         $(this).append(html);
+                        AppCommon.FormatCurrencyControl(this)
                         $(this).removeAttr("data-details");
+
                     }
                 })
 

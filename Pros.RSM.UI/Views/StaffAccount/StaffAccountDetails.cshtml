@@ -26,7 +26,7 @@
                 Opening Balance
             </td>
 
-            <td class="unit text-right w3-text-blue">
+            <td class="unit text-right w3-text-blue" data-currency>
                 @if (Convert.ToDecimal(ViewBag.OpeningBalance) < 0)
                 {
                     @string.Format("{0:G29}", Math.Abs(Convert.ToDecimal(ViewBag.OpeningBalance)))
@@ -35,7 +35,7 @@
 
 
             </td>
-            <td class="unit text-right w3-text-blue">
+            <td class="unit text-right w3-text-blue" data-currency>
                 @if (Convert.ToDecimal(ViewBag.OpeningBalance) >= 0)
                 {
                     @string.Format("{0:G29}", Math.Abs(Convert.ToDecimal(ViewBag.OpeningBalance)))
@@ -77,7 +77,7 @@
                 </td>
                 @if (item.CashFlowTypeKey == 2)
                 {
-                    <td class="unit text-right w3-text-red">
+                    <td class="unit text-right w3-text-red" data-currency>
 
                         @string.Format("{0:G29}", Math.Abs(item.TotalAmount ?? 0))
                     </td>
@@ -89,7 +89,7 @@
                 }
                 @if (item.CashFlowTypeKey == 1)
                 {
-                    <td class="unit text-right w3-text-green">
+                    <td class="unit text-right w3-text-green" data-currency>
 
                         @string.Format("{0:G29}", Math.Abs(item.TotalAmount ?? 0))
                     </td>
@@ -110,14 +110,14 @@
             </td>
             <td class="unit text-right blue-doule-border">
 
-                <strong>
+                <strong data-currency>
                     @string.Format("{0:G29}", Math.Abs(Model.Where(row => row.CashFlowTypeKey == 2).Select(row => (row.TotalAmount ?? 0)).DefaultIfEmpty().Sum() + Math.Abs((Convert.ToDecimal(ViewBag.OpeningBalance) < 0 ? Convert.ToDecimal(ViewBag.OpeningBalance) : 0))))
                 </strong>
 
 
             </td>
             <td class="unit text-right blue-doule-border">
-                <strong>
+                <strong data-currency>
                     @string.Format("{0:G29}", Math.Abs(Model.Where(row => row.CashFlowTypeKey == 1 && (row.BattaPaid ?? 0) == 0).Select(row => row.TotalAmount ?? 0).DefaultIfEmpty().Sum() + Math.Abs((Convert.ToDecimal(ViewBag.OpeningBalance) > 0 ? Convert.ToDecimal(ViewBag.OpeningBalance) : 0))))
                 </strong>
 
@@ -132,7 +132,7 @@
             </td>
             <td class="unit text-right w3-text-blue" colspan="2">
 
-                <strong>
+                <strong data-currency>
                     @string.Format("{0:G29}", Math.Abs(Model.Where(row => row.CashFlowTypeKey == 1 && (row.BattaPaid ?? 0) > 0).Select(row => row.BattaPaid ?? 0).DefaultIfEmpty().Sum()))
 
                 </strong>
@@ -148,15 +148,15 @@
                 <strong>
                     @if (Convert.ToDecimal(ViewBag.ClosingBalance) < 0)
                     {
-                        @(string.Format("{0:G29}", Math.Abs(Convert.ToDecimal(ViewBag.ClosingBalance))) + " (" + UIResources.ToReceive + ")")
+                        <span data-currency>@string.Format("{0:G29}", Math.Abs(Convert.ToDecimal(ViewBag.ClosingBalance)))</span> @( " (" + UIResources.ToReceive + ")")
                     }
                     else if (Convert.ToDecimal(ViewBag.ClosingBalance) > 0)
                     {
-                        @(string.Format("{0:G29}", Math.Abs(Convert.ToDecimal(ViewBag.ClosingBalance))) + " (" + UIResources.ToPay + ")")
+                        <span data-currency>@string.Format("{0:G29}", Math.Abs(Convert.ToDecimal(ViewBag.ClosingBalance)))</span>@( " (" + UIResources.ToPay + ")")
                     }
                     else
                     {
-                        @(string.Format("{0:G29}", Math.Abs(Convert.ToDecimal(ViewBag.ClosingBalance))))
+                        <span data-currency>@string.Format("{0:G29}", Math.Abs(Convert.ToDecimal(ViewBag.ClosingBalance)))</span>
                     }
                 </strong>
             </td>

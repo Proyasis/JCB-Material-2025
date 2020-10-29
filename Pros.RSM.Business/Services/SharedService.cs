@@ -39,7 +39,7 @@ namespace Pros.RSM.Business.Services
                     RowKey = row.RowKey,
                     MenuTypeName = row.MenuTypeName,
                     IconClassName = row.IconClassName,
-                    MenuDetails = dbContext.UserPermission.Where(M => M.IsActive && (!M.MenuKeyNavigation.CompanyMenu.Any() || M.MenuKeyNavigation.CompanyMenu.Any(x => x.CompanyKey == DbConstants.User.CompanyKey)) && M.MenuKeyNavigation.IsActive && M.MenuKeyNavigation.MenuTypeKeyNavigation.IsActive && M.MenuKeyNavigation.MenuTypeKey == row.RowKey && M.StaffDetailsKey == StaffDetailKey && M.ActionKey == 1 && !NonMenuCodes.Contains(M.MenuKeyNavigation.MenuCode)
+                    MenuDetails = dbContext.UserPermission.Where(M => M.IsActive && (!M.MenuKeyNavigation.CompanyMenu.Any(x => x.IsActive) || M.MenuKeyNavigation.CompanyMenu.Any(x => x.CompanyKey == DbConstants.User.CompanyKey)) && (!M.MenuKeyNavigation.CompanyMenu.Any(x => !x.IsActive && x.CompanyKey == DbConstants.User.CompanyKey)) && M.MenuKeyNavigation.IsActive && M.MenuKeyNavigation.MenuTypeKeyNavigation.IsActive && M.MenuKeyNavigation.MenuTypeKey == row.RowKey && M.StaffDetailsKey == StaffDetailKey && M.ActionKey == 1 && !NonMenuCodes.Contains(M.MenuKeyNavigation.MenuCode)
                     && (DbConstants.User.IsGSTIN || (!DbConstants.User.IsGSTIN && !TaxMenus.Contains(M.MenuKeyNavigation.MenuCode)))
                     ).OrderBy(M => M.MenuKeyNavigation.DisplayOrder).Select(M => new MenuDetailViewModel
                     {
@@ -57,7 +57,7 @@ namespace Pros.RSM.Business.Services
                 {
                     if (item.MenuDetails.Count == 0)
                     {
-                        item.MenuDetails = dbContext.DesignationPermission.Where(M => M.CompanyKey == DbConstants.User.CompanyKey && M.IsActive && (!M.MenuKeyNavigation.CompanyMenu.Any() || M.MenuKeyNavigation.CompanyMenu.Any(x => x.CompanyKey == DbConstants.User.CompanyKey)) && M.MenuKeyNavigation.IsActive && M.MenuKeyNavigation.MenuTypeKeyNavigation.IsActive && M.MenuKeyNavigation.MenuTypeKey == item.RowKey && M.DesignationKey == DbConstants.User.DesignationKey && M.ActionKey == 1 && !NonMenuCodes.Contains(M.MenuKeyNavigation.MenuCode)
+                        item.MenuDetails = dbContext.DesignationPermission.Where(M => M.CompanyKey == DbConstants.User.CompanyKey && M.IsActive && (!M.MenuKeyNavigation.CompanyMenu.Any(x => x.IsActive) || M.MenuKeyNavigation.CompanyMenu.Any(x => x.IsActive && x.CompanyKey == DbConstants.User.CompanyKey)) && (!M.MenuKeyNavigation.CompanyMenu.Any(x => !x.IsActive && x.CompanyKey == DbConstants.User.CompanyKey)) && M.MenuKeyNavigation.IsActive && M.MenuKeyNavigation.MenuTypeKeyNavigation.IsActive && M.MenuKeyNavigation.MenuTypeKey == item.RowKey && M.DesignationKey == DbConstants.User.DesignationKey && M.ActionKey == 1 && !NonMenuCodes.Contains(M.MenuKeyNavigation.MenuCode)
                       && (DbConstants.User.IsGSTIN || (!DbConstants.User.IsGSTIN && !TaxMenus.Contains(M.MenuKeyNavigation.MenuCode)))
                     ).OrderBy(M => M.MenuKeyNavigation.DisplayOrder).Select(M => new MenuDetailViewModel
                     {
@@ -78,7 +78,7 @@ namespace Pros.RSM.Business.Services
                 {
                     MenuTypeName = row.MenuTypeName,
                     IconClassName = row.IconClassName,
-                    MenuDetails = dbContext.MenuAction.Where(M => M.IsActive && (!M.MenuKeyNavigation.CompanyMenu.Any() || M.MenuKeyNavigation.CompanyMenu.Any(x => x.CompanyKey == DbConstants.User.CompanyKey)) && M.MenuKeyNavigation.IsActive && M.MenuKeyNavigation.MenuTypeKeyNavigation.IsActive && M.MenuKeyNavigation.MenuTypeKey == row.RowKey && M.ActionKey == 1 && !NonMenuCodes.Contains(M.MenuKeyNavigation.MenuCode)
+                    MenuDetails = dbContext.MenuAction.Where(M => M.IsActive && (!M.MenuKeyNavigation.CompanyMenu.Any(x => x.IsActive) || M.MenuKeyNavigation.CompanyMenu.Any(x => x.IsActive && x.CompanyKey == DbConstants.User.CompanyKey)) && (!M.MenuKeyNavigation.CompanyMenu.Any(x => !x.IsActive && x.CompanyKey == DbConstants.User.CompanyKey)) && M.MenuKeyNavigation.IsActive && M.MenuKeyNavigation.MenuTypeKeyNavigation.IsActive && M.MenuKeyNavigation.MenuTypeKey == row.RowKey && M.ActionKey == 1 && !NonMenuCodes.Contains(M.MenuKeyNavigation.MenuCode)
                         && (DbConstants.User.IsGSTIN || (!DbConstants.User.IsGSTIN && !TaxMenus.Contains(M.MenuKeyNavigation.MenuCode)))
                     ).OrderBy(M => M.MenuKeyNavigation.DisplayOrder).Select(M => new MenuDetailViewModel
                     {
@@ -96,7 +96,10 @@ namespace Pros.RSM.Business.Services
             return menuList;
         }
 
-
+        public bool CheckCompanyMenu(string MenuCode)
+        {
+            return (!dbContext.CompanyMenu.Any(x => x.MenuKeyNavigation.MenuCode == MenuCode && x.IsActive) || dbContext.CompanyMenu.Any(x => x.MenuKeyNavigation.MenuCode == MenuCode && x.CompanyKey == DbConstants.User.CompanyKey && x.IsActive)) && !dbContext.CompanyMenu.Any(x => x.MenuKeyNavigation.MenuCode == MenuCode && x.CompanyKey == DbConstants.User.CompanyKey && !x.IsActive);
+        }
 
 
     }

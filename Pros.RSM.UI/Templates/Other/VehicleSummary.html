@@ -2,26 +2,46 @@
 
     <thead>
         <tr>
-            <th class="red-margin">Date</th>
-            <th class="text-left">Description</th>
+            <th class="red-margin" rowspan="2">Date</th>
+            <th class="text-left" rowspan="2">Description</th>
+            <th class="text-center" rowspan="2">Income</th>
+            {{#ifCond ExpenseTypes.length '>' 0}}
+            <th class="text-center" colspan="{{ExpenseTypes.length}}">Expense</th>
+            {{/ifCond}}
+            <th class="text-center" rowspan="2">Total Expense</th>
+            <th class="text-center" rowspan="2">Profit /Loss</th>
+        </tr>
+        <tr>
+
             {{#ExpenseTypes}}
             <th class="text-center">{{{value}}}</th>
             {{/ExpenseTypes}}
-        </tr>
-        <tr>
-            <th class="red-margin"></th>
-            <th class="text-left">Total</th>
-            {{#ExpenseTypes}}
-            <th class="text-right">{{G29 Total}}</th>
-            {{/ExpenseTypes}}
+
         </tr>
     </thead>
-    <tbody>
+    {{#Vehicles}}
+    <tbody class="labels" style="cursor:pointer" onclick="$(this).next('[data-hidden]').slideToggle();">
+        <tr>
+            <th class="red-margin"></th>
+            <td class="text-left">
+                <strong>{{{VehicleName}}}</strong> 
+
+            </td>
+            <th class="text-right" data-currency>{{G29 TotalIncome}}</th>
+            {{#ExpenseTypes}}
+            <th class="text-right" data-currency>{{G29 Total}}</th>
+            {{/ExpenseTypes}}
+
+            <th class="text-right" data-currency>{{G29 TotalExpense}}</th>
+            <th class="text-right {{ClosingClassName}}"><span data-currency>{{G29 ClosingBalance}}</span> <i class="fa {{ClosingIconClass}} m-2" aria-hidden="true"></i></th>
+        </tr>
+    </tbody>
+    <tbody data-hidden style='{{Style}}'>
 
 
 
         {{#IncomeStatements}}
-        <tr>
+        <tr class="w3-light-grey font-14">
             {{#if ExpenseDate}}
             <td class="align-top red-margin" rowspan="{{RowSpan}}">
                 <strong>{{dateformat ExpenseDate 'DD/MM/YYYY'}}</strong>
@@ -34,41 +54,39 @@
                 <span class="d-block">{{{Remarks}}}</span>
 
             </td>
+            <td class="unit text-right" data-currency>
+                {{G29 Income}}
+            </td>
             {{#ExpenseTypes}}
-            <td class="unit text-right">
+            <td class="unit text-right" data-currency>
                 {{G29 this}}
             </td>
             {{/ExpenseTypes}}
+            <td class="unit text-right" data-currency></td>
+            <td class="unit text-right" data-currency></td>
+
         </tr>
         {{/IncomeStatements}}
 
 
     </tbody>
-    <tfoot>
+    {{/Vehicles}}
+    <tfoot class="bg-light">
         <tr>
             <th class="red-margin"></th>
             <th class="text-left">Total</th>
+            <th class="text-right" data-currency>{{sum Vehicles 'TotalIncome'}}</th>
             {{#ExpenseTypes}}
-            <th class="text-right">{{G29 Total}}</th>
+            <th class="text-right" data-currency>{{G29 Total}}</th>
             {{/ExpenseTypes}}
-        </tr>
-        <tr>
-            <th class="red-margin">Date</th>
-            <th class="text-left">Description</th>
-            {{#ExpenseTypes}}
-            <th class="text-center">{{{value}}}</th>
-            {{/ExpenseTypes}}
-        </tr>
-        <tr>
-            <td class="red-margin"></td>
-            <td class="unit text-left {{ClosingClassName}}">
-                {{ClosingText}}
-            </td>
+            <th class="text-right" data-currency>
+                {{sum Vehicles 'TotalExpense'}}
+            </th>
+            <th class="text-right {{ClosingClassName}}">
+                <span data-currency>{{G29 ClosingBalance}}</span><i class="fa {{ClosingIconClass}} m-2" aria-hidden="true"></i>
 
-            <td class="unit text-right {{ClosingClassName}}" colspan="{{ColSpan}}">
-
-                {{G29 ClosingBalance}}
-            </td>
+            </th>
         </tr>
+
     </tfoot>
 </table>

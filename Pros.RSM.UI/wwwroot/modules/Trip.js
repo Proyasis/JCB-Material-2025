@@ -20,6 +20,7 @@ var Trip = (function () {
             },
             success: function (data) {
                 $("#tabContent").html(data);
+                AppCommon.FormatCurrencyControl($("#tabContent"));
                 $("#TotalRecords").html($("#hdnTotalRecords").val());
 
                 //$('#tab-trip li a[data-val=' + DbConstants.TripStatus.Pending + '] .badge').html($("#hdnNotStartedCount").val());
@@ -1003,7 +1004,7 @@ var Trip = (function () {
         obj.CustomerKey = dataset.customer;
         var url = $("#hdnReceiptList").val() + "?" + $.param(obj);
 
-        $(_this).load(url, function () { });
+        $(_this).load(url, function () { AppCommon.FormatCurrencyControl(this, GlobalResources.RoundToDecimalPoint);});
 
 
     }
@@ -1222,8 +1223,10 @@ var Trip = (function () {
                                 obj.showFooter = dataSet.footer ? true : false;
                                 obj.rowheight = 30;
                                 obj.PaperSize = dataSet.paper ? dataSet.paper : "A4";
-                                AppCommon.ChangeSizeOrientation(obj)
-                                AppCommon.PrintPaging(obj)
+                                AppCommon.ChangeSizeOrientation(obj);
+                                AppCommon.FormatCurrencyControl(obj.printContainer, GlobalResources.RoundToDecimalPoint);
+                                AppCommon.PrintPaging(obj);
+                           
                                 $("#dvCustomerStatement").mLoading("destroy");
                             }
                         });

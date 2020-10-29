@@ -235,8 +235,8 @@ namespace Pros.RSM.Business.Services
                                       BalanceAmount = cus.BalanceAmount,
                                       IsDeductionAutomatic = cus.IsDeductionAutomatic ?? false,
                                       AdvanceAdjusted = cus.AdvanceAdjusted,
-                                      IsSpentByStaff=cus.IsSpentByStaff??false,
-                                      SpentByStaffKey=cus.SpentByStaffKey
+                                      IsSpentByStaff = cus.IsSpentByStaff ?? false,
+                                      SpentByStaffKey = cus.SpentByStaffKey
                                   }).FirstOrDefault();
                 if (cusPayment == null)
                 {
@@ -474,8 +474,8 @@ namespace Pros.RSM.Business.Services
                                         RowKey = row.RowKey,
                                         AdvanceKey = null,
                                         AmountPaid = row.PaidAmount,
-                                        TotalAmount = row.PaymentKeyNavigation.SupplierKeyNavigation.OpeningBalance,
-                                        PaidAmount = dbContext.SupplierRepayment.Where(x => x.RowKey != row.RowKey && row.AdvanceKey == null).Select(x => x.PaidAmount).DefaultIfEmpty().Sum()
+                                        TotalAmount = Math.Abs(row.PaymentKeyNavigation.SupplierKeyNavigation.OpeningBalance ?? 0),
+                                        PaidAmount = dbContext.SupplierRepayment.Where(x => x.RowKey != row.RowKey && row.AdvanceKey == null && x.PaymentKeyNavigation.SupplierKey == row.PaymentKeyNavigation.SupplierKey).Select(x => x.PaidAmount).DefaultIfEmpty().Sum()
                                     }).Union(dbContext.SupplierOpening.Where(row => row.OpeningBalance < 0 && row.SupplierKey == model.SupplierKey && (Math.Abs(row.OpeningBalance) - (row.OpeningPayment.Any() ? row.OpeningPayment.Select(x => x.PaidAmount).DefaultIfEmpty().Sum() : 0) > 0))
                                     .Select(row => new SupplierRepaymentModel
                                     {
@@ -483,7 +483,7 @@ namespace Pros.RSM.Business.Services
                                         AdvanceKey = null,
                                         AmountPaid = null,
                                         TotalAmount = Math.Abs(row.OpeningBalance),
-                                        PaidAmount = dbContext.SupplierRepayment.Where(x => x.AdvanceKey == null).Select(x => x.PaidAmount).DefaultIfEmpty().Sum()
+                                        PaidAmount = dbContext.SupplierRepayment.Where(x => x.AdvanceKey == null && x.PaymentKeyNavigation.SupplierKey == row.SupplierKey).Select(x => x.PaidAmount).DefaultIfEmpty().Sum()
                                     })).Union(dbContext.SupplierRepayment.Where(row => row.PaymentKey == model.RowKey)
                                     .Select(row => new SupplierRepaymentModel
                                     {

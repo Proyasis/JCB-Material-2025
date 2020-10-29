@@ -187,12 +187,12 @@
                         {{/if}}
                     </td>
 
-                    <td class="print-control text-center ">
+                    <td class="print-control text-center " data-currency>
                         {{G29 RentAmount}}
 
                     </td>
 
-                    <td class="print-control text-right ">
+                    <td class="print-control text-right " data-currency>
                         {{G29 RentTotal}}
                     </td>
                 </tr>
@@ -201,7 +201,7 @@
             <tr reportfooter>
 
                 <td colspan="{{#if IsExclusive}}6{{else}}5{{/if}}" class="print-control text-center">Total</td>
-                <td class="print-control text-right">
+                <td class="print-control text-right" data-currency>
                     {{sum InvoiceDetails 'RentTotal'}}
                 </td>
             </tr>
@@ -276,7 +276,7 @@
                             <td class="print-controlwithoutbottom text-center">
                                 {{HSNCode}}
                             </td>
-                            <td class="print-controlwithoutbottom text-center">
+                            <td class="print-controlwithoutbottom text-center" data-currency>
                                 {{G29 RentTotal}}
                             </td>
 
@@ -288,7 +288,7 @@
                                 {{G29 CGSTPer}}%
                                 {{/if}}
                             </td>
-                            <td class="print-controlwithoutbottom text-center">
+                            <td class="print-controlwithoutbottom text-center" data-currency>
                                 {{#if IsIGST}}
                                 {{G29 IGSTAmount}}
 
@@ -305,14 +305,14 @@
                                 0%
                                 {{/if}}
                             </td>
-                            <td class="print-controlwithoutbottom text-center">
+                            <td class="print-controlwithoutbottom text-center" data-currency>
                                 {{#if SGSTAmount}}
                                 {{G29 SGSTAmount}}
                                 {{else}}
                                 0
                                 {{/if}}
                             </td>
-                            <td class="print-controlwithoutbottom text-center">
+                            <td class="print-controlwithoutbottom text-center" data-currency>
                                 {{G29 TotalAmount}}
                             </td>
                         </tr>
@@ -321,10 +321,10 @@
                 </td>
                 {{#if IsIGST}}
                 <td class="lblControlHead print-control">IGST</td>
-                <td class="lblControlHead print-control text-right">{{G29 IGSTAmount}}</td>
+                <td class="lblControlHead print-control text-right" data-currency>{{G29 IGSTAmount}}</td>
                 {{else}}
                 <td class="lblControlHead print-control">CGST</td>
-                <td class="lblControlHead print-control text-right">{{G29 CGSTAmount}}</td>
+                <td class="lblControlHead print-control text-right" data-currency>{{G29 CGSTAmount}}</td>
                 {{/if}}
 
             </tr>
@@ -335,7 +335,7 @@
             <tr>
 
                 <td class="lblControlHead print-control">SGST</td>
-                <td class="lblControlHead print-control text-right">{{G29 SGSTAmount}}</td>
+                <td class="lblControlHead print-control text-right" data-currency>{{G29 SGSTAmount}}</td>
 
             </tr>
             {{/if}}
@@ -343,7 +343,7 @@
             <tr>
 
                 <td class="lblControlHead print-control">Kerala Flood Cess @{{G29 CessPercentage}}%</td>
-                <td class="lblControlHead print-control text-right">{{G29 CessAmount}}</td>
+                <td class="lblControlHead print-control text-right" data-currency>{{G29 CessAmount}}</td>
 
             </tr>
             {{/if}}
@@ -351,7 +351,7 @@
 
             <tr>
                 <td class="lblControlHead print-control">Grand Total</td>
-                <td class="lblControlHead print-control text-right">
+                <td class="lblControlHead print-control text-right" data-currency>
                     {{G29 TotalAmount}}
                 </td>
             </tr>

@@ -58,16 +58,19 @@
                                 </div>
                                 <div class="tabs-section-nav mt-3">
                                     <ul id="tab-gstfiling" class="nav" role="tablist">
-                                        <li class="nav-item">
-                                            <a data-toggle="tab" data-val="0" href="#" aria-controls="discover" role="tab" class="nav-link active">
-                                                <span class="nav-link-in">
+                                        @if (Convert.ToBoolean(ViewBag.HasInput) == true)
+                                        {
+                                            <li class="nav-item">
+                                                <a data-toggle="tab" data-val="0" href="#" aria-controls="discover" role="tab" class="nav-link">
+                                                    <span class="nav-link-in">
 
-                                                    @UIResources.Overview
+                                                        @UIResources.Overview
 
-                                                </span>
+                                                    </span>
 
-                                            </a>
-                                        </li>
+                                                </a>
+                                            </li>
+                                        }
                                         <li class="nav-item">
                                             <a data-toggle="tab" data-val="@DbConstants.GSTFilingType.Output" href="#" aria-controls="discover" role="tab" class="nav-link">
                                                 <span class="nav-link-in">
@@ -78,16 +81,19 @@
 
                                             </a>
                                         </li>
-                                        <li class="nav-item">
-                                            <a data-toggle="tab" data-val="@DbConstants.GSTFilingType.Input" href="#" aria-controls="discover" role="tab" class="nav-link">
-                                                <span class="nav-link-in">
+                                        @if (Convert.ToBoolean(ViewBag.HasInput) == true)
+                                        {
+                                            <li class="nav-item">
+                                                <a data-toggle="tab" data-val="@DbConstants.GSTFilingType.Input" href="#" aria-controls="discover" role="tab" class="nav-link">
+                                                    <span class="nav-link-in">
 
-                                                    @UIResources.Input
+                                                        @UIResources.Input
 
-                                                </span>
+                                                    </span>
 
-                                            </a>
-                                        </li>
+                                                </a>
+                                            </li>
+                                        }
                                         <li class="nav-item">
                                             <a data-toggle="tab" data-val="@DbConstants.GSTFilingType.GSTR1" href="#" aria-controls="discover" role="tab" class="nav-link">
                                                 <span class="nav-link-in">
@@ -97,15 +103,18 @@
 
                                             </a>
                                         </li>
-                                        <li class="nav-item">
-                                            <a data-toggle="tab" data-val="@DbConstants.GSTFilingType.GSTR2" href="#" aria-controls="discover" role="tab" class="nav-link">
-                                                <span class="nav-link-in">
+                                        @if (Convert.ToBoolean(ViewBag.HasInput) == true)
+                                        {
+                                            <li class="nav-item" data-hidden>
+                                                <a data-toggle="tab" data-val="@DbConstants.GSTFilingType.GSTR2" href="#" aria-controls="discover" role="tab" class="nav-link">
+                                                    <span class="nav-link-in">
 
-                                                    @UIResources.GSTR2
-                                                </span>
+                                                        @UIResources.GSTR2
+                                                    </span>
 
-                                            </a>
-                                        </li>
+                                                </a>
+                                            </li>
+                                        }
                                         <li class="nav-item">
                                             <a data-toggle="tab" data-val="@DbConstants.GSTFilingType.KeralaFloodCess" href="#" aria-controls="discover" role="tab" class="nav-link">
                                                 <span class="nav-link-in">
@@ -153,6 +162,14 @@
 
                 Report.GetGSTFiling();
             });
+            $("#tab-gstfiling li a[data-toggle=tab]").eq(0).addClass("active");
+            var val = $("#tab-gstfiling li a[data-toggle=tab].active").data("val");
+            if (GSTRPrints.indexOf(val) > -1) {
+                $("#btnPrint").hide();
+            } else {
+                $("#btnPrint").show();
+            }
+            Report.GetGSTFiling();
             $('#tab-gstfiling li a[data-toggle="tab"]').on('shown.bs.tab', function (e) {
                 var val = $(e.target).data("val");
                 if (GSTRPrints.indexOf(val) > -1) {
@@ -167,7 +184,7 @@
                 var id = $("#tab-gstfiling li a[data-toggle=tab].active").data("val");
                 obj.ContainerId = $('#dvGSTFiling').find("table"),
                     setExportTitle(obj)
-              
+
                 if (GSTRPrints.indexOf(id) > -1) {
                     obj.ContainerId = $('#gstrTable', $("#dvGSTFiling"))
                     obj.HtmlCntrl = $("#dvGSTFiling");

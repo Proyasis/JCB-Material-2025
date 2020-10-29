@@ -159,8 +159,11 @@ var PrintInvoice = (function () {
                                         obj.rowheight = 30;
                                         obj.PaperSize = "A4";
                                         AppCommon.ChangeSizeOrientation(obj)
+                                        AppCommon.FormatCurrencyControl(obj.printContainer, GlobalResources.RoundToDecimalPoint);
                                         AppCommon.PrintPaging(obj)
+                                      
                                         $(".section-content").mLoading("destroy")
+
                                     },
                                     rebind: rebind,
                                     paperSize: obj.PaperSize,

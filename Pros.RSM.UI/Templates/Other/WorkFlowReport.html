@@ -17,7 +17,7 @@
     </thead>
 
     {{#Vehicles}}
-    <tbody class="labels" style="cursor:pointer" onclick="$('[data-hidden]').hide();$(this).next('[data-hidden]').slideToggle();">
+    <tbody class="labels" style="cursor:pointer" onclick="$(this).next().slideToggle();">
         <tr class="w3-sand">
             <th class="red-margin"></th>
             <td class="text-left" colspan="6">
@@ -28,11 +28,11 @@
                 <strong> {{G29 MeterEnd}}</strong>
             </td>
             <th class="text-right">{{sum WorkFlows 'RentUnit'}}</th>
-            <th class="text-right">{{sum WorkFlows 'RentTotal'}}</th>
+            <th class="text-right" data-currency>{{sum WorkFlows 'RentTotal'}}</th>
 
         </tr>
     </tbody>
-    <tbody data-hidden style='{{Style}}'>
+    <tbody >
         {{#WorkFlows}}
         <tr>
             {{#if EndDate}}
@@ -66,7 +66,7 @@
             <td class="text-right">
                 {{G29 RentUnit}}
             </td>
-            <td class="text-right">
+            <td class="text-right" data-currency>
                 {{G29 RentTotal}}
             </td>
 

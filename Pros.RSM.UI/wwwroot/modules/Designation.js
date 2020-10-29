@@ -11,9 +11,10 @@
                     return $('#txtsearch').val();
                 }
             },
-            colNames: [Resources.RowKey, Resources.DesignationName, Resources.IsActive, Resources.Action],
+            colNames: [Resources.RowKey, Resources.Company, Resources.DesignationName, Resources.IsActive, Resources.Action],
             colModel: [
                 { key: true, hidden: true, name: 'RowKey', index: 'RowKey', editable: true },
+                { key: false, hidden: true, name: 'CompanyKey', index: 'CompanyKey', editable: true },
                 { key: false, name: 'DesignationName', index: 'DesignationName', editable: true, cellEdit: true, sortable: true, resizable: false },
                 { key: false, name: 'IsActive', index: 'IsActive', editable: true, formatter: formatActive, cellEdit: true, sortable: true, resizable: false },
                 { name: 'edit', search: false, index: 'RowKey', sortable: false, formatter: editLink, resizable: false },

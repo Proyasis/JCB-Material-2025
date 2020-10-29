@@ -1,4 +1,6 @@
-﻿.table-card {
+﻿@import "dashboard/_reset_basic.min.css";
+@import "dashboard/_padding_margin.min.css";
+.table-card {
     height: 100%;
 }
 
@@ -116,4 +118,109 @@
     border-radius: 2px;
     display: inline-block;
     margin-right: .5rem;
+}
+
+
+.b-dashed {
+    border-style: dashed !important;
+}
+
+.bt-dashed {
+    border-top-style: dashed !important;
+}
+
+.bl-dashed {
+    border-left-style: dashed !important;
+}
+
+.br-dashed {
+    border-right-style: dashed !important;
+}
+
+.bb-dashed {
+    border-bottom-style: dashed !important;
+}
+
+.b-dotted {
+    border-style: dotted !important;
+}
+
+.bt-dotted {
+    border-top-style: dotted !important;
+}
+
+.bl-dotted {
+    border-left-style: dotted !important;
+}
+
+.br-dotted {
+    border-right-style: dotted !important;
+}
+
+.bb-dotted {
+    border-bottom-style: dotted !important;
+}
+
+.b-double {
+    border-style: double !important;
+}
+
+.bt-double {
+    border-top-style: double !important;
+}
+
+.bl-double {
+    border-left-style: double !important;
+}
+
+.br-double {
+    border-right-style: double !important;
+}
+
+.bb-double {
+    border-bottom-style: double !important;
+}
+
+.b-groove {
+    border-style: groove !important;
+}
+
+.bt-groove {
+    border-top-style: groove !important;
+}
+
+.bl-groove {
+    border-left-style: groove !important;
+}
+
+.br-groove {
+    border-right-style: groove !important;
+}
+
+.bb-groove {
+    border-bottom-style: groove !important;
+}
+
+.btr-0 {
+    border-top-left-radius: 0 !important;
+    border-top-right-radius: 0 !important;
+}
+
+.bbr-0 {
+    border-bottom-left-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+}
+
+.brr-0 {
+    border-top-right-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+}
+
+.blr-0 {
+    border-top-left-radius: 0 !important;
+    border-bottom-left-radius: 0 !important;
+}
+
+.bar-0 {
+    border-radius: 0 !important;
 }

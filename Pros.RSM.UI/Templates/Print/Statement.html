@@ -112,9 +112,9 @@ Phone : {{Customer.MobileNumber}}
                         <tr reportheader>
                             <th colspan="5">{{OpeningBalanceText}}</th>
 
-                            <th class="amount" data-credit="{{CreditAmount}}">{{currency CreditAmount}}</th>
+                            <th class="amount" data-credit="{{CreditAmount}}" data-currency>{{G29 CreditAmount}}</th>
 
-                            <th class="amount" data-debit="{{DebitAmount}}">{{currency DebitAmount}}</th>
+                            <th class="amount" data-debit="{{DebitAmount}}" data-currency>{{G29 DebitAmount}}</th>
                             <th>
 
                             </th>
@@ -135,14 +135,14 @@ Phone : {{Customer.MobileNumber}}
 
                                 </td>
 
-                                <td class="amount">
-                                    {{currency RentAmount}}
+                                <td class="amount" data-currency>
+                                    {{G29 RentAmount}}
                                 </td>
                                 <td class="amount">
                                     {{G29 RentTypeUnit}} {{{RentTypeName}}}
                                 </td>
-                                <td class="amount">
-                                    {{currency RentTotal}}
+                                <td class="amount"  data-currency>
+                                    {{G29 RentTotal}}
 
                                 </td>
                                 {{#if RentTotal}}
@@ -150,30 +150,30 @@ Phone : {{Customer.MobileNumber}}
                                 <td class="amount bold"></td>
                                 <td class="amount bold"></td>
                                 {{else}}
-                                <td class="amount bold" data-credit="{{CreditAmount}}">
-                                    {{currency CreditAmount}}
+                                <td class="amount bold" data-credit="{{CreditAmount}}" data-currency>
+                                    {{G29 CreditAmount}}
 
                                 </td>
-                                <td class="amount bold" data-debit="{{DebitAmount}}">
-                                    {{currency DebitAmount}}
+                                <td class="amount bold" data-debit="{{DebitAmount}}" data-currency>
+                                    {{G29 DebitAmount}}
                                 </td>
                                 {{/if}}
 
-                                <td class="amount bold" data-balance>
-                                    {{currency BalanceAmount}}
+                                <td class="amount bold" data-balance data-currency>
+                                    {{G29 BalanceAmount}}
                                 </td>
                             </tr>
                             {{/Statements}}
                         </tbody>
                         <tr reportfooter>
                             <th colspan="5">Total</th>
-                            <th class="amount"> {{currency TotalCreditAmount}}</th>
-                            <th class="amount"> {{currency TotalDebitAmount}}</th>
+                            <th class="amount"  data-currency> {{G29 TotalCreditAmount}}</th>
+                            <th class="amount" data-currency> {{G29 TotalDebitAmount}}</th>
                             <th class="amount"> </th>
                         </tr>
                         <tr reportfooter>
                             <th data-closingtext colspan="7">{{ClosingBalanceText}}</th>
-                            <th data-closing class="amount">{{ClosingBalance}}</th>
+                            <th data-closing class="amount" data-currency>{{ClosingBalance}}</th>
                         </tr>
                         <tr reportfooter>
                             <th colspan="8" data-amountwords style="text-align:center"></th>

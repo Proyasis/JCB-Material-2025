@@ -6,12 +6,12 @@
             {{{Remarks}}}
         </div>
         {{#ifCond TotalAmount '>=' 0}}
-        <div class="col-3 text-success  text-right">
+        <div class="col-3 text-success  text-right" data-currency>
             {{{G29 TotalAmount}}}
         </div>
         {{else}}
-        <div class="col-3 text-danger text-right">
-            {{{G29 TotalAmount}}}
+        <div class="col-3 text-danger text-right" data-currency>
+            {{G29 TotalAmount}}
         </div>
         {{/ifCond}}
     </li>

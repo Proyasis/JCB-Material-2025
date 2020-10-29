@@ -108,14 +108,14 @@
                                                 <li class="list-group-item d-flex justify-content-between align-items-center p-0 border-0 mb-2">
                                                     @UIResources.DueAmount
 
-                                                    <span class="badge badge-pill w3-text-blue"> @string.Format("{0:G29}", item.DueAmount)</span>
+                                                    <span class="badge badge-pill w3-text-blue" data-currency> @string.Format("{0:G29}", item.DueAmount)</span>
                                                 </li>
                                                 @if ((item.Discount ?? 0) > 0)
                                                 {
                                                     <li class="list-group-item d-flex justify-content-between align-items-center p-0 border-0 mb-2">
                                                         @UIResources.Discount
 
-                                                        <span class="badge badge-pill w3-text-deep-orange">  @string.Format("{0:G29}", item.Discount)</span>
+                                                        <span class="badge badge-pill w3-text-deep-orange" data-currency>  @string.Format("{0:G29}", item.Discount)</span>
                                                     </li>
 
                                                 }
@@ -124,7 +124,7 @@
                                                     <li class="list-group-item d-flex justify-content-between align-items-center p-0 border-0 mb-2">
                                                         @UIResources.AmountReceived
 
-                                                        <span class="badge badge-pill w3-text-green">  @string.Format("{0:G29}", item.AmountReceived)</span>
+                                                        <span class="badge badge-pill w3-text-green" data-currency>  @string.Format("{0:G29}", item.AmountReceived)</span>
                                                     </li>
                                                 }
                                                 @if ((item.AmountReceived ?? 0) > 0 || (item.Discount ?? 0) > 0)
@@ -134,7 +134,7 @@
                                                         <li class="list-group-item d-flex justify-content-between align-items-center p-0 border-0 mb-2">
                                                             @UIResources.Advance
 
-                                                            <span class="badge badge-pill w3-text-amber">
+                                                            <span class="badge badge-pill w3-text-amber" data-currency>
                                                                 @string.Format("{0:G29}", Math.Abs((item.DueAmount ?? 0) - (item.Discount ?? 0) - (item.AmountReceived ?? 0)))
 
                                                             </span>
@@ -146,7 +146,7 @@
                                                         <li class="list-group-item d-flex justify-content-between align-items-center p-0 border-0 mb-2">
                                                             @UIResources.Balance
 
-                                                            <span class="badge badge-pill w3-text-red">
+                                                            <span class="badge badge-pill w3-text-red" data-currency>
                                                                 @string.Format("{0:G29}", ((item.DueAmount ?? 0) - (item.Discount ?? 0) - (item.AmountReceived ?? 0)))
 
                                                             </span>
@@ -181,7 +181,10 @@
                                 <button type="button" class="btn btn-danger  btn-sm" onclick="deleteTrip('@item.RowKey')"><i class="glyphicon glyphicon-trash"></i></button>
                             </li>
                             <li class="btn-group-vertical mt-2  float-right">
-                                <button type="button" class="btn btn-warning  btn-sm" data-href="@Url.Action("AddEditExpense", "Expense")" onclick="Trip.TripExpensePopup(this,'@item.RowKey','@item.VehicleKey','@item.DriverKey','@item.CleanerKey')"><i class="fa fa-money"></i> @UIResources.Expense</button>
+                                @if (Convert.ToBoolean(ViewBag.HasExpense) == true)
+                                {
+                                    <button type="button" class="btn btn-warning  btn-sm" data-href="@Url.Action("AddEditExpense", "Expense")" onclick="Trip.TripExpensePopup(this,'@item.RowKey','@item.VehicleKey','@item.DriverKey','@item.CleanerKey')"><i class="fa fa-money"></i> @UIResources.Expense</button>
+                                }
                                 <button type="button" class="btn btn-info  btn-sm mt-2" onclick="Trip.CustomerOldReceiptPopup('@item.CustomerKey','@item.RowKey')"><i class="fa fa-money"></i> @UIResources.Receipt</button>
                             </li>
                         </ul>

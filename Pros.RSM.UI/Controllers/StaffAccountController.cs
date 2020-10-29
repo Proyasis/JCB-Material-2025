@@ -1,12 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using NToastNotify;
 using Pros.RSM.Business.Common;
 using Pros.RSM.Business.Interfaces;
 using Pros.RSM.Business.Models.ViewModels;
+using System;
+using System.Collections.Generic;
 
 namespace Pros.RSM.UI.Controllers
 {
@@ -46,7 +44,7 @@ namespace Pros.RSM.UI.Controllers
             model.SortBy = sidx;
             model.SortOrder = sord;
             StaffList = StaffAccountService.GetAllStaffAccount(model);
-            var totalPage = (int)Math.Ceiling((float)model.TotalRecords / (float)rows);
+            var totalPage = (int)Math.Ceiling(model.TotalRecords / (float)rows);
             var jsonData = new
             {
                 total = totalPage,
@@ -57,33 +55,6 @@ namespace Pros.RSM.UI.Controllers
             return Json(jsonData);
         }
 
-        [HttpGet]
-        public JsonResult GetAllStaffReceipts(int StaffKey, DateTime? FromDate, DateTime? ToDate, int page, int rows, string sidx, string sord)
-        {
-            List<StaffPaymentModel> receiptList = new List<StaffPaymentModel>();
-            StaffDetailModel model = new StaffDetailModel();
-            model.RowKey = StaffKey;
-            model.FromDate = FromDate;
-            model.ToDate = ToDate;
-            model.PageIndex = page;
-            model.PageSize = rows;
-            model.SortBy = sidx;
-            model.SortOrder = sord;
-            receiptList = StaffAccountService.GetAllStaffReceipt(model);
-            int pageIndex = Convert.ToInt32(page) - 1;
-            int pageSize = rows;
-            long toatalRecords = model.TotalRecords;
-            var totalPage = (int)Math.Ceiling((float)toatalRecords / (float)rows);
-
-            var jsonData = new
-            {
-                total = totalPage,
-                page,
-                records = toatalRecords,
-                rows = receiptList
-            };
-            return Json(jsonData);
-        }
         [HttpGet]
         public JsonResult GetAllStaffPayments(int StaffKey, DateTime? FromDate, DateTime? ToDate, int page, int rows, string sidx, string sord)
         {
@@ -100,7 +71,7 @@ namespace Pros.RSM.UI.Controllers
             int pageIndex = Convert.ToInt32(page) - 1;
             int pageSize = rows;
             long toatalRecords = model.TotalRecords;
-            var totalPage = (int)Math.Ceiling((float)toatalRecords / (float)rows);
+            var totalPage = (int)Math.Ceiling(toatalRecords / (float)rows);
 
             var jsonData = new
             {
@@ -111,34 +82,6 @@ namespace Pros.RSM.UI.Controllers
             };
             return Json(jsonData);
         }
-        [HttpGet]
-        public JsonResult GetAllStaffAdvances(int StaffKey, DateTime? FromDate, DateTime? ToDate, int page, int rows, string sidx, string sord)
-        {
-            List<StaffPaymentModel> advanceList = new List<StaffPaymentModel>();
-            StaffDetailModel model = new StaffDetailModel();
-            model.RowKey = StaffKey;
-            model.FromDate = FromDate;
-            model.ToDate = ToDate;
-            model.PageIndex = page;
-            model.PageSize = rows;
-            model.SortBy = sidx;
-            model.SortOrder = sord;
-            advanceList = StaffAccountService.GetAllStaffAdvance(model);
-            int pageIndex = Convert.ToInt32(page) - 1;
-            int pageSize = rows;
-            long toatalRecords = model.TotalRecords;
-            var totalPage = (int)Math.Ceiling((float)toatalRecords / (float)rows);
-
-            var jsonData = new
-            {
-                total = totalPage,
-                page,
-                records = toatalRecords,
-                rows = advanceList
-            };
-            return Json(jsonData);
-        }
-
 
 
         [HttpPost]
@@ -291,6 +234,69 @@ namespace Pros.RSM.UI.Controllers
         }
         #endregion
         #region Advance
+        [HttpGet]
+        [ActionAuthenticationAttribute(MenuCode = MenuConstants.SalaryAdvance, ActionCode = ActionConstants.MenuAccess)]
+        public IActionResult SalaryAdvanceList()
+        {
+            StaffSalaryModel model = new StaffSalaryModel();
+            ViewBag.Staffs = selectListService.FillStaffs();
+            return View(model);
+        }
+        [HttpGet]
+        public JsonResult GetAllStaffAdvances(int StaffKey, DateTime? FromDate, DateTime? ToDate, int page, int rows, string sidx, string sord)
+        {
+            List<StaffPaymentModel> advanceList = new List<StaffPaymentModel>();
+            StaffDetailModel model = new StaffDetailModel();
+            model.RowKey = StaffKey;
+            model.FromDate = FromDate;
+            model.ToDate = ToDate;
+            model.PageIndex = page;
+            model.PageSize = rows;
+            model.SortBy = sidx;
+            model.SortOrder = sord;
+            advanceList = StaffAccountService.GetAllStaffAdvance(model);
+            int pageIndex = Convert.ToInt32(page) - 1;
+            int pageSize = rows;
+            long toatalRecords = model.TotalRecords;
+            var totalPage = (int)Math.Ceiling(toatalRecords / (float)rows);
+
+            var jsonData = new
+            {
+                total = totalPage,
+                page,
+                records = toatalRecords,
+                rows = advanceList
+            };
+            return Json(jsonData);
+        }
+
+        [HttpGet]
+        public JsonResult GetAllStaffReceipts(int StaffKey, DateTime? FromDate, DateTime? ToDate, int page, int rows, string sidx, string sord)
+        {
+            List<StaffPaymentModel> receiptList = new List<StaffPaymentModel>();
+            StaffDetailModel model = new StaffDetailModel();
+            model.RowKey = StaffKey;
+            model.FromDate = FromDate;
+            model.ToDate = ToDate;
+            model.PageIndex = page;
+            model.PageSize = rows;
+            model.SortBy = sidx;
+            model.SortOrder = sord;
+            receiptList = StaffAccountService.GetAllStaffReceipt(model);
+            int pageIndex = Convert.ToInt32(page) - 1;
+            int pageSize = rows;
+            long toatalRecords = model.TotalRecords;
+            var totalPage = (int)Math.Ceiling(toatalRecords / (float)rows);
+
+            var jsonData = new
+            {
+                total = totalPage,
+                page,
+                records = toatalRecords,
+                rows = receiptList
+            };
+            return Json(jsonData);
+        }
 
         [ActionAuthenticationAttribute(MenuCode = MenuConstants.StaffAccount, ActionCode = ActionConstants.AddEdit)]
         [HttpGet]
@@ -571,7 +577,7 @@ namespace Pros.RSM.UI.Controllers
             model.SortBy = sidx;
             model.SortOrder = sord;
             StaffList = StaffAccountService.GetAllStaffSalary(model);
-            var totalPage = (int)Math.Ceiling((float)model.TotalRecords / (float)rows);
+            var totalPage = (int)Math.Ceiling(model.TotalRecords / (float)rows);
             var jsonData = new
             {
                 total = totalPage,
@@ -738,5 +744,7 @@ namespace Pros.RSM.UI.Controllers
         }
 
         #endregion
+
+
     }
 }

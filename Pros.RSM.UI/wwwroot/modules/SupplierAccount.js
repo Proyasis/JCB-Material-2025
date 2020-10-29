@@ -71,9 +71,10 @@
     }
     function formatBalanceAmount(cellValue, options, rowdata, action) {
         cellValue = parseFloat(cellValue) ? parseFloat(cellValue) : null;
+        var cellValueText = cellValue ? AppCommon.FormatCurrency(Math.abs(cellValue)) : cellValue;
         if (cellValue)
-            return cellValue >= 0 ? '<i class="fa fa-arrow-up w3-text-red m-2" aria-hidden="true"></i>' + Math.abs(cellValue)
-                : '<i class="fa fa-arrow-down w3-text-green  m-2" aria-hidden="true"></i>' + Math.abs(cellValue);
+            return cellValue >= 0 ? '<i class="fa fa-arrow-up w3-text-red m-2" aria-hidden="true"></i>' + cellValueText
+                : '<i class="fa fa-arrow-down w3-text-green  m-2" aria-hidden="true"></i>' + cellValueText;
         else
             return "";
     }
@@ -121,7 +122,7 @@
                 colModel: [
                     { key: true, hidden: true, name: 'RowKey', index: 'RowKey', editable: true },
                     { key: false, name: 'PaymentDate', index: 'PaymentDate', editable: true, cellEdit: true, sortable: true, resizable: false, formatter: 'date', formatoptions: { newformat: 'd/m/Y' } },
-                    { key: false, name: 'AmountPaid', index: 'AmountPaid', editable: true, cellEdit: true, sortable: true, resizable: false },
+                    { key: false, name: 'AmountPaid', index: 'AmountPaid', editable: true, cellEdit: true, sortable: true, resizable: false, formatter: 'currencyFmatter'  },
                     { name: 'edit', search: false, index: 'RowKey', sortable: false, formatter: editTransactionLink, resizable: false, width: 200 },
                 ],
                 gridview: true,
@@ -177,6 +178,7 @@
                 var response = this;
                 $("#dvSupplierStatement").html(response);
                 SupplierAccount.AppendStatmentDetails();
+                AppCommon.FormatCurrencyControl($("#dvSupplierStatement"), GlobalResources.RoundToDecimalPoint);
             });
         } else {
 
@@ -249,6 +251,7 @@
                                     obj.PaperSize = dataSet.paper ? dataSet.paper : "A4";
                                     AppCommon.ChangeSizeOrientation(obj)
                                     AppCommon.PrintPaging(obj)
+                                    AppCommon.FormatCurrencyControl(obj.printContainer, GlobalResources.RoundToDecimalPoint);
                                     $("#dvSupplierStatement").mLoading("destroy");
                                 }
                             });

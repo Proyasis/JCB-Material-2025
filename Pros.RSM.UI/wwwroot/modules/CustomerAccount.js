@@ -71,9 +71,10 @@
     }
     function formatBalanceAmount(cellValue, options, rowdata, action) {
         cellValue = parseFloat(cellValue) ? parseFloat(cellValue) : null;
+        var cellValueText = cellValue ? AppCommon.FormatCurrency(Math.abs(cellValue)) : cellValue;
         if (cellValue)
-            return cellValue >= 0 ? '<i class="fa fa-arrow-down w3-text-green m-2" aria-hidden="true"></i>' + Math.abs(cellValue)
-                : '<i class="fa fa-arrow-up w3-text-red  m-2" aria-hidden="true"></i>' + Math.abs(cellValue);
+            return cellValue >= 0 ? '<i class="fa fa-arrow-down w3-text-green m-2" aria-hidden="true"></i>' + cellValueText
+                : '<i class="fa fa-arrow-up w3-text-red  m-2" aria-hidden="true"></i>' + cellValueText;
         else
             return "";
     }
@@ -121,7 +122,7 @@
                 colModel: [
                     { key: true, hidden: true, name: 'RowKey', index: 'RowKey', editable: true },
                     { key: false, name: 'PaymentDate', index: 'PaymentDate', editable: true, cellEdit: true, sortable: true, resizable: false, formatter: 'date', formatoptions: { newformat: 'd/m/Y' } },
-                    { key: false, name: 'PaidAmount', index: 'PaidAmount', editable: true, cellEdit: true, sortable: true, resizable: false },
+                    { key: false, name: 'PaidAmount', index: 'PaidAmount', editable: true, cellEdit: true, sortable: true, resizable: false, formatter: 'currencyFmatter' },
                     { name: 'edit', search: false, index: 'RowKey', sortable: false, formatter: editTransactionLink, resizable: false, width: 200 },
                 ],
                 gridview: true,
@@ -176,6 +177,7 @@
             AjaxHelper.ajaxAsync("POST", $("#hdnCustomerAccountDetails").val(), { model: obj }, function () {
                 var response = this;
                 $("#dvCustomerStatement").html(response);
+                AppCommon.FormatCurrencyControl($("#dvCustomerStatement"), GlobalResources.RoundToDecimalPoint);
                 CustomerAccount.AppendStatmentDetails();
             });
         } else {
@@ -302,6 +304,8 @@
                                     obj.rowheight = 30;
                                     obj.PaperSize = dataSet.paper ? dataSet.paper : "A4";
                                     AppCommon.ChangeSizeOrientation(obj)
+                                    AppCommon.FormatCurrencyControl(obj.printContainer, GlobalResources.RoundToDecimalPoint);
+
                                     AppCommon.PrintPaging(obj)
                                     $("#dvCustomerStatement").mLoading("destroy");
                                 }
@@ -332,16 +336,16 @@
             var debit = $("[data-debit]", item).data("debit");
             debit = parseFloat(debit) ? parseFloat(debit) : 0;
             ClosingBalance = ClosingBalance + (credit - debit);
-            $("[data-balance]", item).html(AppCommon.FormatCurrency(AppCommon.RoundTo(ClosingBalance, GlobalResources.RoundToDecimalPoint)));
+            $("[data-balance]", item).html(AppCommon.RoundTo(ClosingBalance, GlobalResources.RoundToDecimalPoint));
         });
         var AmountInWords = AppCommon.AmounToWords(AppCommon.RoundTo(Math.abs(ClosingBalance), GlobalResources.RoundToDecimalPoint))
         if (ClosingBalance < 0) {
-            ClosingBalance = AppCommon.FormatCurrency(AppCommon.RoundTo(Math.abs(ClosingBalance), GlobalResources.RoundToDecimalPoint));
+            ClosingBalance = AppCommon.RoundTo(Math.abs(ClosingBalance), GlobalResources.RoundToDecimalPoint);
             $("[data-closing-credit],[data-closing]", container).html(ClosingBalance);
             $("[data-closingtext]", container).html(Resources.Advance);
         }
         else {
-            ClosingBalance = AppCommon.FormatCurrency(AppCommon.RoundTo(ClosingBalance, GlobalResources.RoundToDecimalPoint));
+            ClosingBalance = AppCommon.RoundTo(ClosingBalance, GlobalResources.RoundToDecimalPoint);
             $("[data-closing-debit],[data-closing]", container).html(ClosingBalance);
             $("[data-closingtext]", container).html(Resources.Balance);
         }

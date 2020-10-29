@@ -63,11 +63,11 @@
                             </span>
                         }*@
                 </td>
-                <td class="unit text-center">@string.Format("{0:G29}", item.RentAmount)</td>
+                <td class="unit text-center" data-currency>@string.Format("{0:G29}", item.RentAmount)</td>
                 <td class="qty text-center">@string.Format("{0:G29}", item.RentTypeUnit) @string.Format("{0:G29}", item.RentTypeName)</td>
                 @if (item.CashFlowTypeKey == 1)
                 {
-                    <td class="unit text-right w3-text-red">
+                    <td class="unit text-right w3-text-red" data-currency>
 
                         @string.Format("{0:G29}", Math.Abs(item.TotalAmount ?? 0))
                     </td>
@@ -79,7 +79,7 @@
                 }
                 @if (item.CashFlowTypeKey == 2)
                 {
-                    <td class="unit text-right w3-text-green">
+                    <td class="unit text-right w3-text-green" data-currency>
 
                         @string.Format("{0:G29}", Math.Abs(item.TotalAmount ?? 0))
                     </td>
@@ -101,15 +101,15 @@
             <td></td>
             <td></td>
             <td class="unit text-right blue-doule-border">
-                <strong>
+                <strong data-currency>
                     @string.Format("{0:G29}", Math.Abs(Model.Where(row => row.CashFlowTypeKey == 1).Select(row => row.TotalAmount ?? 0).DefaultIfEmpty().Sum() + Math.Abs((Convert.ToDecimal(ViewBag.OpeningBalance) > 0 ? Convert.ToDecimal(ViewBag.OpeningBalance) : 0))))
                 </strong>
 
 
             </td>
-            <td class="unit text-right blue-doule-border">
+            <td class="unit text-right blue-doule-border" >
 
-                <strong>
+                <strong data-currency>
                     @string.Format("{0:G29}", Math.Abs(Model.Where(row => row.CashFlowTypeKey == 2).Select(row => (row.TotalAmount ?? 0)).DefaultIfEmpty().Sum() + Math.Abs((Convert.ToDecimal(ViewBag.OpeningBalance) < 0 ? Convert.ToDecimal(ViewBag.OpeningBalance) : 0))))
                 </strong>
 

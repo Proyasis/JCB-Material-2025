@@ -35,7 +35,7 @@
                 </td>
                 @if (item.Amount >= 0)
                 {
-                    <td class="unit text-right w3-text-green">
+                    <td class="unit text-right w3-text-green"  data-currency>
 
                         @string.Format("{0:G29}", item.Amount)
                     </td>
@@ -44,7 +44,7 @@
                 else
                 {
                     <td></td>
-                    <td class="unit text-right w3-text-red">
+                    <td class="unit text-right w3-text-red"  data-currency>
 
                         @string.Format("{0:G29}", Math.Abs(item.Amount ?? 0))
                     </td>
@@ -58,12 +58,12 @@
                 <strong>  Total</strong>  
             </td>
 
-            <td class="unit text-right w3-text-green">
+            <td class="unit text-right w3-text-green"  data-currency>
 
                 @string.Format("{0:G29}", Model.Where(x => x.Amount > 0).Select(x => x.Amount).DefaultIfEmpty().Sum())
             </td>
 
-            <td class="unit text-right w3-text-red">
+            <td class="unit text-right w3-text-red"  data-currency>
 
                 @string.Format("{0:G29}", Math.Abs(Model.Where(x => x.Amount < 0).Select(x => x.Amount??0).DefaultIfEmpty().Sum()))
             </td>
@@ -79,14 +79,14 @@
             </td>
             @if (Convert.ToDecimal(ViewBag.ClosingBalance) >= 0)
             {
-                <td class="unit text-right w3-text-green" colspan="2">
+                <td class="unit text-right w3-text-green" colspan="2"  data-currency>
 
                     @string.Format("{0:G29}", Convert.ToDecimal(ViewBag.ClosingBalance))
                 </td>
             }
             else
             {
-                <td class="unit text-right w3-text-red" colspan="2">
+                <td class="unit text-right w3-text-red" colspan="2"  data-currency>
 
                     @string.Format("{0:G29}", Convert.ToDecimal(ViewBag.ClosingBalance))
                 </td>

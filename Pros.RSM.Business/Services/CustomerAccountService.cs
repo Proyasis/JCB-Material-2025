@@ -858,8 +858,8 @@ namespace Pros.RSM.Business.Services
                                         RowKey = row.RowKey,
                                         AdvanceKey = null,
                                         AmountReceived = row.PaidAmount,
-                                        TotalAmount = row.ReceiptKeyNavigation.CustomerKeyNavigation.OpeningBalance,
-                                        PaidAmount = dbContext.CustomerRepayment.Where(x => x.RowKey != row.RowKey && row.AdvanceKey == null).Select(x => x.PaidAmount).DefaultIfEmpty().Sum()
+                                        TotalAmount = Math.Abs(row.ReceiptKeyNavigation.CustomerKeyNavigation.OpeningBalance ?? 0),
+                                        PaidAmount = dbContext.CustomerRepayment.Where(x => x.RowKey != row.RowKey && x.ReceiptKeyNavigation.CustomerKey == row.ReceiptKeyNavigation.CustomerKey && row.AdvanceKey == null).Select(x => x.PaidAmount).DefaultIfEmpty().Sum()
                                     }).Union(dbContext.CustomerOpening.Where(row => row.OpeningBalance < 0 && row.CustomerKey == model.CustomerKey && (Math.Abs(row.OpeningBalance) - (row.OpeningReceipt.Any() ? row.OpeningReceipt.Select(x => x.ReceivedAmount).DefaultIfEmpty().Sum() : 0) > 0))
                                     .Select(row => new CustomerRepaymentModel
                                     {
@@ -867,7 +867,7 @@ namespace Pros.RSM.Business.Services
                                         AdvanceKey = null,
                                         AmountReceived = null,
                                         TotalAmount = Math.Abs(row.OpeningBalance),
-                                        PaidAmount = dbContext.CustomerRepayment.Where(x => x.AdvanceKey == null).Select(x => x.PaidAmount).DefaultIfEmpty().Sum()
+                                        PaidAmount = dbContext.CustomerRepayment.Where(x => x.AdvanceKey == null && x.ReceiptKeyNavigation.CustomerKey == row.CustomerKey).Select(x => x.PaidAmount).DefaultIfEmpty().Sum()
                                     })).Union(dbContext.CustomerRepayment.Where(row => row.ReceiptKey == model.RowKey)
                                     .Select(row => new CustomerRepaymentModel
                                     {

@@ -88,20 +88,21 @@
                                     <div class="tabs-section-nav mt-3">
                                         <ul id="tab-incomestatement" class="nav" role="tablist">
                                             <li class="nav-item">
-                                                <a data-toggle="tab" data-val="1" href="#" aria-controls="discover" role="tab" class="nav-link active">
+                                                <a data-toggle="tab" data-val="2" href="#" aria-controls="discover" role="tab" class="nav-link active">
                                                     <span class="nav-link-in">
 
-                                                        @UIResources.Detailed
-
+                                                        @UIResources.Overview
                                                     </span>
 
                                                 </a>
                                             </li>
+
                                             <li class="nav-item">
-                                                <a data-toggle="tab" data-val="2" href="#" aria-controls="discover" role="tab" class="nav-link">
+                                                <a data-toggle="tab" data-val="1" href="#" aria-controls="discover" role="tab" class="nav-link">
                                                     <span class="nav-link-in">
 
-                                                        @UIResources.VehicleSummary
+                                                        @UIResources.Detailed
+
                                                     </span>
 
                                                 </a>
@@ -137,10 +138,7 @@
 
         $(document).ready(function () {
 
-            $("#StartDate,#EndDate").each(function () {
-                var val = moment($(this).val(), ["DD/MM/YYYY HH:mm:ss"]).format("DD/MM/YYYY hh:mm A")
-                $(this).val(val);
-            })
+            
             AppCommon.FormatDateInput();
             Report.GetIncomeStatement();
             $('#tab-incomestatement li a[data-toggle="tab"]').on('shown.bs.tab', function (e) {

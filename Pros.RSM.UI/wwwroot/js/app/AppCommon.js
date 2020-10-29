@@ -432,7 +432,22 @@ var AppCommon = (function () {
         });
         autoExpand();
     }
+    var formatCurrencyControl = function (_this, round) {
+        $("[data-currency]", _this).each(function () {
+            var value = $(this).val();
+            if (parseFloat(value)) {
+                value = AppCommon.FormatCurrency(value, round);
+                $(this).val(value);
+            } else {
+                value = $(this).html();
+                if (parseFloat(value)) {
+                    value = AppCommon.FormatCurrency(value, round);
+                    $(this).html(value);
+                }
+            }
 
+        });
+    }
 
 
     //var customRepeaterRemoteMethod = function () {
@@ -1974,9 +1989,13 @@ var AppCommon = (function () {
         n = n * 1;
         return parseFloat(n).toString();
     }
-    var formatCurrency = function (n) {
+    var formatCurrency = function (n, round) {
         var x = n;
         x = x.toString();
+        var sign = parseFloat(x) && parseFloat(x) < 0 ? "-" : "";
+        x = parseFloat(x) ? Math.abs(x) : x;
+        x = x.toString();
+        x = parseFloat(x) && round ? parseFloat(x).toFixed(round) : x;
         var afterPoint = '';
         if (x.indexOf('.') > 0)
             afterPoint = x.substring(x.indexOf('.'), x.length);
@@ -1988,7 +2007,7 @@ var AppCommon = (function () {
             lastThree = ',' + lastThree;
         var res = otherNumbers.replace(/\B(?=(\d{2})+(?!\d))/g, ",") + lastThree + afterPoint;
 
-        return res;
+        return sign + res;
 
     }
     var xml2Json = function (xml, tab) {
@@ -2557,25 +2576,7 @@ var AppCommon = (function () {
         Handlebars.registerHelper('G29', function (value) {
             return (value && parseFloat(value) != undefined ? parseFloat(parseFloat(value).toFixed(GlobalResources.RoundToDecimalPoint)) : value)
         });
-        Handlebars.registerHelper('currency', function (value) {
-            if (!value)
-                return value;
 
-            var x = value;
-            x = x.toString();
-            var afterPoint = '';
-            if (x.indexOf('.') > 0)
-                afterPoint = x.substring(x.indexOf('.'), x.length);
-            x = Math.floor(x);
-            x = x.toString();
-            var lastThree = x.substring(x.length - 3);
-            var otherNumbers = x.substring(0, x.length - 3);
-            if (otherNumbers != '')
-                lastThree = ',' + lastThree;
-            var res = otherNumbers.replace(/\B(?=(\d{2})+(?!\d))/g, ",") + lastThree + afterPoint;
-
-            return res;
-        });
         Handlebars.registerHelper('sum', function (item, key) {
             if (item) {
                 var total = item.reduce(function (sum, item) {
@@ -2659,6 +2660,7 @@ var AppCommon = (function () {
         FormatMonthInput: formatMonthInput,
         FormatDayInput: formatDayInput,
         FormatInputCase: formatInputCase,
+        FormatCurrencyControl: formatCurrencyControl,
         CustomRepeaterRemoteMethod: customRepeaterRemoteMethod,
         CustomRemoteMethod: customRemoteMethod,
         GetAccountBalanceById: getAccountBalanceById,

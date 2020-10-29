@@ -24,7 +24,7 @@
                 { key: false, name: 'ExpenseTypeName', index: 'ExpenseTypeName', editable: true, cellEdit: true, sortable: true, resizable: false },
                 //{ key: false, name: 'ExpenseName', index: 'ExpenseName', editable: true, cellEdit: true, sortable: true, resizable: false },
                 { key: false, name: 'ExpenseDate', index: 'ExpenseDate', editable: true, cellEdit: true, sortable: true, resizable: false, formatter: 'date', formatoptions: { newformat: 'd/m/Y' } },
-                { key: false, name: 'Amount', index: 'Amount', editable: true, cellEdit: true, sortable: true, resizable: false },
+                { key: false, name: 'Amount', index: 'Amount', editable: true, cellEdit: true, sortable: true, resizable: false, formatter: 'currencyFmatter' },
                 { key: false, name: 'VehicleName', index: 'VehicleName', editable: true, cellEdit: true, sortable: true, resizable: false },
                 { key: false, name: 'SpentByStaffName', index: 'SpentByStaffName', editable: true, cellEdit: true, sortable: true, resizable: false },
                 { key: false, name: 'Remarks', index: 'Remarks', editable: true, cellEdit: true, sortable: true, resizable: false },

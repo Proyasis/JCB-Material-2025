@@ -1,9 +1,5 @@
-﻿using System;
+﻿using Pros.RSM.Business.Models.ViewModels;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Pros.RSM.Business.Models.ViewModels;
 
 namespace Pros.RSM.Business.Interfaces
 {
@@ -12,6 +8,6 @@ namespace Pros.RSM.Business.Interfaces
         //List<SelectListModel> GetBranches();
 
         List<MenuViewModel> GetMenuByUserId(MenuViewModel model);
-      
+        bool CheckCompanyMenu(string MenuCode);
     }
 }

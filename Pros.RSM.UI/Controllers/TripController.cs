@@ -18,13 +18,15 @@ namespace Pros.RSM.UI.Controllers
         private ICustomerService customerService;
         private ICustomerAccountService customerAccountService;
         private ISiteService siteService;
+        private ISharedService sharedService;
         public IHostingEnvironment hostingEnvironment;
         public TripController(ITripService objTripService,
             ISelectListService objSelectListService,
              ICustomerService objCustomerService,
              ICustomerAccountService objCustomerAccountService,
              ISiteService objSiteService,
-            IStaffService objStaffService,
+             IStaffService objStaffService,
+             ISharedService objSharedService,
             IToastNotification objToastNotification,
             IHostingEnvironment objHostingEnvironment) : base(objStaffService, objToastNotification)
         {
@@ -33,6 +35,7 @@ namespace Pros.RSM.UI.Controllers
             this.customerService = objCustomerService;
             this.customerAccountService = objCustomerAccountService;
             this.siteService = objSiteService;
+            this.sharedService = objSharedService;
             this.hostingEnvironment = objHostingEnvironment;
         }
 
@@ -64,7 +67,7 @@ namespace Pros.RSM.UI.Controllers
 
             List<TripModel> TripList = new List<TripModel>();
             TripList = tripService.GetAllTrip(model);
-
+            ViewBag.HasExpense = sharedService.CheckCompanyMenu(MenuConstants.Expense);
             ViewBag.TotalRecords = model.TotalRecords;
             ViewBag.started = model.StartedCount;
             ViewBag.today = model.TodayCount;
@@ -96,6 +99,7 @@ namespace Pros.RSM.UI.Controllers
             if (Trip.RowKey == 0)
                 Trip.IsAllocated = true;
             FillDropdowns(Trip);
+            ViewBag.HasExpense = sharedService.CheckCompanyMenu(MenuConstants.Expense);
             return View(Trip);
         }
         [ActionAuthenticationAttribute(MenuCode = MenuConstants.Trip, ActionCode = ActionConstants.AddEdit)]
@@ -110,7 +114,7 @@ namespace Pros.RSM.UI.Controllers
             Trip.TripStatusKey = DbConstants.TripStatus.Finished;
             Trip.IsAllocated = false;
             FillDropdowns(Trip);
-
+            ViewBag.HasExpense = sharedService.CheckCompanyMenu(MenuConstants.Expense);
             return View("AddEditTrip", Trip);
         }
         [HttpPost]
@@ -228,7 +232,7 @@ namespace Pros.RSM.UI.Controllers
                 Trip = new TripModel();
             }
             FillDropdowns(Trip);
-
+            ViewBag.HasExpense = sharedService.CheckCompanyMenu(MenuConstants.Expense);
             return PartialView(Trip);
         }
 

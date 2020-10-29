@@ -141,9 +141,14 @@ namespace Pros.RSM.Business.Services
                       {
                           RowKey = row.RowKey,
                           PaymentDate = row.ReceiptDate,
+                          StaffKey = row.StaffKey,
                           AmountPaid = row.AmountReceived,
                           Remarks = row.Remarks
                       });
+                if (model.RowKey != 0)
+                {
+                    lstStaffPayment = lstStaffPayment.Where(row => row.StaffKey == model.RowKey);
+                }
                 if (model.FromDate != null && model.ToDate != null)
                 {
                     lstStaffPayment = lstStaffPayment.Where(row => row.PaymentDate >= model.FromDate && row.PaymentDate <= model.ToDate);
@@ -218,14 +223,19 @@ namespace Pros.RSM.Business.Services
                 var Take = model.PageSize;
                 var Skip = (model.PageIndex - 1) * model.PageSize;
 
-                IQueryable<StaffPaymentModel> lstStaffPayment = dbContext.StaffAdvance.Where(row => row.StaffKey == model.RowKey)
+                IQueryable<StaffPaymentModel> lstStaffPayment = dbContext.StaffAdvance
                       .Select(row => new StaffPaymentModel
                       {
                           RowKey = row.RowKey,
+                          StaffKey = row.StaffKey,
                           PaymentDate = row.PaymentDate,
                           AmountPaid = row.AdvanceAmount,
                           Remarks = row.Remarks
                       });
+                if (model.RowKey != 0)
+                {
+                    lstStaffPayment = lstStaffPayment.Where(row => row.StaffKey == model.RowKey);
+                }
                 if (model.FromDate != null && model.ToDate != null)
                 {
                     lstStaffPayment = lstStaffPayment.Where(row => row.PaymentDate >= model.FromDate && row.PaymentDate <= model.ToDate);
@@ -848,7 +858,7 @@ namespace Pros.RSM.Business.Services
         private void CreateStaffReimburse(StaffPaymentModel masterModel)
         {
             Int64 maxKey = dbContext.StaffReimbursement.Select(p => p.RowKey).DefaultIfEmpty().Max();
-            foreach (StaffRepaymentModel model in masterModel.StaffPayments.Where(x => x.RowKey == 0 && (x.AmountReceived ?? 0) > 0 &&(new byte[] { DbConstants.StaffPaymentType.Reimbursement, DbConstants.StaffPaymentType.PaymentReimbursement }).Contains(x.StaffTransactionTypeKey)))
+            foreach (StaffRepaymentModel model in masterModel.StaffPayments.Where(x => x.RowKey == 0 && (x.AmountReceived ?? 0) > 0 && (new byte[] { DbConstants.StaffPaymentType.Reimbursement, DbConstants.StaffPaymentType.PaymentReimbursement }).Contains(x.StaffTransactionTypeKey)))
             {
                 StaffReimbursement StaffReimbursement = new StaffReimbursement();
 
@@ -970,7 +980,7 @@ namespace Pros.RSM.Business.Services
                                     {
                                         RowKey = row.RowKey,
                                         StaffTransactionTypeKey = DbConstants.StaffPaymentType.PaymentReimbursement,
-                                        StaffTransactionTypeName = UIResources.Supplier + ApplicationResources.BlankSpace+ UIResources.Payment + ApplicationResources.BlankSpace + UIResources.Reimburse,
+                                        StaffTransactionTypeName = UIResources.Supplier + ApplicationResources.BlankSpace + UIResources.Payment + ApplicationResources.BlankSpace + UIResources.Reimburse,
                                         PaymentDate = row.StaffPaymentKeyNavigation.PaymentDate,
                                         StaffAdvanceKey = row.StaffPaymentKey ?? 0,
                                         AmountReceived = row.ReimburseAmount,

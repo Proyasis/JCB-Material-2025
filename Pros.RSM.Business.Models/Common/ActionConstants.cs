@@ -43,6 +43,7 @@ namespace Pros.RSM.Business.Models.ViewModels
         public const string PurchaseInvoice = "PINV";
         public const string SupplierAccount = "SUPPACC";
         public const string Supplier = "SUPPLR";
+        public const string SalaryAdvance = "SLRADV";
         //public const string Employee = "EMP";
 
         //public const string Department = "DPT";

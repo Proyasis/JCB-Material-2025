@@ -1,13 +1,11 @@
-﻿using System;
-using System.Web;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
+using NToastNotify;
 using Pros.RSM.Business.Common;
 using Pros.RSM.Business.Interfaces;
 using Pros.RSM.Business.Models.ViewModels;
-using NToastNotify;
+using System;
+using System.Collections.Generic;
+using System.Linq;
 
 namespace Pros.RSM.UI.Controllers
 {
@@ -15,10 +13,12 @@ namespace Pros.RSM.UI.Controllers
     {
         private IExpenseTypeService ExpenseTypeService;
         public ISelectListService selectListService;
-        public ExpenseTypeController(IExpenseTypeService objExpenseTypeService, ISelectListService objSelectListService, IStaffService objStaffService, IToastNotification objToastNotification) : base(objStaffService, objToastNotification)
+        public ISharedService sharedService;
+        public ExpenseTypeController(IExpenseTypeService objExpenseTypeService, ISelectListService objSelectListService, ISharedService objSharedService, IStaffService objStaffService, IToastNotification objToastNotification) : base(objStaffService, objToastNotification)
         {
             this.ExpenseTypeService = objExpenseTypeService;
             this.selectListService = objSelectListService;
+            this.sharedService = objSharedService;
         }
 
         [ActionAuthenticationAttribute(MenuCode = MenuConstants.ExpenseType, ActionCode = ActionConstants.MenuAccess)]
@@ -38,6 +38,7 @@ namespace Pros.RSM.UI.Controllers
                 ExpenseType = new ExpenseTypeModel();
             }
             FillDropdownList(ExpenseType);
+            ViewBag.HasPurchase = sharedService.CheckCompanyMenu(MenuConstants.PurchaseInvoice);
             return PartialView(ExpenseType);
         }
 
@@ -85,7 +86,7 @@ namespace Pros.RSM.UI.Controllers
             int pageIndex = Convert.ToInt32(page) - 1;
             int pageSize = rows;
             int toatalRecords = ExpenseTypeList.Count();
-            var totalPage = (int)Math.Ceiling((float)toatalRecords / (float)rows);
+            var totalPage = (int)Math.Ceiling(toatalRecords / (float)rows);
 
             var jsonData = new
             {

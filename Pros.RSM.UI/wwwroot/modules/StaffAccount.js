@@ -71,9 +71,10 @@
     }
     function formatBalanceAmount(cellValue, options, rowdata, action) {
         cellValue = parseFloat(cellValue) ? parseFloat(cellValue) : null;
+        var cellValueText = cellValue ? AppCommon.FormatCurrency(Math.abs(cellValue)) : cellValue;
         if (cellValue)
-            return cellValue < 0 ? '<i class="fa fa-arrow-down w3-text-green  m-2" aria-hidden="true"></i>' + Math.abs(cellValue)
-                : '<i class="fa fa-arrow-up w3-text-red  m-2" aria-hidden="true"></i>' + Math.abs(cellValue);
+            return cellValue < 0 ? '<i class="fa fa-arrow-down w3-text-green  m-2" aria-hidden="true"></i>' + cellValueText
+                : '<i class="fa fa-arrow-up w3-text-red  m-2" aria-hidden="true"></i>' + cellValueText;
         else
             return "";
     }
@@ -120,12 +121,14 @@
                     }
                 },
                 colNames: [Resources.RowKey, Resources.Date, Resources.Amount,
-
+                Resources.Remarks,
                 Resources.Action],
                 colModel: [
                     { key: true, hidden: true, name: 'RowKey', index: 'RowKey', editable: true },
                     { key: false, name: 'PaymentDate', index: 'PaymentDate', editable: true, cellEdit: true, sortable: true, resizable: false, formatter: 'date', formatoptions: { newformat: 'd/m/Y' } },
-                    { key: false, name: 'AmountPaid', index: 'AmountPaid', editable: true, cellEdit: true, sortable: true, resizable: false },
+                    { key: false, name: 'AmountPaid', index: 'AmountPaid', editable: true, cellEdit: true, sortable: true, resizable: false, formatter: 'currencyFmatter' },
+                    { key: false, name: 'Remarks', index: 'Remarks', editable: true, cellEdit: true, sortable: true, resizable: false },
+
                     { name: 'edit', search: false, index: 'RowKey', sortable: false, formatter: editTransactionLink, resizable: false, width: 200 },
                 ],
                 gridview: true,
@@ -176,6 +179,7 @@
             var response = this;
             $("#dvStaffStatement").html(response)
             StaffAccount.AppendStatmentDetails();
+            AppCommon.FormatCurrencyControl($("#dvStaffStatement"), GlobalResources.RoundToDecimalPoint);
         });
 
     }
@@ -408,7 +412,8 @@
     }
     function formatAmount(cellValue, options, rowdata, action) {
         if (cellValue) {
-            return rowdata.IsAddition ? '<span class="w3-text-green">' + cellValue + '</span>' : '<span class="w3-text-red">' + -cellValue + '</span>';
+            cellValue = AppCommon.FormatCurrency(cellValue);
+            return rowdata.IsAddition ? '<span class="w3-text-green">' + cellValue + '</span>' : '<span class="w3-text-red">' + "-" + cellValue + '</span>';
         } else
             return null
     }
@@ -613,8 +618,8 @@
                 { key: false, name: 'StaffName', index: 'StaffName', editable: true, cellEdit: true, sortable: true, resizable: false },
                 { key: false, name: 'FromDate', index: 'FromDate', formatter: formatSalaryDate, editable: true, cellEdit: true, sortable: true, resizable: false },
                 //{ key: false, name: 'MobileNumber', index: 'MobileNumber', editable: true, cellEdit: true, sortable: true, resizable: false },
-                { key: false, name: 'TotalSalary', index: 'TotalSalary', editable: true, cellEdit: true, sortable: true, resizable: false },
-                { name: 'edit', search: false, index: 'RowKey', sortable: false, formatter: editSalaryLink, resizable: false},
+                { key: false, name: 'TotalSalary', index: 'TotalSalary', editable: true, cellEdit: true, sortable: true, resizable: false, formatter: 'currencyFmatter' },
+                { name: 'edit', search: false, index: 'RowKey', sortable: false, formatter: editSalaryLink, resizable: false },
             ],
             gridview: true,
             autoencode: true,
@@ -659,34 +664,34 @@
                     beforeProcessing: function (data) {
                         var rows = [];
                         var model = $.extend(true, {}, StaffWageDetailModel);
-                        if (item.MonthlySalary) {
+                        if (parseFloat(item.MonthlySalary)) {
                             model.WageTypeName = Resources.BasicSalary;
                             model.TotalWage = item.MonthlySalary;
                             model.IsAddition = true;
                             rows.push(model)
                         }
-                        if (item.BattaPaid) {
+                        if (parseFloat(item.BattaPaid)) {
                             model = $.extend(true, {}, StaffWageDetailModel);
                             model.WageTypeName = Resources.BattaAmount;
                             model.TotalWage = item.BattaPaid;
                             model.IsAddition = true;
                             rows.push(model)
                         }
-                        if (item.ReimbursePaid) {
+                        if (parseFloat(item.ReimbursePaid)) {
                             model = $.extend(true, {}, StaffWageDetailModel);
                             model.WageTypeName = Resources.Reimburse;
                             model.TotalWage = item.ReimbursePaid;
                             model.IsAddition = true;
                             rows.push(model)
                         }
-                        if (item.AdvanceDeducted) {
+                        if (parseFloat(item.AdvanceDeducted)) {
                             model = $.extend(true, {}, StaffWageDetailModel);
                             model.WageTypeName = Resources.Advance;
                             model.TotalWage = item.AdvanceDeducted;
                             model.IsAddition = false;
                             rows.push(model)
                         }
-                        if (item.LossOfPayAmount) {
+                        if (parseFloat(item.LossOfPayAmount)) {
                             model = $.extend(true, {}, StaffWageDetailModel);
                             model.WageTypeName = Resources.LOP;
                             model.TotalWage = item.LossOfPayAmount;

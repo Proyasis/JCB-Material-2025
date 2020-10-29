@@ -244,8 +244,7 @@ namespace Pros.RSM.UI.Controllers
             cusReceipt.ReceiptDate = ReceiptDate;
             cusReceipt.TripKey = TripKey;
             CustomerAccountService.FillTripReceipts(cusReceipt);
-            if (cusReceipt.TripKey == null)
-                CustomerAccountService.FillAdvances(cusReceipt);
+            CustomerAccountService.FillAdvances(cusReceipt);
             cusReceipt.IsDeductionAutomatic = IsDeductionAutomatic ?? false;
             return PartialView(cusReceipt);
 

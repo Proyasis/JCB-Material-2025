@@ -19,7 +19,7 @@
 
         <tr>
             <td>@string.Format("{0:dd/MM/yyyy}", Model.TripReceipts[i].ReceiptDate)</td>
-            <td>@string.Format("{0:G29}", Model.TripReceipts[i].AmountReceived)</td>
+            <td data-currency>@string.Format("{0:G29}", Model.TripReceipts[i].AmountReceived)</td>
 
             <td>
                 @if (!Model.TripReceipts[i].IsReadOnly)

@@ -79,7 +79,7 @@
 
     .ui-jqgrid tr.ui-row-ltr td, .ui-jqgrid tr.ui-row-rtl td {
         border-bottom: 1px solid #E1E1E1;
-        padding: 2px 0px;
+        padding: 2px 1px;
         border-color: #E1E1E1;
         text-indent: 2px;
     }

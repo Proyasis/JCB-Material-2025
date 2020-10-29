@@ -10,14 +10,14 @@ namespace Pros.RSM.UI.Controllers
     public class ReportController : BaseController
     {
         private IReportService reportService;
-
         public ISelectListService selectListService;
+        public ISharedService sharedService;
 
-
-        public ReportController(IReportService objReportService, ISelectListService objSelectListService, IStaffService objStaffService, IToastNotification objToastNotification) : base(objStaffService, objToastNotification)
+        public ReportController(IReportService objReportService, ISelectListService objSelectListService, ISharedService objSharedService, IStaffService objStaffService, IToastNotification objToastNotification) : base(objStaffService, objToastNotification)
         {
             this.reportService = objReportService;
             this.selectListService = objSelectListService;
+            this.sharedService = objSharedService;
         }
         [ActionAuthenticationAttribute(MenuCode = MenuConstants.DayBook, ActionCode = ActionConstants.MenuAccess)]
         [HttpGet]
@@ -78,6 +78,7 @@ namespace Pros.RSM.UI.Controllers
         {
             ExpenseModel model = new ExpenseModel();
             model.ExpenseDate = DateTimeUTC.Now;
+            ViewBag.HasInput = sharedService.CheckCompanyMenu(MenuConstants.PurchaseInvoice);
             return View(model);
         }
 
