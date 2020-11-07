@@ -1,0 +1,63 @@
+﻿<div class="card table-card rounded-0">
+    <div class="row-table">
+        <div class="col-sm-6 p-3 h-100 br">
+            <a href="Trip/TripList/{{dbconstants 'TripScheduleStatus' 'Started'}}">
+                <div class="row highlighted">
+                    <div class="col-sm-4">
+                        <i class="fa fa-flag fa-2x w3-text-green"></i>
+                    </div>
+                    <div class="col-sm-8 text-md-center">
+                        <h5>{{StartedCount}}</h5>
+
+                        <span>Started</span>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="col-sm-6 p- h-1003">
+            <a href="Trip/TripList/{{dbconstants 'TripScheduleStatus' 'Today'}}">
+                <div class="row highlighted">
+                    <div class="col-sm-4">
+                        <i class="fa fa-calendar-o fa-2x w3-text-purple" data-day="{{dateformat DateToday 'DD'}}"></i>
+                    </div>
+                    <div class="col-sm-8 text-md-center">
+                        <h5>{{TodayCount}}</h5>
+
+                        <span>Today</span>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+    <div class="row-table">
+        <div class="col-sm-6 p-3 h-100 br">
+            <a href="Trip/TripList/{{dbconstants 'TripScheduleStatus' 'Pending'}}">
+                <div class="row highlighted">
+                    <div class="col-sm-4">
+                        <i class="fa fa-history fa-2x w3-text-red"></i>
+                    </div>
+                    <div class="col-sm-8 text-md-center">
+                        <h5>{{PendingCount}}</h5>
+
+                        <span>Pending</span>
+                    </div>
+
+                </div>
+            </a>
+        </div>
+        <div class="col-sm-6 p-3 h-100">
+            <a href="Trip/TripList/{{dbconstants 'TripScheduleStatus' 'Tomorrow'}}">
+                <div class="row highlighted">
+                    <div class="col-sm-4">
+                        <i class="fa fa-calendar-o fa-2x w3-text-yellow" data-day="{{dateformat DateTomorrow 'DD'}}"></i>
+                    </div>
+                    <div class="col-sm-8 text-md-center">
+                        <h5>{{TomorrowCount}}</h5>
+
+                        <span>Tomorrow</span>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+</div>

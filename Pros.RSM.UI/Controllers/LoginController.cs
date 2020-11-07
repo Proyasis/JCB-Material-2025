@@ -1,33 +1,35 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
-using Pros.RSM.Business.Models.ViewModels;
-using Microsoft.AspNetCore.Mvc;
-using Pros.RSM.Business.Interfaces;
-using System.Security.Claims;
+﻿using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
-using Microsoft.AspNetCore.Authentication;
-using Pros.RSM.Business.Common;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.IdentityModel.Tokens;
-using System.IdentityModel.Tokens.Jwt;
-using System.Text;
+using Newtonsoft.Json;
 using NToastNotify;
+using Pros.RSM.Business.Common;
+using Pros.RSM.Business.Interfaces;
+using Pros.RSM.Business.Models.Security;
+using Pros.RSM.Business.Models.ViewModels;
+using Pros.RSM.UI;
+using System;
+using System.Collections.Generic;
+using System.IdentityModel.Tokens.Jwt;
+using System.Linq;
 using System.Net.Http;
 using System.Net.Http.Headers;
-using Newtonsoft.Json;
-using Pros.RSM.Business.Models.Security;
-using Pros.RSM.UI;
+using System.Security.Claims;
+using System.Text;
+using System.Threading.Tasks;
 
 namespace Pros.RSM.UI.Controllers
 {
     public class LoginController : BaseController
     {
         private ILoginService loginService;
+        public ISharedService sharedService;
 
-        public LoginController(ILoginService objLoginService, IStaffService objStaffService, IToastNotification objToastNotification) : base(objStaffService, objToastNotification)
+        public LoginController(ILoginService objLoginService, ISharedService objSharedService, IStaffService objStaffService, IToastNotification objToastNotification) : base(objStaffService, objToastNotification)
         {
             this.loginService = objLoginService;
+            this.sharedService = objSharedService;
         }
 
         public IActionResult Index()
@@ -89,8 +91,47 @@ namespace Pros.RSM.UI.Controllers
                     //    return RedirectToAction("ChangePassword", new { userName = model.LoginUsername });
                     ViewBag.TokenString = model.UserPrincipalData.TokenString;
                     if (string.IsNullOrEmpty(model.ReturnUrl))
+                    {
+                      
+                        //UserPermissionViewModel permissionModel = new UserPermissionViewModel();
+                        //permissionModel.MenuCode = MenuConstants.Dashboard;
+                        //permissionModel.ActionCode = ActionConstants.MenuAccess;
+                        //if ((new short[] { DbConstants.Designation.Driver, DbConstants.Designation.Operator }).Contains(loginModel.User.DesignationKey??0))
+                        //{
+
+                        //    if (sharedService.CheckCompanyMenu(MenuConstants.Dashboard) && this.actionPermisionService.CheckUserPermission(permissionModel).IsSuccessful)
+                        //    {
+                        //        return RedirectToAction("Index", "Dashboard");
+                        //    }
+                        //    else
+                        //    {
+                        //        permissionModel.MenuCode = MenuConstants.Trip;
+                        //        permissionModel.ActionCode = ActionConstants.MenuAccess;
+                        //        if (this.actionPermisionService.CheckUserPermission(permissionModel).IsSuccessful)
+                        //        {
+                        //            return RedirectToAction("TripList", "Trip");
+                        //        }
+                        //        else
+                        //        {
+                        //            return RedirectToAction("Index", "Home");
+                        //        }
+                        //    }
+
+
+                        //}
+                        //else
+                        //{
+                        //    if (sharedService.CheckCompanyMenu(MenuConstants.Dashboard) && (loginModel.User.RoleKey == DbConstants.Role.Admin || this.actionPermisionService.CheckUserPermission(permissionModel).IsSuccessful))
+                        //    {
+                        //        return RedirectToAction("Index", "Dashboard");
+                        //    }
+                        //    else
+                        //    {
+                        //        return RedirectToAction("Index", "Home");
+                        //    }
+                        //}
                         return RedirectToAction("Index", "Home");
-                    //return RedirectToAction("PeopleView", "People", new { appUserKey = loginModel.User });
+                    }
                     else
                         return Redirect(model.ReturnUrl);
                 }

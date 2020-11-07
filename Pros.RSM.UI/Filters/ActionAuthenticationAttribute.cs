@@ -1,18 +1,12 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
-using System.Web;
-using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Controllers;
 using Microsoft.AspNetCore.Mvc.Filters;
-using Pros.RSM.Business.Interfaces;
 using Pros.RSM.Business.Models.Resources;
-using Pros.RSM.Business.Models.Security;
 using Pros.RSM.Business.Models.ViewModels;
-using Pros.RSM.Business.Services;
 using Pros.RSM.UI.Controllers;
+using System;
+using System.Collections.Generic;
+using System.Linq;
 
 namespace Pros.RSM.UI
 {
@@ -36,65 +30,65 @@ namespace Pros.RSM.UI
                 //}
 
                 bool allowed = false;
+                var baseController = (BaseController)filterContext.Controller;
 
-                if (DbConstants.User.RoleKey != DbConstants.Role.Admin)
+                UserPermissionViewModel model = new UserPermissionViewModel();
+                if (ActionCode == ActionConstants.AddEdit)
                 {
-                    UserPermissionViewModel model = new UserPermissionViewModel();
-                    if (ActionCode == ActionConstants.AddEdit)
+                    var id = DecryptParameters(filterContext).Select(row => row.Value).FirstOrDefault();
+                    if (id == null || (id ?? "0").ToString() == "0")
                     {
-                        var id = DecryptParameters(filterContext).Select(row => row.Value).FirstOrDefault();
-                        if (id == null || (id ?? "0").ToString() == "0")
-                        {
-                            model.ActionCode = ActionConstants.Add;
-                        }
-                        else
-                        {
-                            model.ActionCode = ActionConstants.Edit;
-                        }
+                        model.ActionCode = ActionConstants.Add;
                     }
                     else
                     {
-                        model.ActionCode = ActionCode;
+                        model.ActionCode = ActionConstants.Edit;
                     }
-                    model.MenuCode = MenuCode;
-                    var baseController = (BaseController)filterContext.Controller;
+                }
+                else
+                {
+                    model.ActionCode = ActionCode;
+                }
+                model.MenuCode = MenuCode;
 
-                    model=baseController.actionPermisionService.CheckUserPermission(model);
-                    allowed = model.IsSuccessful;
-                    if (!allowed)
+
+                model = baseController.actionPermisionService.CheckUserPermission(model);
+                allowed = model.IsSuccessful;
+                if (!allowed)
+                {
+
+                    //if (baseController != null)
+                    //    baseController.Toastr = (baseController.TempData["Toastr"] as Toastr) ?? new Toastr();
+
+                    var isAjax = filterContext.HttpContext.Request.Headers["X-Requested-With"] == "XMLHttpRequest" || filterContext.HttpContext.Request.Headers.Where(x => x.Key.ToLower() == "authentication").Any();
+                    if (isAjax)
                     {
+                        var response = filterContext.HttpContext.Response;
+                        response.Headers.Add("X-NToastNotify-Title", UIResources.AccessDenied);
+                        response.Headers.Add("X-NToastNotify-Type", ToastType.Error.ToString());
+                        response.Headers.Add("X-NToastNotify-Messages", string.Format(UIResources.ActionPermisionMessage, model.ActionName, model.MenuName));
+                        filterContext.Result = new EmptyResult();
+                    }
+                    else
+                    {
+                        baseController.AddToastMessage(UIResources.AccessDenied, string.Format(UIResources.ActionPermisionMessage, model.ActionName, model.MenuName), ToastType.Error);
 
-                        //if (baseController != null)
-                        //    baseController.Toastr = (baseController.TempData["Toastr"] as Toastr) ?? new Toastr();
-
-                        var isAjax = filterContext.HttpContext.Request.Headers["X-Requested-With"] == "XMLHttpRequest" || filterContext.HttpContext.Request.Headers.Where(x => x.Key.ToLower() == "authentication").Any();
-                        if (isAjax)
+                        if (filterContext.HttpContext.Request.Headers["Referer"].FirstOrDefault() != null)
                         {
-                            var response = filterContext.HttpContext.Response;
-                            response.Headers.Add("X-NToastNotify-Title", UIResources.AccessDenied);
-                            response.Headers.Add("X-NToastNotify-Type", ToastType.Error.ToString());
-                            response.Headers.Add("X-NToastNotify-Messages", string.Format(UIResources.ActionPermisionMessage, model.ActionName, model.MenuName));
-                            filterContext.Result = new EmptyResult();
+                            filterContext.Result = new RedirectResult(filterContext.HttpContext.Request.Headers["Referer"].ToString(), false);
+                            // baseController.TempData["Toastr"] = baseController.Toastr;
+
                         }
                         else
                         {
-                            baseController.AddToastMessage(UIResources.AccessDenied, string.Format(UIResources.ActionPermisionMessage, model.ActionName, model.MenuName), ToastType.Error);
-
-                            if (filterContext.HttpContext.Request.Headers["Referer"].FirstOrDefault() != null)
-                            {
-                                filterContext.Result = new RedirectResult(filterContext.HttpContext.Request.Headers["Referer"].ToString(), false);
-                                // baseController.TempData["Toastr"] = baseController.Toastr;
-
-                            }
-                            else
-                            {
-                                // baseController.ViewData["Toastr"] = baseController.Toastr;
-                                filterContext.Result = new EmptyResult();
-                            }
+                            // baseController.ViewData["Toastr"] = baseController.Toastr;
+                            filterContext.Result = new EmptyResult();
                         }
-
                     }
+
                 }
+
+
             }
         }
 
@@ -205,7 +199,7 @@ namespace Pros.RSM.UI
                 //}
                 return decryptedParameters;
             }
-            catch (Exception e)
+            catch (Exception)
             {
                 return new Dictionary<string, object>();
             }
@@ -213,7 +207,6 @@ namespace Pros.RSM.UI
 
         private Object TryConvertTo(Type type, string input)
         {
-            Object result = null;
             var t = type;
             try
             {
@@ -326,7 +319,7 @@ namespace Pros.RSM.UI
                 //}
                 return decryptedParameters;
             }
-            catch (Exception e)
+            catch (Exception)
             {
                 return new Dictionary<string, object>();
             }
@@ -334,7 +327,6 @@ namespace Pros.RSM.UI
 
         private Object TryConvertTo(Type type, string input)
         {
-            Object result = null;
             var t = type;
             try
             {

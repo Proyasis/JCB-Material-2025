@@ -29,8 +29,8 @@
                 { key: false, hidden: true, name: 'Type', index: 'Type', editable: true },
                 { key: false, name: 'StaffName', index: 'StaffName', editable: true, cellEdit: true, sortable: true, resizable: false },
                 { key: false, hidden: (Type == DbConstants.TripScheduleStatus.Pending), name: 'CollectionDate', index: 'CollectionDate', editable: true, cellEdit: true, sortable: true, resizable: false, formatter: 'date', formatoptions: { newformat: 'd/m/Y' } },
-                { key: false, name: 'Amount', index: 'Amount', editable: true, cellEdit: true, sortable: true, resizable: false, formatter: 'currencyFmatter'  },
-                { key: false, hidden: (Type == DbConstants.TripScheduleStatus.Pending), name: 'ExpenseAmount', index: 'ExpenseAmount', formatter: 'currencyFmatter' , editable: true, cellEdit: true, sortable: true, resizable: false },
+                { key: false, name: 'Amount', index: 'Amount', editable: true, cellEdit: true, sortable: true, resizable: false, formatter: 'currencyFmatter' },
+                { key: false, hidden: (Type == DbConstants.TripScheduleStatus.Pending), name: 'ExpenseAmount', index: 'ExpenseAmount', formatter: 'currencyFmatter', editable: true, cellEdit: true, sortable: true, resizable: false },
                 { name: 'edit', search: false, index: 'StaffKey', sortable: false, formatter: editLink, resizable: false },
             ],
             gridview: true,
@@ -95,7 +95,14 @@
                 }, 500);
             },
             rebind: function (result) {
-                $("#grid").jqGrid('setGridParam', { datatype: 'json' }).trigger('reloadGrid');
+                if ($("#dvOutstandingPayment")[0]) {
+                    Dashboard.GetCashInStaffHand();
+                    Dashboard.GetRecentActivity();
+                }
+                else {
+                    $("#grid").jqGrid('setGridParam', { datatype: 'json' }).trigger('reloadGrid');
+                }
+              
             }
         }, url);
     }
@@ -147,8 +154,13 @@
                 data: { model: obj },
                 success: function (result) {
                     if (result.IsSuccessful) {
-                        var url = $("#hdnDailyCollectionList").val();
-                        window.location.href = url;
+                        if ($("#dvOutstandingPayment")[0]) {
+                            Dashboard.GetCashInStaffHand();
+                        }
+                        else {
+                            var url = $("#hdnDailyCollectionList").val();
+                            window.location.href = url;
+                        }
                     } else {
                         toastr.error(result.Message)
 

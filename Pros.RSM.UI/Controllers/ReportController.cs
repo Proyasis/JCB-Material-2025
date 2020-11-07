@@ -21,17 +21,33 @@ namespace Pros.RSM.UI.Controllers
         }
         [ActionAuthenticationAttribute(MenuCode = MenuConstants.DayBook, ActionCode = ActionConstants.MenuAccess)]
         [HttpGet]
-        public IActionResult DayBook()
+        public IActionResult DayBook(long? From, long? To)
         {
             CustomerModel model = new CustomerModel();
-            model.FromDate = DateTimeUTC.Now;
-            model.ToDate = DateTimeUTC.Now;
+            if (From != null)
+            {
+                model.FromDate = new DateTime(1970, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc).AddSeconds(From ?? 0).ToLocalTime();
+            }
+            else
+            {
+                model.FromDate = DateTimeUTC.Now;
+            }
+
+            if (To != null)
+            {
+                model.ToDate = new DateTime(1970, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc).AddSeconds(To ?? 0).ToLocalTime();
+            }
+            else
+            {
+                model.ToDate = DateTimeUTC.Now;
+            }
             return View(model);
         }
         [HttpPost]
         public IActionResult GetDayBook(CustomerModel model)
         {
             List<ExpenseModel> ReportList = new List<ExpenseModel>();
+
             ReportList = reportService.GetDayBook(model);
             ViewBag.OpeningBalance = model.OpeningBalance;
             ViewBag.ClosingBalance = model.ClosingBalance;
@@ -39,11 +55,27 @@ namespace Pros.RSM.UI.Controllers
         }
         [ActionAuthenticationAttribute(MenuCode = MenuConstants.IncomeStatement, ActionCode = ActionConstants.MenuAccess)]
         [HttpGet]
-        public IActionResult IncomeStatement()
+        public IActionResult IncomeStatement(long? From, long? To)
         {
             CustomerModel model = new CustomerModel();
-            model.FromDate = DateTimeUTC.Now;
-            model.ToDate = DateTimeUTC.Now;
+            if (From != null)
+            {
+                model.FromDate = new DateTime(1970, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc).AddSeconds(From ?? 0).ToLocalTime();
+            }
+            else
+            {
+                model.FromDate = DateTimeUTC.Now;
+            }
+
+            if (To != null)
+            {
+                model.ToDate = new DateTime(1970, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc).AddSeconds(To ?? 0).ToLocalTime();
+            }
+            else
+            {
+                model.ToDate = DateTimeUTC.Now;
+            }
+
             ViewBag.Customers = selectListService.FillCustomers();
             ViewBag.Vehicles = selectListService.FillVehicle();
             ViewBag.Employees = selectListService.FillStaffs();

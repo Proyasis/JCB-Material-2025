@@ -41,10 +41,21 @@ namespace Pros.RSM.UI.Controllers
 
         [ActionAuthenticationAttribute(MenuCode = MenuConstants.Trip, ActionCode = ActionConstants.MenuAccess)]
         [HttpGet]
-        public IActionResult TripList(byte? id)
+        public IActionResult TripList(byte? id, long? From, long? To)
         {
             TripModel model = new TripModel();
-            model.TripStatusKey = id ?? DbConstants.TripStatus.Started;
+            model.TripScheduleStatusKey = id ?? DbConstants.TripStatus.Started;
+
+            if (From != null)
+            {
+                model.FromDate = new DateTime(1970, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc).AddSeconds(From ?? 0).ToLocalTime();
+            }
+
+            if (To != null)
+            {
+                model.ToDate = new DateTime(1970, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc).AddSeconds(To ?? 0).ToLocalTime();
+            }
+
             FillDropdowns(model);
             model.Vehicles = selectListService.FillVehicle();
             var StatementURL = string.Format(UrlConstants.CustomInvoiceURL + "Statement.html", DbConstants.User.CompanyKey);

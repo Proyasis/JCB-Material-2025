@@ -10,20 +10,39 @@
     {
         if (Menu.MenuDetails.Count > 0)
         {
-            <li class="grey with-sub nav-parent">
-                <span>
-                    <i class="fa @Menu.IconClassName"></i>
-                    <span class="lbl">@Menu.MenuTypeName</span>
-                </span>
-                <ul>
-                    @foreach (var MenuItem in Menu.MenuDetails)
-                    {
-                        <li><a id="@MenuItem.MenuCode" menuitems href="@Url.Action(MenuItem.ActionName, MenuItem.ControllerName)"> <i class="fa fa-dot-circle-o"></i><span class="lbl pl-4">@MenuItem.MenuName</span></a></li>
-                    }
+            if (Menu.RowKey == DbConstants.MenuType.Dashboard)
+            {
+                <li class="grey nav-parent">
+                    @{
 
-                </ul>
-            </li>
+                        var MenuItem = Menu.MenuDetails.FirstOrDefault();
+                    }
+                    <a id="@MenuItem.MenuCode" menuitems href="@Url.Action(MenuItem.ActionName, MenuItem.ControllerName)">
+
+                        <i class="fa @MenuItem.IconClassName"></i>
+                        <span class="lbl">@MenuItem.MenuName</span>
+                    </a>
+
+                </li>
+            }
+            else
+            {
+                <li class="grey with-sub nav-parent">
+                    <span>
+                        <i class="fa @Menu.IconClassName"></i>
+                        <span class="lbl">@Menu.MenuTypeName</span>
+                    </span>
+                    <ul>
+                        @foreach (var MenuItem in Menu.MenuDetails)
+                        {
+                            <li><a id="@MenuItem.MenuCode" menuitems href="@Url.Action(MenuItem.ActionName, MenuItem.ControllerName)"> <i class="fa fa-dot-circle-o"></i><span class="lbl pl-4">@MenuItem.MenuName</span></a></li>
+                        }
+
+                    </ul>
+                </li>
+            }
         }
+
     }
 
 </ul>

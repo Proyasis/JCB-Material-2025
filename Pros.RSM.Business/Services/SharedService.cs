@@ -76,6 +76,7 @@ namespace Pros.RSM.Business.Services
             {
                 menuList = dbContext.MenuType.Where(row => row.IsActive).OrderBy(row => row.DisplayOrder).Select(row => new MenuViewModel
                 {
+                    RowKey = row.RowKey,
                     MenuTypeName = row.MenuTypeName,
                     IconClassName = row.IconClassName,
                     MenuDetails = dbContext.MenuAction.Where(M => M.IsActive && (!M.MenuKeyNavigation.CompanyMenu.Any(x => x.IsActive) || M.MenuKeyNavigation.CompanyMenu.Any(x => x.IsActive && x.CompanyKey == DbConstants.User.CompanyKey)) && (!M.MenuKeyNavigation.CompanyMenu.Any(x => !x.IsActive && x.CompanyKey == DbConstants.User.CompanyKey)) && M.MenuKeyNavigation.IsActive && M.MenuKeyNavigation.MenuTypeKeyNavigation.IsActive && M.MenuKeyNavigation.MenuTypeKey == row.RowKey && M.ActionKey == 1 && !NonMenuCodes.Contains(M.MenuKeyNavigation.MenuCode)

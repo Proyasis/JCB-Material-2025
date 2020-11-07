@@ -40,71 +40,80 @@
         @{
             Model.PageIndex = 1;
             Model.PageSize = 10;
-            Model.TripScheduleStatusKey = DbConstants.TripScheduleStatus.Today;
+            Model.TripScheduleStatusKey = Model.TripScheduleStatusKey == 0 ? DbConstants.TripScheduleStatus.Today : Model.TripScheduleStatusKey;
 
         }
         @Html.HiddenFor(m => m.PageIndex)
         @Html.HiddenFor(m => m.PageSize)
         @Html.HiddenFor(m => m.TripScheduleStatusKey)
 
-        <div class="grid-nav-bar form-row mb-2">
-
-            <div class="col-lg-2 col-sm-3 col-6">
-                <fieldset class="form-group">
-                    @Html.TextBoxFor(m => m.CustomerName, new { @class = "input-control form-control form-control-sm", @placeholder = UIResources.Name, @id = "txtCustomerName" })
-                </fieldset>
-            </div>
-
-            <div class="col-lg-2 col-sm-3 col-6" data-hidden>
-                <fieldset class="form-group">
-                    @Html.TextBoxFor(m => m.FromDate, "{0:dd/MM/yyyy}", new { @class = "input-control form-control form-control-sm", @data_input_type = "date", @data_inputmask = "'alias': 'dd/mm/yyyy'", @placeholder = UIResources.FromDate })
-                </fieldset>
-            </div>
-            <div class="col-lg-2 col-sm-3 col-6" data-hidden>
-                <fieldset class="form-group">
-                    @Html.TextBoxFor(m => m.ToDate, "{0:dd/MM/yyyy}", new { @class = "input-control form-control form-control-sm", @data_input_type = "date", @data_inputmask = "'alias': 'dd/mm/yyyy'", @placeholder = UIResources.ToDate })
-                </fieldset>
-            </div>
-            <div class="col-lg-2 col-sm-3 col-6">
-                <fieldset class="form-group">
-                    @Html.DropDownListFor(m => m.VehicleKey, new SelectList(Model.Vehicles, "RowKey", "Text"), UIResources.Vehicle, new { @class = "input-control form-control form-control-sm form-control-smselectpicker", @id = "ddlVehicle" })
-                </fieldset>
-            </div>
-            @if (DbConstants.Designation.Driver == DbConstants.User.DesignationKey || DbConstants.Designation.Operator == DbConstants.User.DesignationKey)
-            {
-                {
-                    Model.DriverKey = DbConstants.User.StaffKey ?? 0;
-
-                }
-                @Html.HiddenFor(m => m.DriverKey)
-            }
-            else
-            {
+        <div class="grid-nav-bar mb-2">
+            <div class="form-row">
                 <div class="col-lg-2 col-sm-3 col-6">
                     <fieldset class="form-group">
-                        @Html.DropDownListFor(m => m.DriverKey, new SelectList(Model.Drivers, "RowKey", "Text"), UIResources.Driver, new { @class = "input-control form-control form-control-sm form-control-smselectpicker", @id = "ddlDriver" })
-                    </fieldset>
-                </div>
-            }
-            @if (DbConstants.Designation.Cleaner == DbConstants.User.DesignationKey)
-            {
-                {
-                    Model.CleanerKey = DbConstants.User.StaffKey;
-
-                }
-                @Html.HiddenFor(m => m.CleanerKey)
-            }
-            else
-            {
-                <div class="col-lg-2 col-sm-3 col-6">
-                    <fieldset class="form-group">
-                        @Html.DropDownListFor(m => m.CleanerKey, new SelectList(Model.Cleaners, "RowKey", "Text"), UIResources.Cleaner, new { @class = "input-control form-control form-control-sm form-control-smselectpicker", @id = "ddlCleaner" })
+                        @Html.TextBoxFor(m => m.CustomerName, new { @class = "input-control form-control form-control-sm", @placeholder = UIResources.Name, @id = "txtCustomerName" })
                     </fieldset>
                 </div>
 
-            }
+                <div class="col-lg-2 col-sm-3 col-6" data-hidden>
+                    <fieldset class="form-group">
+                        @Html.TextBoxFor(m => m.FromDate, "{0:dd/MM/yyyy}", new { @class = "input-control form-control form-control-sm", @data_input_type = "date", @data_inputmask = "'alias': 'dd/mm/yyyy'", @placeholder = UIResources.FromDate })
+                    </fieldset>
+                </div>
+                <div class="col-lg-2 col-sm-3 col-6" data-hidden>
+                    <fieldset class="form-group">
+                        @Html.TextBoxFor(m => m.ToDate, "{0:dd/MM/yyyy}", new { @class = "input-control form-control form-control-sm", @data_input_type = "date", @data_inputmask = "'alias': 'dd/mm/yyyy'", @placeholder = UIResources.ToDate })
+                    </fieldset>
+                </div>
+                <div class="col-lg-2 col-sm-3 col-6">
+                    <fieldset class="form-group">
+                        @Html.DropDownListFor(m => m.VehicleKey, new SelectList(Model.Vehicles, "RowKey", "Text"), UIResources.Vehicle, new { @class = "input-control form-control form-control-sm form-control-smselectpicker", @id = "ddlVehicle" })
+                    </fieldset>
+                </div>
+                @if (DbConstants.Designation.Driver == DbConstants.User.DesignationKey || DbConstants.Designation.Operator == DbConstants.User.DesignationKey)
+                {
+                    {
+                        Model.DriverKey = DbConstants.User.StaffKey ?? 0;
+
+                    }
+                    @Html.HiddenFor(m => m.DriverKey)
+                }
+                else
+                {
+                    <div class="col-lg-2 col-sm-3 col-6">
+                        <fieldset class="form-group">
+                            @Html.DropDownListFor(m => m.DriverKey, new SelectList(Model.Drivers, "RowKey", "Text"), UIResources.Driver, new { @class = "input-control form-control form-control-sm form-control-smselectpicker", @id = "ddlDriver" })
+                        </fieldset>
+                    </div>
+                }
+                @if (DbConstants.Designation.Cleaner == DbConstants.User.DesignationKey)
+                {
+                    {
+                        Model.CleanerKey = DbConstants.User.StaffKey;
+
+                    }
+                    @Html.HiddenFor(m => m.CleanerKey)
+                }
+                else
+                {
+                    <div class="col-lg-2 col-sm-3 col-6">
+                        <fieldset class="form-group">
+                            @Html.DropDownListFor(m => m.CleanerKey, new SelectList(Model.Cleaners, "RowKey", "Text"), UIResources.Cleaner, new { @class = "input-control form-control form-control-sm form-control-smselectpicker", @id = "ddlCleaner" })
+                        </fieldset>
+                    </div>
+
+                }
+                <div class="col-lg-2 col-sm-3 col-6" data-hidden>
+                    <div class="form-group">
+                        <div class="custom-control custom-checkbox">
+                            <input type="checkbox" class="custom-control-input" id="chkIsDueOnly" name="IsDueOnly">
+                            <label class="custom-control-label" for="chkIsDueOnly">@UIResources.DueOnly</label>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
         </div>
-
 
 
         <div class="tabs-section-nav">
@@ -207,7 +216,7 @@
             $("#txtCustomerName").on("input", function () {
                 Trip.GetTripDetails(true);
             });
-            $("#FromDate,#ToDate,#VehicleKey,#ddDriver,#ddlCleaner").on("change", function () {
+            $("#FromDate,#ToDate,#VehicleKey,#ddDriver,#ddlCleaner,#chkIsDueOnly").on("change", function () {
                 Trip.GetTripDetails(true);
             })
 

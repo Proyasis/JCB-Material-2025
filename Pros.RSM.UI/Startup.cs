@@ -92,6 +92,7 @@ namespace Pros.RSM.UI
             services.AddScoped<IPurchaseInvoiceService, PurchaseInvoiceService>();
             services.AddScoped<ISupplierService, SupplierService>();
             services.AddScoped<ISupplierAccountService, SupplierAccountService>();
+            services.AddScoped<IDashboardService, DashboardService>();
             services.AddMvc().SetCompatibilityVersion(CompatibilityVersion.Version_2_2);
             services.AddMvc().AddJsonOptions(options => options.SerializerSettings.ContractResolver = new DefaultContractResolver())
                 .AddJsonOptions(options => {options.SerializerSettings.NullValueHandling = NullValueHandling.Ignore;});

@@ -1,4 +1,5 @@
 ﻿@charset "UTF-8";
+@import url('https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200;0,300;0,400;0,600;0,700;0,800;0,900;1,200;1,300;1,400;1,600;1,700;1,800;1,900&display=swap');
 
 .label {
     display: inline-block;
@@ -2521,14 +2522,14 @@ html {
 }
 
 button, html, input, select, textarea {
-    font-family: 'Muli', sans-serif;
+    font-family: "Calibri,Candara,Segoe,Segoe UI,Optima,Arial,sans-serif; "
 }
 
 body {
     margin: 0;
-    font-family: 'Muli', sans-serif;
+    font-family: "Calibri,Candara,Segoe,Segoe UI,Optima,Arial,sans-serif; ";
     color: #656565;
-    font-size: .875em;
+   font-size: .95em;
 }
 
 *, :after, :before {
@@ -4398,17 +4399,11 @@ audio, canvas, img, video {
     content: "\e260";
 }
 
-@font-face {
-    font-family: startui;
-    src: url(../fonts/startui.eot);
-    src: url(../fonts/startui.eot?#iefix) format("embedded-opentype"),url(../fonts/startui.woff) format("woff"),url(../fonts/startui.ttf) format("truetype"),url(../fonts/startui.svg#startui) format("svg");
-    font-weight: 400;
-    font-style: normal;
-}
+
 
 [data-icon]:before {
     content: attr(data-icon);
-    font-family: startui !important;
+    font-family: Calibri,Candara,Segoe,Segoe UI,Optima,Arial,sans-serif !important;
     font-style: normal !important;
     font-weight: 400 !important;
     font-variant: normal !important;
@@ -4423,7 +4418,7 @@ audio, canvas, img, video {
 }
 
 [class*=" font-icon-"]:before, [class^=font-icon-]:before {
-    font-family: startui !important;
+    font-family: Calibri,Candara,Segoe,Segoe UI,Optima,Arial,sans-serif !important;
     font-style: normal !important;
     font-weight: 400 !important;
     font-variant: normal !important;
@@ -5375,7 +5370,8 @@ audio, canvas, img, video {
 
 body, button, html, input, select, textarea {
     color: #343434;
-    font-family: 'Muli', sans-serif;
+    font-family: Calibri,Candara,Segoe,Segoe UI,Optima,Arial,sans-serif;
+    ;
     line-height: 1.4;
     text-rendering: optimizeLegibility;
     -moz-osx-font-smoothing: grayscale;
@@ -5466,7 +5462,7 @@ h1, h2, h3, h4, h5, h6 {
 
     h1 .text-muted, h2 .text-muted, h3 .text-muted, h4 .text-muted, h5 .text-muted, h6 .text-muted {
         display: inline;
-        font-size: 80%;
+        /* font-size: 80%; */
     }
 
         h1 .text-muted.smaller, h2 .text-muted.smaller, h3 .text-muted.smaller, h4 .text-muted.smaller, h5 .text-muted.smaller, h6 .text-muted.smaller {
@@ -6105,7 +6101,8 @@ textarea.form-control {
     }
 
     .bootstrap-datetimepicker-widget .glyphicon-calendar, .bootstrap-datetimepicker-widget .glyphicon-time {
-        font-family: startui;
+        font-family: Calibri,Candara,Segoe,Segoe UI,Optima,Arial,sans-serif;
+        ;
         vertical-align: middle;
     }
 
@@ -6185,7 +6182,7 @@ textarea.form-control {
         display: inline-block;
         width: 16px;
         height: 16px;
-        font-family: startui !important;
+        font-family: Calibri,Candara,Segoe,Segoe UI,Optima,Arial,sans-serif !important;
         font-style: normal !important;
         font-weight: 400 !important;
         font-variant: normal !important;
@@ -6449,7 +6446,7 @@ textarea.form-control {
 }
 
 .checkbox-bird label:before {
-    font-family: startui !important;
+    font-family: Calibri,Candara,Segoe,Segoe UI,Optima,Arial,sans-serif !important;
     font-style: normal !important;
     font-weight: 400 !important;
     font-variant: normal !important;
@@ -6782,7 +6779,7 @@ textarea.form-control {
         margin-left: 0;
         top: 50% !important;
         margin-top: -8px;
-        font-family: startui !important;
+        font-family: Calibri,Candara,Segoe,Segoe UI,Optima,Arial,sans-serif !important;
         font-style: normal !important;
         font-weight: 400 !important;
         font-variant: normal !important;
@@ -7041,7 +7038,7 @@ textarea.form-control {
         margin-left: 0;
         top: 50% !important;
         margin-top: -8px;
-        font-family: startui !important;
+        font-family: Calibri,Candara,Segoe,Segoe UI,Optima,Arial,sans-serif !important;
         font-style: normal !important;
         font-weight: 400 !important;
         font-variant: normal !important;
@@ -10751,7 +10748,7 @@ body.modal-open {
 }
 
     .dd3-handle:before {
-        font-family: startui !important;
+        font-family: Calibri,Candara,Segoe,Segoe UI,Optima,Arial,sans-serif !important;
         font-style: normal !important;
         font-weight: 400 !important;
         font-variant: normal !important;
@@ -11868,7 +11865,6 @@ body {
 
 
 .site-header {
-
     width: 100%;
     height: 80px;
     background: hsla(0,0%,100%,.95);
@@ -13257,13 +13253,13 @@ body {
     }
 
         .section-header .row.justify-content-between .btn.btn-success.btn-sm i:before {
-            font-family: startui !important;
+            font-family: Calibri,Candara,Segoe,Segoe UI,Optima,Arial,sans-serif !important;
             font-style: normal !important;
-            font-weight: 400 !important;
+            font-weight: 800 !important;
             font-variant: normal !important;
             text-transform: none !important;
             speak: none;
-            line-height: inherit;
+            line-height: 40px;
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
             vertical-align: middle;
@@ -13323,8 +13319,9 @@ body {
     [data-repeater-item] td {
         padding: 1px;
     }
-    .section-content .GridBody{
-        padding:5px 10px;
+
+    .section-content .GridBody {
+        padding: 5px 10px;
     }
 }
 
@@ -13857,7 +13854,7 @@ html {
 
         .side-menu-big-icon .side-menu-list > li.with-sub > span:after {
             content: '\52';
-            font-family: startui !important;
+            font-family: Calibri,Candara,Segoe,Segoe UI,Optima,Arial,sans-serif !important;
             font-style: normal !important;
             font-weight: 400 !important;
             font-variant: normal !important;
@@ -13978,15 +13975,17 @@ html {
     color: #fff;
 }
 
-.side-menu-list > li.grey .with-sub > span, .side-menu-list > li.grey.opened a, .side-menu-list > li.grey.opened > span {
+.side-menu-list > li.grey .with-sub > span, .side-menu-list > li.grey.opened a, .side-menu-list > li.grey.opened > span, .side-menu-list > li.grey.active {
     border-left-color: #adb7be;
 }
 
-.side-menu-list > li.grey.opened > span {
+.side-menu-list > li.grey.opened > span, .side-menu-list > li.grey.active {
     background: #064475;
     color: #fff;
 }
-
+.side-menu-list > li.grey.active {
+    border-left: solid 4px #adb7be;
+}
 .side-menu-list > li.red .fa, .side-menu-list > li.red .font-icon, .side-menu-list > li.red .glyphicon {
     color: #fa424a;
 }
@@ -18798,3 +18797,6 @@ input[type=date], input[type=datetime-local], input[type=date]:focus, input[type
         font-family: FontAwesome;
         color: darkred;
     }
+.custom-control-label {
+    line-height: 25px;
+}

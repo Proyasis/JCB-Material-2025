@@ -270,6 +270,7 @@ namespace Pros.RSM.Business.Models.ViewModels
         public bool IsAllocated { get; set; }
         public long? ReceiptKey { get; set; }
 
+        public bool IsDueOnly { get; set; }
         public List<SelectListModel> CustomerTypes { get; set; }
         public List<SelectListModel> Customers { get; set; }
         public List<SelectListModel> Drivers { get; set; }

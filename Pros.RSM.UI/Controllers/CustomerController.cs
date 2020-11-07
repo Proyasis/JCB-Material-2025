@@ -1,12 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using NToastNotify;
 using Pros.RSM.Business.Common;
 using Pros.RSM.Business.Interfaces;
 using Pros.RSM.Business.Models.ViewModels;
+using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
 
 namespace Pros.RSM.UI.Controllers
 {
@@ -25,11 +24,11 @@ namespace Pros.RSM.UI.Controllers
 
         [HttpGet]
         [ActionAuthenticationAttribute(MenuCode = MenuConstants.Customer, ActionCode = ActionConstants.MenuAccess)]
-        public IActionResult CustomerList()
+        public IActionResult CustomerList(bool? due)
         {
             CustomerModel model = new CustomerModel();
             model.CustomerTypes = selectListService.FillCustomerTypes();
-
+            model.isBalanceDue = due ?? false;
             return View(model);
         }
 
@@ -93,7 +92,7 @@ namespace Pros.RSM.UI.Controllers
             model.SortBy = sidx;
             model.SortOrder = sord;
             CustomerList = CustomerService.GetAllCustomer(model);
-            var totalPage = (int)Math.Ceiling((float)model.TotalRecords / (float)rows);
+            var totalPage = (int)Math.Ceiling(model.TotalRecords / (float)rows);
             var jsonData = new
             {
                 total = totalPage,
@@ -132,9 +131,9 @@ namespace Pros.RSM.UI.Controllers
             return Json(model.IsSuccessful);
         }
 
-    
 
-        
+
+
 
 
     }
@@ -207,7 +206,7 @@ namespace Pros.RSM.Service.Controllers
             model.SortBy = "RowKey";
             model.SortOrder = "asc";
             CustomerList = customerService.GetAllCustomer(model);
-            var totalPage = (int)Math.Ceiling((float)model.TotalRecords / (float)rows);
+            var totalPage = (int)Math.Ceiling(model.TotalRecords / (float)rows);
             var jsonData = new
             {
                 total = totalPage,

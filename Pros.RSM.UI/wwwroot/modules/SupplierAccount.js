@@ -334,6 +334,10 @@
             rebind: function (result) {
                 if ($("#dvSupplierStatement")[0])
                     SupplierAccount.GetAllSupplierTransaction();
+                else if ($("#dvOutstandingPayment")[0]) {
+                    Dashboard.GetOutstandingPayment();
+                    Dashboard.GetRecentActivity();
+                }
                 else
                     $("#grid").jqGrid('setGridParam', { datatype: 'json' }).trigger('reloadGrid');
             }

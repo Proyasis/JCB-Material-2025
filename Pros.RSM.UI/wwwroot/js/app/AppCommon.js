@@ -2442,8 +2442,11 @@ var AppCommon = (function () {
             if (rows[currCount]) {
                 pages++;
                 var parent = $(pageContainer).find("[reportfooter]").parent();
+                checkHeight = checkHeight + $(pageContainer).find("[reportfooter]").toArray().reduce(function (sum, item) {
+                    return sum + (parseFloat($(item).height()) ? parseFloat($(item).height()) : 0);
+                }, 0);
                 $(pageContainer).find("[reportfooter]").remove();
-
+                calculateItemHeight(true);
                 $(currRow).find("td").eq(0).removeAttr("rowspan")
             }
 
@@ -2451,7 +2454,7 @@ var AppCommon = (function () {
 
         $(obj.printContainer).remove();
 
-        function calculateItemHeight() {
+        function calculateItemHeight(IsRepeat) {
             var j = 0;
             while (newHeight < (checkHeight) && ((obj.rowheight + 1) <= (checkHeight - newHeight))) {
                 currRow = $(rows[currCount]).clone(true);
@@ -2473,7 +2476,7 @@ var AppCommon = (function () {
 
                 var currentColLength = $(currRow).find("td").length;
                 if (totalCols > currentColLength) {
-                    if (j == 0) {
+                    if (j == 0 && !IsRepeat) {
                         isRowSpan = true;
                         var cloneCol = $(rows[lastRowSpanIndex]).find("td").eq(0).clone(true);
                         var rowSpan = $(cloneCol).attr("rowspan");
@@ -2617,7 +2620,15 @@ var AppCommon = (function () {
         Handlebars.registerHelper('fullpath', function (path) {
             return GlobalResources.FullPath + path;
         });
-
+        Handlebars.registerHelper('dbconstants', function (obj, key) {
+            return DbConstants[obj][key];
+        });
+        Handlebars.registerHelper('abs', function (value) {
+            return Math.abs((value && parseFloat(value) != undefined ? parseFloat(parseFloat(value).toFixed(GlobalResources.RoundToDecimalPoint)) : value));
+        });
+        Handlebars.registerHelper('fromnow', function (value) {
+            return (value ? moment(value).fromNow() : value);
+        });
     }
     var getPaperSizeFromName = function (name) {
         var arr = [

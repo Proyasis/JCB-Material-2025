@@ -468,34 +468,57 @@ namespace Pros.RSM.Business.Services
         #region UserPermission
         public UserPermissionViewModel CheckUserPermission(UserPermissionViewModel model)
         {
-            Login Login = dbContext.Login.Where(row => row.RowKey == DbConstants.User.UserKey && row.StaffDetailsKey != null).FirstOrDefault();
-
-
-            if (Login != null)
+            SharedService sharedService = new SharedService(dbContext);
+            if (DbConstants.User.UserKey == DbConstants.AdminUserKey)
             {
-                if (!dbContext.UserPermission.Where(row => row.MenuKeyNavigation.MenuCode == model.MenuCode && row.ActionKeyNavigation.ActionCode == model.ActionCode && (!row.MenuKeyNavigation.CompanyMenu.Any(x => x.IsActive) || row.MenuKeyNavigation.CompanyMenu.Any(x => x.IsActive && x.CompanyKey == DbConstants.User.CompanyKey)) && (!row.MenuKeyNavigation.CompanyMenu.Any(x => !x.IsActive && x.CompanyKey == DbConstants.User.CompanyKey)) && row.StaffDetailsKey == Login.StaffDetailsKey && row.IsActive).Any())
+                model.IsSuccessful = true;
+                return model;
+            }
+            else if (sharedService.CheckCompanyMenu(model.MenuCode))
+            {
+                if (DbConstants.User.RoleKey != DbConstants.Role.Admin)
                 {
-                    StaffDetails Staff = dbContext.StaffDetails.Where(row => row.RowKey == Login.StaffDetailsKey).FirstOrDefault();
-                    if (Staff != null && !dbContext.DesignationPermission.Where(row => row.CompanyKey == DbConstants.User.CompanyKey && row.MenuKeyNavigation.MenuCode == model.MenuCode && (!row.MenuKeyNavigation.CompanyMenu.Any(x => x.IsActive) || row.MenuKeyNavigation.CompanyMenu.Any(x => x.IsActive && x.CompanyKey == DbConstants.User.CompanyKey)) && (!row.MenuKeyNavigation.CompanyMenu.Any(x => !x.IsActive && x.CompanyKey == DbConstants.User.CompanyKey)) && row.ActionKeyNavigation.ActionCode == model.ActionCode && row.DesignationKey == Staff.DesignationKey && row.IsActive).Any())
-                    {
-                        model = dbContext.MenuAction.Where(row => row.MenuKeyNavigation.MenuCode == model.MenuCode && row.ActionKeyNavigation.ActionCode == model.ActionCode && (!row.MenuKeyNavigation.CompanyMenu.Any(x => x.IsActive) || row.MenuKeyNavigation.CompanyMenu.Any(x => x.IsActive && x.CompanyKey == DbConstants.User.CompanyKey)) && (!row.MenuKeyNavigation.CompanyMenu.Any(x => !x.IsActive && x.CompanyKey == DbConstants.User.CompanyKey))).Select(row => new UserPermissionViewModel
-                        {
-                            MenuName = row.MenuKeyNavigation.MenuName,
-                            ActionName = row.ActionKeyNavigation.ActionName
 
-                        }).FirstOrDefault();
-                        if (model == null)
+
+
+                    Login Login = dbContext.Login.Where(row => row.RowKey == DbConstants.User.UserKey && row.StaffDetailsKey != null).FirstOrDefault();
+
+
+                    if (Login != null)
+                    {
+                        if (!dbContext.UserPermission.Where(row => row.MenuKeyNavigation.MenuCode == model.MenuCode && row.ActionKeyNavigation.ActionCode == model.ActionCode && (!row.MenuKeyNavigation.CompanyMenu.Any(x => x.IsActive) || row.MenuKeyNavigation.CompanyMenu.Any(x => x.IsActive && x.CompanyKey == DbConstants.User.CompanyKey)) && (!row.MenuKeyNavigation.CompanyMenu.Any(x => !x.IsActive && x.CompanyKey == DbConstants.User.CompanyKey)) && row.StaffDetailsKey == Login.StaffDetailsKey && row.IsActive).Any())
                         {
-                            model = new UserPermissionViewModel();
+                            StaffDetails Staff = dbContext.StaffDetails.Where(row => row.RowKey == Login.StaffDetailsKey).FirstOrDefault();
+                            if (Staff != null && !dbContext.DesignationPermission.Where(row => row.CompanyKey == DbConstants.User.CompanyKey && row.MenuKeyNavigation.MenuCode == model.MenuCode && (!row.MenuKeyNavigation.CompanyMenu.Any(x => x.IsActive) || row.MenuKeyNavigation.CompanyMenu.Any(x => x.IsActive && x.CompanyKey == DbConstants.User.CompanyKey)) && (!row.MenuKeyNavigation.CompanyMenu.Any(x => !x.IsActive && x.CompanyKey == DbConstants.User.CompanyKey)) && row.ActionKeyNavigation.ActionCode == model.ActionCode && row.DesignationKey == Staff.DesignationKey && row.IsActive).Any())
+                            {
+                                model = dbContext.MenuAction.Where(row => row.MenuKeyNavigation.MenuCode == model.MenuCode && row.ActionKeyNavigation.ActionCode == model.ActionCode && (!row.MenuKeyNavigation.CompanyMenu.Any(x => x.IsActive) || row.MenuKeyNavigation.CompanyMenu.Any(x => x.IsActive && x.CompanyKey == DbConstants.User.CompanyKey)) && (!row.MenuKeyNavigation.CompanyMenu.Any(x => !x.IsActive && x.CompanyKey == DbConstants.User.CompanyKey))).Select(row => new UserPermissionViewModel
+                                {
+                                    MenuName = row.MenuKeyNavigation.MenuName,
+                                    ActionName = row.ActionKeyNavigation.ActionName
+
+                                }).FirstOrDefault();
+                                if (model == null)
+                                {
+                                    model = new UserPermissionViewModel();
+                                }
+                                model.IsSuccessful = false;
+                            }
+                            else
+                            {
+                                model.IsSuccessful = true;
+                            }
+
+
                         }
-                        model.IsSuccessful = false;
+                        else
+                        {
+                            model.IsSuccessful = true;
+                        }
                     }
                     else
                     {
                         model.IsSuccessful = true;
                     }
-
-
                 }
                 else
                 {
@@ -504,7 +527,7 @@ namespace Pros.RSM.Business.Services
             }
             else
             {
-                model.IsSuccessful = true;
+                model.IsSuccessful = false;
             }
             return model;
         }

@@ -1,0 +1,22 @@
+﻿[
+  {
+    "outputFile": "wwwroot/css/dashboard/_variable.css",
+    "inputFile": "wwwroot/css/dashboard/_variable.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/dashboard/_reset_basic.css",
+    "inputFile": "wwwroot/css/dashboard/_reset_basic.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/dashboard/_mixin.css",
+    "inputFile": "wwwroot/css/dashboard/_mixin.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/dashboard/_padding_margin.css",
+    "inputFile": "wwwroot/css/dashboard/_padding_margin.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/dashboard/_responsive.css",
+    "inputFile": "wwwroot/css/dashboard/_responsive.scss"
+  }
+]

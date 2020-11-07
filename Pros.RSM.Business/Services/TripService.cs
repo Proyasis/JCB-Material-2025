@@ -115,6 +115,7 @@ namespace Pros.RSM.Business.Services
                     .WithSqlParam("@TripScheduleStatusKey", model.TripScheduleStatusKey)
                     .WithSqlParam("@FromDate", FromDate)
                     .WithSqlParam("@ToDate", ToDate)
+                    .WithSqlParam("@IsDueOnly", model.IsDueOnly)
                     .WithSqlParam("@DateToday", DateTimeUTC.Now.ToString("yyyy-MM-dd"))
                     .WithSqlParam("@DateTomorrow", DateTimeUTC.Tomorrow.ToString("yyyy-MM-dd"))
                     .WithSqlParam("@startIndex", model.PageIndex)

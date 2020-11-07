@@ -372,14 +372,21 @@ var Trip = (function () {
     }
     var showHideDate = function () {
         var showDates = [DbConstants.TripScheduleStatus.Today, DbConstants.TripScheduleStatus.Tomorrow]
-        $("#FromDate,#ToDate").val("")
+
         var Status = $("#TripScheduleStatusKey").val();
         if (showDates.indexOf(parseInt(Status)) > -1) {
+            $("#FromDate,#ToDate").val("")
+
             $("#FromDate,#ToDate").closest("[data-hidden]").hide();
         } else {
             $("#FromDate,#ToDate").closest("[data-hidden]").show();
         }
-
+        if (Status == DbConstants.TripScheduleStatus.History) {
+            $("#chkIsDueOnly").closest("[data-hidden]").show();
+        } else {
+            $("#chkIsDueOnly").prop("checked", false);
+            $("#chkIsDueOnly").closest("[data-hidden]").hide();
+        }
     }
     var showHideOldBalance = function () {
 
@@ -1004,7 +1011,7 @@ var Trip = (function () {
         obj.CustomerKey = dataset.customer;
         var url = $("#hdnReceiptList").val() + "?" + $.param(obj);
 
-        $(_this).load(url, function () { AppCommon.FormatCurrencyControl(this, GlobalResources.RoundToDecimalPoint);});
+        $(_this).load(url, function () { AppCommon.FormatCurrencyControl(this, GlobalResources.RoundToDecimalPoint); });
 
 
     }
@@ -1176,9 +1183,9 @@ var Trip = (function () {
             var filterStatements = result.Statements.map(function (item, i) {
 
 
-                if (i == 0 || (moment(result.Statements[i].StartDate).format('YYYY-MM-DD') != moment(result.Statements[i - 1].StartDate).format('YYYY-MM-DD'))){
+                if (i == 0 || (moment(result.Statements[i].StartDate).format('YYYY-MM-DD') != moment(result.Statements[i - 1].StartDate).format('YYYY-MM-DD'))) {
                     item.RowSpan = result.Statements.filter(function (filteritem) {
-                      
+
                         return moment(item.StartDate).format('YYYY-MM-DD') == moment(filteritem.StartDate).format('YYYY-MM-DD')
                     }).length;
 
@@ -1226,7 +1233,7 @@ var Trip = (function () {
                                 AppCommon.ChangeSizeOrientation(obj);
                                 AppCommon.FormatCurrencyControl(obj.printContainer, GlobalResources.RoundToDecimalPoint);
                                 AppCommon.PrintPaging(obj);
-                           
+
                                 $("#dvCustomerStatement").mLoading("destroy");
                             }
                         });

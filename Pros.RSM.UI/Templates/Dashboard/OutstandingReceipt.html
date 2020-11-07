@@ -1,0 +1,14 @@
+﻿{{#OutstandingReceipts}}
+<a class="d-flex align-items-center justify-content-between pb-10 bb-1 bb-dashed"  href="javascript:void(0)" onclick="CustomerAccount.CustomerReceiptPopup(0, {{CustomerKey}},null, {{BalanceAmount}})" >
+    <div class="d-flex align-items-center">
+
+        <i class="font-size-20 mr-20 fa fa-rupee text-success"></i>
+        <div class="d-block">
+            {{{CustomerName}}}
+        </div>
+
+    </div>
+    <h5 class="mb-0 font-weight-600 text-success text-right" data-currency>{{G29 BalanceAmount}}</h5>
+
+</a>
+{{/OutstandingReceipts}}

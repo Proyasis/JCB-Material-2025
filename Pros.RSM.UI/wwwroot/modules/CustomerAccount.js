@@ -392,6 +392,10 @@
                     Trip.GetTripDetails(true);
                 else if ($("#grid")[0])
                     $("#grid").jqGrid('setGridParam', { datatype: 'json' }).trigger('reloadGrid');
+                else if ($("#dvOutstandingReceipt")[0]) {
+                    Dashboard.GetOutstandingReceipt();
+                    Dashboard.GetRecentActivity();
+                }
                 else
                     window.location.reload();
             }

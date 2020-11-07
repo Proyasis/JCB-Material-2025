@@ -1,0 +1,14 @@
+﻿{{#OutstandingPayments}}
+<a class="d-flex align-items-center justify-content-between pb-10 bb-1 bb-dashed"  href="javascript:void(0)" onclick="SupplierAccount.SupplierPaymentPopup(0, {{SupplierKey}},null, {{BalanceAmount}})">
+    <div  class="d-flex align-items-center">
+
+        <i class="font-size-20 mr-20 fa fa-credit-card text-danger"></i>
+        <div class="d-block">
+            {{{SupplierName}}}
+        </div>
+
+    </div>
+    <h5 class="mb-0 font-weight-600 text-danger text-right" data-currency>{{G29 BalanceAmount}}</h5>
+
+</a>
+{{/OutstandingPayments}}

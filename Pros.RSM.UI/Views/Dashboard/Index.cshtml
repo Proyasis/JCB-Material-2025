@@ -2,11 +2,22 @@
 <link href="~/css/dashboard.css" rel="stylesheet" />
 <link href="~/css/dashboard/_reset_basic.css" rel="stylesheet" />
 <link href="~/lib/c3/c3.css" rel="stylesheet" />
+<link href="~/lib/bootstrap-daterangepicker/daterangepicker.css" rel="stylesheet" />
+
+<input type="hidden" id="hdnGetDashboardData" value="@Url.Action("GetDashboardData", "Dashboard")" />
+<input type="hidden" id="hdnAddEditCustomerReceipt" value="@Url.Action("AddEditCustomerReceipt", "CustomerAccount")" />
+<input type="hidden" id="hdnAddEditSupplierPayment" value="@Url.Action("AddEditSupplierPayment", "SupplierAccount")" />
+<input type="hidden" id="hdnWorkCountPath" value=@Url.Content("~/Templates/Dashboard/WorkCount.html") />
+<input type="hidden" id="hdnTotalAmountPath" value=@Url.Content("~/Templates/Dashboard/TotalAmount.html") />
+<input type="hidden" id="hdnRecentActivityPath" value=@Url.Content("~/Templates/Dashboard/RecentActivity.html") />
+<input type="hidden" id="hdnOutstandingReceiptPath" value=@Url.Content("~/Templates/Dashboard/OutstandingReceipt.html") />
+<input type="hidden" id="hdnOutstandingPaymentPath" value=@Url.Content("~/Templates/Dashboard/OutstandingPayment.html") />
+<input type="hidden" id="hdnCashInStaffHandPath" value=@Url.Content("~/Templates/Dashboard/CashInStaffHand.html") />
 <header class="section-header">
-    <div class="row justify-content-between px-1">
+    <div class="form-row justify-content-between px-1">
         <div class="col-6">
             <div class="tbl">
-                <div class="tbl-row  px-1">
+                <div class="tbl-form-row  px-1">
                     <div class="tbl-cell">
                         <h3>Dashboard</h3>
 
@@ -19,478 +30,125 @@
 
 </header>
 
-<section class="tabs-section section-content mx-sm-3 mx-0">
-    <div class="row">
+<section class="tabs-section section-content mx-sm-3 mx-0 p-sm-2">
+    <div class="form-row mb-4">
         <div class="col-md-12">
             <div class="form-row mb-1">
                 <!-- table card-1 start -->
-                <div class="col-md-4 p-1">
-                    <div class="card table-card rounded-0">
-                        <div class="row-table">
-                            <div class="col-sm-6 p-3 br">
-                                <div class="row">
-                                    <div class="col-sm-4">
-                                        <i class="fa fa-flag fa-2x w3-text-green"></i>
-                                    </div>
-                                    <div class="col-sm-8 text-md-center">
-                                        <h5>3</h5>
-                                        <span>Started</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-sm-6 p-3">
-                                <div class="row">
-                                    <div class="col-sm-4">
-                                        <i class="fa fa-calendar-o fa-2x w3-text-purple" data-day="@DateTimeUTC.Now.ToString("dd")"></i>
-                                    </div>
-                                    <div class="col-sm-8 text-md-center">
-                                        <h5>5</h5>
-                                        <span>Today</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row-table">
-                            <div class="col-sm-6 p-3 br">
-                                <div class="row">
-                                    <div class="col-sm-4">
-                                        <i class="fa fa-history fa-2x w3-text-red"></i>
-                                    </div>
-                                    <div class="col-sm-8 text-md-center">
-                                        <h5>4</h5>
-                                        <span>Pending</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-sm-6 p-3">
-                                <div class="row">
-                                    <div class="col-sm-4">
-                                        <i class="fa fa-calendar-o fa-2x w3-text-yellow" data-day="@DateTimeUTC.Tomorrow.ToString("dd")"></i>
-                                    </div>
-                                    <div class="col-sm-8 text-md-center">
-                                        <h5>8</h5>
-                                        <span>Tomorrow</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                <div id="dvWorkCount" class="col-md-4 p-1">
+
                 </div>
                 <!-- table card-1 end -->
                 <!-- table card-2 start -->
                 <div class="col-md-8 p-1">
                     <div class="card table-card rounded-0">
-                        <h6 class="pl-3 py-2 mb-2">This month ( compare to prv. month )</h6>
-                        <div class="form-row d-flex">
-                            <div class="col-md-3 pr-0">
-                                <div class="card border-left-0 rounded-0 bg-barchart">
-                                    <div class="card-body">
-                                        <h6 class="mb-2">Total Works</h6>
-                                        <h4 class="m-0">10,000<span class="w3-text-green font-11 d-block"><i class="fa fa-arrow-up mr-1"></i>0.50%</span></h4>
+                        <div class="card-header p-1">
+                            <h5 class="my-1 d-inline-block px-2" id="lblTotalAmount"></h5>
 
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-md-3 p-0">
-                                <div class="card border-left-0 rounded-0 bg-rupee">
-                                    <div class="card-body">
-                                        <h6 class="mb-2">Income</h6>
-                                        <h4 class="m-0">15,000<span class="w3-text-red font-11 d-block"><i class="fa fa-arrow-down mr-1"></i>0.50%</span></h4>
-
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-md-3 p-0">
-                                <div class="card border-left-0 rounded-0  bg-money">
-                                    <div class="card-body">
-                                        <h6 class="mb-2">Expense</h6>
-                                        <h4 class="m-0">15,000<span class="w3-text-green font-11 d-block"><i class="fa fa-arrow-up mr-1"></i>0.50%</span></h4>
-
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-md-3 pl-0">
-                                <div class="card border-right-0 border-left-0 rounded-0  bg-linehart">
-                                    <div class="card-body">
-                                        <h6 class="mb-2">Profit</h6>
-                                        <h4 class="m-0">15,000<span class="w3-text-red font-11 d-block"><i class="fa fa-arrow-down mr-1"></i>0.50%</span></h4>
-
-                                    </div>
-                                </div>
+                            <button id="reportrange" class="btn btn-light float-right p-1">
+                                <i class="fa fa-calendar"></i>
+                            </button>
+                        </div>
+                        <div class="card-body p-0">
+                            <div id="dvTotalAmount" class="form-row d-flex">
                             </div>
                         </div>
+
                     </div>
                 </div>
             </div>
 
-            <div class="form-row d-flex">
-                <div class="col-md-9 col-12">
+            <div class="form-row">
+                <div class="col-sm-9 col-12" id="dvColumn1">
                     <div class="form-row mb-2">
                         <div class="col-lg-5 col-md-6 equel-grid">
                             <div class="card table-card rounded-0">
-                                <div class="card-header">
-                                    Expenses
+                                <div class="card-header p-1">
+                                    <h5 class="my-1 d-inline-block px-2">Expenses</h5>
+                                    <button id="expenseRange" class="btn btn-light float-right p-1">
+                                        <i class="fa fa-calendar"></i>
+                                    </button>
+                                    <input type="hidden" id="hdnExpenseRange" value="@DateTimeUTC.Now.ToString("yyyy-MM-dd")" />
+
                                 </div>
-                                <div class="card-body">
+                                <div id="dvExpenseChart" class="card-body form-row p-1 overflow-x-auto">
 
-                                    <div class="row">
-                                        <div class="col-sm-12">
-                                            <div class="d-flex justify-content-between mt-2 text-dark mb-2">
-                                                <div><span class="font-weight-bold">4453</span></div>
-                                            </div>
-                                            <div class="progress progress-md grouped mb-2">
-                                                <div class="progress-bar  bg-danger" role="progressbar" style="width: 30%" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"></div>
-                                                <div class="progress-bar bg-info" role="progressbar" style="width: 20%" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
-                                                <div class="progress-bar  bg-primary" role="progressbar" style="width: 10%" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"></div>
-                                                <div class="progress-bar bg-warning" role="progressbar" style="width: 10%" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
-                                                <div class="progress-bar bg-success" role="progressbar" style="width: 5%" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
-                                                <div class="progress-bar bg-light" role="progressbar" style="width: 25%" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
-                                            </div>
-                                        </div>
-                                        <div class="col-sm-12">
-                                            <div class="traffic-source-legend">
-                                                <div class="d-flex justify-content-between mb-1 mt-2">
-                                                    <div class="font-weight-bold">EXPENSE</div>
-                                                    <div class="font-weight-bold">TOTAL</div>
-                                                </div>
-                                                <div class="d-flex justify-content-between legend-label">
-                                                    <div><span class="bg-danger"></span>Fuel</div>
-                                                    <div>30%</div>
-                                                </div>
-                                                <div class="d-flex justify-content-between legend-label">
-                                                    <div><span class="bg-info"></span>Maintanace</div>
-                                                    <div>20%</div>
-                                                </div>
-                                                <div class="d-flex justify-content-between legend-label">
-                                                    <div><span class="bg-primary"></span>Service</div>
-                                                    <div>10%</div>
-                                                </div>
-                                                <div class="d-flex justify-content-between legend-label">
-                                                    <div><span class="bg-warning"></span>Insurance</div>
-                                                    <div>10%</div>
-                                                </div>
-                                                <div class="d-flex justify-content-between legend-label">
-                                                    <div><span class="bg-success"></span>Salary</div>
-                                                    <div>5%</div>
-                                                </div>
-                                                <div class="d-flex justify-content-between legend-label">
-                                                    <div><span class="bg-light"></span>Wage</div>
-                                                    <div>25%</div>
-                                                </div>
-                                            </div>
 
-                                        </div>
-                                    </div>
                                 </div>
                             </div>
 
                         </div>
-                        <div class="col-lg-7 col-md-6">
+                        <div class="col-lg-7 col-md-6 equel-grid">
 
                             <div class="card table-card">
-                                <div class="card-header">
-                                    Profit/ Loss
+                                <div class="card-header p-1">
+
+                                    <h5 class="my-1 d-inline-block px-2">Profit/ Loss</h5>
+                                    <button id="profitLossRange" class="btn btn-light float-right p-1">
+                                        <i class="fa fa-calendar"></i>
+                                    </button>
+                                    <input type="hidden" id="hdnProfitLossRange" value="@DateTimeUTC.Now.ToString("yyyy-MM-dd")" />
                                 </div>
-                                <div class="card-body">
-                                    <div id="chart" class="bg-white"></div>
+                                <div class="card-body p-0">
+                                    <div id="dvProfitLossChart" class="bg-white overflow-x-auto"></div>
                                 </div>
                             </div>
                         </div>
                     </div>
                     <div class="form-row">
 
-                        <div class="col">
+                        <div class="col-sm-4 col-12 equel-grid">
                             <div class="card table-card">
-                                <div class="card-header text-success">
-                                    Outstanding Receipts
-
+                                <div class="card-header text-success p-1">
+                                    <h5 class="my-1 d-inline-block px-2">Outstanding Receipts</h5>
+                                    <a class="float-right font-11 p-1" href="CustomerAccount/CustomerAccountList?due=true">View All</a>
                                 </div>
-                                <div class="card-body p-2">
-                                    <div class="d-flex align-items-center justify-content-between pb-10 bb-1 bb-dashed">
-                                        <div class="d-flex align-items-center">
+                                <div id="dvOutstandingReceipt" class="card-body p-2">
 
-                                            <i class="font-size-20 mr-20 fa fa-rupee text-success"></i>
-                                            <a href="javascript:void(0)" class="d-block">
-                                                Mohamed Rasheed
-                                            </a>
-
-                                        </div>
-                                        <h5 class="mb-0 font-weight-600 text-success text-right">9880</h5>
-
-                                    </div>
-                                    <div class="d-flex align-items-center justify-content-between pb-10 bb-1 bb-dashed">
-                                        <div class="d-flex align-items-center">
-
-                                            <i class="font-size-20 mr-20 fa fa-rupee text-success"></i>
-                                            <a href="javascript:void(0)" class="d-block">
-                                                Mohamed Rasheed
-                                            </a>
-
-                                        </div>
-                                        <h5 class="mb-0 font-weight-600 text-success text-right">9880</h5>
-
-                                    </div>
-                                    <div class="d-flex align-items-center justify-content-between pb-10 bb-1 bb-dashed">
-                                        <div class="d-flex align-items-center">
-
-                                            <i class="font-size-20 mr-20 fa fa-rupee text-success"></i>
-                                            <a href="javascript:void(0)" class="d-block">
-                                                Mohamed Rasheed
-                                            </a>
-
-                                        </div>
-                                        <h5 class="mb-0 font-weight-600 text-success text-right">9880</h5>
-
-                                    </div>
-                                    <div class="d-flex align-items-center justify-content-between pb-10 bb-1 bb-dashed">
-                                        <div class="d-flex align-items-center">
-
-                                            <i class="font-size-20 mr-20 fa fa-rupee text-success"></i>
-                                            <a href="javascript:void(0)" class="d-block">
-                                                Mohamed Rasheed
-                                            </a>
-
-                                        </div>
-                                        <h5 class="mb-0 font-weight-600 text-success text-right">9880</h5>
-
-                                    </div>
 
 
                                 </div>
-                                @*<a class="card-footer btn btn-flat btn-secondary" href="#">
-                                        <small class="text-center text-muted lh1">See more activities</small>
-                                    </a>*@
+
                             </div>
                         </div>
-                        <div class="col">
+                        <div class="col-sm-4 col-12 equel-grid">
                             <div class="card table-card">
-                                <div class="card-header text-danger">
-                                    Outstanding Payments
-
+                                <div class="card-header text-danger p-1">
+                                    <h5 class="my-1 d-inline-block px-2">Outstanding Payments</h5>
+                                    <a class="float-right font-11 p-1" href="SupplierAccount/SupplierAccountList?due=true">View All</a>
                                 </div>
-                                <div class="card-body p-2">
+                                <div id="dvOutstandingPayment" class="card-body p-2">
 
-                                    <div class="d-flex align-items-center justify-content-between pb-10 bb-1 bb-dashed">
-                                        <div class="d-flex align-items-center">
-
-                                            <i class="font-size-20 mr-20 fa fa-credit-card text-danger"></i>
-                                            <a href="javascript:void(0)" class="d-block">
-                                                Mohamed Rasheed
-                                            </a>
-
-                                        </div>
-                                        <h5 class="mb-0 font-weight-600 text-danger text-right">9880</h5>
-
-                                    </div>
-
-                                    <div class="d-flex align-items-center justify-content-between pb-10 bb-1 bb-dashed">
-                                        <div class="d-flex align-items-center">
-
-                                            <i class="font-size-20 mr-20 fa fa-credit-card text-danger"></i>
-                                            <a href="javascript:void(0)" class="d-block">
-                                                Mohamed Rasheed
-                                            </a>
-
-                                        </div>
-                                        <h5 class="mb-0 font-weight-600 text-danger text-right">9880</h5>
-
-                                    </div>
-                                    <div class="d-flex align-items-center justify-content-between pb-10 bb-1 bb-dashed">
-                                        <div class="d-flex align-items-center">
-
-                                            <i class="font-size-20 mr-20 fa fa-credit-card text-danger"></i>
-                                            <a href="javascript:void(0)" class="d-block">
-                                                Mohamed Rasheed
-                                            </a>
-
-                                        </div>
-                                        <h5 class="mb-0 font-weight-600 text-danger text-right">9880</h5>
-
-                                    </div>
-                                    <div class="d-flex align-items-center justify-content-between pb-10 bb-1 bb-dashed">
-                                        <div class="d-flex align-items-center">
-
-                                            <i class="font-size-20 mr-20 fa fa-credit-card text-danger"></i>
-                                            <a href="javascript:void(0)" class="d-block">
-                                                Mohamed Rasheed
-                                            </a>
-
-                                        </div>
-                                        <h5 class="mb-0 font-weight-600 text-danger text-right">9880</h5>
-
-                                    </div>
 
 
                                 </div>
-                                @*<a class="card-footer btn btn-flat btn-secondary" href="#">
-                                        <small class="text-center text-muted lh1">See more activities</small>
-                                    </a>*@
+
                             </div>
                         </div>
-                        <div class="col">
+                        <div class="col-sm-4 col-12 equel-grid">
                             <div class="card table-card">
-                                <div class="card-header text-primary">
-                                    Cash in Staff Hand
+                                <div class="card-header text-primary p-1">
+                                    <h5 class="my-1 d-inline-block px-2">Cash in Staff Hand</h5>
+                                    <a class="float-right font-11 p-1" href="DailyCollection/DailyCollectionList">View All</a>
+                                </div>
+                                <div id="dvCashInStaffHand" class="card-body p-2">
 
                                 </div>
-                                <div class="card-body p-2">
-                                    <div class="d-flex align-items-center justify-content-between pb-10 bb-1 bb-dashed">
-                                        <div class="d-flex align-items-center">
 
-                                            <i class="font-size-20 mr-20 fa fa-user text-primary"></i>
-                                            <a href="javascript:void(0)" class="d-block">
-                                                Mohamed Rasheed
-                                            </a>
-
-                                        </div>
-                                        <h5 class="mb-0 font-weight-600 text-primary text-right">9880</h5>
-
-                                    </div>
-                                    <div class="d-flex align-items-center justify-content-between pb-10 bb-1 bb-dashed">
-                                        <div class="d-flex align-items-center">
-
-                                            <i class="font-size-20 mr-20 fa fa-user text-primary"></i>
-                                            <a href="javascript:void(0)" class="d-block">
-                                                Mohamed Rasheed
-                                            </a>
-
-                                        </div>
-                                        <h5 class="mb-0 font-weight-600 text-primary text-right">9880</h5>
-
-                                    </div>
-                                    <div class="d-flex align-items-center justify-content-between pb-10 bb-1 bb-dashed">
-                                        <div class="d-flex align-items-center">
-
-                                            <i class="font-size-20 mr-20 fa fa-user text-primary"></i>
-                                            <a href="javascript:void(0)" class="d-block">
-                                                Mohamed Rasheed
-                                            </a>
-
-                                        </div>
-                                        <h5 class="mb-0 font-weight-600 text-primary text-right">9880</h5>
-
-                                    </div>
-                                    <div class="d-flex align-items-center justify-content-between pb-10 bb-1 bb-dashed">
-                                        <div class="d-flex align-items-center">
-
-                                            <i class="font-size-20 mr-20 fa fa-user text-primary"></i>
-                                            <a href="javascript:void(0)" class="d-block">
-                                                Mohamed Rasheed
-                                            </a>
-
-                                        </div>
-                                        <h5 class="mb-0 font-weight-600 text-primary text-right">9880</h5>
-
-                                    </div>
-                                </div>
-                              
                             </div>
                         </div>
 
                     </div>
                 </div>
-                <div class="col-md-3 col-6">
+                <div class="col-sm-3 col-12 overflow-hidden" id="dvColumn2">
                     <div class="card table-card">
-                        <div class="card-header">
-                            Recent Transactions
-
+                        <div class="card-header p-1">
+                            <h5 class="my-1 d-inline-block px-2"> Recent Transactions </h5>
+                            <a class="float-right font-11 p-1" href="Report/DayBook?To=@((Int32)(DateTimeUTC.Now.Subtract(new DateTime(1970, 1, 1))).TotalSeconds)&&From=@((Int32)(DateTimeUTC.Now.AddDays(-30).Subtract(new DateTime(1970, 1, 1))).TotalSeconds)">View All</a>
                         </div>
-                        <div class="card-body p-2">
-                            <ul class="list-group">
-                                <li class="list-group-item border-0 p-1">
+                        <div class="card-body  overflow-hidden p-2">
+                            <ul id="dvRecentActivity" class="list-group list-group-flush">
 
-                                    <div class="product-info">
-                                        <a href="javascript:void(0)" class="d-block">
-                                            Received from Proyasis to W-8
-                                            <span class="text-success pull-right ml-1 semibold">300</span>
-                                        </a>
-                                        <span class="font-11 text-muted text-fade">
-                                            19 OCT 2020
-                                        </span>
-                                    </div>
-                                </li>
-                                <!-- /.item -->
-                                <li class="list-group-item border-0 p-1">
-
-                                    <div class="product-info">
-
-                                        <a href="javascript:void(0)" class="d-block">
-                                            Paid to Fuel in JCB KL AA 2155
-                                            <span class="text-danger pull-right ml-1 semibold">450</span>
-                                        </a>
-                                        <span class="font-11 text-muted">
-                                            20 OCT 2020
-                                        </span>
-                                    </div>
-                                </li>
-                                <!-- /.item -->
-                                <li class="list-group-item border-0 p-1">
-
-                                    <div class="product-info">
-                                        <a href="javascript:void(0)" class="d-block">
-                                            Received from Eduwin to W-3
-                                            <span class="text-success pull-right ml-1 semibold">289</span>
-                                        </a>
-                                        <span class="font-11 text-muted text-fade">20 OCT 2020</span>
-                                    </div>
-                                </li>
-                                <!-- /.item -->
-                                <li class="list-group-item border-0 p-1">
-
-                                    <div class="product-info">
-                                        <a href="javascript:void(0)" class="d-block">
-                                            Paid to Rasheed Salary
-                                            <span class="text-danger pull-right ml-1 semibold">1000</span>
-                                        </a>
-                                        <span class="font-11 text-muted text-fade">21 OCT 2020</span>
-                                    </div>
-                                </li>
-                                <li class="list-group-item border-0 p-1">
-
-                                    <div class="product-info">
-                                        <a href="javascript:void(0)" class="d-block">
-                                            Received from Proyasis to W-8
-                                            <span class="text-success pull-right ml-1 semibold">300</span>
-                                        </a>
-                                        <span class="font-11 text-muted text-fade">21 OCT 2020</span>
-                                    </div>
-                                </li>
-                                <!-- /.item -->
-                                <li class="list-group-item border-0 p-1">
-
-                                    <div class="product-info">
-                                        <a href="javascript:void(0)" class="d-block">
-                                            Paid to Fuel in JCB KL AA 2155<span class="text-danger pull-right ml-1 semibold">450</span>
-                                        </a>
-                                        <span class="font-11 text-muted">
-                                            22 OCT 2020
-                                        </span>
-                                    </div>
-                                </li>
-                                <!-- /.item -->
-                                <li class="list-group-item border-0 p-1">
-
-                                    <div class="product-info">
-                                        <a href="javascript:void(0)" class="d-block">
-                                            Received from Eduwin to W-3
-                                            <span class="text-success pull-right ml-1 semibold">289</span>
-                                        </a>
-                                        <span class="font-11 text-muted text-fade">
-                                            22 OCT 2020
-                                        </span>
-                                    </div>
-                                </li>
-                                <!-- /.item -->
-                                <li class="list-group-item border-0 p-1">
-
-                                    <div class="product-info">
-                                        <a href="javascript:void(0)" class="d-block">
-                                            Paid to Rasheed Salary
-                                            <span class="text-danger pull-right ml-1 semibold">1000</span>
-                                        </a>
-                                        <span class="font-11 text-muted text-fade"> 22 OCT 2020 </span>
-                                    </div>
-                                </li>
                                 <!-- /.item -->
                             </ul>
                         </div>
@@ -501,19 +159,90 @@
                 </div>
             </div>
         </div>
+    </div>
+
 </section>
 @section devscripts{
     <script src="~/lib/c3/c3.min.js" asp-append-version="true"></script>
     <script src="~/lib/d3/d3.min.js" asp-append-version="true"></script>
+    <script src="~/lib/bootstrap-daterangepicker/daterangepicker.js"></script>
     <script src="~/modules/Dashboard.js" asp-append-version="true"></script>
+    <script src="~/modules/CustomerAccount.js"></script>
+    <script src="~/modules/SupplierAccount.js"></script>
+    <script src="~/modules/DailyCollection.js"></script>
 }
 @section scripts{
 
     <script>
         $(document).ready(function () {
-            AppCommon.FormatDateInput();
-            Dashboard.ProfileLossCompareChart();
+            FormatAmountDatePicker();
+            AppCommon.FormatYearInput();
+            Dashboard.ProfitLossCompareChart();
+            Dashboard.GetWorkCount();
+            Dashboard.GetTotalAmount("This Month");
+            Dashboard.ExpenseCompareChart();
+            Dashboard.GetRecentActivity();
+            Dashboard.GetOutstandingReceipt();
+            Dashboard.GetOutstandingPayment();
+            Dashboard.GetCashInStaffHand();
+            $('#profitLossRange').datepicker({
+                startView: 2,
+                format: 'yyyy',
+                minViewMode: 2,
+                autoclose: true,
 
+            }).on("changeDate", function (e) {
+                $('#hdnProfitLossRange').val(moment(e.date).format("YYYY-MM-DD"));
+                Dashboard.ProfitLossCompareChart();
+            });
+            $('#expenseRange').datepicker({
+                format: "M yyyy",
+                startView: "months",
+                minViewMode: "months",
+                autoclose: true,
+
+            }).on("changeDate", function (e) {
+                $('#hdnExpenseRange').val(moment(e.date).format("YYYY-MM-DD"));
+                Dashboard.ExpenseCompareChart();
+            });
         });
+        function FormatAmountDatePicker() {
+            var start = moment().startOf('month');
+            var end = moment().endOf('month');
+            $('#reportrange span').html(start.format('MMMM D, YYYY') + ' - ' + end.format('MMMM D, YYYY'));
+            var month = moment().get('month') + 1;
+
+            var ranges = {
+                'Today': [moment(), moment()],
+                'Yesterday': [moment().subtract(1, 'days'), moment().subtract(1, 'days')],
+                'Last 7 Days': [moment().subtract(6, 'days'), moment()],
+                'Last 30 Days': [moment().subtract(29, 'days'), moment()],
+                'This Month': [moment().startOf('month'), moment().endOf('month')],
+                'Last Month': [moment().subtract(1, 'month').startOf('month'), moment().subtract(1, 'month').endOf('month')]
+
+
+            };
+            if (month < 4) {
+                ranges["FY " + moment().subtract(1, "years").format("YY") + "-" + moment().format("YY")] = [moment().year(moment().subtract(1, "years").year()).month(4).date(1), moment().year(moment().year()).month(3).date(31)]
+            } else {
+                ranges["FY " + moment().format("YY") + "-" + moment().add(1, "years").format("YY")] = [moment().year(moment().year()).month(4).date(1), moment().year(moment().add(1, "years").year()).month(3).date(31)]
+            }
+            $('#reportrange').daterangepicker({
+                startDate: start,
+                endDate: end,
+                maxSpan: 30,
+                dateLimit: {
+                    'months': 1
+                },
+                ranges: ranges
+
+
+            }, function (start, end, label) {
+                Dashboard.GetTotalAmount(label);
+            });
+
+
+        }
+
     </script>
 }

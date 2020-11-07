@@ -45,15 +45,15 @@ namespace Pros.RSM.Business.Models.ViewModels
         {
             try
             {
-               
+
                 //try to get authenticated user identity
                 var AuthToken = _httpContextAccessor.HttpContext.Request.Headers.Where(x => x.Key.ToLower() == "authentication").Select(x => x.Value).FirstOrDefault();
                 ClaimsIdentity claimsIdentity = new ClaimsIdentity();
                 string value;
-              
+
                 if (AuthToken.Count > 0)
                 {
-                   
+
                     var authHeader = AuthToken[0];
 
                     if (authHeader != null)
@@ -102,7 +102,8 @@ namespace Pros.RSM.Business.Models.ViewModels
                     t = Nullable.GetUnderlyingType(t);
                 }
                 return (T)Convert.ChangeType(value, t);
-            }catch(Exception ex)
+            }
+            catch (Exception ex)
             {
                 using (System.IO.StreamWriter writer = System.IO.File.AppendText("logfile.txt"))
                 {
@@ -121,7 +122,7 @@ namespace Pros.RSM.Business.Models.ViewModels
             //public static string Name { get { return (httpContextAccessor.HttpContext != null && httpContextAccessor.HttpContext.User.Identity.IsAuthenticated ? ((ClaimsIdentity)httpContextAccessor.HttpContext.User.Identity).Claims.FirstOrDefault(c => c.Type == ClaimTypes.Name).Value.ToString() : ""); } }
 
             public static int UserKey { get { return DbConstants.GetClaimValue<int>(ClaimTypes.NameIdentifier); } }
-            public static int? StaffKey { get { return  DbConstants.GetClaimValue<int?>(ClaimTypes.PrimarySid); } }
+            public static int? StaffKey { get { return DbConstants.GetClaimValue<int?>(ClaimTypes.PrimarySid); } }
             public static short RoleKey { get { return DbConstants.GetClaimValue<short>(ClaimTypes.Role); } }
             public static short DesignationKey { get { return DbConstants.GetClaimValue<short>(ClaimTypes.Sid); } }
 
@@ -274,6 +275,10 @@ namespace Pros.RSM.Business.Models.ViewModels
         public static class UnitOfMeasure
         {
             public const byte Others = 44;
+        }
+        public static class MenuType
+        {
+            public const byte Dashboard = 6;
         }
     }
 }

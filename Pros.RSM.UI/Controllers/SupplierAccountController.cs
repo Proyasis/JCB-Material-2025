@@ -38,9 +38,11 @@ namespace Pros.RSM.UI.Controllers
 
         [HttpGet]
         [ActionAuthenticationAttribute(MenuCode = MenuConstants.SupplierAccount, ActionCode = ActionConstants.MenuAccess)]
-        public IActionResult SupplierAccountList()
+        public IActionResult SupplierAccountList(bool? due)
         {
+            
             SupplierModel model = new SupplierModel();
+            model.isBalanceDue = due ?? false;
             return View(model);
         }
         [HttpPost]

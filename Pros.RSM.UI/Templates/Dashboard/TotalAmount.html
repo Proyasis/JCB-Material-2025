@@ -1,0 +1,100 @@
+﻿
+
+<div class="col-sm-3 col-6">
+    <div class="card border-left-0 border-top-0 border-bottom-0 rounded-0 bg-barchart">
+        <div class="card-body highlighted">
+            <a href="Trip/TripList/{{dbconstants 'TripScheduleStatus' 'History'}}?From={{FromTicks}}&&To={{ToTicks}}">
+                <h6 class="mb-2">Total Works</h6>
+                <h4 class="m-0">
+                    {{abs CurrentWork}}
+                    {{#ifCond WorkPercent '<' 0}}
+                    <span class="w3-text-red font-11 d-block">
+                        <i class="fa fa-arrow-down mr-1"></i>{{abs WorkPercent}}%
+                    </span>
+                    {{else}}
+                    <span class="w3-text-green font-11 d-block">
+                        <i class="fa fa-arrow-up mr-1"></i>{{abs WorkPercent}}%
+                    </span>
+                    {{/ifCond}}
+                    <span class="text-muted smaller">
+                        since {{PrevLabel}}  <span class="bracket">{{abs PrevWork}}</span>
+                    </span>
+                </h4>
+            </a>
+        </div>
+    </div>
+</div>
+<div class="col-sm-3 col-6">
+    <div class="card border-left-0 border-top-0 border-bottom-0 rounded-0 bg-rupee">
+        <div class="card-body highlighted">
+            <a href="Report/IncomeStatement?From={{FromTicks}}&&To={{ToTicks}}">
+                <h6 class="mb-2">Income</h6>
+                <h4 class="m-0">
+                    <span data-currency> {{abs CurrentIncome}}</span>
+
+                    {{#ifCond IncomePercent '<' 0}}
+                    <span class="w3-text-red font-11 d-block">
+                        <i class="fa fa-arrow-down mr-1"></i>{{abs IncomePercent}}%
+                    </span>
+                    {{else}}
+                    <span class="w3-text-green font-11 d-block">
+                        <i class="fa fa-arrow-up mr-1"></i>{{abs IncomePercent}}%
+                    </span>
+                    {{/ifCond}}
+                    <span class="text-muted smaller">
+                        since {{PrevLabel}} <span data-currency class="bracket">{{abs PrevIncome}}</span>
+                    </span>
+                </h4>
+            </a>
+        </div>
+    </div>
+</div>
+<div class="col-sm-3 col-6">
+    <div class="card border-left-0 border-top-0 border-bottom-0 rounded-0  bg-money">
+        <div class="card-body highlighted">
+            <a href="Report/IncomeStatement?From={{FromTicks}}&&To={{ToTicks}}">
+                <h6 class="mb-2">Expense</h6>
+                <h4 class="m-0">
+                    <span data-currency>{{abs CurrentExpense}}</span>
+                    {{#ifCond ExpensePercent '<' 0}}
+                    <span class="w3-text-red font-11 d-block">
+                        <i class="fa fa-arrow-down mr-1"></i>{{abs ExpensePercent}}%
+                    </span>
+                    {{else}}
+                    <span class="w3-text-green font-11 d-block">
+                        <i class="fa fa-arrow-up mr-1"></i>{{abs ExpensePercent}}%
+                    </span>
+                    {{/ifCond}}
+                    <span class="text-muted smaller">
+                        since {{PrevLabel}} <span data-currency class="bracket">{{abs PrevExpense}}</span>
+                    </span>
+                </h4>
+            </a>
+        </div>
+    </div>
+</div>
+<div class="col-sm-3 col-6 {{#ifCond CurrentProfitLoss '<' 0}}loss{{/ifCond}}">
+    <div class="card border-0 rounded-0  bg-linehart">
+        <div class="card-body highlighted">
+            <a href="Report/IncomeStatement?From={{FromTicks}}&&To={{ToTicks}}">
+                <h6 class="mb-2">Profit</h6>
+                <h4 class="m-0 ">
+                    <span data-currency>{{abs CurrentProfitLoss}}</span>
+                    {{#ifCond ProfitLossDifferece '<' 0}}
+                    <span class="w3-text-red font-11 d-block">
+                        <i class="fa fa-arrow-down mr-1"></i><span data-currency>{{abs ProfitLossDifferece}}</span>
+                    </span>
+                    {{else}}
+                    <span class="w3-text-green font-11 d-block">
+                        <i class="fa fa-arrow-up mr-1"></i><span data-currency>{{abs ProfitLossDifferece}}</span>
+                    </span>
+                    {{/ifCond}}
+                    <span class="text-muted smaller">
+                        since {{PrevLabel}} <span data-currency class="bracket">{{abs PrevProfitLoss}}</span>
+                    </span>
+                </h4>
+            </a>
+        </div>
+    </div>
+</div>
+

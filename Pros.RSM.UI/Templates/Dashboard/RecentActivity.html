@@ -1,0 +1,16 @@
+﻿{{#RecentActivities}}
+<li class="list-group-item p-1">
+
+    <div class="product-info pb-3">
+        <a href="javascript:void(0)" class="d-block font-14">
+            <span class="d-inline-block" style="width:80%">{{Title}}</span><span class="{{#ifCond CashFlowTypeKey '==' 2}}text-danger{{else}}text-success{{/ifCond}} pull-right ml-1 semibold">{{#ifCond CashFlowTypeKey '==' 2}}-{{else}}+{{/ifCond}}<span data-currency>{{G29 TotalAmount}}</span></span>
+        </a>
+        <span class="font-11 text-muted position-absolute" style="bottom:0;left:3px">
+            {{dateformat ReceiptDate 'DD MMM YYYY'}}
+        </span>
+        <span class="font-11 text-muted position-absolute" style="bottom:0;right:3px">
+            {{fromnow CreatedDate}}
+        </span>
+    </div>
+</li>
+{{/RecentActivities}}
