@@ -360,7 +360,7 @@ namespace Pros.RSM.Business.Services
                     TaxRateTypeKey = row.TaxRateTypeKey,
                     Remarks = row.Remarks,
                     VoucherNumber = row.VoucherNumber,
-                    TotalPaid = row.PurchaseInvoicePayment.Where(x => x.PurchaseInvoiceKey != row.PaymentKey).Select(x => x.PaidAmount).DefaultIfEmpty().Sum(),
+                    TotalPaid = row.PurchaseInvoicePayment.Where(x => x.SupplierPaymentKey != row.PaymentKey).Select(x => x.PaidAmount).DefaultIfEmpty().Sum(),
                     AmountPaid = row.PaymentKeyNavigation.AmountPaid,
                     IsReimbursed = row.PaymentKeyNavigation.StaffReimbursement.Any(),
                     IsSpentByStaff = row.PaymentKeyNavigation.IsSpentByStaff??false,

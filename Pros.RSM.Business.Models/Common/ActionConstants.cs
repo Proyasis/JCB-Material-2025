@@ -45,6 +45,7 @@ namespace Pros.RSM.Business.Models.ViewModels
         public const string Supplier = "SUPPLR";
         public const string SalaryAdvance = "SLRADV";
         public const string Dashboard = "DSHBRD";
+        public const string PurchaseReport = "PRCRT";
         //public const string Employee = "EMP";
 
         //public const string Department = "DPT";

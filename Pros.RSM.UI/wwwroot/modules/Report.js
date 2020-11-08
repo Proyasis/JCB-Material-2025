@@ -610,7 +610,28 @@
         });
 
     }
+    var getPurchaseReport = function () {
+        $("#dvPurchaseReport").mLoading();
+        var obj = {};
+        obj.SupplierKey = $("#SupplierKey").val();
+        obj.SupplierName = $("#txtsearch").val();
+        obj.FromDate = $("#FromDate").val();
+        obj.ToDate = $("#ToDate").val();
+        obj.FromDate = (obj.FromDate && moment(obj.FromDate.toUpperCase(), ["DD/MM/YYYY"]).isValid() ? moment(obj.FromDate.toUpperCase(), ["DD/MM/YYYY"]).format("YYYY-MM-DD") : obj.FromDate);
+        obj.ToDate = (obj.ToDate && moment(obj.ToDate.toUpperCase(), ["DD/MM/YYYY"]).isValid() ? moment(obj.ToDate.toUpperCase(), ["DD/MM/YYYY"]).format("YYYY-MM-DD") : obj.ToDate);
+        $.ajax({
+            type: "Get",
+            url: $("#hdnGetPurchaseReport").val(),
+            data: obj,
+            success: function (response) {
+                $("#dvPurchaseReport").html(response);
+                Report.AppendStatmentDetails();
+                AppCommon.FormatCurrencyControl($("#dvPurchaseReport"), GlobalResources.RoundToDecimalPoint)
+            }
 
+        });
+
+    }
     var appendStatmentDetails = function () {
 
         var url = $("#hdnStatementDetailPath").val() + "?no-cache=" + new Date().getTime();
@@ -656,6 +677,7 @@
         GetBattaSummary: getBattaSummary,
         GetWorkFlowReport: getWorkFlowReport,
         GetWorkReport: getWorkReport,
+        GetPurchaseReport: getPurchaseReport,
         AppendStatmentDetails: appendStatmentDetails
     }
 }());

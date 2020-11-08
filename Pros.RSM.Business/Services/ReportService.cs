@@ -210,7 +210,7 @@ namespace Pros.RSM.Business.Services
 
                 return lstBatta;
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 return new List<dynamic>();
             }
@@ -242,9 +242,41 @@ namespace Pros.RSM.Business.Services
 
                 return lstTrip;
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 return new List<TripModel>();
+            }
+        }
+
+        public List<PurchaseInvoiceModel> GetPurchaseReport(PurchaseInvoiceModel model)
+        {
+            try
+            {
+
+                List<PurchaseInvoiceModel> lstPurchase = new List<PurchaseInvoiceModel>();
+                dbContext.LoadStoredProc("dbo.spPurchaseReport")
+                     .WithSqlParam("CompanyKey", DbConstants.User.CompanyKey)
+                     .WithSqlParam("SupplierKey", model.SupplierKey)
+                     .WithSqlParam("SupplierName", model.SupplierName.likeBoth())
+                     .WithSqlParam("FromDate", (dbParam) =>
+                      {
+                          dbParam.DbType = System.Data.DbType.String;
+                          dbParam.Value = (model.FromDate != null ? model.FromDate.Value.ToString("yyyy-MM-dd") : null);
+                      })
+                      .WithSqlParam("ToDate", (dbParam) =>
+                      {
+                          dbParam.DbType = System.Data.DbType.String;
+                          dbParam.Value = (model.ToDate != null ? model.ToDate.Value.ToString("yyyy-MM-dd") : null);
+                      }).ExecuteStoredProc((handler) =>
+                      {
+                          lstPurchase = handler.ReadToList<PurchaseInvoiceModel>() as List<PurchaseInvoiceModel>;
+                      });
+
+                return lstPurchase;
+            }
+            catch (Exception)
+            {
+                return new List<PurchaseInvoiceModel>();
             }
         }
 

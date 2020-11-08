@@ -1,0 +1,100 @@
+﻿@model List<Pros.RSM.Business.Models.ViewModels.PurchaseInvoiceModel>
+<table class="account" border="0" cellspacing="0" cellpadding="0">
+    @{
+        DateTime? lastDate = null;
+    }
+    <thead>
+        <tr>
+            <th class="red-margin">@UIResources.Date</th>
+            <th class="text-left">@UIResources.Supplier</th>
+            <th class="text-left">@UIResources.Description</th>
+            <th class="text-right">
+                <i class="glyphicon glyphicon-arrow-up w3-text-red"></i> @UIResources.Amount
+
+            </th>
+            <th class="text-right">
+                <i class="glyphicon glyphicon-arrow-down w3-text-green"></i>  @UIResources.Paid
+
+            </th>
+
+        </tr>
+    </thead>
+    <tbody>
+
+
+
+
+        @foreach (var item in Model)
+        {
+            <tr>
+                @if (lastDate == null || lastDate.Value.Date != item.InvoiceDate.Value.Date)
+                {
+                    lastDate = item.InvoiceDate;
+                    <td class="red-margin" rowspan="@Model.Where(row=>row.InvoiceDate!=null&&item.InvoiceDate!=null&&row.InvoiceDate.Value.Date==item.InvoiceDate.Value.Date).Count()">
+                        <strong>@item.InvoiceDate.Value.ToString("dd MMM yyyy")</strong>
+
+                    </td>
+                }
+                <td class="text-left unit"> @item.SupplierName</td>
+
+                <td class="text-left unit" data-details="@item.OtherDetails">
+                    @item.Remarks
+                </td>
+
+                @if (item.CashFlowTypeKey == 1)
+                {
+                    <td class="unit text-right w3-text-red" data-currency>
+
+                        @string.Format("{0:G29}", Math.Abs(item.TotalAmount ?? 0))
+                    </td>
+                }
+                else
+                {
+                    <td class=""></td>
+
+                }
+                @if (item.CashFlowTypeKey == 2)
+                {
+                    <td class="unit text-right w3-text-green" data-currency>
+
+                        @string.Format("{0:G29}", Math.Abs(item.TotalAmount ?? 0))
+                    </td>
+                }
+                else
+                {
+                    <td class=""></td>
+
+                }
+
+            </tr>
+        }
+        <tr>
+            <td class="red-margin"></td>
+            <td class="text-left">
+                <strong>Total</strong>
+            </td>
+            <td><strong>Total Purchase : @Model.Where(row => row.TotalAmount != null).Count()</strong></td>
+
+            <td class="unit text-right blue-doule-border">
+                <strong data-currency>
+                    @string.Format("{0:G29}", Math.Abs(Model.Where(row => row.CashFlowTypeKey == 1).Select(row => row.TotalAmount ?? 0).DefaultIfEmpty().Sum() + Math.Abs((Convert.ToDecimal(ViewBag.OpeningBalance) > 0 ? Convert.ToDecimal(ViewBag.OpeningBalance) : 0))))
+                </strong>
+
+
+            </td>
+            <td class="unit text-right blue-doule-border">
+
+                <strong data-currency>
+                    @string.Format("{0:G29}", Math.Abs(Model.Where(row => row.CashFlowTypeKey == 2).Select(row => (row.TotalAmount ?? 0)).DefaultIfEmpty().Sum() + Math.Abs((Convert.ToDecimal(ViewBag.OpeningBalance) < 0 ? Convert.ToDecimal(ViewBag.OpeningBalance) : 0))))
+                </strong>
+
+
+            </td>
+
+
+        </tr>
+
+
+    </tbody>
+
+</table>

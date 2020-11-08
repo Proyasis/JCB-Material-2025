@@ -79,17 +79,16 @@
                 break
 
             default:
-                var days = moment(obj.ToDate).diff(moment(obj.FromDate), 'days')
-                obj.PrevFromDate = moment(obj.ToDate).add(1, 'days').format("YYYY-MM-DD");
-                obj.PrevToDate = moment(obj.PrevFromDate).add(days, 'months').endOf('month').format("YYYY-MM-DD");
+                var days = moment(obj.ToDate).diff(moment(obj.FromDate), 'days') + 1
+                obj.PrevFromDate = moment(obj.FromDate).subtract(days, 'days').format("YYYY-MM-DD");
+                obj.PrevToDate = moment(obj.FromDate).subtract(1, 'days').format("YYYY-MM-DD");
                 prevLabel = "last " + days + " days";
                 break
         }
         if (label == "Custom Range") {
             label = moment(obj.FromDate).format('MMMM D, YYYY') + "-" + moment(obj.ToDate).format('MMMM D, YYYY');
         }
-        obj.PrevFromDate = moment(obj.FromDate).subtract(1, 'months').startOf('month').format("YYYY-MM-DD");
-        obj.PrevToDate = moment(obj.FromDate).subtract(1, 'months').endOf('month').format("YYYY-MM-DD");
+
         $.ajax({
             type: "Get",
             url: $("#hdnGetDashboardData").val(),
@@ -236,9 +235,7 @@
                     $("#dvExpenseChart").mLoading("destroy");
                     var chart = c3.generate({
                         bindto: '#dvExpenseChart',
-                        padding: {
-                            right: 20
-                        },
+
                         size: {
                             width: 300
                         },
@@ -356,7 +353,7 @@
                     var chart = c3.generate({
                         bindto: '#dvProfitLossChart',
 
-                      
+
                         data: {
 
                             json: data,
@@ -373,9 +370,7 @@
 
                             empty: { label: { text: "No Data Available" } },
                         },
-                        padding: {
-                            right: 20,
-                        },
+
                         bar: {
                             width: {
                                 ratio: 0.3

@@ -2,9 +2,18 @@
 <ul class="list-group m-0 mt-2 border-top">
     {{#OtherDetails}}
     <li class="list-group-item d-flex justify-content-between  border-0 p-1 form-row">
+        {{#if RateWithUnit}}
+        <div class="col-5">
+            {{{Remarks}}}
+        </div>
+        <div class="col-3">
+            {{{RateWithUnit}}}
+        </div>
+        {{else}}
         <div class="col-8">
             {{{Remarks}}}
         </div>
+        {{/if}}
         {{#ifCond TotalAmount '>=' 0}}
         <div class="col-3 text-success  text-right" data-currency>
             {{{G29 TotalAmount}}}

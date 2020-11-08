@@ -29,7 +29,7 @@ namespace Pros.RSM.Business.Models.ViewModels
         [Display(Name = "IsVehicleExpense", ResourceType = typeof(UIResources))]
         public bool IsVehicleExpense { get; set; }
 
-        [Display(Name = "HSNSACCode", ResourceType = typeof(UIResources))]
+        [Display(Name = "GST", ResourceType = typeof(UIResources))]
         public long? GSTMasterKey { get; set; }
         public string GSTMasterName { get; set; }
 

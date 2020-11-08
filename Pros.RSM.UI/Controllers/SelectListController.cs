@@ -117,6 +117,11 @@ namespace Pros.RSM.UI.Controllers
         {
             return Json(selectListService.FillInvoiceTripById(CustomerKey ?? 0));
         }
+        [HttpGet]
+        public JsonResult FillGSTMaster()
+        {
+            return Json(selectListService.FillGSTMasters());
+        }
     }
 }
 

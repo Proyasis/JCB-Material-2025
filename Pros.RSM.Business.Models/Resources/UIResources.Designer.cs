@@ -1834,6 +1834,15 @@ namespace Pros.RSM.Business.Models.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Purchase Report.
+        /// </summary>
+        public static string PurchaseReport {
+            get {
+                return ResourceManager.GetString("PurchaseReport", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Rate.
         /// </summary>
         public static string Rate {

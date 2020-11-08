@@ -68,9 +68,32 @@
             }
         }, url);
     }
+    var addGSTMasterPopup = function () {
+        var url = $("#hdnAddEditGSTMaster").val();
+        $.customPopupform.CustomPopup({
+            modalsize: "modal-md",
+            load: function () {
+
+                setTimeout(function () {
+                    GSTMasterPopupLoad()
+                }, 500);
+            },
+            rebind: function (result) {
+                ExpenseType.FillGSTMasters($("#frmExpenseType"));
+            }
+        }, url);
+    }
+    var fillGSTMasters = function () {
+        var ddl = $("select[id*=GSTMasterKey]", $("#frmExpenseType"));
+        var obj = {};
+        AppCommon.BindDropDownbyId(obj, $("#hdnFillGSTMasters").val(), ddl, Resources.GST);
+    }
     return {
         GetAllExpenseType: getAllExpenseType,
-        EditPopup: editPopup
+        EditPopup: editPopup,
+        AddGSTMasterPopup: addGSTMasterPopup,
+        FillGSTMasters: fillGSTMasters
+
     }
 }());
 
@@ -86,7 +109,17 @@ function deleteExpenseType(rowkey) {
 
 function ExpenseTypePopupLoad() {
     AppCommon.FormatInputCase();
+    $("select", $("#frmExpenseType")).selectpicker("destroy");
+    AppCommon.FormatSelect2($("#frmExpenseType"));
+    $("select", $("#frmExpenseType")).selectpicker("refresh");
     //$("#ddlCountry").on("change", function () {
     //    ExpenseType.GetProvinceById($(this).val());
     //});
+}
+function GSTMasterPopupLoad() {
+    var form = $("#frmGSTMaster")
+    AppCommon.FormatInputCase();
+    $("#CGSTPer,#SGSTPer", form).each(function () {
+        AppCommon.RoundTo($(this).val(), GlobalResources.RoundToDecimalPoint)
+    });
 }

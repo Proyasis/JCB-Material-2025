@@ -125,6 +125,9 @@ namespace Pros.RSM.Business.Models.ViewModels
         public string SortBy { get; set; }
         public string SortOrder { get; set; }
         public long TotalRecords { get; set; }
+
+        public DateTime? FromDate { get; set; }
+        public DateTime? ToDate { get; set; }
     }
     public class PurchaseInvoiceDetailModel
     {

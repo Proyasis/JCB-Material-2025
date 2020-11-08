@@ -304,19 +304,19 @@ var AppCommon = (function () {
         $("select:not(.ui-pg-selbox)", item).each(function () {
             var header = "";
             if (this.dataset && this.dataset.refresh) {
-                header += '<i class="fa fa-refresh" aria-hidden="true" onclick="{0}"></i>'
+                header += '<i class="fa fa-refresh p-1 cursor-pointer" aria-hidden="true" onclick="{0}"></i>'
                 header = header.format(this.dataset.refresh);
             }
             if (this.dataset && this.dataset.add) {
-                header += '<i class="fa fa-plus float-right" aria-hidden="true" onclick="{0}"></i>'
+                header += '<i class="fa fa-plus  p-1 cursor-pointer float-right" aria-hidden="true" onclick="{0}"></i>'
                 header = header.format(this.dataset.add)
             }
             $(this).selectpicker({
                 header: header,
                 mobile: mobile
             }).on('hide.bs.select', function () {
-                $(this).trigger("focusout");
-            });
+                    $(this).trigger("focusout");
+                })
         });
 
     }

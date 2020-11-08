@@ -204,8 +204,32 @@ namespace Pros.RSM.UI.Controllers
             model.ToDate = ToDate;
             model.CustomerName = CustomerName;
             model.CustomerKey = CustomerKey;
-            var paymentList = reportService.GetWorkSummary(model);
-            return PartialView(paymentList);
+            var workList = reportService.GetWorkSummary(model);
+            return PartialView(workList);
+        }
+
+
+        [ActionAuthenticationAttribute(MenuCode = MenuConstants.PurchaseReport, ActionCode = ActionConstants.MenuAccess)]
+        [HttpGet]
+        public IActionResult PurchaseReport()
+        {
+            PurchaseInvoiceModel model = new PurchaseInvoiceModel();
+            model.Suppliers = selectListService.FillSuppliers();
+            model.FromDate = DateTimeUTC.Now;
+            model.ToDate = DateTimeUTC.Now;
+            return View(model);
+        }
+
+        [HttpGet]
+        public IActionResult GetPurchaseReport(DateTime? FromDate, DateTime? ToDate, string SupplierName, long? SupplierKey)
+        {
+            PurchaseInvoiceModel model = new PurchaseInvoiceModel();
+            model.FromDate = FromDate;
+            model.ToDate = ToDate;
+            model.SupplierName = SupplierName;
+            model.SupplierKey = SupplierKey;
+            var purchaseList = reportService.GetPurchaseReport(model);
+            return PartialView(purchaseList);
         }
 
     }

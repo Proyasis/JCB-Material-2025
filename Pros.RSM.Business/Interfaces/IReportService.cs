@@ -14,5 +14,7 @@ namespace Pros.RSM.Business.Interfaces
         List<TripModel> GetBattaSummary(TripModel model);
         List<dynamic> GetWorkFlowSummary(TripModel model);
         List<TripModel> GetWorkSummary(TripModel model);
+
+        List<PurchaseInvoiceModel> GetPurchaseReport(PurchaseInvoiceModel model);
     }
 }

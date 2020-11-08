@@ -969,4 +969,7 @@
   <data name="EqualToSymbol" xml:space="preserve">
     <value>=</value>
   </data>
+  <data name="PurchaseReport" xml:space="preserve">
+    <value>Purchase Report</value>
+  </data>
 </root>
