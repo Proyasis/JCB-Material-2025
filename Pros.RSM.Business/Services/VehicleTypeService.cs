@@ -42,6 +42,7 @@ namespace Pros.RSM.Business.Services
                     vehicleType.RowKey = Convert.ToByte(maxKey + 1);
                     vehicleType.VehicleTypeName = model.VehicleTypeName;
                     vehicleType.ShowMeterReading = model.ShowMeterReading;
+                    vehicleType.GstmasterKey = model.GSTMasterKey;
                     vehicleType.IsActive = model.IsActive;
                     dbContext.VehicleType.Add(vehicleType);
 
@@ -88,6 +89,7 @@ namespace Pros.RSM.Business.Services
                     vehicleType.VehicleTypeName = model.VehicleTypeName;
                     vehicleType.IsActive = model.IsActive;
                     vehicleType.ShowMeterReading = model.ShowMeterReading;
+                    vehicleType.GstmasterKey = model.GSTMasterKey;
                     dbContext.SaveChanges();
                     transaction.Commit();
 
@@ -139,7 +141,8 @@ namespace Pros.RSM.Business.Services
                     RowKey = row.RowKey,
                     VehicleTypeName = row.VehicleTypeName,
                     ShowMeterReading = row.ShowMeterReading,
-                    IsActive = row.IsActive
+                    IsActive = row.IsActive,
+                    GSTMasterKey = row.GstmasterKey
                 }).Where(x => x.RowKey == id).FirstOrDefault();
                 if (model == null)
                 {

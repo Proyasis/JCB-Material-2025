@@ -800,7 +800,10 @@
                     StaffAccount.StaffWageDetails();
                     StaffAccount.StaffOtherEarningDetails();
                     StaffAccount.StaffOtherDeductionDetails();
-                    StaffAccount.CalculateSalaryDetailAmount();
+$("#dvStaffWageDetails [data-repeater-item]").each(function(){
+  StaffAccount.GetWageTypeDetailById($(this));
+})
+                   
                 },
                 error: function (xhr) {
                     console.log(xhr.responseText)

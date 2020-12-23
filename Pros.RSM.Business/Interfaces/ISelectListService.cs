@@ -45,6 +45,7 @@ namespace Pros.RSM.Business.Interfaces
         List<SelectListModel> FillOtherAmountTypes();
         List<SelectListModel> FillGSTMasters();
         TripModel FillGSTDetails();
+        TripModel FillGSTDetailsById(long? GSTMasterKey);
         List<SelectListModel> FillInvoiceTripById(long CustomerKey);
         List<SelectListModel> FillTripById(long CustomerKey);
 

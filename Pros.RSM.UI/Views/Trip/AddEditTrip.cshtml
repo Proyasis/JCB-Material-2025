@@ -9,6 +9,7 @@
 <input type="hidden" id="hdnFillSiteDetailById" value="@Url.Action("FillSiteDetailById", "SelectList")" />
 <input type="hidden" id="hdnFillVehicleById" value="@Url.Action("FillVehicleById", "SelectList")" />
 <input type="hidden" id="hdnGetVehicleDetailById" value="@Url.Action("GetVehicleDetailById", "Trip")" />
+<input type="hidden" id="hdnGetGSTDetailsById" value="@Url.Action("GetGSTDetailsById", "Trip")" />
 <input type="hidden" id="hdnGetVehicleRentById" value="@Url.Action("GetVehicleRentById", "Trip")" />
 <input type="hidden" id="hdnDeleteOtherCharge" value="@Url.Action("DeleteOtherCharge", "Trip")" />
 <input type="hidden" id="hdnDeleteExpense" value="@Url.Action("DeleteExpense", "Expense")" />
@@ -549,8 +550,8 @@
                             {
                                 <hr class="my-2 dvStarted" data-hidden>
                                 <div class="form-row  mt-2">
-                                    <div class="col-12">
-                                        <div class="form-group">
+                                    <div class="col-sm-6 col-12">
+                                        <div class="form-group mt-4">
                                             <div class="btn-group btn-group-toggle " data-toggle="buttons">
                                                 @foreach (var item in Model.TaxRateTypes)
                                                 {
@@ -567,12 +568,35 @@
                                         </div>
                                     </div>
 
+                                    <div class="col-sm-4 col-6" data-hidden>
+                                        <div class="form-group">
+                                            @if (Model.GSTMasters.Count == 1)
+                                            {
+                                                {
+                                                    Model.GSTMasterKey = Model.GSTMasterKey == null ? Model.GSTMasters.Select(x => x.RowKey).FirstOrDefault() : Model.GSTMasterKey;
+                                                }
+                                                @Html.HiddenFor(m => m.GSTMasterKey)
+                                            }
+                                            else
+                                            {
+                                                @Html.LabelFor(m => m.GSTMasterKey, htmlAttributes: new { @id = "lblVehicleTypeKey", @class = "form-label" })
+                                                <div class="required-icon"><div class="text">*</div></div>
+                                                @Html.DropDownListFor(m => m.GSTMasterKey, new SelectList(Model.GSTMasters, "RowKey", "Text"), UIResources.Select + UIResources.BlankSpace + UIResources.HSNSACCode, new { @class = "form-control input-control selectpicker", @data_live_search = true, onchange = "Trip.GetGSTDetailsById();" })
+                                            }
+                                                <span class="form-control-error-text">
+                                                    @Html.ValidationMessageFor(m => m.GSTMasterKey)
+                                                </span>
+                                        </div>
+                                    </div>
                                 </div>
+
                             }
                             else
                             {
                                 @Html.HiddenFor(m => m.TaxRateTypeKey)
+                                @Html.HiddenFor(m => m.GSTMasterKey)
                             }
+
                             <hr class="my-2 dvStarted" data-hidden>
                             <div class="form-row justify-content-start">
                                 <div class="col-sm-4 col">
@@ -684,7 +708,7 @@
                                             <div class="input-group input-group-sm">
                                                 <div class="input-group-prepend">
                                                     <span id="spnRentType" class="input-group-text  bg-white">
-                                                        @UIResources.SGST  @UIResources.AtSymbol@string.Format("{0:G29}", Model.SGSTPer)
+                                                        @UIResources.SGST  @UIResources.AtSymbol<span id="spnSGSTPer">@string.Format("{0:G29}", Model.SGSTPer)</span>
                                                     </span>
 
                                                 </div>
@@ -702,7 +726,7 @@
                                             <div class="input-group input-group-sm">
                                                 <div class="input-group-prepend">
                                                     <span id="spnRentType" class="input-group-text  bg-white">
-                                                        @UIResources.CGST  @UIResources.AtSymbol@string.Format("{0:G29}", Model.CGSTPer)
+                                                        @UIResources.CGST  @UIResources.AtSymbol<span id="spnCGSTPer">@string.Format("{0:G29}", Model.CGSTPer)</span>
                                                     </span>
 
                                                 </div>
@@ -722,7 +746,7 @@
                                                 <div class="input-group input-group-sm">
                                                     <div class="input-group-prepend">
                                                         <span id="spnRentType" class="input-group-text  bg-white">
-                                                            @UIResources.Cess    @UIResources.AtSymbol@string.Format("{0:G29}", Model.CessPer)
+                                                            @UIResources.Cess  @UIResources.AtSymbol<span id="spnCessPer">@string.Format("{0:G29}", Model.CessPer)</span>
                                                         </span>
 
                                                     </div>
@@ -744,7 +768,7 @@
                                             <div class="input-group input-group-sm">
                                                 <div class="input-group-prepend">
                                                     <span id="spnRentType" class="input-group-text  bg-white">
-                                                        @UIResources.IGST@UIResources.AtSymbol@string.Format("{0:G29}", Model.IGSTPer)
+                                                        @UIResources.IGST@UIResources.AtSymbol<span id="spnIGSTPer">@string.Format("{0:G29}", Model.IGSTPer)</span>
                                                     </span>
 
                                                 </div>

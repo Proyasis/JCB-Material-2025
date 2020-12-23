@@ -26,6 +26,7 @@ namespace Pros.RSM.Business.Models.ViewModels
             TripExpenses = new List<ExpenseModel>();
             OtherChargeTypes = new List<SelectListModel>();
             States = new List<SelectListModel>();
+            GSTMasters = new List<SelectListModel>();
         }
 
         public long RowKey { get; set; }
@@ -169,6 +170,11 @@ namespace Pros.RSM.Business.Models.ViewModels
         public decimal? RentWithGSTTotal { get; set; }
         public decimal? AdditionalAmount { get; set; }
 
+        [RequiredIfNot("TaxRateTypeKey", DbConstants.TaxRateType.NoTax, ErrorMessageResourceType = typeof(ModelResources), ErrorMessageResourceName = "RequiredErrorMessage")]
+        [Display(Name = "GST", ResourceType = typeof(UIResources))]
+        public long? GSTMasterKey { get; set; }
+        public string GSTMasterName { get; set; }
+
         [Display(Name = "CGST", ResourceType = typeof(UIResources))]
         public decimal? CGSTAmount { get; set; }
         public decimal? CGSTPer { get; set; }
@@ -287,6 +293,9 @@ namespace Pros.RSM.Business.Models.ViewModels
         public List<ExpenseModel> TripExpenses { get; set; }
         public List<SelectListModel> States { get; set; }
         public List<SelectListModel> BattaTypes { get; set; }
+
+        public List<SelectListModel> GSTMasters { get; set; }
+
         [Display(Name = "FromDate", ResourceType = typeof(UIResources))]
         public DateTime? FromDate { get; set; }
         [Display(Name = "ToDate", ResourceType = typeof(UIResources))]

@@ -957,7 +957,7 @@ namespace Pros.RSM.Business.Services
                                         StaffTransactionTypeKey = DbConstants.StaffPaymentType.Reimbursement,
                                         StaffTransactionTypeName = row.ExpenseKeyNavigation.ExpenseTypeKeyNavigation.ExpenseTypeName + ApplicationResources.BlankSpace + UIResources.Reimburse,
                                         PaymentDate = row.ExpenseKeyNavigation.ExpenseDate,
-                                        StaffAdvanceKey = row.ExpenseKey ?? 0,
+                                        StaffAdvanceKey = row.ExpenseKey,
                                         AmountReceived = row.ReimburseAmount,
                                         TotalAmount = row.ExpenseKeyNavigation.Amount,
                                         PaidAmount = row.ExpenseKeyNavigation.StaffReimbursement.Where(x => x.RowKey != row.RowKey).Select(x => x.ReimburseAmount).DefaultIfEmpty().Sum(),
@@ -1719,7 +1719,7 @@ namespace Pros.RSM.Business.Services
                                     {
                                         RowKey = row.RowKey,
                                         PaymentDate = row.ExpenseKeyNavigation.ExpenseDate,
-                                        ExpenseKey = row.ExpenseKey ?? 0,
+                                        ExpenseKey = row.ExpenseKey,
                                         ExpenseTypeName = row.ExpenseKeyNavigation.ExpenseTypeKeyNavigation.ExpenseTypeName,
                                         AmountPaid = row.ReimburseAmount,
                                         TotalAmount = row.ExpenseKeyNavigation.Amount,

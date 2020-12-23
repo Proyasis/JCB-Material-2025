@@ -8,6 +8,8 @@ namespace Pros.RSM.Data.DBContext
         public Gstmaster()
         {
             ExpenseType = new HashSet<ExpenseType>();
+            Trip = new HashSet<Trip>();
+            VehicleType = new HashSet<VehicleType>();
         }
 
         public long RowKey { get; set; }
@@ -25,5 +27,7 @@ namespace Pros.RSM.Data.DBContext
         public int? ModifiedBy { get; set; }
 
         public virtual ICollection<ExpenseType> ExpenseType { get; set; }
+        public virtual ICollection<Trip> Trip { get; set; }
+        public virtual ICollection<VehicleType> VehicleType { get; set; }
     }
 }

@@ -275,6 +275,7 @@ namespace Pros.RSM.Business.Services
                                 CleanerBattaUnit = trip.CleanerBattaUnit,
                                 CleanerBattaTypeKey = trip.CleanerBattaTypeKey,
                                 IsAllocated = trip.IsAllocated ?? true,
+                                GSTMasterKey=trip.GstmasterKey,
                                 //IsDriverBattaClear = trip.IsDriverBattaClear ?? false,
                                 //IsCleanerBattaClear = trip.IsCleanerBattaClear ?? false,
                                 TotalReceived = trip.TripReceipt.Where(x => x.ReceiptKey != trip.ReceiptKey).Select(x => x.ReceivedAmount).DefaultIfEmpty().Sum(),
@@ -391,6 +392,7 @@ namespace Pros.RSM.Business.Services
                     trip.IsCleanerBattaClear = false;
                     trip.IsBattaIncluded = model.IsBattaIncluded;
                     trip.IsAllocated = model.IsAllocated;
+                    trip.GstmasterKey = model.GSTMasterKey;
                     if (model.CompanyStateKey != null)
                     {
                         if (model.CompanyStateKey == model.CustomerStateKey)
@@ -537,7 +539,7 @@ namespace Pros.RSM.Business.Services
                     trip.IsDriverBattaClear = false;
                     trip.IsCleanerBattaClear = false;
                     trip.IsBattaIncluded = model.IsBattaIncluded;
-
+                    trip.GstmasterKey = model.GSTMasterKey;
                     if (model.CompanyStateKey != null)
                     {
                         if (model.CompanyStateKey == model.CustomerStateKey)
@@ -907,6 +909,7 @@ namespace Pros.RSM.Business.Services
 
                 model.RentTypeKey = vehicle.RentTypeKey;
                 model.ShowMeterReading = dbContext.VehicleType.Where(row => row.RowKey == vehicle.VehicleTypeKey).Select(row => row.ShowMeterReading).FirstOrDefault();
+                model.GSTMasterKey = dbContext.VehicleType.Where(row => row.RowKey == vehicle.VehicleTypeKey).Select(row => row.GstmasterKey).FirstOrDefault();
                 if (model.RentAmount == null)
                     GetVehicleRentById(model);
 

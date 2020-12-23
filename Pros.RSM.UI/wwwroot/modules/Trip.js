@@ -318,6 +318,28 @@ var Trip = (function () {
         //}
         //});
     }
+
+    var getGSTDetailsById = function () {
+        var obj = {};
+        obj.id = $("#GSTMasterKey").val();
+        $.ajax({
+            url: $("#hdnGetGSTDetailsById").val(),
+            type: "GET",
+            dataType: "JSON",
+            data: obj,
+            success: function (result) {
+                $("#CGSTPer").val(result.CGSTPer);
+                $("#SGSTPer").val(result.SGSTPer);
+                $("#IGSTPer").val(result.IGSTPer);
+                $("#CessPer").val(result.CessPer);
+                $("#spnCGSTPer").html(result.CGSTPer);
+                $("#spnSGSTPer").html(result.SGSTPer);
+                $("#spnIGSTPer").html(result.IGSTPer);
+                $("#spnCessPer").html(result.CessPer);
+                Trip.CalculateItemAmount()
+            }
+        });
+    }
     var showHideSite = function () {
         var CustomerKey = $("#CustomerKey").val();
         if (CustomerKey) {
@@ -368,6 +390,8 @@ var Trip = (function () {
         } else {
             $("#SGSTAmount").closest(".dvFinished").show();
             $("#IGSTAmount").closest(".dvFinished").hide();
+            $("#GSTMasterKey").closest(".dvFinished").hide();
+
         }
     }
     var showHideDate = function () {
@@ -416,8 +440,10 @@ var Trip = (function () {
         }
         if (Status == DbConstants.TaxRateType.NoTax) {
             $("#SGSTAmount").closest(".dvFinished").hide();
+            $("#GSTMasterKey").closest("[data-hidden]").hide();
         } else {
             $("#SGSTAmount").closest(".dvFinished").show();
+            $("#GSTMasterKey").closest("[data-hidden]").show();
         }
     }
     var showHideCustomerTypeColumns = function (IsLoad) {
@@ -1275,6 +1301,7 @@ var Trip = (function () {
         ShowHideTaxColumns: showHideTaxColumns,
         ShowHideCustomerTypeColumns: showHideCustomerTypeColumns,
         GetVehicleDetailById: getVehicleDetailById,
+        GetGSTDetailsById: getGSTDetailsById,
         ValidateMeterReading: validateMeterReading,
         CalculateItemAmount: calculateItemAmount,
         CalculateBattaAmount: calculateBattaAmount,
@@ -1432,10 +1459,18 @@ function AssignVehicleDetails(result) {
             $("#MeterStart,#MeterEnd").closest("[data-hidden]").show();
         }
     }
+    $("#GSTMasterKey").val((result.GSTMasterKey ? result.GSTMasterKey : "")).selectpicker("refresh");
     $("#RentTypeKey").val((result.RentTypeKey ? result.RentTypeKey : "")).selectpicker("refresh");
     var text = $("#RentTypeKey").find("option:selected").data("code");
     text = text ? text.replace("Per", "/") : text;
     $("#spnRentType").html(text);
-
+    $("#CGSTPer").val(result.CGSTPer);
+    $("#SGSTPer").val(result.SGSTPer);
+    $("#IGSTPer").val(result.IGSTPer);
+    $("#CessPer").val(result.CessPer);
+    $("#spnCGSTPer").html(result.CGSTPer);
+    $("#spnSGSTPer").html(result.SGSTPer);
+    $("#spnIGSTPer").html(result.IGSTPer);
+    $("#spnCessPer").html(result.CessPer);
     Trip.CalculateItemAmount(event)
 }
