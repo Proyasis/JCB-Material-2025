@@ -175,8 +175,7 @@
             $(gridData).each(function (key, value) {
                 result += "<tr>";
                 $($settings.columns).each(function (k, v) {
-                    if (value.hasOwnProperty(this.name)) {
-                        if (this.ishidden != true) {
+                       if (this.ishidden != true) {
                             result += "<td";
                             if (this.width != null) {
                                 result += " style='width: " + this.width + "'";
@@ -185,7 +184,7 @@
                             result += value[this.name] != null ? formatColumnValue(this, value) : "";
                             result += "</td>";
                         }
-                    }
+                   
                 });
                 result += "</tr>";
             });

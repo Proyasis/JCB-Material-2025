@@ -753,7 +753,6 @@ namespace Pros.RSM.Data.DBContext
                 entity.HasOne(d => d.CustomerKeyNavigation)
                     .WithMany(p => p.InvoiceMaster)
                     .HasForeignKey(d => d.CustomerKey)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
                     .HasConstraintName("FK_InvoiceMaster_Customer");
             });
 
@@ -1497,6 +1496,7 @@ namespace Pros.RSM.Data.DBContext
                 entity.HasOne(d => d.ExpenseKeyNavigation)
                     .WithMany(p => p.StaffReimbursement)
                     .HasForeignKey(d => d.ExpenseKey)
+                    .OnDelete(DeleteBehavior.ClientSetNull)
                     .HasConstraintName("FK_StaffReimbursement_Expense");
 
                 entity.HasOne(d => d.StaffPaymentKeyNavigation)
@@ -1852,6 +1852,8 @@ namespace Pros.RSM.Data.DBContext
 
                 entity.Property(e => e.EndDate).HasColumnType("datetime");
 
+                entity.Property(e => e.GstmasterKey).HasColumnName("GSTMasterKey");
+
                 entity.Property(e => e.Igstamount)
                     .HasColumnName("IGSTAmount")
                     .HasColumnType("decimal(18, 3)");
@@ -1945,6 +1947,11 @@ namespace Pros.RSM.Data.DBContext
                     .HasForeignKey(d => d.DriverKey)
                     .OnDelete(DeleteBehavior.ClientSetNull)
                     .HasConstraintName("FK_Trip_StaffDetails_Driver");
+
+                entity.HasOne(d => d.GstmasterKeyNavigation)
+                    .WithMany(p => p.Trip)
+                    .HasForeignKey(d => d.GstmasterKey)
+                    .HasConstraintName("FK_Trip_Trip");
 
                 entity.HasOne(d => d.OneTimeCustomerStateKeyNavigation)
                     .WithMany(p => p.Trip)
@@ -2195,12 +2202,19 @@ namespace Pros.RSM.Data.DBContext
 
                 entity.Property(e => e.CreatedDate).HasColumnType("datetime");
 
+                entity.Property(e => e.GstmasterKey).HasColumnName("GSTMasterKey");
+
                 entity.Property(e => e.ModifiedDate).HasColumnType("datetime");
 
                 entity.Property(e => e.VehicleTypeName)
                     .IsRequired()
                     .HasMaxLength(50)
                     .IsUnicode(false);
+
+                entity.HasOne(d => d.GstmasterKeyNavigation)
+                    .WithMany(p => p.VehicleType)
+                    .HasForeignKey(d => d.GstmasterKey)
+                    .HasConstraintName("FK_VehicleType_GSTMaster");
             });
 
             modelBuilder.Entity<WageType>(entity =>

@@ -45,8 +45,6 @@
             loadonce: true,
             ignoreCase: true,
             altRows: true,
-            sortname: 'RowKey',
-            sortorder: 'asc',
             altclass: 'jqgrid-altrow',
             //loadComplete: function (data) {
             //    $("#grid a[data-modal='']").each(function () {

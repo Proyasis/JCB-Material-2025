@@ -323,6 +323,21 @@ namespace Pros.RSM.UI.Controllers
             model.VehicleKey = id;
             model.TripDate = TripDate;
             tripService.GetVehicleDetailById(model);
+            TripModel gstModel = new TripModel();
+            gstModel = selectListService.FillGSTDetailsById(model.GSTMasterKey);
+            if (gstModel != null)
+            {
+                model.CGSTPer = gstModel.CGSTPer;
+                model.SGSTPer = gstModel.SGSTPer;
+                model.IGSTPer = gstModel.IGSTPer;
+                model.CessPer = gstModel.CessPer;
+            }
+            return Ok(model);
+        }
+        [HttpGet]
+        public IActionResult GetGSTDetailsById(long? id)
+        {
+            TripModel model = selectListService.FillGSTDetailsById(id);
             return Ok(model);
         }
 
@@ -417,6 +432,7 @@ namespace Pros.RSM.UI.Controllers
             model.OtherChargeTypes = selectListService.FillOtherCharges();
             model.States = selectListService.FillStates();
             model.TaxRateTypes = selectListService.FillTaxRateTypes();
+            model.GSTMasters = selectListService.FillGSTMasters();
             if (model.CustomerOldBalance == null && model.CustomerKey != null)
             {
                 model.CustomerOldBalance = selectListService.FillCustomerBalanceById(model.CustomerKey ?? 0);

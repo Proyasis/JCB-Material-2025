@@ -80,11 +80,13 @@ namespace Pros.RSM.Data.DBContext
         public decimal? CleanerBattaUnit { get; set; }
         public DateTime? TripEndDate { get; set; }
         public bool? IsAllocated { get; set; }
+        public long? GstmasterKey { get; set; }
 
         public virtual StaffDetails CleanerKeyNavigation { get; set; }
         public virtual Customer CustomerKeyNavigation { get; set; }
         public virtual CustomerType CustomerTypeKeyNavigation { get; set; }
         public virtual StaffDetails DriverKeyNavigation { get; set; }
+        public virtual Gstmaster GstmasterKeyNavigation { get; set; }
         public virtual State OneTimeCustomerStateKeyNavigation { get; set; }
         public virtual CustomerReceipt ReceiptKeyNavigation { get; set; }
         public virtual RentType RentTypeKeyNavigation { get; set; }

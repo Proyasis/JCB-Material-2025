@@ -42,7 +42,34 @@
                         </span>
                     </div>
                 </div>
+                @if (DbConstants.User.IsGSTIN)
+                {
+                    <div class="col-sm-4 col-6">
+                        <div class="form-group">
+                            @if (Model.GSTMasters.Count == 1)
+                            {
+                                {
+                                    Model.GSTMasterKey = Model.GSTMasterKey == null ? Model.GSTMasters.Select(x => x.RowKey).FirstOrDefault() : Model.GSTMasterKey;
+                                }
+                                @Html.HiddenFor(m => m.GSTMasterKey)
+                            }
+                            else
+                            {
+                                @Html.LabelFor(m => m.GSTMasterKey, htmlAttributes: new { @id = "lblVehicleTypeKey", @class = "form-label" })
 
+                                @Html.DropDownListFor(m => m.GSTMasterKey, new SelectList(Model.GSTMasters, "RowKey", "Text"), UIResources.Select + UIResources.BlankSpace + UIResources.HSNSACCode, new { @class = "form-control input-control selectpicker", @data_live_search = true })
+
+                            }
+                            <span>
+                                @Html.ValidationMessageFor(m => m.GSTMasterKey)
+                            </span>
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    @Html.HiddenFor(m => m.GSTMasterKey)
+                }
                 <div class="col-lg-4 col-6 text-lg-center">
                     <div class="form-group">
                         @Html.LabelFor(m => m.IsActive, new { @class = "form-label" })

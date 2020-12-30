@@ -103,7 +103,7 @@ namespace Pros.RSM.Business.Services
 
         public List<SelectListModel> FillB2BCustomers()
         {
-            return dbContext.Customer.Where(row => row.CompanyKey == DbConstants.User.CompanyKey && row.IsActive && (row.Gstinnumber ?? "") != "").OrderBy(row => row.CustomerName).Select(row => new SelectListModel
+            return dbContext.Customer.Where(row => row.CompanyKey == DbConstants.User.CompanyKey && row.IsActive && !string.IsNullOrEmpty(row.Gstinnumber)).OrderBy(row => row.CustomerName).Select(row => new SelectListModel
             {
                 RowKey = row.RowKey,
                 Text = row.CustomerName
@@ -396,6 +396,17 @@ namespace Pros.RSM.Business.Services
         public TripModel FillGSTDetails()
         {
             return dbContext.Gstmaster.Where(row => (row.CompanyKey ?? DbConstants.User.CompanyKey) == DbConstants.User.CompanyKey && row.IsActive).Select(row => new TripModel
+            {
+
+                CGSTPer = row.Cgstper,
+                SGSTPer = row.Sgstper,
+                IGSTPer = row.Igstper,
+                CessPer = row.CessPer
+            }).FirstOrDefault();
+        }
+        public TripModel FillGSTDetailsById(long? GSTMasterKey)
+        {
+            return dbContext.Gstmaster.Where(row => (row.CompanyKey ?? DbConstants.User.CompanyKey) == DbConstants.User.CompanyKey && row.IsActive && row.RowKey == GSTMasterKey).Select(row => new TripModel
             {
 
                 CGSTPer = row.Cgstper,

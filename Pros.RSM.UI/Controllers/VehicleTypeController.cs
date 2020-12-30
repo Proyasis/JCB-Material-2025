@@ -1,23 +1,22 @@
-﻿using System;
-using System.Web;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
+using NToastNotify;
 using Pros.RSM.Business.Common;
 using Pros.RSM.Business.Interfaces;
 using Pros.RSM.Business.Models.ViewModels;
-using NToastNotify;
+using System;
+using System.Collections.Generic;
+using System.Linq;
 
 namespace Pros.RSM.UI.Controllers
 {
     public class VehicleTypeController : BaseController
     {
         private IVehicleTypeService vehicleTypeService;
-
-        public VehicleTypeController(IVehicleTypeService objVehicleTypeService, IStaffService objStaffService, IToastNotification objToastNotification) : base(objStaffService, objToastNotification)
+        private ISelectListService selectListService;
+        public VehicleTypeController(IVehicleTypeService objVehicleTypeService, ISelectListService objSelectListService, IStaffService objStaffService, IToastNotification objToastNotification) : base(objStaffService, objToastNotification)
         {
             this.vehicleTypeService = objVehicleTypeService;
+            this.selectListService = objSelectListService;
         }
 
         [ActionAuthenticationAttribute(MenuCode = MenuConstants.VehicleType, ActionCode = ActionConstants.MenuAccess)]
@@ -36,6 +35,7 @@ namespace Pros.RSM.UI.Controllers
             {
                 VehicleType = new VehicleTypeModel();
             }
+            VehicleType.GSTMasters = selectListService.FillGSTMasters();
             return PartialView(VehicleType);
         }
 
@@ -61,11 +61,11 @@ namespace Pros.RSM.UI.Controllers
                 {
                     return Json(VehicleType);
                 }
-
+                VehicleType.GSTMasters = selectListService.FillGSTMasters();
                 VehicleType.Message = "";
                 return PartialView(VehicleType);
             }
-
+            VehicleType.GSTMasters = selectListService.FillGSTMasters();
             VehicleType.Message = RSMResourceManager.GetApplicationString(AppConstants.Common.FAILED);
             return PartialView(VehicleType);
         }
@@ -78,7 +78,7 @@ namespace Pros.RSM.UI.Controllers
             int pageIndex = Convert.ToInt32(page) - 1;
             int pageSize = rows;
             int toatalRecords = VehicleTypeList.Count();
-            var totalPage = (int)Math.Ceiling((float)toatalRecords / (float)rows);
+            var totalPage = (int)Math.Ceiling(toatalRecords / (float)rows);
 
             var jsonData = new
             {
