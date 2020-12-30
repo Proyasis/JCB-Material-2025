@@ -42,7 +42,6 @@ namespace Pros.RSM.UI.Controllers
         [HttpPost]
         public IActionResult AddEditVehicleType(VehicleTypeModel VehicleType)
         {
-
             if (ModelState.IsValid)
             {
                 if (VehicleType.RowKey == 0)
@@ -69,7 +68,6 @@ namespace Pros.RSM.UI.Controllers
 
             VehicleType.Message = RSMResourceManager.GetApplicationString(AppConstants.Common.FAILED);
             return PartialView(VehicleType);
-
         }
 
         public JsonResult GetAllVehicleType(string searchText)
