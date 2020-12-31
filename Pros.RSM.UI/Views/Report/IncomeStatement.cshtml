@@ -57,22 +57,22 @@
                                         <div class="col-lg-2 col-sm-3 col-6">
                                             <div class="form-group">
                                                 @Html.LabelForModel(UIResources.Vehicle, htmlAttributes: new { @class = "form-label" })
-                                                @Html.DropDownList("VehicleKey", new SelectList(ViewBag.Vehicles, "RowKey", "Text"), UIResources.Select + UIResources.BlankSpace + UIResources.Vehicle, new { @class = "input-control form-control form-control-sm" })
+                                                @Html.DropDownList("VehicleKey", new SelectList(ViewBag.Vehicles, "RowKey", "Text"), UIResources.Select + UIResources.BlankSpace + UIResources.Vehicle, new { @class = "input-control form-control form-control-sm", @data_live_search = true })
 
                                             </div>
                                         </div>
-                                        <div class="col-lg-2 col-sm-3 col-6 dvDetailed">
+                                        <div class="col-lg-2 col-sm-3 col-6">
                                             <div class="form-group">
                                                 @Html.LabelForModel(UIResources.Customer, htmlAttributes: new { @class = "form-label" })
-                                                @Html.DropDownList("CustomerKey", new SelectList(ViewBag.Customers, "RowKey", "Text"), UIResources.Select + UIResources.BlankSpace + UIResources.Customer, new { @class = "input-control form-control form-control-sm" })
+                                                @Html.DropDownList("CustomerKey", new SelectList(ViewBag.Customers, "RowKey", "Text"), UIResources.Select + UIResources.BlankSpace + UIResources.Customer, new { @class = "input-control form-control form-control-sm", @data_live_search = true })
 
                                             </div>
                                         </div>
 
-                                        <div class="col-lg-2 col-sm-3 col-6 dvDetailed">
+                                        <div class="col-lg-2 col-sm-3 col-6">
                                             <div class="form-group">
                                                 @Html.LabelForModel(UIResources.Staff, htmlAttributes: new { @class = "form-label" })
-                                                @Html.DropDownList("EmployeeKey", new SelectList(ViewBag.Employees, "RowKey", "Text"), UIResources.Select + UIResources.BlankSpace + UIResources.Staff, new { @class = "input-control form-control form-control-sm" })
+                                                @Html.DropDownList("EmployeeKey", new SelectList(ViewBag.Employees, "RowKey", "Text"), UIResources.Select + UIResources.BlankSpace + UIResources.Staff, new { @class = "input-control form-control form-control-sm",@data_live_search=true })
 
                                             </div>
                                         </div>

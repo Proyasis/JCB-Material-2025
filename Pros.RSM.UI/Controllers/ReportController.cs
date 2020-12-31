@@ -94,13 +94,13 @@ namespace Pros.RSM.UI.Controllers
         }
 
         [HttpGet]
-        public IActionResult GetVehicleSummary(DateTime? FromDate, DateTime? ToDate, long? VehicleKey)
+        public IActionResult GetVehicleSummary(DateTime? FromDate, DateTime? ToDate, long? CustomerKey, long? VehicleKey, long? EmployeeKey)
         {
             List<ExpenseModel> ReportList = new List<ExpenseModel>();
             CustomerModel model = new CustomerModel();
             model.FromDate = FromDate;
             model.ToDate = ToDate;
-            ReportList = reportService.GetIncomeStatement(model, null, VehicleKey, null);
+            ReportList = reportService.GetIncomeStatement(model, CustomerKey, VehicleKey, EmployeeKey);
             return Json(ReportList);
         }
 

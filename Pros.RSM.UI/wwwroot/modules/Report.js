@@ -27,10 +27,10 @@
         $("#dvIncomeStatement").mLoading();
         var Type = $("#tab-incomestatement li a[data-toggle=tab].active").data("val");
         var obj = {};
-        if (Type == 1) {
+        //if (Type == 1) {
             obj.CustomerKey = $("#CustomerKey").val();
             obj.EmployeeKey = $("#EmployeeKey").val();
-        }
+        //}
         obj.VehicleKey = $("#VehicleKey").val();
         obj.FromDate = $("#FromDate").val();
         obj.ToDate = $("#ToDate").val();

@@ -122,7 +122,7 @@
                 colModel: [
                     { key: true, hidden: true, name: 'RowKey', index: 'RowKey', editable: true },
                     { key: false, name: 'PaymentDate', index: 'PaymentDate', editable: true, cellEdit: true, sortable: true, resizable: false, formatter: 'date', formatoptions: { newformat: 'd/m/Y' } },
-                    { key: false, name: 'AmountPaid', index: 'AmountPaid', editable: true, cellEdit: true, sortable: true, resizable: false, formatter: 'currencyFmatter'  },
+                    { key: false, name: 'AmountPaid', index: 'AmountPaid', editable: true, cellEdit: true, sortable: true, resizable: false, formatter: 'currencyFmatter' },
                     { name: 'edit', search: false, index: 'RowKey', sortable: false, formatter: editTransactionLink, resizable: false, width: 200 },
                 ],
                 gridview: true,
@@ -208,12 +208,12 @@
                         var xmlDoc = $.parseXML(xmlString);
                         var OtherDetails = AppCommon.Xml2Json(xmlDoc)
                         OtherDetails = OtherDetails.Root.OtherDetails;
-                        $(OtherDetails).each(function (index,subitem) {
-if(!index){
-         newItem.Remarks = item.Remarks+" "+this.Remarks;
-}else{
-         newItem.Remarks = this.Remarks;
-}
+                        $(OtherDetails).each(function (index, subitem) {
+                            if (!index) {
+                                newItem.Remarks = item.Remarks + " " + this.Remarks;
+                            } else {
+                                newItem.Remarks = this.Remarks;
+                            }
 
                             newItem.RentTypeUnit = this.RentTypeUnit;
                             newItem.RentTypeName = this.RentTypeName;
@@ -255,10 +255,10 @@ if(!index){
                     }
                     item.CreditAmount = item.TotalAmount >= 0 ? Math.abs(item.TotalAmount) : null;
                     item.DebitAmount = item.TotalAmount < 0 ? Math.abs(item.TotalAmount) : null;
-item.StartDate=item.InvoiceDate;
+                    item.StartDate = item.InvoiceDate;
                     return item;
                 })
-result.Statements=filterStatements;
+                result.Statements = filterStatements;
                 result.TotalCreditAmount = (result.CreditAmount ? result.CreditAmount : 0) + result.Statements.reduce(function (sum, item) {
                     return sum + (parseFloat(item.CreditAmount) ? parseFloat(item.CreditAmount) : 0);
                 }, 0)
@@ -670,7 +670,7 @@ result.Statements=filterStatements;
             $("#SpentByStaffKey,[for=SpentByStaffKey]", form).closest("[data-hidden]").show();
         }
         else {
-            $("#SpentByStaffKey", form).val("")
+            $("select#SpentByStaffKey", form).val("")
             $("#SpentByStaffKey,[for=SpentByStaffKey]", form).closest("[data-hidden]").hide();
         }
     }
