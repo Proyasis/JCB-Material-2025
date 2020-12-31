@@ -125,11 +125,6 @@ namespace Pros.RSM.UI.Controllers
             model = VehicleService.CheckVehicleNameExists(model);
             return Json(model.IsSuccessful);
         }
-
-
-
-
-
         private void FillDropdownLists(VehicleModel model)
         {
             model.VehicleTypes = selectListService.FillVehicleTypes();
