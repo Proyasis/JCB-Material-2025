@@ -28,9 +28,11 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Content Remove="Views\CustomerAccount\ViewCustomerAccount_Old_01-08-2021.cshtml" />
     <Content Remove="Views\StaffAccount\AddEditStaffWage.cshtml" />
     <Content Remove="Views\StaffAccount\StaffWageList.cshtml" />
     <Content Remove="Views\Trip\AddEditCustomerPayment.cshtml" />
+    <Content Remove="wwwroot\modules\StaffAccount_Old_01-25-2021.js" />
   </ItemGroup>
 
   <ItemGroup>

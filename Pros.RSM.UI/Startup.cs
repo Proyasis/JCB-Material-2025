@@ -23,6 +23,7 @@ using System.Linq;
 using Microsoft.Extensions.FileProviders;
 using System.IO;
 using Newtonsoft.Json;
+using Microsoft.AspNetCore.Http.Features;
 
 namespace Pros.RSM.UI
 {
@@ -107,6 +108,8 @@ namespace Pros.RSM.UI
             var accessor = serviceProvider.GetService<IHttpContextAccessor>();
             DbConstants.SetHttpContextAccessor(accessor);
 
+            //Supplier Unable to Save //*** PN Added on 20 Apr 2021
+            services.Configure<FormOptions>(options => options.ValueCountLimit = 5000); // select your max limit
 
             Config.Register(services);
             AppDomain.CurrentDomain.SetPrincipalPolicy(PrincipalPolicy.UnauthenticatedPrincipal);

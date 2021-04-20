@@ -16,6 +16,7 @@ namespace Pros.RSM.Business.Models.ViewModels
 
             CustomerTypes = new List<SelectListModel>();
             States = new List<SelectListModel>();
+            Vehicles = new List<SelectListModel>();
             IsActive = true;
         }
 
@@ -86,7 +87,12 @@ namespace Pros.RSM.Business.Models.ViewModels
 
         public List<SelectListModel> CustomerTypes { get; set; }
         public List<SelectListModel> States { get; set; }
+
+        //PN Add for Vehicle Filter
+        public int? VehicleKey { get; set; }
+        //public string VehicleName { get; set; }
+
+        public List<SelectListModel> Vehicles { get; set; }
+
     }
-
-
 }

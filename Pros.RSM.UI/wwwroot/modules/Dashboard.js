@@ -323,8 +323,8 @@
                 if (result) {
                     var xLabels = [];
                     var data = [];
-                    var Label1 = moment(obj.PrevFromDate).format("YYYY");
-                    var Label2 = moment(obj.FromDate).format("YYYY");
+                    var Label2 = moment(obj.PrevFromDate).format("YYYY");
+                    var Label1 = moment(obj.FromDate).format("YYYY");
                     xLabels = getMonthArray().sort(function (a, b) { return a - b });
                     xLabels.forEach(function (month) {
                         var newItem = {};

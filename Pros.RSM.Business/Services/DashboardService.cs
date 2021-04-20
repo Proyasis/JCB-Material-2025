@@ -58,7 +58,7 @@ namespace Pros.RSM.Business.Services
 
                 return data;
             }
-            catch (Exception)
+            catch (Exception ex)
             {
                 return null;
             }

@@ -183,6 +183,13 @@
                                                 </span>
                                             </div>
                                         </div>
+                                        @*PN Vehicle Filter*@
+                                        <div class="col-lg-2 col-md-3 col-sm-4 col-6">
+                                            <div class="form-group">
+                                                @Html.LabelForModel(UIResources.Vehicle, htmlAttributes: new { @class = "form-label" })
+                                                @Html.DropDownList("VehicleKey", new SelectList(Model.Vehicles, "RowKey", "Text"), UIResources.Select + UIResources.BlankSpace + UIResources.Vehicle, new { @class = "input-control form-control form-control-sm", @data_live_search = true })
+                                            </div>
+                                        </div>
 
                                         <div class="col-md-6 col-12">
                                             <div class="button-group float-right">
@@ -270,7 +277,7 @@
                 $("#hdnActiveTab").val(this.dataset.val);
                 CustomerAccount.GetAllCustomerTransaction();
             });
-            $('#FromDate,#ToDate,#chkPeriodOnly').on('change', function (e) {
+            $('#FromDate,#ToDate,#chkPeriodOnly,#VehicleKey').on('change', function (e) {
 
                 CustomerAccount.GetAllCustomerTransaction();
             });

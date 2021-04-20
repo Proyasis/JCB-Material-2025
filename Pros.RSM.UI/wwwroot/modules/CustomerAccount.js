@@ -9,6 +9,9 @@
                 searchText: function () {
                     return $('#txtsearch').val();
                 },
+                //searchTextVehicle: function () {
+                //    return $('#txtSearchVehicle').val();
+                //},   // Vehicle Search
                 FromDate: function () {
                     return $('#FromDate').val();
                 },
@@ -173,6 +176,7 @@
         obj.FromDate = (obj.FromDate && moment(obj.FromDate.toUpperCase(), ["DD/MM/YYYY"]).isValid() ? moment(obj.FromDate.toUpperCase(), ["DD/MM/YYYY"]).format("YYYY-MM-DD") : obj.FromDate);
         obj.ToDate = (obj.ToDate && moment(obj.ToDate.toUpperCase(), ["DD/MM/YYYY"]).isValid() ? moment(obj.ToDate.toUpperCase(), ["DD/MM/YYYY"]).format("YYYY-MM-DD") : obj.ToDate);
         obj.PeriodOnly = $("#chkPeriodOnly").prop("checked");
+        obj.VehicleKey = $('#VehicleKey').val();
         if (!IsPrint) {
             AjaxHelper.ajaxAsync("POST", $("#hdnCustomerAccountDetails").val(), { model: obj }, function () {
                 var response = this;
@@ -702,7 +706,7 @@
 }());
 
 function deleteCustomerPayment(id) {
-    debugger
+    //debugger
     var result = RSM.Confirm({
         title: Resources.Confirmation,
         content: Resources.Delete_Confirm_CustomerPayment,
@@ -714,7 +718,7 @@ function deleteCustomerPayment(id) {
     });
 }
 function deleteCustomerReceipt(id) {
-    debugger
+    //debugger
     var result = RSM.Confirm({
         title: Resources.Confirmation,
         content: Resources.Delete_Confirm_CustomerReceipt,

@@ -73,7 +73,7 @@ namespace Pros.RSM.Business.Services
 
                 return lstCustomer;
             }
-            catch (Exception)
+            catch (Exception ex)
             {
                 return new List<CustomerModel>();
             }
@@ -102,6 +102,7 @@ namespace Pros.RSM.Business.Services
       }).WithSqlParam("PeriodOnly", model.PeriodOnly)
        .WithSqlParam("filterType", model.FilterTypeKey)
        .WithSqlParam("TripKey", TripKey)
+       .WithSqlParam("VehicleKey", model.VehicleKey)
        .WithSqlParam("OpeningBalance", (dbParam) =>
        {
            dbParam.Direction = System.Data.ParameterDirection.Output;

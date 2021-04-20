@@ -794,14 +794,18 @@
                     AppCommon.FormatInputCase();
                     AppCommon.FormatDateInput();
                     //StaffAccount.CalculateSalaryDetailAmount();
+                   
                     $("select", $("#dvSalaryDetails")).selectpicker().on('hide.bs.select', function () {
                         $(this).trigger("focusout");
                     });
                     StaffAccount.StaffWageDetails();
                     StaffAccount.StaffOtherEarningDetails();
                     StaffAccount.StaffOtherDeductionDetails();
-$("#dvStaffWageDetails [data-repeater-item]").each(function(){
-  StaffAccount.GetWageTypeDetailById($(this));
+                    $("#dvStaffWageDetails [data-repeater-item]").each(function () {
+                       
+                      //  StaffAccount.GetWageTypeDetailById($(this));
+                     
+                    StaffAccount.CalculateWageTypeAmount(this);
 })
                    
                 },

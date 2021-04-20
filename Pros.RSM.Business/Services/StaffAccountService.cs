@@ -788,7 +788,7 @@ namespace Pros.RSM.Business.Services
         }
         private void CreateStaffPaymentDetail(StaffPaymentModel masterModel)
         {
-            Int64 maxKey = dbContext.StaffRepayment.Select(p => p.RowKey).DefaultIfEmpty().Max();
+            Int64 maxKey = dbContext.SalaryPayment.Select(p => p.RowKey).DefaultIfEmpty().Max();
             foreach (StaffRepaymentModel model in masterModel.StaffPayments.Where(x => x.RowKey == 0 && (x.AmountReceived ?? 0) > 0 && x.StaffTransactionTypeKey == DbConstants.StaffPaymentType.SalaryDue))
             {
                 SalaryPayment SalaryPayment = new SalaryPayment();

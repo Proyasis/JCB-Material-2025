@@ -27,6 +27,7 @@ namespace Pros.RSM.UI.Controllers
             ISelectListService objSelectListService,
             IStaffService objStaffService,
             IToastNotification objToastNotification,
+            IVehicleService objVehicleService, //PN Added for Vehicle Filter
             IHostingEnvironment objHostingEnvironment) : base(objStaffService, objToastNotification)
         {
             this.CustomerAccountService = objCustomerAccountService;
@@ -70,7 +71,7 @@ namespace Pros.RSM.UI.Controllers
             return Json(jsonData);
         }
 
-        [HttpPost]
+       // [HttpPost]
 
 
 
@@ -177,6 +178,7 @@ namespace Pros.RSM.UI.Controllers
 
             model = CustomerAccountService.GetCustomerDetailById(id);
             model.ToDate = DateTimeUTC.Now;
+            model.Vehicles = selectListService.FillVehicle(); //PN Added for Vehicle Filter in Customer Account –> Viewbu
             var StatementURL = string.Format(UrlConstants.CustomInvoiceURL + "Statement.html", DbConstants.User.CompanyKey);
 
             string StatementFile = System.IO.Path.Combine(hostingEnvironment.ContentRootPath, StatementURL);

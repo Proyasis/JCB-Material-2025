@@ -5,6 +5,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="ViewModels\BudgetEntryModel.cs" />
     <Compile Remove="ViewModels\VehicleSubTypeModel.cs" />
   </ItemGroup>
 
