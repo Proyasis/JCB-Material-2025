@@ -9,10 +9,6 @@
 {
     @Html.AntiForgeryToken()
     @Html.HiddenFor(m => m.RowKey)
-    {
-        Model.CessPer = 1;
-
-    }
     @Html.HiddenFor(m => m.CessPer)
     @Html.ValidationSummary(true)
 

@@ -153,3 +153,50 @@ ok
 ok
 ok
 ok
+ok
+exceptionLogin failed for user 'DB_A62549_jcbDemo_admin'.
+exceptionLogin failed for user 'DB_A62549_jcbDemo_admin'.
+exceptionLogin failed for user 'DB_A62549_jcbDemo_admin'.
+exceptionLogin failed for user 'DB_A62549_jcbDemo_admin'.
+exceptionLogin failed for user 'DB_A62549_jcbDemo_admin'.
+exceptionLogin failed for user 'DB_A62549_jcbDemo_admin'.
+exceptionLogin failed for user 'DB_A62549_jcbDemo_admin'.
+exceptionLogin failed for user 'DB_A62549_jcbDemo_admin'.
+exceptionLogin failed for user 'DB_A62549_jcbDemo_admin'.
+exceptionLogin failed for user 'DB_A62549_jcbDemo_admin'.
+exceptionLogin failed for user 'DB_A62549_jcbDemo_admin'.
+exceptionLogin failed for user 'DB_A62549_jcbDemo_admin'.
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+exceptionLogin failed for user 'DB_A64CDE_jcbUser_admin'.
+ok
+ok
+CompanyKey :20, UserKey :200, Menu Code:STFD,  Action Code : D,  Message: Object reference not set to an instance of an object.
+CompanyKey :20, UserKey :200, Menu Code:STFD,  Action Code : D,  Message: Object reference not set to an instance of an object.
+ok
+CompanyKey :2, UserKey :3, Menu Code:GSTM,  Action Code : V,  Message: Data is Null. This method or property cannot be called on Null values.
+CompanyKey :2, UserKey :3, Menu Code:GSTM,  Action Code : V,  Message: Data is Null. This method or property cannot be called on Null values.
+ok
+CompanyKey :20, UserKey :200, Menu Code:STFD,  Action Code : D,  Message: Object reference not set to an instance of an object.
+CompanyKey :20, UserKey :200, Menu Code:STFD,  Action Code : D,  Message: Object reference not set to an instance of an object.
+CompanyKey :20, UserKey :200, Menu Code:STFD,  Action Code : D,  Message: Object reference not set to an instance of an object.
+CompanyKey :20, UserKey :200, Menu Code:STFD,  Action Code : D,  Message: Object reference not set to an instance of an object.
+ok
+ok
+ok
+ok
+ok
+ok

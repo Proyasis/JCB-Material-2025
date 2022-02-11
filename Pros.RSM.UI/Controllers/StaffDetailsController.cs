@@ -109,7 +109,7 @@ namespace Pros.RSM.UI.Controllers
 
         [ActionAuthenticationAttribute(MenuCode = MenuConstants.StaffDetails, ActionCode = ActionConstants.Delete)]
         [HttpPost]
-        public IActionResult DeleteStaff(byte id)
+        public IActionResult DeleteStaff(int id)
         {
             StaffDetailModel objViewModel = new StaffDetailModel();
 

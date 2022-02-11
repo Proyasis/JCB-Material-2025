@@ -96,7 +96,7 @@ namespace Pros.RSM.Data.DBContext
             if (!optionsBuilder.IsConfigured)
             {
 #warning To protect potentially sensitive information in your connection string, you should move it out of source code. See http://go.microsoft.com/fwlink/?LinkId=723263 for guidance on storing connection strings.
-                optionsBuilder.UseSqlServer("Server=AFNAS\\CITS;Initial Catalog=RSM;MultipleActiveResultSets=true;User ID=sa;Password=star");
+                optionsBuilder.UseSqlServer("Server=KHALEEFA-VM\\PROYASIS2019;Initial Catalog=RSM;MultipleActiveResultSets=true;User ID=sa;Password=star");
             }
         }
 

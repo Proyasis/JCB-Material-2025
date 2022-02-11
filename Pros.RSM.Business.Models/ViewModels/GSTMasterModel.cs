@@ -38,7 +38,7 @@ namespace Pros.RSM.Business.Models.ViewModels
         [Display(Name = "IGST", ResourceType = typeof(UIResources))]
         public decimal? IGSTPer { get; set; }
 
-        public decimal CessPer { get; set; }
+        public decimal? CessPer { get; set; }
 
         [Display(Name = "IsActive", ResourceType = typeof(UIResources))]
         public bool IsActive { get; set; }

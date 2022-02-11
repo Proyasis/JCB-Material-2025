@@ -40,7 +40,7 @@ namespace Pros.RSM.Business.Services
                     gstMaster.Cgstper = model.CGSTPer ?? 0;
                     gstMaster.Sgstper = model.SGSTPer ?? 0;
                     gstMaster.Igstper = model.IGSTPer ?? 0;
-                    gstMaster.CessPer = model.CessPer;
+                    gstMaster.CessPer = model.CessPer ?? 0;
                     gstMaster.Description = model.Description;
                     gstMaster.IsActive = model.IsActive;
                     dbContext.Gstmaster.Add(gstMaster);
@@ -85,7 +85,7 @@ namespace Pros.RSM.Business.Services
                     gstMaster.Cgstper = model.CGSTPer ?? 0;
                     gstMaster.Sgstper = model.SGSTPer ?? 0;
                     gstMaster.Igstper = model.IGSTPer ?? 0;
-                    gstMaster.CessPer = model.CessPer;
+                    gstMaster.CessPer = model.CessPer ?? 0;
                     gstMaster.Description = model.Description;
                     gstMaster.IsActive = model.IsActive;
 

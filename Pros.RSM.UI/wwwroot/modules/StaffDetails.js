@@ -65,7 +65,7 @@
         // return '<div class="divEditDelete"><a data-modal="" class="btn btn-primary btn-sm mx-1" data-href="' + $("#hdnAddEditStaffDetails").val() + '/' + rowdata.RowKey + '"><i class="fa fa-pencil" aria-hidden="true"></i></a>' + '<a class="btn btn-danger btn-sm mx-1" href="#"   onclick="javascript:deleteStaffDetails(' + temp + ');return false;"><i class="fa fa-trash" aria-hidden="true"></i></a></div>';
         var permissionUrl = "'" + $("#hdnAddEditStaffUserPermission").val() + "/" + rowdata.RowKey + "'";
         return '<button type="button" class="btn btn-primary btn-sm mx-1" onclick="StaffDetails.EditView(this)" data-href="' + $("#hdnAddEditStaffDetails").val() + '/' + rowdata.RowKey + '"><i class="fa fa-pencil" aria-hidden="true"></i></button>'
-            + '<button type="button" class="btn btn-danger btn-sm mx-1" onclick="javascript:deleteStaff(' + temp + ');return false;" ><i class="fa fa-trash pointer" aria-hidden="true"></i></button>'
+            + '<button type="button" class="btn btn-danger btn-sm mx-1" onclick="javascript:deleteStaff(' + rowdata.RowKey + ');return false;" ><i class="fa fa-trash pointer" aria-hidden="true"></i></button>'
             + (rowdata.LoginActive ? '<button type="button" class="btn btn-warning btn-sm mx-1" onclick="window.location.href=' + permissionUrl + '" ><i class="fa fa-cogs pointer" aria-hidden="true"></i></button>' : "");
     }
     function formatActive(cellValue, options, rowdata, action) {
