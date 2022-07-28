@@ -175,6 +175,18 @@ namespace Pros.RSM.Business.Services
                         loginModel.Message = ApplicationResources.LoginFailed;
 
                     }
+                    else
+                    {
+                        if (user.CompanyKey != null)
+                        {
+                            bool CompanyActive = dbContext.Company.Where(x => x.RowKey == user.CompanyKey).Select(y => y.IsActive).FirstOrDefault();
+                            if (CompanyActive == false)
+                            {
+                                user.IsActive = false;
+                            }
+                        }
+                    }
+
                 }
                 else
                 {

@@ -116,6 +116,20 @@ var PrintInvoice = (function () {
                                 return { CGSTAmount: null, SGSTAmount: null, IGSTAmount: null, RentTotal: null, TotalAmount: null }
                             }
                         );
+                        debugger
+                        result.IsIGST = result.InvoiceDetails.filter(function (item) {
+                            var IsIGST = item.IsIGST;
+                            return item.IsIGST;
+                        }).map(function (item) {
+                            return item.IsIGST;
+                        });
+                        var IsIGST = parseFloat(result.IsIGST) ? parseFloat(result.IsIGST) : 0;
+                        if (IsIGST == 1) {
+                            result.IsIGST = true;
+                        } else {
+                            result.IsIGST = false;
+                        }
+                        
                         if (result.IsIGST) {
                             result.SummaryStyle = "min-height:124px";
                             result.SummaryRowSpan = 4;
@@ -152,7 +166,7 @@ var PrintInvoice = (function () {
                                     html: html,
                                     load: function (body) {
                                         obj.printContainer = $("#dvPrintContainer", body);
-                                      
+
                                         var dataSet = $(obj.printContainer)[0].dataset;
                                         obj.maxHeight = dataSet.maxheight ? parseInt(dataSet.maxheight) : null;
                                         obj.Rotate = dataSet.rotate;
@@ -161,7 +175,7 @@ var PrintInvoice = (function () {
                                         AppCommon.ChangeSizeOrientation(obj)
                                         AppCommon.FormatCurrencyControl(obj.printContainer, GlobalResources.RoundToDecimalPoint);
                                         AppCommon.PrintPaging(obj)
-                                      
+
                                         $(".section-content").mLoading("destroy")
 
                                     },
