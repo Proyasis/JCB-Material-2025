@@ -1469,8 +1469,18 @@ namespace Pros.RSM.Business.Services
             {
                 var Take = model.PageSize;
                 var Skip = (model.PageIndex - 1) * model.PageSize;
-                DateTime FromDate = new DateTime(model.SalaryYearKey ?? 0, model.SalaryMonthKey ?? 0, 1);
-                DateTime ToDate = new DateTime(model.SalaryYearKey ?? 0, model.SalaryMonthKey ?? 0, DateTime.DaysInMonth(model.SalaryYearKey ?? 0, model.SalaryMonthKey ?? 0));
+                DateTime FromDate = new DateTime();
+                DateTime ToDate = new DateTime();
+                if (model.SalaryTypeKey == DbConstants.SalaryType.Salary)
+                {
+                    FromDate = new DateTime(model.SalaryYearKey ?? 0, model.SalaryMonthKey ?? 0, 1);
+                    ToDate = new DateTime(model.SalaryYearKey ?? 0, model.SalaryMonthKey ?? 0, DateTime.DaysInMonth(model.SalaryYearKey ?? 0, model.SalaryMonthKey ?? 0));
+                }
+                else
+                {
+                    FromDate = model.FromDate?? new DateTime(DateTime.UtcNow.Year, DateTime.UtcNow.Month, 1);
+                    ToDate = model.ToDate ?? DateTime.UtcNow.AddMonths(1).AddDays(-1);
+                }
 
 
                 IQueryable<StaffSalaryModel> lstSalary = dbContext.StaffSalary.Where(row => row.StaffKeyNavigation.CompanyKey == DbConstants.User.CompanyKey && row.FromDate.Value.Date >= FromDate.Date && row.ToDate.Value.Date <= ToDate.Date)
@@ -1494,12 +1504,17 @@ namespace Pros.RSM.Business.Services
                             AdvanceDeducted = row.AdvanceDeducted,
                             TotalEarnings = row.MonthlySalary + (row.BattaPaid ?? 0) + (row.ReimubrsePaid ?? 0) + (row.StaffSalaryOther.Where(x => x.OtherAmountTypeKeyNavigation.IsAddition).Any() ? row.StaffSalaryOther.Where(x => x.OtherAmountTypeKeyNavigation.IsAddition).Select(x => x.Amount).DefaultIfEmpty().Sum() : 0),
                             TotalDeductions = row.MonthlySalary + (row.AdvanceDeducted ?? 0) + (row.LossOfPay ?? 0) + (row.StaffSalaryOther.Where(x => !x.OtherAmountTypeKeyNavigation.IsAddition).Any() ? row.StaffSalaryOther.Where(x => !x.OtherAmountTypeKeyNavigation.IsAddition).Select(x => x.Amount).DefaultIfEmpty().Sum() : 0),
-                            Remarks = row.Remarks
+                            Remarks = row.Remarks,
+                            SalaryTypeKey = row.SalaryTypeKey,
                         });
 
                 if (model.StaffKey != 0)
                 {
                     lstSalary = lstSalary.Where(row => row.StaffKey == model.StaffKey);
+                }
+                if (model.SalaryTypeKey != 0)
+                {
+                    lstSalary = lstSalary.Where(row => row.SalaryTypeKey == model.SalaryTypeKey);
                 }
 
                 if (model.SortBy != null)
@@ -1509,7 +1524,7 @@ namespace Pros.RSM.Business.Services
                 model.TotalRecords = lstSalary.Count();
                 return lstSalary.Skip(Skip).Take(Take).ToList();
             }
-            catch (Exception)
+            catch (Exception ex)
             {
                 return new List<StaffSalaryModel>();
             }

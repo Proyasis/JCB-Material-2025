@@ -272,50 +272,51 @@
                         </tr>
                         {{#InvoiceGstDetails}}
 
-                        <tr>
-                            <td class="print-controlwithoutbottom text-center">
-                                {{HSNCode}}
-                            </td>
-                            <td class="print-controlwithoutbottom text-center" data-currency>
-                                {{G29 RentTotal}}
-                            </td>
+                    <tr>
+                        <td class="print-controlwithoutbottom text-center">
+                            {{HSNCode}}
+                        </td>
+                        <td class="print-controlwithoutbottom text-center" data-currency>
+                            {{G29 RentTotal}}
+                        </td>
 
-                            <td class="print-controlwithoutbottom text-center">
-                                {{#if IsIGST}}
-                                {{G29 IGSTPer}}%
 
-                                {{else}}
-                                {{G29 CGSTPer}}%
-                                {{/if}}
-                            </td>
-                            <td class="print-controlwithoutbottom text-center" data-currency>
-                                {{#if IsIGST}}
-                                {{G29 IGSTAmount}}
+                        <td class="print-controlwithoutbottom text-center">
+                            {{#ifCond IsIGST '==' true}}
+                            {{G29 IGSTPer}}%
 
-                                {{else}}
-                                {{G29 CGSTAmount}}
-                                {{/if}}
-                            </td>
+                            {{else}}
+                            {{G29 CGSTPer}}%
+                            {{/ifCond}}
+                        </td>
+                        <td class="print-controlwithoutbottom text-center" data-currency>
+                            {{#ifCond IsIGST '==' true}}
+                            {{G29 IGSTAmount}}
 
-                            <td class="print-controlwithoutbottom text-center">
+                            {{else}}
+                            {{G29 CGSTAmount}}
+                            {{/ifCond}}
+                        </td>
 
-                                {{#if SGSTPer}}
-                                {{G29 SGSTPer}}%
-                                {{else}}
-                                0%
-                                {{/if}}
-                            </td>
-                            <td class="print-controlwithoutbottom text-center" data-currency>
-                                {{#if SGSTAmount}}
-                                {{G29 SGSTAmount}}
-                                {{else}}
-                                0
-                                {{/if}}
-                            </td>
-                            <td class="print-controlwithoutbottom text-center" data-currency>
-                                {{G29 TotalAmount}}
-                            </td>
-                        </tr>
+                        <td class="print-controlwithoutbottom text-center">
+
+                            {{#if SGSTPer}}
+                            {{G29 SGSTPer}}%
+                            {{else}}
+                            0%
+                            {{/if}}
+                        </td>
+                        <td class="print-controlwithoutbottom text-center" data-currency>
+                            {{#if SGSTAmount}}
+                            {{G29 SGSTAmount}}
+                            {{else}}
+                            0
+                            {{/if}}
+                        </td>
+                        <td class="print-controlwithoutbottom text-center" data-currency>
+                            {{G29 TotalAmount}}
+                        </td>
+                    </tr>
                         {{/InvoiceGstDetails}}
                     </table>
                 </td>

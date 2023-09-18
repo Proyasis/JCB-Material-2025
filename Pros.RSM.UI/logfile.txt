@@ -208,3 +208,33 @@ ok
 ok
 ok
 ok
+ok
+exceptionLogin failed for user 'DB_A64CDE_jcbUser_admin'.
+exceptionLogin failed for user 'DB_A64CDE_jcbUser_admin'.
+exceptionLogin failed for user 'DB_A64CDE_jcbUser_admin'.
+exceptionLogin failed for user 'DB_A64CDE_jcbUser_admin'.
+exceptionLogin failed for user 'DB_A64CDE_jcbUser_admin'.
+exceptionLogin failed for user 'DB_A64CDE_jcbUser_admin'.
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+CompanyKey :10, UserKey :52, Menu Code:VHCL,  Action Code : A,  Message: Value was either too large or too small for an unsigned byte.
+CompanyKey :10, UserKey :52, Menu Code:VHCL,  Action Code : A,  Message: Value was either too large or too small for an unsigned byte.
+ok
+ok

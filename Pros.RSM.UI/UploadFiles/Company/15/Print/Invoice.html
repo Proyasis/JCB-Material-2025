@@ -248,20 +248,21 @@
                             </td>
 
                             <td class="print-controlwithoutbottom text-center">
-                                {{#if IsIGST}}
+
+                                {{#ifCond IsIGST '==' true}}
                                 {{G29 IGSTPer}}%
 
                                 {{else}}
                                 {{G29 CGSTPer}}%
-                                {{/if}}
+                                {{/ifCond}}
                             </td>
                             <td class="print-controlwithoutbottom text-center" data-currency>
-                                {{#if IsIGST}}
+                                {{#ifCond IsIGST '==' true}}
                                 {{G29 IGSTAmount}}
 
                                 {{else}}
                                 {{G29 CGSTAmount}}
-                                {{/if}}
+                                {{/ifCond}}
                             </td>
 
                             <td class="print-controlwithoutbottom text-center">

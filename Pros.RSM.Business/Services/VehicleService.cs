@@ -36,7 +36,7 @@ namespace Pros.RSM.Business.Services
                 try
                 {
                     Int32 maxKey = dbContext.Vehicle.Select(p => p.RowKey).DefaultIfEmpty().Max();
-                    vehicle.RowKey = Convert.ToByte(maxKey + 1);
+                    vehicle.RowKey = maxKey + 1;
                     vehicle.VehicleName = model.VehicleName;
                     vehicle.VehicleTypeKey = model.VehicleTypeKey;
                     //vehicle.VehicleSubTypeKey = model.VehicleSubTypeKey;

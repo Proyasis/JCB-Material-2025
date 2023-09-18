@@ -834,7 +834,7 @@ namespace Pros.RSM.Business.Services
                                         TotalAmount = row.TripKeyNavigation.DueAmount,
                                         PaidAmount = row.TripKeyNavigation.TripReceipt.Where(x => x.RowKey != row.RowKey).Select(x => x.ReceivedAmount + (x.Discount ?? 0)).DefaultIfEmpty().Sum()
                                     }))
-                                    .Union(dbContext.Trip.Where(row => row.RowKey != model.TripKey && row.TripStatusKey == DbConstants.TripStatus.Finished && row.EndDate.Value.Date <= model.ReceiptDate.Value.Date && row.CustomerKey == model.CustomerKey && ((row.DueAmount ?? 0) - (row.TripReceipt.Any() ? row.TripReceipt.Select(x => x.ReceivedAmount + (x.Discount ?? 0)).DefaultIfEmpty().Sum() : 0) > 0)).Select(row => new TripReceiptModel
+                                    .Union(dbContext.Trip.Where(row => row.RowKey != model.TripKey && row.TripStatusKey == DbConstants.TripStatus.Finished && row.EndDate.Value.Date <= model.ReceiptDate.Value.Date && row.CustomerKey == (model.CustomerKey ?? 0) && ((row.DueAmount ?? 0) - (row.TripReceipt.Any() ? row.TripReceipt.Select(x => x.ReceivedAmount + (x.Discount ?? 0)).DefaultIfEmpty().Sum() : 0) > 0)).Select(row => new TripReceiptModel
                                     {
                                         IsOpening = false,
                                         RowKey = 0,

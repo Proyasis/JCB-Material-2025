@@ -594,7 +594,22 @@
                 },
                 StaffKey: function () {
                     return $('#StaffKey').val();
-                }
+                },
+                SalaryTypeKey: function () {
+                    return $('#SalaryTypeKey').val();
+                },
+                FromDate: function () {
+                    FromDate = $("#FromDate").val();
+                    FromDate = (FromDate && moment(FromDate.toUpperCase(), ["DD/MM/YYYY"]).isValid() ? moment(FromDate.toUpperCase(), ["DD/MM/YYYY"]).format("YYYY-MM-DD") : FromDate);
+
+                    return FromDate;
+                },
+                ToDate: function () {
+                    ToDate = $("#ToDate").val();
+                    ToDate = (ToDate && moment(ToDate.toUpperCase(), ["DD/MM/YYYY"]).isValid() ? moment(ToDate.toUpperCase(), ["DD/MM/YYYY"]).format("YYYY-MM-DD") : ToDate);
+
+                    return ToDate;
+                },
             },
             colNames: [Resources.RowKey,
             Resources.BlankSpace,
@@ -794,7 +809,7 @@
                     AppCommon.FormatInputCase();
                     AppCommon.FormatDateInput();
                     //StaffAccount.CalculateSalaryDetailAmount();
-                   
+
                     $("select", $("#dvSalaryDetails")).selectpicker().on('hide.bs.select', function () {
                         $(this).trigger("focusout");
                     });
@@ -802,12 +817,12 @@
                     StaffAccount.StaffOtherEarningDetails();
                     StaffAccount.StaffOtherDeductionDetails();
                     $("#dvStaffWageDetails [data-repeater-item]").each(function () {
-                       
-                      //  StaffAccount.GetWageTypeDetailById($(this));
-                     
-                    StaffAccount.CalculateWageTypeAmount(this);
-})
-                   
+
+                        //  StaffAccount.GetWageTypeDetailById($(this));
+
+                        StaffAccount.CalculateWageTypeAmount(this);
+                    })
+
                 },
                 error: function (xhr) {
                     console.log(xhr.responseText)

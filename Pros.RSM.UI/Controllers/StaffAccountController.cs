@@ -561,17 +561,24 @@ namespace Pros.RSM.UI.Controllers
             if (year != null)
                 model.SalaryYearKey = year;
             model.Staffs = selectListService.FillSalaryStaffs();
+            model.SalaryTypes = selectListService.FillSalaryTypes();
             model.SalaryMonth = DateTimeUTC.Now;
+            model.FromDate = DateTimeUTC.Now;
+            model.ToDate = DateTimeUTC.Now;
             return View(model);
         }
         [HttpGet]
-        public JsonResult GetAllStaffSalaries(DateTime? SalaryMonth, int? StaffKey, int page, int rows, string sidx, string sord)
+        public JsonResult GetAllStaffSalaries(DateTime? SalaryMonth, DateTime? FromDate, DateTime? ToDate, byte SalaryTypeKey, int? StaffKey, int page, int rows, string sidx, string sord)
         {
             List<StaffSalaryModel> StaffList = new List<StaffSalaryModel>();
             StaffSalaryModel model = new StaffSalaryModel();
             model.StaffKey = StaffKey ?? 0;
             model.SalaryMonthKey = (byte)(SalaryMonth ?? DateTimeUTC.Now).Month;
             model.SalaryYearKey = (short)(SalaryMonth ?? DateTimeUTC.Now).Year;
+            model.FromDate = FromDate;
+            model.ToDate = ToDate;
+            model.SalaryTypeKey = SalaryTypeKey;
+
             model.PageIndex = page;
             model.PageSize = rows;
             model.SortBy = sidx;
@@ -648,7 +655,7 @@ namespace Pros.RSM.UI.Controllers
                     return Json(model);
                 }
 
-                model.Message = "";
+               
                 return Json(model);
             }
 

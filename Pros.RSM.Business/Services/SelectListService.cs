@@ -30,7 +30,7 @@ namespace Pros.RSM.Business.Services
 
         public List<SelectListModel> FillReadingVehicle()
         {
-            return dbContext.Vehicle.Where(row => row.VehicleTypeKeyNavigation.ShowMeterReading == true && row.CompanyKey == DbConstants.User.CompanyKey && row.IsActive).OrderBy(row => row.VehicleName + UIResources.BlankSpace + (row.RegistrationNumber ?? "")).Select(row => new SelectListModel
+            return dbContext.Vehicle.Where(row =>row.CompanyKey == DbConstants.User.CompanyKey && row.IsActive).OrderBy(row => row.VehicleName + UIResources.BlankSpace + (row.RegistrationNumber ?? "")).Select(row => new SelectListModel
             {
                 RowKey = row.RowKey,
                 Text = row.VehicleName + UIResources.BlankSpace + row.RegistrationNumber
