@@ -379,6 +379,15 @@ var Trip = (function () {
             //    $("#StartDate").val(moment().format("DD/MM/YYYY HH:mm A"))
             //$("#EndDate").val(moment().format("DD/MM/YYYY HH:mm A"))
             $(".dvStarted,.dvFinished").show();
+
+            var ShowMeterReading = $("#ShowMeterReading").val();
+            ShowMeterReading = ShowMeterReading ? JSON.parse(ShowMeterReading.toLowerCase()) : false;
+            if (ShowMeterReading) {
+                $("#MeterStart,#MeterEnd").closest("[data-hidden]").show();
+            } else {
+                $("#MeterStart,#MeterEnd").closest("[data-hidden]").hide();
+            }
+            
         }
 
     }

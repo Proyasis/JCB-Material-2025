@@ -292,6 +292,7 @@
     var showHideSupplierTypeColumns = function (IsLoad) {
         var SupplierTypeKey = $("#SupplierTypeKey").val();
         if (SupplierTypeKey == DbConstants.CustomerType.Regular) {
+            $("#SupplierKey").selectpicker("refresh");
             $("#SupplierKey").closest("[data-hidden]").show();
             $("[data-site]").show();
             if ($("#SupplierKey").val()) {
@@ -299,6 +300,8 @@
                 $("#SupplierName").closest("[data-hidden]").hide();
             }
         } else {
+            $("#SupplierKey").val(0);
+            $("#SupplierKey").selectpicker("refresh");
             $("#SupplierKey").closest("[data-hidden]").hide();
             $("#SupplierName").closest("[data-hidden]").show();
             $("[data-site]").hide();

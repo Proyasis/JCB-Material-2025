@@ -31,15 +31,17 @@ namespace Pros.RSM.Business.Models.ViewModels
         [Display(Name = "BillDate", ResourceType = typeof(UIResources))]
         public DateTime? InvoiceDate { get; set; }
 
-        //[Required(ErrorMessageResourceType = typeof(ModelResources), ErrorMessageResourceName = "RequiredErrorMessage")]
+        [Required(ErrorMessageResourceType = typeof(ModelResources), ErrorMessageResourceName = "RequiredErrorMessage")]
         [Display(Name = "SupplierType", ResourceType = typeof(UIResources))]
         public byte SupplierTypeKey { get; set; }
 
-        [Required(ErrorMessageResourceType = typeof(ModelResources), ErrorMessageResourceName = "RequiredErrorMessage")]
+        //[Required(ErrorMessageResourceType = typeof(ModelResources), ErrorMessageResourceName = "RequiredErrorMessage")]
+        [RequiredIf("SupplierTypeKey", DbConstants.CustomerType.Regular, ErrorMessageResourceType = typeof(ModelResources), ErrorMessageResourceName = "RequiredErrorMessage")]
         [Display(Name = "Supplier", ResourceType = typeof(UIResources))]
         public long? SupplierKey { get; set; }
 
-        [RequiredIf("SupplierKey", null, ErrorMessageResourceType = typeof(ModelResources), ErrorMessageResourceName = "RequiredErrorMessage")]
+        //[RequiredIf("SupplierKey", null, ErrorMessageResourceType = typeof(ModelResources), ErrorMessageResourceName = "RequiredErrorMessage")]
+        [RequiredIf("SupplierTypeKey", DbConstants.CustomerType.OneTime, ErrorMessageResourceType = typeof(ModelResources), ErrorMessageResourceName = "RequiredErrorMessage")]
         [StringLength(50, ErrorMessageResourceType = typeof(ModelResources), ErrorMessageResourceName = "LengthErrorMessage")]
         [Display(Name = "SupplierName", ResourceType = typeof(UIResources))]
         public string SupplierName { get; set; }

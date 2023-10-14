@@ -61,6 +61,8 @@
             {
                 @Html.Hidden("IsAdvance", true)
             }
+            @Html.HiddenFor(m => m.ShowMeterReading)
+
             @Html.ValidationSummary(true)
             <div class="form-row">
                 <div class="col-sm-6 col-12">
@@ -205,9 +207,9 @@
                                         </span>
                                     </div>
                                     @*@{
-                                            Model.CustomerTypeKey = 1;
-                                        }
-                                        @Html.HiddenFor(m => m.CustomerTypeKey)*@
+                                        Model.CustomerTypeKey = 1;
+                                    }
+                                    @Html.HiddenFor(m => m.CustomerTypeKey)*@
                                 </div>
                                 <div class="col-sm-6 col-12">
                                     <div class="form-group">
@@ -583,9 +585,9 @@
                                                 <div class="required-icon"><div class="text">*</div></div>
                                                 @Html.DropDownListFor(m => m.GSTMasterKey, new SelectList(Model.GSTMasters, "RowKey", "Text"), UIResources.Select + UIResources.BlankSpace + UIResources.HSNSACCode, new { @class = "form-control input-control selectpicker", @data_live_search = true, onchange = "Trip.GetGSTDetailsById();" })
                                             }
-                                                <span class="form-control-error-text">
-                                                    @Html.ValidationMessageFor(m => m.GSTMasterKey)
-                                                </span>
+                                            <span class="form-control-error-text">
+                                                @Html.ValidationMessageFor(m => m.GSTMasterKey)
+                                            </span>
                                         </div>
                                     </div>
                                 </div>

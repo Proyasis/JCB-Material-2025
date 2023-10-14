@@ -298,7 +298,7 @@ namespace Pros.RSM.Business.Services
                             VoucherNumber = row.VoucherNumber,
                             InvoiceDate = row.InvoiceDate,
                             SupplierKey = row.SupplierKey,
-                            SupplierName = row.SupplierKeyNavigation.SupplierName,
+                            SupplierName = row.SupplierKey != null ? row.SupplierKeyNavigation.SupplierName : row.OneTimeSupplierName,
                             InvoiceNumber = row.InvoiceNumber,
                             ItemCount = row.PurchaseInvoiceDetail.Count,
                             TotalAmount = row.TotalAmount,
@@ -363,7 +363,7 @@ namespace Pros.RSM.Business.Services
                     TotalPaid = row.PurchaseInvoicePayment.Where(x => x.SupplierPaymentKey != row.PaymentKey).Select(x => x.PaidAmount).DefaultIfEmpty().Sum(),
                     AmountPaid = row.PaymentKeyNavigation.AmountPaid,
                     IsReimbursed = row.PaymentKeyNavigation.StaffReimbursement.Any(),
-                    IsSpentByStaff = row.PaymentKeyNavigation.IsSpentByStaff??false,
+                    IsSpentByStaff = row.PaymentKeyNavigation.IsSpentByStaff ?? false,
                     SpentByStaffKey = row.PaymentKeyNavigation.SpentByStaffKey,
                     PurchaseInvoiceDetails = row.PurchaseInvoiceDetail.Select(x => new PurchaseInvoiceDetailModel
                     {
