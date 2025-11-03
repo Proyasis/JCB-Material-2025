@@ -5,6 +5,6 @@ namespace Pros.RSM.Data.DBContext
 {
     public partial class Trip : IAuditable, ICompany
     {
-
+     
     }
 }

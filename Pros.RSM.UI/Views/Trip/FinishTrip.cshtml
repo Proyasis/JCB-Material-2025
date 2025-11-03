@@ -82,7 +82,24 @@
                     </div>
                 </div>
             </div>
+            <script>
+                $(document).ready(function () {
+                    // StartDate
+                    $('#StartDate').datetimepicker({
+                        format: 'DD/MM/YYYY hh:mm:ss A'
+                    }).on("dp.change", function (e) {
+                        $(this).data("DateTimePicker").hide(); // value select pannumbodhu close aagum
+                    });
 
+                    // EndDate
+                    $('#EndDate').datetimepicker({
+                        format: 'DD/MM/YYYY hh:mm:ss A'
+                    }).on("dp.change", function (e) {
+                        $(this).data("DateTimePicker").hide();
+                    });
+                });
+
+                </script>
             <div class="form-row">
                 @if (Model.ShowMeterReading)
                 {
@@ -222,6 +239,68 @@
                     </div>
                 </div>
             </div>
+            <h6 class="m-0"><strong>Material Amount</strong></h6>
+            <hr class="my-2 hr-thick">
+
+            <div class="form-row">
+                <!-- Material Amount -->
+                <!-- Material Amount -->
+                <div class="col-md-4">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Amount, "Material Amount", htmlAttributes: new { @class = "form-label" })
+                        @Html.TextBoxFor(m => m.Amount, "{0:G29}", new { @class = "input-control form-control form-control-sm text-right", id = "Amount" })
+                        <span class="form-control-error-text">
+                            @Html.ValidationMessageFor(m => m.Amount)
+                        </span>
+                        @Html.HiddenFor(m => m.Amount, new { @Amount = true })
+                    </div>
+                </div>
+
+                <!-- Total Unit -->
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label for="TotalUnit" class="form-label">Total Unit</label>
+                        <input type="text" class="form-control form-control-sm" id="TotalUnit" name="TotalUnit" placeholder="Enter Total Unit">
+                    </div>
+                </div>
+
+                <!-- Total Amount -->
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label for="TotalMaterialAmount" class="form-label">Total Amount</label>
+                        <input type="text" class="form-control form-control-sm" id="TotalMaterialAmount" name="TotalMaterialAmount" placeholder="Enter Total Amount" readonly>
+                    </div>
+                </div>
+
+                <script>
+                    $(document).ready(function () {
+                        function calculateTotal() {
+                            var amount = parseFloat($("#Amount").val()) || 0;
+                            var unit = parseFloat($("#TotalUnit").val()) || 0;
+                  
+                            var totalMaterialAmount = amount * unit;
+                       
+                            $("#TotalMaterialAmount").val(totalMaterialAmount.toFixed(2)); // set total material
+    
+
+                            // Add with existing due amount
+                            var existingDue = parseFloat($("#DueAmount").val()) || 0;
+                            var newDue = existingDue + totalMaterialAmount ;
+                            $("#DueAmount").val(newDue.toFixed(2));
+                            $("#TotalReceived").val(newDue.toFixed(2));
+                            
+                            $("#BalanceAmount").val(newDue.toFixed(2));
+                        }
+
+                        $("#TotalUnit, #Amount").on("input", function () {
+                            calculateTotal();
+                        });
+                    });
+
+                </script>
+
+            </div>
+
             @if (DbConstants.User.IsGSTIN)
             {
                 <div class="form-row justify-content-end dvFinished">
@@ -285,24 +364,25 @@
                     }
                 </div>
                 <div class="form-row justify-content-end dvFinished">
-                    <div class="col-sm-4 col">
-                        <div class="form-group">
-                            <div class="input-group input-group-sm">
-                                <div class="input-group-prepend">
-                                    <span id="spnRentType" class="input-group-text  bg-white">
-                                        @UIResources.IGST@UIResources.AtSymbol@string.Format("{0:G29}", Model.IGSTPer)
-                                    </span>
-
+                    @if (Model.IGSTAmount >= 0)
+                    {
+                        <div class="col-sm-4 col">
+                            <div class="form-group">
+                                <div class="input-group input-group-sm">
+                                    <div class="input-group-prepend">
+                                        <span id="spnRentType" class="input-group-text bg-white">
+                                            @UIResources.IGST@UIResources.AtSymbol@string.Format("{0:G29}", Model.IGSTPer)
+                                        </span>
+                                    </div>
+                                    @Html.TextBoxFor(m => m.IGSTAmount, "{0:G29}", new { @class = "input-control form-control form-control-sm", @readonly = true })
                                 </div>
-                                @Html.TextBoxFor(m => m.IGSTAmount, "{0:G29}", new { @class = "input-control form-control form-control-sm", @readonly = true })
-
-
+                                <span class="form-control-error-text">
+                                    @Html.ValidationMessageFor(m => m.IGSTAmount)
+                                </span>
                             </div>
-                            <span class="form-control-error-text">
-                                @Html.ValidationMessageFor(m => m.IGSTAmount)
-                            </span>
                         </div>
-                    </div>
+                    }
+
                 </div>
 
             }
@@ -337,6 +417,7 @@
                     </div>
                 </div>
             </div>
+
             @if (Model.CleanerKey != null)
             {
                 <div class="form-row justify-content-between ">
@@ -683,16 +764,16 @@
 
         </div>
 
-    </div>
-    <div class="modal-footer justify-content-start">
-        <div class="form-group">
-            <button type="submit" id="btnSave" class="btn btn-sm btn-success mx-1"><i class="fa fa-save"></i> @UIResources.Save</button>
-            <button type="button" data-dismiss="modal" class="btn btn-sm btn-danger mx-1"><i class="fa fa-close"></i>@UIResources.Cancel</button>
+                </div>
+                <div class="modal-footer justify-content-start">
+                    <div class="form-group">
+                        <button type="submit" id="btnSave" class="btn btn-sm btn-success mx-1"><i class="fa fa-save"></i> @UIResources.Save</button>
+                        <button type="button" data-dismiss="modal" class="btn btn-sm btn-danger mx-1"><i class="fa fa-close"></i>@UIResources.Cancel</button>
 
-        </div>
-    </div>
+                    </div>
+                </div>
 
-}
+                }
 
 
 

@@ -217,134 +217,167 @@ namespace Pros.RSM.Business.Services
         {
             try
             {
-                var Trip = (from trip in dbContext.Trip.Where(row => row.RowKey == id)
-                            select new TripModel
-                            {
-                                RowKey = trip.RowKey,
-                                //TripName = trip.TripName,
-                                TripNumber = trip.TripNumber,
-                                TripDate = trip.TripDate,
-                                InvoiceDate = trip.InvoiceDate,
-                                InvoiceNumber = trip.InvoiceNumber,
-                                VehicleTypeKey = trip.VehicleKeyNavigation.VehicleTypeKey,
-                                //VehicleSubTypeKey = trip.VehicleKeyNavigation.VehicleSubTypeKey,
-                                VehicleKey = trip.VehicleKey,
-                                DriverKey = trip.DriverKey,
-                                DriverName = trip.DriverKeyNavigation.StaffName,
-                                CleanerKey = trip.CleanerKey,
-                                CleanerName = trip.CleanerKeyNavigation.StaffName,
-                                CustomerTypeKey = trip.CustomerTypeKey,
-                                CustomerKey = trip.CustomerKey,
-                                CustomerName = trip.CustomerKey != null ? trip.CustomerKeyNavigation.CustomerName : trip.OneTimeCustomerName,
-                                CustomerPhone = trip.CustomerKey != null ? trip.CustomerKeyNavigation.MobileNumber : trip.OneTimeCustomerPhone,
-                                CustomerAddress = trip.CustomerKey != null ? trip.CustomerKeyNavigation.ContactAddress : trip.OneTimeCustomerAddress,
-                                CustomerStateKey = trip.CustomerKey != null ? trip.CustomerKeyNavigation.StateKey : trip.OneTimeCustomerStateKey,
-                                GSTINNumber = trip.CustomerKey != null ? trip.CustomerKeyNavigation.Gstinnumber : trip.OneTimeCustomerGstinnumber,
-                                CustomerOldBalance = trip.ReceiptKeyNavigation.CustomerOldBalance,
-                                SiteKey = trip.SiteKey,
-                                SiteName = trip.SiteKey != null ? trip.SiteKeyNavigation.SiteName : trip.OneTimeCustomerSiteName,
-                                SiteAddress = trip.SiteKeyNavigation.SiteAddress,
-                                StartDate = trip.StartDate,
-                                EndDate = trip.EndDate,
-                                MeterStart = trip.MeterStart ?? 0,
-                                MeterEnd = trip.MeterEnd,
-                                RentTypeKey = trip.RentTypeKey,
-                                RentTypeUnit = trip.RentUnit,
-                                RentAmount = trip.RentAmount,
-                                RentWithGSTAmount = trip.RentWithGst,
-                                RentTotal = trip.RentTotal,
-                                RentWithGSTTotal = trip.RentWithGsttotal,
-                                SGSTPer = trip.Sgstper,
-                                SGSTAmount = trip.Sgstamount,
-                                CGSTPer = trip.Cgstper,
-                                CGSTAmount = trip.Cgstamount,
-                                IGSTPer = trip.Igstper,
-                                IGSTAmount = trip.Igstamount,
-                                CessPer = trip.CessPer,
-                                CessAmount = trip.CessAmount,
-                                TaxRateTypeKey = trip.TaxRateTypeKey ?? 0,
-                                AdditionalAmount = trip.AdditionalAmount,
-                                TotalAmount = trip.TotalAmount,
-                                RoundOff = trip.RoundOff,
-                                DueAmount = trip.DueAmount,
-                                IsBattaIncluded = trip.IsBattaIncluded ?? false,
-                                DriverBatta = trip.DriverBatta,
-                                DriverBattaUnit = trip.DriverBattaUnit,
-                                DriverBattaTypeKey = trip.DriverBattaTypeKey,
-                                CleanerBatta = trip.CleanerBatta,
-                                CleanerBattaUnit = trip.CleanerBattaUnit,
-                                CleanerBattaTypeKey = trip.CleanerBattaTypeKey,
-                                IsAllocated = trip.IsAllocated ?? true,
-                                GSTMasterKey=trip.GstmasterKey,
-                                //IsDriverBattaClear = trip.IsDriverBattaClear ?? false,
-                                //IsCleanerBattaClear = trip.IsCleanerBattaClear ?? false,
-                                TotalReceived = trip.TripReceipt.Where(x => x.ReceiptKey != trip.ReceiptKey).Select(x => x.ReceivedAmount).DefaultIfEmpty().Sum(),
-                                OtherCharges = trip.TripOtherCharge.Select(x => new TripOtherChargeModel
-                                {
-                                    RowKey = x.RowKey,
-                                    OtherChargeKey = x.OtherChargeKey,
-                                    OtherChargeAmount = x.Amount
-                                }).ToList(),
-                                TripExpenses = trip.Expense.Select(x => new ExpenseModel
-                                {
+                var Trip = dbContext.Trip
+    .Where(row => row.RowKey == id)
+    .Select(trip => new TripModel
+    {
+        RowKey = trip.RowKey,
+        TripNumber = trip.TripNumber,
+        TripDate = trip.TripDate,
+        InvoiceDate = trip.InvoiceDate,
+        InvoiceNumber = trip.InvoiceNumber,
+        VehicleTypeKey = trip.VehicleKeyNavigation.VehicleTypeKey,
+        VehicleKey = trip.VehicleKey,
+        DriverKey = trip.DriverKey,
+        DriverName = trip.DriverKeyNavigation.StaffName,
+        CleanerKey = trip.CleanerKey,
+        CleanerName = trip.CleanerKeyNavigation.StaffName,
+        CustomerTypeKey = trip.CustomerTypeKey,
+        CustomerKey = trip.CustomerKey,
+        CustomerName = trip.CustomerKey != null
+            ? trip.CustomerKeyNavigation.CustomerName
+            : trip.OneTimeCustomerName,
+        CustomerPhone = trip.CustomerKey != null
+            ? trip.CustomerKeyNavigation.MobileNumber
+            : trip.OneTimeCustomerPhone,
+        CustomerAddress = trip.CustomerKey != null
+            ? trip.CustomerKeyNavigation.ContactAddress
+            : trip.OneTimeCustomerAddress,
+        CustomerStateKey = trip.CustomerKey != null
+            ? trip.CustomerKeyNavigation.StateKey
+            : trip.OneTimeCustomerStateKey,
+        GSTINNumber = trip.CustomerKey != null
+            ? trip.CustomerKeyNavigation.Gstinnumber
+            : trip.OneTimeCustomerGstinnumber,
+        CustomerOldBalance = trip.ReceiptKeyNavigation.CustomerOldBalance,
+        SiteKey = trip.SiteKey,
+        SiteName = trip.SiteKey != null
+            ? trip.SiteKeyNavigation.SiteName
+            : trip.OneTimeCustomerSiteName,
+        SiteAddress = trip.SiteKeyNavigation.SiteAddress,
+        StartDate = trip.StartDate,
+        EndDate = trip.EndDate,
+        MeterStart = trip.MeterStart ?? 0,
+        MeterEnd = trip.MeterEnd,
+        RentTypeKey = trip.RentTypeKey,
+        RentTypeUnit = trip.RentUnit,
+        RentAmount = trip.RentAmount,
+        RentWithGSTAmount = trip.RentWithGst,
+        RentTotal = trip.RentTotal,
+        RentWithGSTTotal = trip.RentWithGsttotal,
+        SGSTPer = trip.Sgstper,
+        SGSTAmount = trip.Sgstamount,
+        CGSTPer = trip.Cgstper,
+        CGSTAmount = trip.Cgstamount,
+        IGSTPer = trip.Igstper,
+        IGSTAmount = trip.Igstamount,
+        CessPer = trip.CessPer,
+        CessAmount = trip.CessAmount,
+        TaxRateTypeKey = trip.TaxRateTypeKey ?? 0,
+        AdditionalAmount = trip.AdditionalAmount,
+        TotalAmount = trip.TotalAmount,
+        RoundOff = trip.RoundOff,
+        DueAmount = trip.DueAmount,
+        IsBattaIncluded = trip.IsBattaIncluded ?? false,
+        DriverBatta = trip.DriverBatta,
+        DriverBattaUnit = trip.DriverBattaUnit,
+        DriverBattaTypeKey = trip.DriverBattaTypeKey,
+        CleanerBatta = trip.CleanerBatta,
+        CleanerBattaUnit = trip.CleanerBattaUnit,
+        CleanerBattaTypeKey = trip.CleanerBattaTypeKey,
+        IsAllocated = trip.IsAllocated ?? true,
+        GSTMasterKey = trip.GstmasterKey,
+        MaterialTypeKey = trip.MaterialTypeKey,
+        MaterialUnitTypeKey = trip.MaterialUnitTypeKey,
+        Amount = trip.Amount,
+        TotalReceived = trip.TripReceipt
+            .Where(x => x.ReceiptKey != trip.ReceiptKey)
+            .Select(x => x.ReceivedAmount)
+            .DefaultIfEmpty()
+            .Sum(),
+        OtherCharges = trip.TripOtherCharge
+            .Select(x => new TripOtherChargeModel
+            {
+                RowKey = x.RowKey,
+                OtherChargeKey = x.OtherChargeKey,
+                OtherChargeAmount = x.Amount
+            }).ToList(),
+        TripExpenses = trip.Expense
+            .Select(x => new ExpenseModel
+            {
+                RowKey = x.RowKey,
+                TripKey = x.TripKey,
+                ExpenseDate = x.ExpenseDate,
+                ExpenseTypeKey = x.ExpenseTypeKey,
+                SpentByStaffKey = x.SpentByStaffKey,
+                IsSpentByStaff = x.IsSpentByStaff ?? false,
+                IsVehicleExpense = x.ExpenseTypeKeyNavigation.IsVehicleExpense,
+                VehicleKey = x.VehicleKey,
+                Amount = x.Amount,
+                Remarks = x.Remarks,
+                IsReimbursed = x.StaffReimbursement.Any()
+            }).ToList(),
+        Remarks = trip.Remarks,
+        TripStatusKey = trip.TripStatusKey,
+        AmountReceived = trip.ReceiptKeyNavigation.AmountReceived,
+        AmountCreatedBy = trip.ReceiptKeyNavigation.CreatedBy,
+        Discount = trip.Discount,
+        ShowMeterReading = trip.VehicleKeyNavigation.VehicleTypeKeyNavigation.ShowMeterReading,
+        IsAmountDisabled = trip.ReceiptKeyNavigation.DailyCollectionDetail.Any(),
+        ReceiptKey = trip.ReceiptKey
+    })
+    .FirstOrDefault();
 
-                                    RowKey = x.RowKey,
-                                    TripKey = x.TripKey,
-                                    ExpenseDate = x.ExpenseDate,
-                                    ExpenseTypeKey = x.ExpenseTypeKey,
-                                    SpentByStaffKey = x.SpentByStaffKey,
-                                    IsSpentByStaff = x.IsSpentByStaff ?? false,
-                                    IsVehicleExpense = x.ExpenseTypeKeyNavigation.IsVehicleExpense,
-                                    VehicleKey = x.VehicleKey,
-                                    Amount = x.Amount,
-                                    Remarks = x.Remarks,
-                                    IsReimbursed = x.StaffReimbursement.Any()
-                                }).ToList(),
-                                Remarks = trip.Remarks,
-                                TripStatusKey = trip.TripStatusKey,
-                                AmountReceived = trip.ReceiptKeyNavigation.AmountReceived,
-                                AmountCreatedBy = trip.ReceiptKeyNavigation.CreatedBy,
-                                Discount = trip.Discount,
-                                ShowMeterReading = trip.VehicleKeyNavigation.VehicleTypeKeyNavigation.ShowMeterReading,
-                                IsAmountDisabled = trip.ReceiptKeyNavigation.DailyCollectionDetail.Any(),
-                                ReceiptKey = trip.ReceiptKey
-                            }).FirstOrDefault();
+
                 if (Trip == null)
                 {
-                    Trip = dbContext.Company.Where(row => row.RowKey == DbConstants.User.CompanyKey).Select(row => new TripModel
+                    var company = dbContext.Company
+                        .Where(row => row.RowKey == DbConstants.User.CompanyKey)
+                        .Select(row => new
+                        {
+                            row.StateKey,
+                            row.Gstinnumber
+                        }).SingleOrDefault();
+
+                    Trip = new TripModel
                     {
                         TripStatusKey = DbConstants.TripStatus.Pending,
-                        CompanyStateKey = row.StateKey,
-                        CustomerStateKey = row.StateKey,
-                        CompanyGSTIN = row.Gstinnumber
-
-                    }).SingleOrDefault();
-                    Trip.CustomerTypeKey = DbConstants.CustomerType.OneTime;
+                        CompanyStateKey = company?.StateKey,
+                        CustomerStateKey = company?.StateKey,
+                        CompanyGSTIN = company?.Gstinnumber,
+                        CustomerTypeKey = DbConstants.CustomerType.OneTime
+                    };
                 }
-                Trip.CompanyStateKey = Trip.CompanyStateKey == null ? dbContext.Company.Where(row => row.RowKey == DbConstants.User.CompanyKey).Select(row => row.StateKey).SingleOrDefault() : Trip.CompanyStateKey;
-                Trip.CompanyGSTIN = Trip.CompanyGSTIN == null ? dbContext.Company.Where(row => row.RowKey == DbConstants.User.CompanyKey).Select(row => row.Gstinnumber).SingleOrDefault() : Trip.CompanyGSTIN;
 
-                Trip.StartDate = Trip.RowKey != 0 && Trip.TripStatusKey == DbConstants.TripStatus.Pending && Trip.StartDate == null ? (Trip.TripDate != null ? Trip.TripDate.Value.Date.Add(DateTimeUTC.Now.TimeOfDay) : DateTimeUTC.Now) : Trip.StartDate;
-                Trip.EndDate = Trip.RowKey != 0 && Trip.TripStatusKey == DbConstants.TripStatus.Started && Trip.EndDate == null ? DateTimeUTC.Now : Trip.EndDate;
+                // material dropdowns → single call
+                var materialList = dbContext.Material
+                    .Select(m => new { m.Id, m.MaterialTypeName, m.UnitName })
+                    .ToList();
 
+                Trip.MaterialTypeDropdown = materialList
+                    .Select(m => new SelectListModel { RowKey = m.Id, Text = m.MaterialTypeName })
+                    .ToList();
+
+                Trip.MaterialUnitTypeDropdown = materialList
+                    .Select(m => new SelectListModel { RowKey = m.Id, Text = m.UnitName })
+                    .ToList();
+
+                // default rows
                 if (Trip.OtherCharges.Count == 0)
-                {
                     Trip.OtherCharges.Add(new TripOtherChargeModel());
-                }
+
                 if (Trip.TripExpenses.Count == 0)
-                {
-                    Trip.TripExpenses.Add(new ExpenseModel
-                    {
-                        ExpenseDate = (Trip.EndDate ?? Trip.StartDate) ?? Trip.TripDate
-                    });
-                }
+                    Trip.TripExpenses.Add(new ExpenseModel { ExpenseDate = (Trip.EndDate ?? Trip.StartDate) ?? Trip.TripDate });
+
                 return Trip;
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                return new TripModel();
+                Console.WriteLine($"[GetTripById ERROR] {ex.Message} | {ex.StackTrace}");
+                return new TripModel { Remarks = $"Error: {ex.Message}" };
             }
         }
+
 
         public TripModel CreateTrip(TripModel model)
         {
@@ -393,6 +426,11 @@ namespace Pros.RSM.Business.Services
                     trip.IsBattaIncluded = model.IsBattaIncluded;
                     trip.IsAllocated = model.IsAllocated;
                     trip.GstmasterKey = model.GSTMasterKey;
+                    trip.MaterialTypeKey = model.MaterialTypeKey;
+                    trip.MaterialUnitTypeKey = model.MaterialUnitTypeKey;
+                    trip.Amount = model.Amount;
+                    trip.TotalUnit = model.TotalUnit;
+
                     if (model.CompanyStateKey != null)
                     {
                         if (model.CompanyStateKey == model.CustomerStateKey)
@@ -540,6 +578,10 @@ namespace Pros.RSM.Business.Services
                     trip.IsCleanerBattaClear = false;
                     trip.IsBattaIncluded = model.IsBattaIncluded;
                     trip.GstmasterKey = model.GSTMasterKey;
+                    trip.MaterialTypeKey = model.MaterialTypeKey;
+                    trip.MaterialUnitTypeKey = model.MaterialUnitTypeKey;
+                    trip.Amount = model.Amount;
+                    trip.TotalUnit = model.TotalUnit;
                     if (model.CompanyStateKey != null)
                     {
                         if (model.CompanyStateKey == model.CustomerStateKey)
@@ -782,6 +824,8 @@ namespace Pros.RSM.Business.Services
                     trip.Discount = model.Discount;
                     trip.Remarks = model.Remarks;
                     trip.TaxRateTypeKey = model.TaxRateTypeKey;
+                    trip.TotalUnit = model.TotalUnit;
+                    trip.TotalMaterialAmount = model.TotalMaterialAmount;
                     trip.IsDriverBattaClear = false;
                     trip.IsCleanerBattaClear = false;
                     trip.IsBattaIncluded = model.IsBattaIncluded;

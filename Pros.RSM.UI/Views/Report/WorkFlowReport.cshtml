@@ -1,6 +1,7 @@
 ﻿@model Pros.RSM.Business.Models.ViewModels.TripModel
 @using Pros.RSM.Business.Models.ViewModels
 
+<input type="hidden" id="hdnFillSiteById" value="@Url.Action("FillSiteById", "SelectList")" />
 
 <input type="hidden" id="hdnGetVehicleSummary" value="@Url.Action("GetWorkFlowReport", "Report")" />
 <input type="hidden" id="hdnWorkFlowReportPath" value=@Url.Content("~/Templates/Other/WorkFlowReport.html") />
@@ -52,14 +53,106 @@
                                                 </span>
                                             </div>
                                         </div>
-                                        <div class="col-lg-2 col-sm-3 col-6">
+                                        <div class="col-sm-3 col-6">
                                             <div class="form-group">
-                                                @Html.LabelForModel(UIResources.Vehicle, htmlAttributes: new { @class = "form-label" })
-                                                @Html.DropDownList("VehicleKey", new SelectList(Model.Vehicles, "RowKey", "Text"), UIResources.Select + UIResources.BlankSpace + UIResources.Vehicle, new { @class = "input-control form-control form-control-sm", @data_live_search = true })
-
+                                                @Html.LabelForModel(UIResources.Customer, htmlAttributes: new { @class = "form-label" })
+                                                @Html.DropDownListFor(m => m.CustomerKey,
+new SelectList(Model.Customers, "RowKey", "Text"),
+UIResources.Select + UIResources.BlankSpace + UIResources.Customer,
+new
+{
+@class = "input-control form-control form-control-sm",
+@data_live_search = true,
+@onchange = "Trip.GetSiteById(this.value, $('#SiteKey').val())"
+})
                                             </div>
                                         </div>
 
+                                        <div class="col-sm-3 col-12">
+                                            <div class="form-group">
+                                                @Html.LabelFor(m => m.SiteKey, htmlAttributes: new { @class = "form-label" })<div class="required-icon"><div class="text">*</div></div>
+                                                @Html.DropDownListFor(m => m.SiteKey,
+         new SelectList(Model.Sites, "RowKey", "Text"),
+         "-- All --",
+         new { @id = "SiteKey", @class = "form-control" })
+                                                <span class="form-control-error-text">
+                                                    @Html.ValidationMessageFor(m => m.SiteKey)
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-2 col-sm-3 col-6">
+                                            <div class="form-group">
+                                                @Html.Label("VehicleTypeKey", "Vehicle Type", new { @class = "form-label small" })
+                                                @Html.DropDownList("VehicleTypeKey", new SelectList(Model.VehicleTypes, "RowKey", "Text"),
+                                                    UIResources.Select + UIResources.BlankSpace + UIResources.Vehicle,
+                                                    new
+                                                    {
+                                                        @class = "form-control form-control-sm",
+                                                        @data_live_search = "true",
+                                                        // VehicleType change → loadVehicles only
+                                                        @onchange = "loadVehicles(this.value)"
+                                                    })
+                                            </div>
+                                        </div>
+                                        <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-select/1.13.18/js/bootstrap-select.min.js"></script>
+
+                                        <script>
+function loadVehicles(vehicleTypeKey) {
+    if (!vehicleTypeKey) {
+        $("#VehicleKey").html("<option value=''>Select Vehicle</option>");
+        return;
+    }
+
+    $.ajax({
+        url: '@Url.Action("GetVehiclesByType", "Report")',
+        type: "GET",
+        data: { vehicleTypeKey: vehicleTypeKey },
+        dataType: "json",
+        success: function (response) {
+            console.log("Vehicles:", response);
+
+            var ddl = $("#VehicleKey");
+            ddl.empty();
+            ddl.append($("<option></option>").val("").html("Select Vehicle"));
+
+            $.each(response, function (i, v) {
+                ddl.append($("<option></option>").val(v.RowKey).html(v.VehicleName));
+            });
+
+            if (ddl.hasClass("selectpicker")) {
+                ddl.selectpicker("refresh");
+            }
+        },
+        error: function (xhr) {
+            alert("Error loading vehicles: " + xhr.statusText);
+        }
+    });
+}
+                                        </script>
+
+                                        <div class="col-lg-2 col-sm-3 col-6">
+                                            <div class="form-group">
+                                                @Html.Label("VehicleKey", "Vehicle Name", new { @class = "form-label small" })
+                                                @Html.DropDownList("VehicleKey",
+                                                    new List<SelectListItem> { new SelectListItem { Text = "Select Vehicle", Value = "" } },
+                                                    new { @class = "input-control form-control form-control-sm selectpicker", @data_live_search = "true" })
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-2 col-sm-3 col-6">
+                                            <div class="form-group">
+                                                @Html.Label("MaterialTypeKey", "Material", new { @class = "form-label small" })
+                                                @Html.DropDownList("MaterialTypeKey", new SelectList(Model.MaterialTypes, "RowKey", "Text"),
+                                                 "Select Materials",
+                                                    new
+                                                    {
+                                                        @class = "form-control form-control-sm",
+                                                        @data_live_search = "true",
+                                                      
+                                                    })
+                                            </div>
+                                        </div>
                                     </div>
                                     <div class="form-row">
                                         <div class="col-12">
@@ -89,11 +182,49 @@
 
 @section devscripts{
     <script src="~/modules/Report.js" asp-append-version="true"></script>
+                                        <script src="~/modules/Trip.js" asp-append-version="true"></script>
+                                        <script src="~/modules/Expense.js" asp-append-version="true"></script>
+                                        <script src="~/modules/CustomerAccount.js" asp-append-version="true"></script>
+                                    }
 
-}
-@section scripts{
+                                    <script>
+                                        Report.GetWorkReport = function () {
+                                            var obj = new Object();
+                                            
+                                            obj.VehicleTypeKey = $("#VehicleTypeKey").val();
+                                        obj.VehicleKey = $("#VehicleKey").val();
+                                        obj.CustomerKey = $("#CustomerKey").val();
+                                        obj.SiteKey = $("#SiteKey").val();
+                                        obj.FromDate = $("#FromDate").val();
+                                            obj.ToDate = $("#ToDate").val();
+                                            obj.MaterialTypeKey = $("#MaterialTypeKey").val();
 
-    <script>
+                                            
+
+                                        // ✅ Check if SiteKey is empty
+                                        if (!obj.SiteKey) {
+                                            alert("Please select a Site.");
+                                        return;
+                                    }
+
+                                        console.log("Sending SiteKey:", obj.SiteKey); // ✅ Debug
+
+                                        $.ajax({
+                                            type: "GET",
+                                        url: "/Report/GetWorkReport",
+                                        data: obj,
+                                        success: function (result) {
+                                            $("#divSummary").html(result);
+                                        }
+                                    });
+                                }
+
+
+                                    </script>
+                                    
+                                    @section scripts{
+
+                                        <script>
 
         $(document).ready(function () {
 
@@ -104,7 +235,7 @@
             AppCommon.FormatDateInput();
             Report.GetWorkFlowReport();
 
-            $('#FromDate,#ToDate,#VehicleKey').on('change', function (e) {
+            $('#FromDate,#ToDate,#VehicleTypeKey,#VehicleKey,#CustomerKey,#SiteKey,#MaterialTypeKey').on('change', function (e) {
 
                 Report.GetWorkFlowReport();
             });
@@ -126,8 +257,8 @@
             obj.FileName = (obj.Title + "_" + obj.SubTitle).replace(/-/g, '_')
         }
 
-    </script>
-}
+                                        </script>
+                                    }
 
 
 

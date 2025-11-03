@@ -69,6 +69,8 @@ namespace Pros.RSM.Business.Models.ViewModels
         public DateTime? ModifiedDate { get; set; }
         public int? ModifiedBy { get; set; }
 
+        public string VehicleCategory { get; set; }
+
         public string VehicleTypeName { get; set; }
         public string VehicleSubTypeName { get; set; }
         //public List<SelectListModel> VehicleSubTypes { get; set; }

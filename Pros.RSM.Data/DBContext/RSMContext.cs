@@ -74,12 +74,16 @@ namespace Pros.RSM.Data.DBContext
         public virtual DbSet<StaffWageDetail> StaffWageDetail { get; set; }
         public virtual DbSet<State> State { get; set; }
         public virtual DbSet<Status> Status { get; set; }
+   
         public virtual DbSet<Supplier> Supplier { get; set; }
         public virtual DbSet<SupplierOpening> SupplierOpening { get; set; }
         public virtual DbSet<SupplierPayment> SupplierPayment { get; set; }
         public virtual DbSet<SupplierRepayment> SupplierRepayment { get; set; }
         public virtual DbSet<SupplierType> SupplierType { get; set; }
         public virtual DbSet<Trip> Trip { get; set; }
+        public virtual DbSet<Material> Material { get; set; }
+
+
         public virtual DbSet<TripOtherCharge> TripOtherCharge { get; set; }
         public virtual DbSet<TripReceipt> TripReceipt { get; set; }
         public virtual DbSet<TripStatus> TripStatus { get; set; }
@@ -96,7 +100,7 @@ namespace Pros.RSM.Data.DBContext
             if (!optionsBuilder.IsConfigured)
             {
 #warning To protect potentially sensitive information in your connection string, you should move it out of source code. See http://go.microsoft.com/fwlink/?LinkId=723263 for guidance on storing connection strings.
-                optionsBuilder.UseSqlServer("Server=KHALEEFA-VM\\PROYASIS2019;Initial Catalog=RSM;MultipleActiveResultSets=true;User ID=sa;Password=star");
+                optionsBuilder.UseSqlServer(@"Server=AZARUDEEN\SQL2022;Initial Catalog=DB_A64CDE_jcbUser;MultipleActiveResultSets=true;User ID=sa;Password=star");
             }
         }
 

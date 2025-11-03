@@ -24,10 +24,11 @@ namespace Pros.RSM.UI.Controllers
 
         [HttpGet]
         [ActionAuthenticationAttribute(MenuCode = MenuConstants.Customer, ActionCode = ActionConstants.MenuAccess)]
-        public IActionResult CustomerList(bool? due)
+        public IActionResult CustomerList(bool? due, long CustomerKey)
         {
             CustomerModel model = new CustomerModel();
             model.CustomerTypes = selectListService.FillCustomerTypes();
+            model.Sites = selectListService.FillSiteById1(CustomerKey);
             model.isBalanceDue = due ?? false;
             return View(model);
         }
@@ -82,8 +83,8 @@ namespace Pros.RSM.UI.Controllers
 
         }
 
-        public JsonResult GetAllCustomer(String searchText, int page, int rows, string sidx, string sord)
-        {
+        public JsonResult GetAllCustomer(String searchText, int page, int rows, string sidx, string sord, string Sites)
+      {
             List<CustomerModel> CustomerList = new List<CustomerModel>();
             CustomerModel model = new CustomerModel();
             model.CustomerName = searchText;
@@ -91,7 +92,11 @@ namespace Pros.RSM.UI.Controllers
             model.PageSize = rows;
             model.SortBy = sidx;
             model.SortOrder = sord;
+            model.Sitekey = Sites;
             CustomerList = CustomerService.GetAllCustomer(model);
+            model.Sites = selectListService.FillSiteById1(model.CustomerKey);
+
+
             var totalPage = (int)Math.Ceiling(model.TotalRecords / (float)rows);
             var jsonData = new
             {

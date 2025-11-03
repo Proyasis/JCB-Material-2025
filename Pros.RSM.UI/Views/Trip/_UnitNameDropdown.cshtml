@@ -1,0 +1,8 @@
+﻿@model List<Pros.RSM.Business.Models.ViewModels.SelectListModel>
+
+@Html.DropDownList(
+    "MaterialUnitTypeKey",
+    new SelectList(Model, "RowKey", "Text"),
+    "Select Unit Name",
+    new { @class = "input-control form-control form-control-sm", id = "MaterialUnitTypeKey" }
+)

@@ -108,6 +108,13 @@ $(document).ready(function () {
     $("[menuItems]").on("click", function () {
         localStorage.setItem("MenuId", $(this).attr("id"));
     });
+    $(document).ready(function () {
+        var activeMenu = localStorage.getItem("activeMenu");
+        if (activeMenu) {
+            $("a[menuitems]").removeClass("active");
+            $("#" + activeMenu).addClass("active");
+        }
+    });
     //Jqgrid Style
     var replacement =
     {

@@ -230,35 +230,7 @@ namespace Pros.RSM.Business.Services
 
         }
 
-        public CustomerModel GetCustomerDetailById(long? id)
-        {
-            try
-            {
-
-
-                CustomerModel Customer = new CustomerModel();
-
-
-                dbContext.LoadStoredProc("dbo.spCustomerSelect")
-      .WithSqlParam("CompanyKey", DbConstants.User.CompanyKey)
-      .WithSqlParam("CustomerKey", id)
-      .ExecuteStoredProc((handler) =>
-      {
-          Customer = handler.ReadToList<CustomerModel>().FirstOrDefault() as CustomerModel;
-
-
-      });
-                if (Customer == null)
-                {
-                    Customer = new CustomerModel { RowKey = id ?? 0 };
-                }
-                return Customer;
-            }
-            catch (Exception)
-            {
-                return new CustomerModel { RowKey = id ?? 0 };
-            }
-        }
+       
 
         #region CustomerPayment
         public CustomerPaymentModel GetCustomerPaymentById(long id, long CustomerKey)

@@ -83,6 +83,7 @@ namespace Pros.RSM.UI.Controllers
         {
             return Json(selectListService.FillSiteById(CustomerKey ?? 0));
         }
+
         [HttpGet]
         public JsonResult FillSiteDetailById(int? SiteKey)
         {

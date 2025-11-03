@@ -10,6 +10,7 @@
 <input type="hidden" id="hdnGetAllCustomerReceipts" value="@Url.Action("GetAllCustomerReceipts", "CustomerAccount")" />
 <input type="hidden" id="hdnGetAllCustomerPayments" value="@Url.Action("GetAllCustomerPayments", "CustomerAccount")" />
 <input type="hidden" id="hdnStatementDetailPath" value=@Url.Content("~/Templates/Other/StatementDetail.html") />
+<input type="hidden" id="hdnFillSiteById" value="@Url.Action("FillSiteById", "SelectList")" />
 <input type="hidden" id="hdnActiveTab" value="4" />
 <input type="hidden" id="hdnCustomerAccountStatement" value="@Url.Action("CustomerAccountStatement", "CustomerAccount")" />
 <input type="hidden" id="hdnStatementPath" value=@Url.Content(ViewBag.StatementURL.ToString()) />
@@ -190,6 +191,18 @@
                                                 @Html.DropDownList("VehicleKey", new SelectList(Model.Vehicles, "RowKey", "Text"), UIResources.Select + UIResources.BlankSpace + UIResources.Vehicle, new { @class = "input-control form-control form-control-sm", @data_live_search = true })
                                             </div>
                                         </div>
+                                       <div class="col-lg-2 col-md-3 col-sm-4 col-6">
+                                            <div class="form-group">
+                                                @Html.LabelFor(m => m.SiteKey, htmlAttributes: new { @class = "form-label" })<div class="required-icon"><div class="text"></div></div>
+                                                @Html.DropDownListFor(m => m.SiteKey,
+         new SelectList(Model.Sites, "RowKey", "Text"),
+         "-- All --",
+         new { @id = "SiteKey", @class = "form-control" })
+                                                <span class="form-control-error-text">
+                                                    @Html.ValidationMessageFor(m => m.SiteKey)
+                                                </span>
+                                            </div>
+                                        </div>
 
                                         <div class="col-md-6 col-12">
                                             <div class="button-group float-right">
@@ -257,6 +270,11 @@
 
 @section devscripts{
     <script src="~/modules/CustomerAccount.js" asp-append-version="true"></script>
+    <script src="~/modules/Trip.js" asp-append-version="true"></script>
+    <script src="~/modules/Expense.js" asp-append-version="true"></script>
+    <script src="~/modules/CustomerAccount.js" asp-append-version="true"></script>
+
+
 
 }
 @section scripts{

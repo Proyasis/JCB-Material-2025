@@ -28,69 +28,89 @@
 
         @foreach (var item in Model)
         {
-            <tr>
-                @if (lastDate == null || lastDate.Value.Date != item.StartDate.Value.Date)
-                {
-                    lastDate = item.StartDate;
-                    <td class="red-margin" rowspan="@Model.Where(row=>row.StartDate!=null&&item.StartDate!=null&&row.StartDate.Value.Date==item.StartDate.Value.Date).Count()">
-                        <strong>@item.StartDate.Value.ToString("dd MMM yyyy")</strong>
+        <tr>
+            @if (lastDate == null || lastDate.Value.Date != item.StartDate.Value.Date)
+            {
+                lastDate = item.StartDate;
+                <td class="red-margin" rowspan="@Model.Where(row=>row.StartDate!=null&&item.StartDate!=null&&row.StartDate.Value.Date==item.StartDate.Value.Date).Count()">
+                    <strong>@item.StartDate.Value.ToString("dd MMM yyyy")</strong>
 
-                    </td>
-                }
-                <td class="text-left unit"> @item.CustomerName</td>
-
-                <td class="text-left unit" data-details="@item.OtherDetails">
-                    @item.Remarks
-                    @if ((item.MeterEnd ?? 0) != 0)
-                    {
-                        <hr class="my-1">
-                        @UIResources.MeterReading@UIResources.BlankSpace @UIResources.FullColon@UIResources.BlankSpace<strong>@string.Format("{0:G29}", item.MeterStart) @UIResources.Hyphen @string.Format("{0:G29}", item.MeterEnd)</strong>
-                    }
-
-                    @*@if (item.RowKey > 0)
-                        {
-                            <span class="float-right">
-                                @if ((item.TotalAmount ?? 0) <= 0)
-                                {
-                                    <i class="fa fa-pencil text-primary mx-1 d-print-none" onclick="CustomerAccount.CustomerReceiptPopup(@item.RowKey,0)"></i>
-                                    <i class="fa fa-trash text-danger d-print-none" onclick="deleteCustomerReceipt(@item.RowKey)"></i>
-                                }
-                                else
-                                {
-                                    <i class="fa fa-pencil text-primary mx-1 d-print-none" onclick="CustomerAccount.CustomerPaymentPopup(@item.RowKey,0)"></i>
-                                    <i class="fa fa-trash text-danger d-print-none" onclick="deleteCustomerPayment(@item.RowKey)"></i>
-                                }
-                            </span>
-                        }*@
                 </td>
-                <td class="unit text-center" data-currency>@string.Format("{0:G29}", item.RentAmount)</td>
-                <td class="qty text-center">@string.Format("{0:G29}", item.RentTypeUnit) @string.Format("{0:G29}", item.RentTypeName)</td>
-                @if (item.CashFlowTypeKey == 1)
-                {
-                    <td class="unit text-right w3-text-red" data-currency>
+            }
+            <td class="text-left unit"> @item.CustomerName</td>
 
-                        @string.Format("{0:G29}", Math.Abs(item.TotalAmount ?? 0))
-                    </td>
-                }
-                else
+            <td class="text-left unit" data-details="@item.OtherDetails">
+                @item.Remarks
+                @if ((item.MeterEnd ?? 0) != 0)
                 {
-                    <td class=""></td>
-
-                }
-                @if (item.CashFlowTypeKey == 2)
-                {
-                    <td class="unit text-right w3-text-green" data-currency>
-
-                        @string.Format("{0:G29}", Math.Abs(item.TotalAmount ?? 0))
-                    </td>
-                }
-                else
-                {
-                    <td class=""></td>
-
+                    <hr class="my-1">
+                    @UIResources.MeterReading@UIResources.BlankSpace @UIResources.FullColon@UIResources.BlankSpace<strong>@string.Format("{0:G29}", item.MeterStart) @UIResources.Hyphen @string.Format("{0:G29}", item.MeterEnd)</strong>
                 }
 
-            </tr>
+
+
+                @*@if (item.RowKey > 0)
+            {
+                <span class="float-right">
+                    @if ((item.TotalAmount ?? 0) <= 0)
+                    {
+                        <i class="fa fa-pencil text-primary mx-1 d-print-none" onclick="CustomerAccount.CustomerReceiptPopup(@item.RowKey,0)"></i>
+                        <i class="fa fa-trash text-danger d-print-none" onclick="deleteCustomerReceipt(@item.RowKey)"></i>
+                    }
+                    else
+                    {
+                        <i class="fa fa-pencil text-primary mx-1 d-print-none" onclick="CustomerAccount.CustomerPaymentPopup(@item.RowKey,0)"></i>
+                        <i class="fa fa-trash text-danger d-print-none" onclick="deleteCustomerPayment(@item.RowKey)"></i>
+                    }
+                </span>
+            }*@
+            </td>
+            @*<td class="unit text-center" data-currency>@string.Format("{0:G29}", item.RentAmount) </td>*@
+            <td class="qty text-center">
+                @string.Format("{0:G29}", item.RentAmount)
+                @if (item.CashFlowTypeKey == 1)  // ✅ show TotalUnit only for main trip row
+                {
+                    <br />
+                    @item.Amount
+                }
+            </td>
+            <td class="qty text-center">
+                @string.Format("{0:G29}", item.RentTypeUnit)
+                @string.Format("{0:G29}", item.RentTypeName)
+
+                @if (item.CashFlowTypeKey == 1)  // ✅ show TotalUnit only for main trip row
+                {
+                    <br />
+                    @string.Format("{0:G29}", item.TotalUnit) <strong>@item.UnitName</strong>
+                }
+            </td>
+
+            @if (item.CashFlowTypeKey == 1)
+            {
+                <td class="unit text-right w3-text-red" data-currency>
+
+                    @string.Format("{0:G29}", Math.Abs(item.TotalAmount ?? 0))
+                </td>
+            }
+            else
+            {
+                <td class=""></td>
+
+            }
+            @if (item.CashFlowTypeKey == 2)
+            {
+                <td class="unit text-right w3-text-green" data-currency>
+
+                    @string.Format("{0:G29}", Math.Abs(item.TotalAmount ?? 0))
+                </td>
+            }
+            else
+            {
+                <td class=""></td>
+
+            }
+
+        </tr>
         }
         <tr>
             <td class="red-margin"></td>

@@ -15,10 +15,12 @@
                 }
 
             },
-            colNames: [Resources.RowKey, Resources.VehicleName, Resources.RegistrationNumber, Resources.IsActive, Resources.Action],
+         //   colNames: [Resources.RowKey, Resources.VehicleName, Resources.RegistrationNumber, Resources.IsActive, Resources.Action],
+            colNames: ['RowKey', 'Vehicle Type Name', 'Vehicle Category','Registration Number', 'Is Active?', 'Action'],
             colModel: [
                 { key: true, hidden: true, name: 'RowKey', index: 'RowKey', editable: true },
                 { key: false, name: 'VehicleName', index: 'VehicleName', editable: true, cellEdit: true, sortable: true, resizable: false },
+                { key: false, name: 'VehicleCategory', index: 'VehicleCategory', editable: true, cellEdit: true, sortable: true, resizable: false },
                 //  { key: false, name: 'VehicleName', index: 'VehicleName', editable: true, cellEdit: true, sortable: true, resizable: false },
                 // { key: false, name: 'VehicleName', index: 'VehicleName', editable: true, cellEdit: true, sortable: true, resizable: false },
                 { key: false, name: 'RegistrationNumber', index: 'RegistrationNumber', editable: true, cellEdit: true, sortable: true, resizable: false },
@@ -69,6 +71,7 @@
         return '<button type="button" class="btn btn-primary btn-sm mx-1" onclick="Vehicle.EditPopup(this)" data-href="' + $("#hdnAddEditVehicle").val() + '/' + rowdata.RowKey + '"><i class="fa fa-pencil" aria-hidden="true"></i></button>'
             + '<button type="button" class="btn btn-danger btn-sm mx-1" onclick="javascript:deleteVehicle(' + temp + ');return false;" ><i class="fa fa-trash pointer" aria-hidden="true"></i></button>';
     }
+
     function formatActive(cellValue, options, rowdata, action) {
         return cellValue ? Resources.Active : Resources.Deactive;
     }

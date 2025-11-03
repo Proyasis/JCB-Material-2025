@@ -7,6 +7,12 @@ using Pros.RSM.Business.Models.ViewModels;
 using System;
 using System.Collections.Generic;
 
+using System.IO;
+using Pros.RSM.Data.DBContext;
+using Pros.RSM.Business.Extensions;
+using System.Data.Common;
+using System.Linq;
+
 namespace Pros.RSM.UI.Controllers
 {
     public class CustomerAccountController : BaseController
@@ -16,7 +22,7 @@ namespace Pros.RSM.UI.Controllers
         public ICustomerService customerService;
         public ICompanyService companyService;
         public ISelectListService selectListService;
-
+        private RSMContext dbContext;
         public IHostingEnvironment hostingEnvironment;
 
 
@@ -27,13 +33,14 @@ namespace Pros.RSM.UI.Controllers
             ISelectListService objSelectListService,
             IStaffService objStaffService,
             IToastNotification objToastNotification,
-            IVehicleService objVehicleService, //PN Added for Vehicle Filter
+            IVehicleService objVehicleService, RSMContext dbContext, //PN Added for Vehicle Filter
             IHostingEnvironment objHostingEnvironment) : base(objStaffService, objToastNotification)
         {
             this.CustomerAccountService = objCustomerAccountService;
             this.customerService = objCustomerService;
             this.companyService = objCompanyService;
             this.selectListService = objSelectListService;
+            this.dbContext = dbContext;
             this.hostingEnvironment = objHostingEnvironment;
         }
 
@@ -176,7 +183,7 @@ namespace Pros.RSM.UI.Controllers
         {
             CustomerModel model = new CustomerModel();
 
-            model = CustomerAccountService.GetCustomerDetailById(id);
+            model = GetCustomerDetailById(id);
             model.ToDate = DateTimeUTC.Now;
             model.Vehicles = selectListService.FillVehicle(); //PN Added for Vehicle Filter in Customer Account –> Viewbu
             var StatementURL = string.Format(UrlConstants.CustomInvoiceURL + "Statement.html", DbConstants.User.CompanyKey);
@@ -192,8 +199,43 @@ namespace Pros.RSM.UI.Controllers
             return View(model);
 
         }
+        public CustomerModel GetCustomerDetailById(long? id)
+        {
+            try
+            {
+                CustomerModel Customer = new CustomerModel();
 
-        [ActionAuthenticationAttribute(MenuCode = MenuConstants.CustomerAccount, ActionCode = ActionConstants.AddEdit)]
+                dbContext.LoadStoredProc("dbo.spCustomerSelect")
+                    .WithSqlParam("CompanyKey", DbConstants.User.CompanyKey)
+                    .WithSqlParam("CustomerKey", id)
+                    .ExecuteStoredProc((handler) =>
+                    {
+                        Customer = handler.ReadToList<CustomerModel>().FirstOrDefault() as CustomerModel;
+                    });
+
+                if (Customer == null)
+                    Customer = new CustomerModel { RowKey = id ?? 0 };
+
+                Customer.Sites = dbContext.Site
+        .Where(s => s.CustomerKey == id)
+        .OrderBy(s => s.SiteName)
+        .Select(s => new SelectListModel
+        {
+            RowKey = s.RowKey,
+            Text = s.SiteName
+        })
+        .ToList();
+
+                return Customer;
+            }
+            catch (Exception)
+            {
+                return new CustomerModel { RowKey = id ?? 0 };
+            }
+        }
+
+        
+    [ActionAuthenticationAttribute(MenuCode = MenuConstants.CustomerAccount, ActionCode = ActionConstants.AddEdit)]
         [HttpGet]
         public IActionResult AddEditCustomerReceipt(long? id, long CustomerKey, decimal? DueAmount)
         {

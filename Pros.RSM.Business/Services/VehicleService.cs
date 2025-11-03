@@ -127,28 +127,28 @@ namespace Pros.RSM.Business.Services
         {
             try
             {
-                IQueryable<VehicleModel> lstVehicle = dbContext.Vehicle.Where(row => (row.VehicleName.Contains(searchText) || row.RegistrationNumber.Contains(searchText)) && row.CompanyKey == DbConstants.User.CompanyKey)
-                        .Select(row => new VehicleModel
-                        {
-                            RowKey = row.RowKey,
-                            VehicleName = row.VehicleName,
-                            VehicleTypeKey = row.VehicleTypeKey,
-                            //VehicleSubTypeKey = row.VehicleSubTypeKey,
-                            RegistrationNumber = row.RegistrationNumber,
-                            ChassisNumber = row.ChassisNumber,
-                            EngineNumber = row.EngineNumber,
-                            PurchaseDate = row.PurchaseDate,
-                            InsuranceDate = row.InsuranceDate,
-                            IsActive = row.IsActive
-                        });
+                var lstVehicle = (from v in dbContext.Vehicle
+                                  join vt in dbContext.VehicleType on v.VehicleTypeKey equals vt.RowKey
+                                  where (v.CompanyKey == DbConstants.User.CompanyKey) &&
+                                        (v.VehicleName.Contains(searchText) || v.RegistrationNumber.Contains(searchText))
+                                  select new VehicleModel
+                                  {
+                                      RowKey = v.RowKey,
+                                      VehicleName = v.VehicleName,
+                                      VehicleTypeKey = v.VehicleTypeKey,
+                                      RegistrationNumber = v.RegistrationNumber,
+                                      ChassisNumber = v.ChassisNumber,
+                                      EngineNumber = v.EngineNumber,
+                                      PurchaseDate = v.PurchaseDate,
+                                      InsuranceDate = v.InsuranceDate,
+                                      IsActive = v.IsActive,
+                                      VehicleCategory = vt.VehicleCategory 
+                                  });
+
                 if (VehicleType != 0)
                 {
                     lstVehicle = lstVehicle.Where(row => row.VehicleTypeKey == VehicleType);
                 }
-                //if (VehicleSubType != 0)
-                //{
-                //      lstVehicle = lstVehicle.Where(row => row.VehicleSubTypeKey == VehicleSubType);
-                //}
 
                 return lstVehicle.ToList();
             }
@@ -157,6 +157,7 @@ namespace Pros.RSM.Business.Services
                 return new List<VehicleModel>();
             }
         }
+
 
         public VehicleModel GetVehicleById(int? id)
         {

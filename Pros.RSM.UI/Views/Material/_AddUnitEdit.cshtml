@@ -1,0 +1,79 @@
+﻿@model Pros.RSM.Business.Models.ViewModels.UnitModel
+@using Pros.RSM.Business.Models.ViewModels
+@using Microsoft.AspNetCore.Mvc.Rendering
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+<form id="materialTypeForm" class="p-3">
+    <input type="hidden" name="Id" value="@Model.Id" />
+
+    <!-- Material Name -->
+    <div class="row mb-3">
+        <div class="col-md-6">
+            <label class="form-label fw-bold">Unit Name</label>
+            <input type="text" name="UnitName" class="form-control form-control-sm"
+                   value="@Model.UnitName" placeholder="Enter Unit Name" required />
+        </div>
+
+        <!-- Status -->
+        <div class="col-md-6">
+            <label class="form-label fw-bold">Status</label>
+            <div class="switch-check my-2">
+                @Html.CheckBoxFor(m => m.Active, new { @class = "switch-input", id = "ActiveSwitch" })
+                <div class="switch-label redgreen" data-on="Active" data-off="INACTIVE"></div>
+                <div class="switch-handle"></div>
+            </div>
+            <span class="form-control-error-text">
+                @Html.ValidationMessageFor(m => m.Active)
+            </span>
+        </div>
+
+   
+
+              
+            </div>
+
+
+     
+   
+
+  
+    <div class="d-flex justify-content-end gap-2 border-top pt-3">
+        <button type="submit" class="btn btn-success btn-sm px-4">
+            <i class="bi bi-save"></i> Save
+        </button>
+        <button type="button" class="btn btn-danger btn-sm px-4" id="cancelBtn">
+            <i class="bi bi-x-circle"></i> Cancel
+        </button>
+    </div>
+</form>
+
+<script>
+    $(document).ready(function () {
+    
+        $("#ActiveSwitch").on("change", function () {
+            let label = $(this).is(":checked") ? "Active" : "Inactive";
+            $(this).siblings(".switch-label").attr("data-on", label);
+        });
+
+  
+        $(document).on("click", "#cancelBtn", function () {
+            $("#materialTypeModal").modal("hide");
+            $(".modal-backdrop").remove();
+            $("body").removeClass("modal-open").css("padding-right", "");
+        });
+
+     
+        $("#materialTypeForm").on("submit", function (e) {
+            e.preventDefault();
+            $.post("/Material/SaveUnit", $(this).serialize(), function (res) {
+                if (res.success) {
+                    $("#materialTypeModal").modal("hide");
+                    location.reload();
+                } else {
+                    alert(res.message);
+                }
+            });
+        });
+    });
+</script>

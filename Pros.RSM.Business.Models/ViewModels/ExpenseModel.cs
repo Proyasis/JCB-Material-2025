@@ -63,7 +63,7 @@ namespace Pros.RSM.Business.Models.ViewModels
         public List<SelectListModel> SpentByStaffs { get; set; }
         public List<SelectListModel> ExpenseTypes { get; set; }
         public List<SelectListModel> Vehicles { get; set; }
-
+        public string StaffName { get; set; }
         public int PageIndex { get; set; }
         public int PageSize { get; set; }
         public string SortBy { get; set; }

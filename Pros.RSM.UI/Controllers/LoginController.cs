@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.IdentityModel.Tokens;
 using Newtonsoft.Json;
@@ -41,108 +42,91 @@ namespace Pros.RSM.UI.Controllers
         }
         public async Task<IActionResult> Login(LoginModel model)
         {
-            var loginModel = model;
-            if (!String.IsNullOrEmpty(model.LoginUserName) && !String.IsNullOrEmpty(model.LoginPassword))
+            try
             {
-                if (model.UserPrincipalData != null && model.UserPrincipalData.TokenString != null)
-                    model.UserPrincipalData = CommonHelper.GetTokenData(model.UserPrincipalData.TokenString);
-                DateTime DecryptLockedDate = model.UserPrincipalData.TokenExpire ?? DateTimeUTC.Now;
-
-                DateTime currentDate = DateTimeUTC.Now.Date;
-
-                if (model.UserPrincipalData.TokenExpire != null && currentDate > model.UserPrincipalData.TokenExpire)
+                var loginModel = model;
+                if (!String.IsNullOrEmpty(model.LoginUserName) && !String.IsNullOrEmpty(model.LoginPassword))
                 {
-                    ActivationModel activationModel = new ActivationModel();
-                    activationModel.ActivationKey = model.UserPrincipalData.ProductKey;
-                    model.UserPrincipalData.TokenString = GetTokenString(activationModel);
-                    if (model.UserPrincipalData.TokenString != null)
-                    {
-                        ViewBag.TokenString = model.UserPrincipalData.TokenString;
+                    if (model.UserPrincipalData != null && model.UserPrincipalData.TokenString != null)
                         model.UserPrincipalData = CommonHelper.GetTokenData(model.UserPrincipalData.TokenString);
+
+                    DateTime DecryptLockedDate = model.UserPrincipalData.TokenExpire ?? DateTimeUTC.Now;
+                    DateTime currentDate = DateTimeUTC.Now.Date;
+
+                    if (model.UserPrincipalData.TokenExpire != null && currentDate > model.UserPrincipalData.TokenExpire)
+                    {
+                        ActivationModel activationModel = new ActivationModel();
+                        activationModel.ActivationKey = model.UserPrincipalData.ProductKey;
+                        model.UserPrincipalData.TokenString = GetTokenString(activationModel);
+
+                        if (model.UserPrincipalData.TokenString != null)
+                        {
+                            ViewBag.TokenString = model.UserPrincipalData.TokenString;
+                            model.UserPrincipalData = CommonHelper.GetTokenData(model.UserPrincipalData.TokenString);
+                        }
                     }
-                }
 
-                loginModel = loginService.AttemptLogin(model);
+                    loginModel = loginService.AttemptLogin(model);
 
-                if (loginModel.LoginSuccess)
+                    if (loginModel.LoginSuccess)
+                    {
+                        HttpContext.Response.Cookies.Delete("activeMenu");
+
+
+                        var claims = new List<Claim>
                 {
-                    var claims = new List<Claim>
-                   {
-                       new Claim(ClaimTypes.NameIdentifier,loginModel.User.UserKey.ToString()),
-                       new Claim(ClaimTypes.Name,(loginModel.User.StaffName??"")),
-                       new Claim(ClaimTypes.Email,(loginModel.User.EmailAddress??"")),
-                       new Claim(ClaimTypes.PrimarySid,(loginModel.User.RowKey).ToString()),
-                       new Claim(ClaimTypes.Role,(loginModel.User.RoleKey??0).ToString()),
-                       new Claim(ClaimTypes.Sid,((loginModel.User.DesignationKey??0)).ToString()),
-                       new Claim(ClaimTypes.GroupSid,(loginModel.User.CompanyKey??0).ToString()),
-                       new Claim(ClaimTypes.Spn,loginModel.User.CompanyName??""),
-                       new Claim(ClaimTypes.Upn,(loginModel.User.IsGSTIN).ToString())
-                   };
-                    var Identity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
-                    var principal = new ClaimsPrincipal(Identity);
-                    await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, principal, new AuthenticationProperties
-                    {
-                        ExpiresUtc = DateTimeOffset.UtcNow.AddDays(7),
-                        IsPersistent = true,
-                        AllowRefresh = false
-                    });
+                    new Claim(ClaimTypes.NameIdentifier, loginModel.User.UserKey.ToString()),
+                    new Claim(ClaimTypes.Name, (loginModel.User.StaffName??"")),
+                    new Claim(ClaimTypes.Email, (loginModel.User.EmailAddress??"")),
+                    new Claim(ClaimTypes.PrimarySid, (loginModel.User.RowKey).ToString()),
+                    new Claim(ClaimTypes.Role, (loginModel.User.RoleKey??0).ToString()),
+                    new Claim(ClaimTypes.Sid, (loginModel.User.DesignationKey??0).ToString()),
+                    new Claim(ClaimTypes.GroupSid, (loginModel.User.CompanyKey??0).ToString()),
+                    new Claim(ClaimTypes.Spn, loginModel.User.CompanyName??""),
+                    new Claim(ClaimTypes.Upn, (loginModel.User.IsGSTIN).ToString())
+                };
 
-                    //if (loginModel.NeedsPasswordChange)
-                    //    return RedirectToAction("ChangePassword", new { userName = model.LoginUsername });
-                    ViewBag.TokenString = model.UserPrincipalData.TokenString;
-                    if (string.IsNullOrEmpty(model.ReturnUrl))
-                    {
-                      
-                        //UserPermissionViewModel permissionModel = new UserPermissionViewModel();
-                        //permissionModel.MenuCode = MenuConstants.Dashboard;
-                        //permissionModel.ActionCode = ActionConstants.MenuAccess;
-                        //if ((new short[] { DbConstants.Designation.Driver, DbConstants.Designation.Operator }).Contains(loginModel.User.DesignationKey??0))
-                        //{
+                        var identity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
+                        var principal = new ClaimsPrincipal(identity);
 
-                        //    if (sharedService.CheckCompanyMenu(MenuConstants.Dashboard) && this.actionPermisionService.CheckUserPermission(permissionModel).IsSuccessful)
-                        //    {
-                        //        return RedirectToAction("Index", "Dashboard");
-                        //    }
-                        //    else
-                        //    {
-                        //        permissionModel.MenuCode = MenuConstants.Trip;
-                        //        permissionModel.ActionCode = ActionConstants.MenuAccess;
-                        //        if (this.actionPermisionService.CheckUserPermission(permissionModel).IsSuccessful)
-                        //        {
-                        //            return RedirectToAction("TripList", "Trip");
-                        //        }
-                        //        else
-                        //        {
-                        //            return RedirectToAction("Index", "Home");
-                        //        }
-                        //    }
+                        await HttpContext.SignInAsync(
+                            CookieAuthenticationDefaults.AuthenticationScheme,
+                            principal,
+                            new AuthenticationProperties
+                            {
+                                ExpiresUtc = DateTimeOffset.UtcNow.AddDays(7),
+                                IsPersistent = true,
+                                AllowRefresh = false
+                            });
 
+                        ViewBag.TokenString = model.UserPrincipalData.TokenString;
 
-                        //}
-                        //else
-                        //{
-                        //    if (sharedService.CheckCompanyMenu(MenuConstants.Dashboard) && (loginModel.User.RoleKey == DbConstants.Role.Admin || this.actionPermisionService.CheckUserPermission(permissionModel).IsSuccessful))
-                        //    {
-                        //        return RedirectToAction("Index", "Dashboard");
-                        //    }
-                        //    else
-                        //    {
-                        //        return RedirectToAction("Index", "Home");
-                        //    }
-                        //}
-                        return RedirectToAction("Index", "Home");
+                        if (string.IsNullOrEmpty(model.ReturnUrl))
+                            return RedirectToAction("Index", "Home");
+                        else
+                            return Redirect(model.ReturnUrl);
                     }
-                    else
-                        return Redirect(model.ReturnUrl);
                 }
+
+                model.FailedLogin = true;
+                model.Message = loginModel?.Message ?? "Invalid credentials";
+                return View("Index", model);
             }
+            catch (Exception ex)
+            {
+                // ✅ Log error
+                Console.WriteLine($"[LOGIN ERROR] {ex.Message} | {ex.StackTrace}");
 
-            //var model = new LoginModel();
-            model.FailedLogin = true;
-            model.Message = loginModel.Message;
+                // Optional: if you have logger service
+                //_logger.LogError(ex, "Login failed for user {UserName}", model.LoginUserName);
 
-            return View("Index", model);
+                // ✅ Show friendly error message on UI
+                model.FailedLogin = true;
+                model.Message = "Login failed: " + ex.Message;
+                return View("Index", model);
+            }
         }
+
 
         public async Task<IActionResult> LogOut()
         {

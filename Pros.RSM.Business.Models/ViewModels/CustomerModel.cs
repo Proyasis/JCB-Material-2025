@@ -16,7 +16,9 @@ namespace Pros.RSM.Business.Models.ViewModels
 
             CustomerTypes = new List<SelectListModel>();
             States = new List<SelectListModel>();
+            Customers = new List<SelectListModel>();
             Vehicles = new List<SelectListModel>();
+            Sites = new List<SelectListModel>();
             IsActive = true;
         }
 
@@ -79,11 +81,14 @@ namespace Pros.RSM.Business.Models.ViewModels
         public int PageSize { get; set; }
         public string SortBy { get; set; }
         public string SortOrder { get; set; }
+
+        public string Sitekey { get; set; }
         public bool isBalanceDue { get; set; }
         public bool PeriodOnly { get; set; }
-
+        public long? CustomerKey { get; set; }
         public DateTime? CreatedDate { get; set; }
-
+        [Display(Name = "Site", ResourceType = typeof(UIResources))]
+        public Int64? SiteKey { get; set; }
 
         public List<SelectListModel> CustomerTypes { get; set; }
         public List<SelectListModel> States { get; set; }
@@ -91,8 +96,9 @@ namespace Pros.RSM.Business.Models.ViewModels
         //PN Add for Vehicle Filter
         public int? VehicleKey { get; set; }
         //public string VehicleName { get; set; }
-
+  
         public List<SelectListModel> Vehicles { get; set; }
-
+        public List<SelectListModel> Customers { get; set; }
+        public List<SelectListModel> Sites { get; set; }
     }
 }

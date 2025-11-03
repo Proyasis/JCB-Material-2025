@@ -1,0 +1,218 @@
+﻿@using Microsoft.AspNetCore.Html
+@model List<Pros.RSM.Business.Models.ViewModels.UnitModel>
+
+
+
+<header class="section-header">
+    <div class="row justify-content-between px-1">
+        <div class="col-sm-6 col-12">
+            <div class="tbl">
+                <div class="tbl-row">
+                    <div class="tbl-cell">
+                        <h3>Unit Type</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 text-right">
+            <button type="button"
+                    id="addEditUnitType"
+                    class="btn btn-success btn-sm"
+                    onclick="UnitType.AddEditPopup()">
+                <i class="fa fa-plus-square-o"></i>
+                <span>Add New Unit Type</span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<section class="section-content mx-sm-3 mx-0">
+    <div class="GridBody">
+        <style>
+            thead tr {
+                background-color: #250461;
+                color: white;
+            }
+
+            tbody tr:hover {
+                background-color: #f1f1f1;
+            }
+
+            .btn-sm {
+                font-size: 13px;
+            }
+
+
+            .btn-edit {
+                background-color: #FFC107;
+                color: black;
+                border: none;
+                padding: 4px 8px;
+                margin-right: 5px;
+            }
+
+                .btn-edit:hover {
+                    background-color: #e0a800;
+                    color: black;
+                }
+
+                .btn-edit i {
+                    color: black;
+                }
+
+
+            .btn-delete {
+                background-color: #dc3545;
+                color: white;
+                border: none;
+                padding: 4px 8px;
+            }
+
+                .btn-delete:hover {
+                    background-color: #b02a37;
+                    color: white;
+                }
+
+                .btn-delete i {
+                    color: white;
+                }
+        </style>
+
+        <div class="grid-nav-bar form-row justify-content-between">
+            <div class="col-lg-3 col-6">
+                <input id="txtsearch"
+                       type="text"
+                       name="focus"
+                       class="form-control"
+                       placeholder="Search Unit Name" />
+                <span id="iconSpan" class="iconSpan">
+                    <i class="fa fa-times-circle" aria-hidden="true"></i>
+                </span>
+            </div>
+            <div class="col-6">
+                <button type="button"
+                        class="btn btn-info btn-sm float-right"
+                        onclick="MaterialType.LoadTable()">
+                    <i class="fa fa-refresh"></i> Refresh
+                </button>
+            </div>
+        </div>
+
+        <div class="table-wrapper">
+            <div class="jqGrid_wrapper overflow-auto">
+                <table id="grid" class="table table-striped table-bordered">
+                    <thead style="background-color: #250461; color:white;">
+                        <tr>
+                            <th>Unit Name</th>
+                         
+                            <th>Active</th>
+                            <th style="width:150px;">Action</th>
+                        </tr>
+                    </thead>
+                   =
+
+                    <tbody id="materialTableBody">
+                        @if (Model != null && Model.Any())
+                        {
+                            foreach (var item in Model)
+                            {
+                                <tr>
+                                 
+                                    <td>@item.UnitName</td>
+                                    <td>@(item.Active ? "Active" : "Inactive")</td>
+                                    <td>
+                                        <button class="btn btn-edit btn-sm" onclick="UnitType.AddEditPopup(@item.Id)">
+                                            <i class="fa fa-pencil" aria-hidden="true"></i>
+                                        </button>
+                                        <button class="btn btn-delete btn-sm" style="background-color:red;" onclick="UnitType.Delete(@item.Id)">
+                                            <i class="fa fa-trash" aria-hidden="true"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="4" class="text-center">No records found</td>
+                            </tr>
+                        }
+                    </tbody>
+
+                </table>
+            </div>
+        </div>
+    </div>
+    <div id="addEditContainer"></div>
+
+    <div class="modal fade" id="materialTypeModal" tabindex="-1" role="dialog">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Add / Edit Unit Type</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body" id="materialTypeModalBody">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section scripts {
+
+
+
+
+    <script>
+        $(document).ready(function () {
+            $('#grid').DataTable({
+                pageLength: 10,
+                lengthMenu: [5, 10, 15, 20],
+                searching: true,
+                ordering: true,
+                autoWidth: false,
+                language: {
+                    emptyTable: "No records found",
+                }
+            });
+
+            $("#txtsearch").on("input", function () {
+                $('#grid').DataTable().search($(this).val()).draw();
+            });
+            $("#iconSpan").click(function () {
+                $('#txtsearch').val('');
+                $('#grid').DataTable().search('').draw();
+            });
+        });
+
+        var UnitType = {
+            AddEditPopup: function (id) {
+                $("#materialTypeModalBody").html('<div class="text-center p-4"><i class="fa fa-spinner fa-spin fa-2x"></i> Loading...</div>');
+                $.get("/Material/AddUnitEdit", { id: id || 0 }, function (html) {
+                    $("#materialTypeModalBody").html(html);
+                    $("#materialTypeModal").modal("show");
+                });
+            },
+            LoadTable: function () {
+                $('#grid').DataTable().ajax.reload();
+            },
+            Delete: function (id) {
+                if (confirm("Are you sure you want to delete this record?")) {
+                    $.post("/Material/DeleteUnit", { id: id }, function (result) {
+                        if (result.success) {
+                            alert("Deleted successfully.");
+
+                            location.reload();
+
+                        } else {
+                            alert("Delete failed: " + result.message);
+                        }
+                    });
+                }
+            }
+        };
+    </script>
+}

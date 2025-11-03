@@ -9,6 +9,10 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
+using System.Data.SqlClient;
+using Microsoft.Extensions.Configuration;
+
+
 namespace Pros.RSM.UI.Controllers
 {
     public class TripController : BaseController
@@ -20,6 +24,8 @@ namespace Pros.RSM.UI.Controllers
         private ISiteService siteService;
         private ISharedService sharedService;
         public IHostingEnvironment hostingEnvironment;
+        private readonly IVehicleTypeService vehicleTypeService; 
+        private readonly string _connectionString; 
         public TripController(ITripService objTripService,
             ISelectListService objSelectListService,
              ICustomerService objCustomerService,
@@ -27,7 +33,8 @@ namespace Pros.RSM.UI.Controllers
              ISiteService objSiteService,
              IStaffService objStaffService,
              ISharedService objSharedService,
-            IToastNotification objToastNotification,
+            IToastNotification objToastNotification, IConfiguration configuration,
+            IVehicleTypeService vehicleTypeService,
             IHostingEnvironment objHostingEnvironment) : base(objStaffService, objToastNotification)
         {
             this.tripService = objTripService;
@@ -36,7 +43,10 @@ namespace Pros.RSM.UI.Controllers
             this.customerAccountService = objCustomerAccountService;
             this.siteService = objSiteService;
             this.sharedService = objSharedService;
+            this.vehicleTypeService = vehicleTypeService;
+            _connectionString = configuration.GetConnectionString("RSMConnection");
             this.hostingEnvironment = objHostingEnvironment;
+
         }
 
         [ActionAuthenticationAttribute(MenuCode = MenuConstants.Trip, ActionCode = ActionConstants.MenuAccess)]
@@ -55,7 +65,7 @@ namespace Pros.RSM.UI.Controllers
             {
                 model.ToDate = new DateTime(1970, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc).AddSeconds(To ?? 0).ToLocalTime();
             }
-
+        
             FillDropdowns(model);
             model.Vehicles = selectListService.FillVehicle();
             var StatementURL = string.Format(UrlConstants.CustomInvoiceURL + "Statement.html", DbConstants.User.CompanyKey);
@@ -73,7 +83,7 @@ namespace Pros.RSM.UI.Controllers
 
         [HttpPost]
         public IActionResult TripDetails(TripModel model)
-        {
+         {
 
 
             List<TripModel> TripList = new List<TripModel>();
@@ -88,6 +98,19 @@ namespace Pros.RSM.UI.Controllers
             ViewBag.history = model.HistoryCount;
             return PartialView(TripList);
         }
+        [HttpGet]
+        public IActionResult Test(TripModel model)
+        {
+            // Use the passed model or create new if null
+            var trip = model ?? new TripModel();
+
+         
+
+            FillDropdowns(trip);
+
+            return PartialView("_VehicleMaterialDropdown", trip);
+        }
+
 
         [HttpGet]
         public IActionResult ReceiptList(long id, long? CustomerKey)
@@ -162,6 +185,73 @@ namespace Pros.RSM.UI.Controllers
             return Json(Trip);
 
         }
+        [HttpGet]
+        public IActionResult GetMaterialsByVehicleId(int vehicleId)
+        {
+            var materialTypes = new List<SelectListModel>();
+
+            using (var conn = new SqlConnection(_connectionString))
+            {
+                conn.Open();
+                var query = @"SELECT Id, MaterialTypeName FROM Material
+                      WHERE ',' + VehicleIds + ',' LIKE '%,' + @VehicleId + ',%'
+                      ANd Active = '1' ORDER BY MaterialTypeName";
+
+                using (var cmd = new SqlCommand(query, conn))
+                {
+                    cmd.Parameters.AddWithValue("@VehicleId", vehicleId.ToString());
+                    using (var reader = cmd.ExecuteReader())
+                    {
+                        while (reader.Read())
+                        {
+                            materialTypes.Add(new SelectListModel
+                            {
+                                RowKey = Convert.ToInt32(reader["Id"]),
+                                Text = reader["MaterialTypeName"].ToString()
+                            });
+                        }
+                    }
+                }
+            }
+
+            return PartialView("_MaterialTypeDropdown", materialTypes); // ✅ Not AddEditTrip
+        }
+        [HttpGet]
+        public IActionResult GetUnitNamesByMaterialId(int vehicleId)
+        {
+            var unitNames = new List<SelectListModel>();
+
+            using (var conn = new SqlConnection(_connectionString))
+            {
+                conn.Open();
+                var query = @"SELECT Id, UnitName 
+                      FROM Material
+                       WHERE ',' + VehicleIds + ',' LIKE '%,' + @VehicleId + ',%'
+                      ORDER BY MaterialTypeName";
+
+                using (var cmd = new SqlCommand(query, conn))
+                {
+                    cmd.Parameters.AddWithValue("@VehicleId", vehicleId.ToString());
+                    using (var reader = cmd.ExecuteReader())
+                    {
+
+                        while (reader.Read())
+                        {
+                            unitNames.Add(new SelectListModel
+                            {
+                                RowKey = Convert.ToInt32(reader["Id"]),
+                                Text = reader["UnitName"].ToString()
+                            });
+                        }
+
+                    }
+                }
+            }
+            return PartialView("_UnitNameDropdown", unitNames);
+        }
+
+
+
 
 
         [ActionAuthenticationAttribute(MenuCode = MenuConstants.Trip, ActionCode = ActionConstants.View)]
@@ -173,6 +263,7 @@ namespace Pros.RSM.UI.Controllers
             {
                 Trip = new TripModel();
             }
+
             FillDropdowns(Trip);
             return PartialView("AddEditTrip", Trip);
         }

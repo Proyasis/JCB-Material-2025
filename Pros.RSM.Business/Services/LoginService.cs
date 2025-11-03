@@ -5,6 +5,11 @@ using Pros.RSM.Business.Models.ViewModels;
 using Pros.RSM.Data.DBContext;
 using System;
 using System.Linq;
+
+using System.IO;
+using System.Security.Cryptography;
+using System.Text;
+
 using ApplicationResources = Pros.RSM.Business.Resources.ApplicationResources;
 
 namespace Pros.RSM.Business.Services
@@ -41,6 +46,9 @@ namespace Pros.RSM.Business.Services
 
             return loginModel;
         }
+        private static string EncryptionKey = "EmlDkS7ZSVJsr2rW6RzP5uPApxpy2ufO";
+
+
 
         /// <summary>
         /// Logs the User out of the system
@@ -57,6 +65,38 @@ namespace Pros.RSM.Business.Services
         /// <param name="password">The password.</param>
         /// <param name="loginModel">The login model.</param>
         /// <returns></returns>
+        /// 
+
+        public static byte[] Encrypt(string clearText)
+        {
+            if (string.IsNullOrEmpty(clearText))
+                throw new ArgumentNullException(nameof(clearText), "clearText cannot be null or empty.");
+
+            if (string.IsNullOrEmpty(EncryptionKey))
+                throw new InvalidOperationException("EncryptionKey is not set.");
+
+            byte[] clearBytes = Encoding.Unicode.GetBytes(clearText);
+            using (Aes encryptor = Aes.Create())
+            {
+                Rfc2898DeriveBytes pdb = new Rfc2898DeriveBytes(
+                    EncryptionKey,
+                    new byte[] { 0x49, 0x76, 0x61, 0x6e, 0x20, 0x4d, 0x65, 0x64, 0x76, 0x65, 0x64, 0x65, 0x76 }
+                );
+                encryptor.Key = pdb.GetBytes(32);
+                encryptor.IV = pdb.GetBytes(16);
+
+                using (MemoryStream ms = new MemoryStream())
+                {
+                    using (CryptoStream cs = new CryptoStream(ms, encryptor.CreateEncryptor(), CryptoStreamMode.Write))
+                    {
+                        cs.Write(clearBytes, 0, clearBytes.Length);
+                        cs.Close();
+                    }
+                    return ms.ToArray();
+                }
+            }
+        }
+
         private LoginModel ValidateUser(LoginModel model, LoginModel loginModel)
         {
             //using (System.IO.StreamWriter writer = System.IO.File.AppendText("logfile.txt"))
@@ -64,7 +104,7 @@ namespace Pros.RSM.Business.Services
             //    writer.WriteLine("333 - a");
             //}
 
-            var binPassword = SecurityManagement.Encrypt(model.LoginPassword);
+             var binPassword = Encrypt(model.LoginPassword);
 
 
             //using (System.IO.StreamWriter writer = System.IO.File.AppendText("logfile.txt"))

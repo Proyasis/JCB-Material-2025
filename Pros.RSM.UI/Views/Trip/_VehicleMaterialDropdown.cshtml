@@ -1,0 +1,56 @@
+﻿@model Pros.RSM.Business.Models.ViewModels.TripModel
+@using Pros.RSM.Business.Models.ViewModels
+
+
+
+
+<div class="form-group">
+    @Html.LabelFor(m => m.VehicleTypeKey, new { @class = "form-label" })
+    <div class="required-icon"><div class="text">*</div></div>
+    @Html.DropDownListFor(m => m.VehicleTypeKey,
+    new SelectList(Model.VehicleTypes, "RowKey", "Text"),
+    "Select Vehicle Type",
+    new { @class = "form-control form-control-sm", onchange = "loadMaterials(this.value)" })
+</div>
+
+<div class="form-group">
+    <label for="MaterialTypeSelect">Material Type <span>*</span></label>
+    <select id="MaterialTypeSelect" name="MaterialTypeId" class="form-control form-control-sm" style="max-width: 300px;">
+        <option value="">Select Material Type</option>
+    </select>
+    <span class="form-control-error-text" id="MaterialTypeError"></span>
+</div>
+
+<script>
+    function loadMaterials(vehicleTypeId) {
+        if (!vehicleTypeId) {
+            $("#MaterialTypeSelect").html('<option value="">Select Material Type</option>');
+            return;
+        }
+
+        $.ajax({
+            url: '@Url.Action("GetMaterialsByVehicleId", "Trip")',
+            type: 'GET',
+            dataType: 'json',
+            data: { vehicleId: vehicleTypeId },
+            success: function (materials) {
+                if (!Array.isArray(materials) || materials.length === 0) {
+                    alert("No materials found for selected vehicle.");
+                    $("#MaterialTypeSelect").html('<option value="">Select Material Type</option>');
+                    return;
+                }
+
+                let options = '<option value="">Select Material Type</option>';
+                materials.forEach(m => {
+                    options += `<option value="${m.Id}">${m.MaterialTypeName}</option>`;
+                });
+
+                $("#MaterialTypeSelect").html(options);
+            },
+            error: function () {
+                alert("Failed to load materials.");
+                $("#MaterialTypeSelect").html('<option value="">Select Material Type</option>');
+            }
+        });
+    }
+</script>

@@ -59,6 +59,9 @@ namespace Pros.RSM.Data.DBContext
         public decimal? Sgstamount { get; set; }
         public decimal? Igstper { get; set; }
         public decimal? Igstamount { get; set; }
+     
+
+        public string TotalMaterialAmount { get; set; }
         public decimal? CessPer { get; set; }
         public decimal? CessAmount { get; set; }
         public byte? TaxRateTypeKey { get; set; }
@@ -73,6 +76,8 @@ namespace Pros.RSM.Data.DBContext
         public byte? OneTimeCustomerStateKey { get; set; }
         public string OneTimeCustomerGstinnumber { get; set; }
         public string OneTimeCustomerSiteName { get; set; }
+        public long? MaterialTypeKey { get; set; }
+        public long? MaterialUnitTypeKey { get; set; }
         public bool? IsBattaIncluded { get; set; }
         public byte? DriverBattaTypeKey { get; set; }
         public decimal? DriverBattaUnit { get; set; }
@@ -81,6 +86,13 @@ namespace Pros.RSM.Data.DBContext
         public DateTime? TripEndDate { get; set; }
         public bool? IsAllocated { get; set; }
         public long? GstmasterKey { get; set; }
+     
+
+        public string  Amount { get; set; }
+        public string TotalUnit { get; set; }
+
+  
+  
 
         public virtual StaffDetails CleanerKeyNavigation { get; set; }
         public virtual Customer CustomerKeyNavigation { get; set; }

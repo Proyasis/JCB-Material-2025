@@ -28,7 +28,10 @@ namespace Pros.RSM.Business.Models.ViewModels
         [Display(Name = "GST", ResourceType = typeof(UIResources))]
         public long? GSTMasterKey { get; set; }
         public string GSTMasterName { get; set; }
-       
+
+     
+        public string VehicleCategory { get; set; }
+
         [Display(Name = "ShowMeterReading", ResourceType = typeof(UIResources))]
         public bool ShowMeterReading { get; set; }
         public DateTime CreatedDate { get; set; }

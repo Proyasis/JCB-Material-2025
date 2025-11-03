@@ -446,6 +446,9 @@
                 StaffKey: function () {
                     return $('#StaffKey').val();
                 },
+                SiteKey: function () {
+                    return $('#SiteKey').val();
+                },
                 FromDate: function () {
                     var FromDate = $("#FromDate").val();
                     FromDate = (FromDate && moment(FromDate.toUpperCase(), ["DD/MM/YYYY"]).isValid() ? moment(FromDate.toUpperCase(), ["DD/MM/YYYY"]).format("YYYY-MM-DD") : FromDate);
@@ -506,9 +509,14 @@
     var getWorkFlowReport = function () {
         $("#dvWorkFlow").mLoading();
         var obj = {};
+        
+        obj.VehicleTypeKey = $("#VehicleTypeKey").val();
         obj.VehicleKey = $("#VehicleKey").val();
         obj.FromDate = $("#FromDate").val();
+        obj.CustomerKey = $("#CustomerKey").val();
+        obj.SiteKey = $("#SiteKey").val();
         obj.ToDate = $("#ToDate").val();
+        obj.MaterialTypeKey = $("#MaterialTypeKey").val();
         obj.FromDate = (obj.FromDate && moment(obj.FromDate.toUpperCase(), ["DD/MM/YYYY"]).isValid() ? moment(obj.FromDate.toUpperCase(), ["DD/MM/YYYY"]).format("YYYY-MM-DD") : obj.FromDate);
         obj.ToDate = (obj.ToDate && moment(obj.ToDate.toUpperCase(), ["DD/MM/YYYY"]).isValid() ? moment(obj.ToDate.toUpperCase(), ["DD/MM/YYYY"]).format("YYYY-MM-DD") : obj.ToDate);
         AjaxHelper.ajaxAsync("GET", $("#hdnGetVehicleSummary").val(), obj, function () {
@@ -585,7 +593,7 @@
             }
 
         });
-
+       
     }
     var getWorkReport = function () {
         $("#dvWorkReport").mLoading();
@@ -594,6 +602,7 @@
         obj.CustomerName = $("#txtsearch").val();
         obj.FromDate = $("#FromDate").val();
         obj.ToDate = $("#ToDate").val();
+        obj.SiteKey = $("#SiteKey").val();
         obj.FromDate = (obj.FromDate && moment(obj.FromDate.toUpperCase(), ["DD/MM/YYYY"]).isValid() ? moment(obj.FromDate.toUpperCase(), ["DD/MM/YYYY"]).format("YYYY-MM-DD") : obj.FromDate);
         obj.ToDate = (obj.ToDate && moment(obj.ToDate.toUpperCase(), ["DD/MM/YYYY"]).isValid() ? moment(obj.ToDate.toUpperCase(), ["DD/MM/YYYY"]).format("YYYY-MM-DD") : obj.ToDate);
         $.ajax({

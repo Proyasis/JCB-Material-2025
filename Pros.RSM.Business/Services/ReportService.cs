@@ -5,6 +5,7 @@ using Pros.RSM.Data.DBContext;
 using System;
 using System.Collections.Generic;
 using System.Data.Common;
+using System.IO;
 
 namespace Pros.RSM.Business.Services
 {
@@ -112,141 +113,8 @@ namespace Pros.RSM.Business.Services
             }
         }
 
-        public List<TripModel> GetBattaSummary(TripModel model)
-        {
-            try
-            {
-                var Take = model.PageSize;
-                var skip = (model.PageIndex - 1) * model.PageSize;
-
-
-                if (model.SortBy != null)
-                {
-                    model.SortBy = model.SortBy + " " + model.SortOrder;
-                }
-
-                List<TripModel> lstBatta = new List<TripModel>();
-                DbParameter TotalAmountParam = null;
-                DbParameter TotalAmountReceivedParam = null;
-                DbParameter TotalRecordsParam = null;
-
-
-                dbContext.LoadStoredProc("dbo.spBattaSelect")
-                    .WithSqlParam("CompanyKey", DbConstants.User.CompanyKey)
-                     .WithSqlParam("StaffKey", model.DriverKey)
-                       .WithSqlParam("CustomerKey", model.CustomerKey)
-                         .WithSqlParam("PageIndex", model.PageIndex)
-                         .WithSqlParam("FromDate", (dbParam) =>
-      {
-          dbParam.DbType = System.Data.DbType.String;
-          dbParam.Value = (model.FromDate != null ? model.FromDate.Value.ToString("yyyy-MM-dd") : null);
-      })
-      .WithSqlParam("ToDate", (dbParam) =>
-      {
-          dbParam.DbType = System.Data.DbType.String;
-          dbParam.Value = (model.ToDate != null ? model.ToDate.Value.ToString("yyyy-MM-dd") : null);
-      })
-        .WithSqlParam("PageSize", model.PageSize)
-         .WithSqlParam("SortBy", model.SortBy)
-         .WithSqlParam("TotalRecords", (dbParam) =>
-         {
-             dbParam.Direction = System.Data.ParameterDirection.Output;
-             dbParam.DbType = System.Data.DbType.Int64;
-             TotalRecordsParam = dbParam;
-         })
-      .WithSqlParam("TotalAmount", (dbParam) =>
-      {
-          dbParam.Direction = System.Data.ParameterDirection.Output;
-          dbParam.DbType = System.Data.DbType.Decimal;
-          dbParam.Precision = 18;
-          dbParam.Scale = 3;
-          TotalAmountParam = dbParam;
-      }).WithSqlParam("TotalAmountReceived", (dbParam) =>
-      {
-          dbParam.Direction = System.Data.ParameterDirection.Output;
-          dbParam.DbType = System.Data.DbType.Decimal;
-          dbParam.Precision = 18;
-          dbParam.Scale = 3;
-          TotalAmountReceivedParam = dbParam;
-      }).ExecuteStoredProc((handler) =>
-      {
-          lstBatta = handler.ReadToList<TripModel>() as List<TripModel>;
-      });
-                model.TotalRecords = Convert.ToInt64((TotalRecordsParam.Value ?? 0));
-                model.TotalAmount = Convert.ToDecimal((TotalAmountParam.Value ?? 0));
-                model.AmountReceived = Convert.ToDecimal((TotalAmountReceivedParam.Value ?? 0));
-
-                return lstBatta;
-            }
-            catch (Exception)
-            {
-                return new List<TripModel>();
-            }
-        }
-
-        public List<dynamic> GetWorkFlowSummary(TripModel model)
-        {
-            try
-            {
-
-                List<dynamic> lstBatta = new List<dynamic>();
-
-                dbContext.LoadStoredProc("dbo.spWorkFlowReport")
-                    .WithSqlParam("CompanyKey", DbConstants.User.CompanyKey)
-                    .WithSqlParam("VehicleKey", model.VehicleKey)
-      .WithSqlParam("FromDate", (dbParam) =>
-      {
-          dbParam.DbType = System.Data.DbType.String;
-          dbParam.Value = (model.FromDate != null ? model.FromDate.Value.ToString("yyyy-MM-dd") : null);
-      })
-      .WithSqlParam("ToDate", (dbParam) =>
-      {
-          dbParam.DbType = System.Data.DbType.String;
-          dbParam.Value = (model.ToDate != null ? model.ToDate.Value.ToString("yyyy-MM-dd") : null);
-      }).ExecuteStoredProc((handler) =>
-      {
-          lstBatta = handler.ReadToDynamicList<dynamic>() as List<dynamic>;
-      });
-
-                return lstBatta;
-            }
-            catch (Exception)
-            {
-                return new List<dynamic>();
-            }
-        }
-
-        public List<TripModel> GetWorkSummary(TripModel model)
-        {
-            try
-            {
-
-                List<TripModel> lstTrip = new List<TripModel>();
-                dbContext.LoadStoredProc("dbo.spWorkReport")
-                    .WithSqlParam("CompanyKey", DbConstants.User.CompanyKey)
-      .WithSqlParam("CustomerKey", model.CustomerKey)
-       .WithSqlParam("CustomerName", model.CustomerName.likeBoth())
-      .WithSqlParam("FromDate", (dbParam) =>
-      {
-          dbParam.DbType = System.Data.DbType.String;
-          dbParam.Value = (model.FromDate != null ? model.FromDate.Value.ToString("yyyy-MM-dd") : null);
-      })
-      .WithSqlParam("ToDate", (dbParam) =>
-      {
-          dbParam.DbType = System.Data.DbType.String;
-          dbParam.Value = (model.ToDate != null ? model.ToDate.Value.ToString("yyyy-MM-dd") : null);
-      }).ExecuteStoredProc((handler) =>
-       {
-           lstTrip = handler.ReadToList<TripModel>() as List<TripModel>;
-       });
-
-                return lstTrip;
-            }
-            catch (Exception)
-            {
-                return new List<TripModel>();
-            }
-        }
+     
+        
 
         public List<PurchaseInvoiceModel> GetPurchaseReport(PurchaseInvoiceModel model)
         {

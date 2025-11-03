@@ -8,12 +8,16 @@ namespace Pros.RSM.Business.Interfaces
         List<SelectListModel> FillVehicle();
         List<SelectListModel> FillReadingVehicle();
         List<SelectListModel> FillVehicleTypes();
+        List<SelectListModel> FillMaterialTypes();
         List<SelectListModel> FillVehicleById(short VehicleTypeKey);
         List<SelectListModel> FillStaffById(byte DesignationKey);
         List<SelectListModel> FillDrivers();
         List<SelectListModel> FillCleaners();
         List<SelectListModel> FillCustomerTypes();
         List<SelectListModel> FillCustomers();
+
+
+
         List<SelectListModel> FillB2BCustomers();
         List<SelectListModel> FillCustomerById(byte CustomerTypeKey);
         CustomerModel FillCustomerDetailById(long CustomerKey);
@@ -52,6 +56,6 @@ namespace Pros.RSM.Business.Interfaces
         List<SelectListModel> FillPaymentTypes();
         List<SelectListModel> FillBattaTypes();
         List<UnitOfMeasureModel> FillUnitOfMeasures();
-
+        List<SelectListModel> FillSiteById1(long? customerKey);
     }
 }

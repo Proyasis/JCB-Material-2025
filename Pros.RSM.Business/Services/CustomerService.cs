@@ -173,6 +173,7 @@ namespace Pros.RSM.Business.Services
        .WithSqlParam("PageIndex", model.PageIndex)
         .WithSqlParam("PageSize", model.PageSize)
          .WithSqlParam("SortBy", model.SortBy)
+          .WithSqlParam("SiteKey", model.SiteKey)
       .WithSqlParam("TotalRecords", (dbParam) =>
        {
            dbParam.Direction = System.Data.ParameterDirection.Output;

@@ -11,9 +11,9 @@ namespace Pros.RSM.Business.Interfaces
         List<ExpenseModel> GetDayBook(CustomerModel model);
         List<ExpenseModel> GetIncomeStatement(CustomerModel model, long? CustomerKey, long? VehicleKey, long? EmployeeKey);
         string GetGSTEFiling(byte MonthKey, short YearKey, int GSTType);
-        List<TripModel> GetBattaSummary(TripModel model);
-        List<dynamic> GetWorkFlowSummary(TripModel model);
-        List<TripModel> GetWorkSummary(TripModel model);
+      
+   
+     
 
         List<PurchaseInvoiceModel> GetPurchaseReport(PurchaseInvoiceModel model);
     }

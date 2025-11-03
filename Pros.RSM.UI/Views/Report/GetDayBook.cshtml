@@ -22,29 +22,26 @@
     <tbody>
 
 
-        <tr class="w3-sand" data-opening="@Convert.ToDecimal(ViewBag.OpeningBalance)">
-            <td class="red-margin"></td>
-            <td class="text-left">
-                <strong>   Opening Balance</strong>
-            </td>
-            <td class="unit text-right w3-text-blue" data-currency>
-                @if (Convert.ToDecimal(ViewBag.OpeningBalance) < 0)
-                {
-                    @string.Format("{0:G29}", Math.Abs(Convert.ToDecimal(ViewBag.OpeningBalance)))
-                }
+   @if (!string.Equals(ViewBag.StaffName, "Administrator", StringComparison.OrdinalIgnoreCase))
+{
+    <tr class="w3-sand" data-opening="@Convert.ToDecimal(ViewBag.OpeningBalance)">
+        <td class="red-margin"></td>
+        <td class="text-left"><strong>Opening Balance</strong></td>
+        <td class="unit text-right w3-text-blue" data-currency>
+            @if (Convert.ToDecimal(ViewBag.OpeningBalance) < 0)
+            {
+                @string.Format("{0:G29}", Math.Abs(Convert.ToDecimal(ViewBag.OpeningBalance)))
+            }
+        </td>
+        <td class="unit text-right w3-text-blue" data-currency>
+            @if (Convert.ToDecimal(ViewBag.OpeningBalance) >= 0)
+            {
+                @string.Format("{0:G29}", Math.Abs(Convert.ToDecimal(ViewBag.OpeningBalance)))
+            }
+        </td>
+    </tr>
+}
 
-
-
-            </td>
-            <td class="unit text-right w3-text-blue" data-currency>
-                @if (Convert.ToDecimal(ViewBag.OpeningBalance) >= 0)
-                {
-                    @string.Format("{0:G29}", Math.Abs(Convert.ToDecimal(ViewBag.OpeningBalance)))
-                }
-
-            </td>
-
-        </tr>
         @foreach (var item in Model)
         {
             @if (lastDate != null && lastDate.Value.Date != item.ExpenseDate.Value.Date)
@@ -189,27 +186,35 @@
                     </tr>
                 }
 
-                <tr data-group="@item.ExpenseDate.Value.AddDays(1).ToString("ddMMyyyy")" data-balance="">
-                    <td class="red-margin"></td>
-                    <td class="text-left">
-                        <strong>Total</strong>
-                    </td>
-                    <td class="unit text-right blue-doule-border">
+    <tr data-group="@item.ExpenseDate.Value.AddDays(1).ToString("ddMMyyyy")" data-balance="">
+        <td class="red-margin"></td>
+        <td class="text-left">
 
-                        <strong data-currency data-debit-total="@string.Format("{0:G29}", Math.Abs(Model.Where(row => row.ExpenseDate.Value.Date == lastDate.Value.Date&&(row.Amount??0)<0).Select(row =>(row.Amount??0)).DefaultIfEmpty().Sum()-Model.Where(row => row.ExpenseDate.Value.Date == lastDate.Value.Date && (row.StaffBatta ?? 0) >= 0).Select(row => row.StaffBatta ?? 0).DefaultIfEmpty().Sum()))">
-                        </strong>
+            <strong>Total</strong>
+        </td>
+        @if (!string.Equals(ViewBag.StaffName, "Administrator", StringComparison.OrdinalIgnoreCase))
+        {
+            <td class="unit text-right blue-doule-border">
 
-
-                    </td>
-                    <td class="unit text-right blue-doule-border">
-                        <strong data-currency data-credit-total=" @string.Format("{0:G29}", Math.Abs(Model.Where(row => row.ExpenseDate.Value.Date == lastDate.Value.Date&& (row.Amount ?? 0) >= 0).Select(row => (row.Amount ?? 0)).DefaultIfEmpty().Sum()))">
-
-                        </strong>
+                <strong data-currency data-debit-total="@string.Format("{0:G29}", Math.Abs(Model.Where(row => row.ExpenseDate.Value.Date == lastDate.Value.Date && (row.Amount ?? 0) < 0).Select(row => (row.Amount ?? 0)).DefaultIfEmpty().Sum() - Model.Where(row => row.ExpenseDate.Value.Date == lastDate.Value.Date && (row.StaffBatta ?? 0) >= 0).Select(row => row.StaffBatta ?? 0).DefaultIfEmpty().Sum()))">
+                </strong>
 
 
-                    </td>
+            </td>
+            <td class="unit text-right blue-doule-border">
+                <strong data-currency data-credit-total=" @string.Format("{0:G29}", Math.Abs(Model.Where(row => row.ExpenseDate.Value.Date == lastDate.Value.Date && (row.Amount ?? 0) >= 0).Select(row => (row.Amount ?? 0)).DefaultIfEmpty().Sum()))">
 
-                </tr>
+                </strong>
+
+
+            </td>
+        }
+        else
+        {
+            <td></td>
+            <td></td>
+        }
+    </tr>
 
 
             }
@@ -218,11 +223,13 @@
             }
 
         }
-        <tr class="w3-sand">
-            <td class="red-margin"></td>
-            <td class="text-left">
-                <strong>   Closing Balance</strong>
-            </td>
+    <tr class="w3-sand">
+        <td class="red-margin"></td>
+        <td class="text-left">
+            <strong>   Closing Balance</strong>
+        </td>
+        @if (!string.Equals(ViewBag.StaffName, "Administrator", StringComparison.OrdinalIgnoreCase))
+        {
             <td class="unit text-right w3-text-blue" data-currency>
                 @if (Convert.ToDecimal(ViewBag.ClosingBalance) >= 0)
                 {
@@ -239,8 +246,13 @@
                 }
 
             </td>
+        }
+        else
+        {
+            <td></td>
 
-        </tr>
+        }
+    </tr>
 
     </tbody>
 

@@ -118,7 +118,7 @@
                                     <div class="form-group">
                                         @Html.LabelFor(m => m.VehicleTypeKey, htmlAttributes: new { @class = "form-label" })
                                         <div class="required-icon"><div class="text">*</div></div>
-                                        @Html.DropDownListFor(m => m.VehicleTypeKey, new SelectList(Model.VehicleTypes, "RowKey", "Text"), UIResources.Select + UIResources.BlankSpace + UIResources.VehicleType, new { @class = "input-control form-control form-control-sm", @onchange = "Trip.GetVehicleById()" })
+                                        @Html.DropDownListFor(m => m.VehicleTypeKey, new SelectList(Model.VehicleTypes, "RowKey", "Text"), UIResources.Select + UIResources.BlankSpace + UIResources.VehicleType, new { @class = "input-control form-control form-control-sm", @onchange = "Trip.GetVehicleById(this.value); loadMaterials(this.value);loadUnit(this.value);"  })
                                         <span class="form-control-error-text">
                                             @Html.ValidationMessageFor(m => m.VehicleTypeKey)
                                         </span>
@@ -207,9 +207,9 @@
                                         </span>
                                     </div>
                                     @*@{
-                                        Model.CustomerTypeKey = 1;
-                                    }
-                                    @Html.HiddenFor(m => m.CustomerTypeKey)*@
+                                            Model.CustomerTypeKey = 1;
+                                        }
+                                        @Html.HiddenFor(m => m.CustomerTypeKey)*@
                                 </div>
                                 <div class="col-sm-6 col-12">
                                     <div class="form-group">
@@ -600,7 +600,58 @@
                             }
 
                             <hr class="my-2 dvStarted" data-hidden>
+                            <div class="form-row">
+                                <!-- Material Type -->
+                                <!-- Material Type -->
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <div id="MaterialTypeLabel" style="display:@(Model.MaterialTypeKey > 0 ? "block" : "none");">
+                                            @Html.LabelFor(m => m.MaterialTypeKey, new { @class = "form-label" })
+                                            <div class="required-icon"><div class="text">*</div></div>
+                                        </div>
+                                        <div id="MaterialTypeContainer" style="display:@(Model.MaterialTypeKey > 0 ? "block" : "none");">
+                                            @Html.DropDownListFor(
+                                                m => m.MaterialTypeKey,
+                                                new SelectList(Model.MaterialTypeDropdown, "RowKey", "Text", Model.MaterialTypeKey), // ✅ Auto-select
+                                                "Select Material Type",
+                                                new { @class = "input-control form-control form-control-sm", id = "MaterialTypeKey" }
+                                            )
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Unit Type -->
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <div id="UnitTypeLabel" style="display:@(Model.MaterialUnitTypeKey > 0 ? "block" : "none");">
+                                            @Html.LabelFor(m => m.MaterialUnitTypeKey, new { @class = "form-label" })
+                                            <div class="required-icon"><div class="text">*</div></div>
+                                        </div>
+                                        <div id="UnitTypeContainer" style="display:@(Model.MaterialUnitTypeKey > 0 ? "block" : "none");">
+                                            @Html.DropDownListFor(
+                                                m => m.MaterialUnitTypeKey,
+                                                new SelectList(Model.MaterialUnitTypeDropdown, "RowKey", "Text", Model.MaterialUnitTypeKey), // ✅ Auto-select
+                                                "Select Material Unit Type",
+                                                new { @class = "input-control form-control form-control-sm", id = "MaterialUnitTypeKey" }
+                                            )
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Amount -->
+                            <div class="form-row" id="AmountUnitRow" style="display:@(!string.IsNullOrEmpty(Model.Amount) ? "block" : "none");">
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <label for="Amount" class="form-label">Material Amount</label>
+                                        @Html.TextBoxFor(m => m.Amount, new { @class = "form-control form-control-sm", placeholder = "Enter Amount", id = "Amount" }) <!-- ✅ Auto-fill -->
+                                    </div>
+                                </div>
+                            </div>
+
+
                             <div class="form-row justify-content-start">
+
                                 <div class="col-sm-4 col">
                                     <div class="form-group">
                                         @Html.LabelFor(m => m.RentTypeUnit, htmlAttributes: new { @class = "form-label" })
@@ -1076,23 +1127,121 @@
 
 </section>
 
-@section devscripts{
+
+
+@section devscripts {
+
     <script src="~/modules/Trip.js" asp-append-version="true"></script>
     <script src="~/modules/Expense.js" asp-append-version="true"></script>
     <script src="~/modules/CustomerAccount.js" asp-append-version="true"></script>
 }
-@section scripts{
+
+
+@section scripts {
 
     <script>
-        $(document).ready(function () {
-            TripFromLoad();
 
+        $(document).ready(function () {
+   
+            // ✅ On load, if values already exist, make them visible
+            if ($("#MaterialTypeKey").val() && $("#MaterialTypeKey").val() !== "0") {
+                $("#MaterialTypeLabel").show();
+                $("#MaterialTypeContainer").show();
+            }
+
+            if ($("#MaterialUnitTypeKey").val() && $("#MaterialUnitTypeKey").val() !== "0") {
+                $("#UnitTypeLabel").show();
+                $("#UnitTypeContainer").show();
+            }
+
+            if ($("#Amount").val() && $("#Amount").val() !== "0") {
+                $("#AmountUnitRow").show();
+            }
+
+            // ✅ Existing onchange event
+            $("#VehicleTypeKey").change(function () {
+        
+                loadMaterials(this.value);
+                loadUnit(this.value);
+            });
         });
 
-    </script>
+
+function checkAndShowAmountUnit() {
+    if ($("#MaterialTypeContainer").is(":visible") && $("#UnitTypeContainer").is(":visible")) {
+        $("#AmountUnitRow").show();
+    } else {
+        $("#AmountUnitRow").hide();
+    }
 }
-<script>
-         function TripFromLoad() {
+
+function loadMaterials(VehicleTypeKey) {
+    if (!VehicleTypeKey || VehicleTypeKey === "0") {
+        $("#MaterialTypeContainer").html('<select id="MaterialTypeKey" class="form-control"><option value="">Select Material Type</option></select>');
+        $("#MaterialTypeLabel").hide();
+        $("#MaterialTypeContainer").hide();
+        checkAndShowAmountUnit();
+        return;
+    }
+
+    $.ajax({
+        url: '@Url.Action("GetMaterialsByVehicleId", "Trip")',
+        type: 'GET',
+        data: { vehicleId: VehicleTypeKey },
+        dataType: 'html',
+        success: function (html) {
+            $("#MaterialTypeContainer").html(html);
+
+            if ($("#MaterialTypeKey option").length > 1) {
+                $("#MaterialTypeLabel").show();
+                $("#MaterialTypeContainer").show();
+            } else {
+                $("#MaterialTypeLabel").hide();
+                $("#MaterialTypeContainer").hide();
+            }
+
+            checkAndShowAmountUnit();
+        }
+    });
+}
+
+function loadUnit(VehicleTypeKey) {
+    if (!VehicleTypeKey || VehicleTypeKey === "0") {
+        $("#UnitTypeContainer").html('<select id="MaterialUnitTypeKey" class="form-control"><option value="">Select Material Unit Type</option></select>');
+        $("#UnitTypeLabel").hide();
+        $("#UnitTypeContainer").hide();
+        checkAndShowAmountUnit();
+        return;
+    }
+
+    $.ajax({
+        url: '@Url.Action("GetUnitNamesByMaterialId", "Trip")',
+        type: 'GET',
+        data: { vehicleId: VehicleTypeKey },
+        dataType: 'html',
+        success: function (html) {
+            $("#UnitTypeContainer").html(html);
+
+            if ($("#MaterialUnitTypeKey option").length > 1) {
+                $("#UnitTypeLabel").show();
+                $("#UnitTypeContainer").show();
+            } else {
+                $("#UnitTypeLabel").hide();
+                $("#UnitTypeContainer").hide();
+            }
+
+            checkAndShowAmountUnit();
+
+        }
+    });
+}
+
+
+
+           $(document).ready(function () {
+            TripFromLoad();
+        });
+        function TripFromLoad() {
              $('select').on('hide.bs.select', function () {
                 $(this).trigger("focusout");
             });
@@ -1145,4 +1294,6 @@
              Trip.CustomerAutoComplete($("#CustomerPhone"))
         }
 
-</script>
+
+    </script>
+}

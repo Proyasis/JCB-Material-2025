@@ -1,0 +1,198 @@
+﻿@model Pros.RSM.Business.Models.ViewModels.MaterialTypeModel
+@using Pros.RSM.Business.Models.ViewModels
+@using Microsoft.AspNetCore.Mvc.Rendering
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+<form id="materialTypeForm" class="p-3">
+    <input type="hidden" name="Id" value="@Model.Id" />
+
+    <!-- Material Name -->
+    <div class="row mb-3">
+        <div class="col-md-6">
+            <label class="form-label fw-bold">Material Name</label>
+            <input type="text" name="MaterialTypeName" class="form-control form-control-sm"
+                   value="@Model.MaterialTypeName" placeholder="Enter Material Name" required />
+        </div>
+
+        <!-- Status -->
+        <div class="col-md-6">
+            <label class="form-label fw-bold">Status</label>
+            <div class="switch-check my-2">
+                @Html.CheckBoxFor(m => m.Active, new { @class = "switch-input", id = "ActiveSwitch" })
+                <div class="switch-label redgreen" data-on="Active" data-off="INACTIVE"></div>
+                <div class="switch-handle"></div>
+            </div>
+            <span class="form-control-error-text">
+                @Html.ValidationMessageFor(m => m.Active)
+            </span>
+        </div>
+
+        <!-- Unit -->
+        <div class="col-md-6">
+            <label class="form-label fw-bold">Unit</label>
+            @Html.DropDownListFor(
+                m => m.UnitName,
+                (IEnumerable<SelectListItem>)ViewBag.UnitList,
+                new { @class = "form-control form-control-sm", required = "required" }
+            )
+        </div>
+
+    </div>
+
+    <!-- Vehicle Section -->
+    <div class="row mb-3">
+        <div class="col-md-12">
+            <label class="form-label fw-bold">Vehicle Type</label>
+            <div id="vehicleDropdownContainer">
+                @if (ViewBag.SelectedVehicleIds != null && ((List<string>)ViewBag.SelectedVehicleIds).Count > 0)
+                {
+                    var ids = (List<string>)ViewBag.SelectedVehicleIds;
+                    var names = (List<string>)ViewBag.SelectedVehicleNames;
+                    var typeIds = (List<string>)ViewBag.SelectedVehicleTypeIds;
+
+                    for (int i = 0; i < ids.Count; i++)
+                    {
+                        var selectedId = ids[i];
+                        var selectedName = names[i];
+                        var selectedTypeId = typeIds[i];
+                <div class="d-flex mb-2 vehicle-dropdown-row">
+                    @Html.DropDownList(
+         "VehicleTypeKeys",
+         new SelectList((List<VehicleTypeModel>)ViewBag.VehicleList, "RowKey", "VehicleTypeName", selectedTypeId),
+         "-- Select Vehicle Type --",
+         new { @class = "form-control form-control-sm me-2 vehicleTypeDropdown", required = "required" }
+     )
+
+
+                    <select name="SelectedVehicleIds" class="form-control form-control-sm me-2 vehicleNameDropdown" required>
+                        <option value="@selectedId" selected>@selectedName</option>
+                    </select>
+
+                    <button type="button" class="btn btn-danger btn-sm removeVehicleDropdown" title="Remove">
+                        <i class="bi bi-dash-lg"></i>
+                    </button>
+                </div>
+                    }
+                }
+
+                else
+                {
+                    // Add mode – one empty row
+                    <div class="d-flex mb-2 vehicle-dropdown-row">
+                        <select name="VehicleTypeKeys" class="form-control form-control-sm me-2 vehicleTypeDropdown" required>
+                            <option value="">-- Select Vehicle Type --</option>
+                            @foreach (var v in (List<VehicleTypeModel>)ViewBag.VehicleList)
+                            {
+                                <option value="@v.RowKey">@v.VehicleTypeName</option>
+                            }
+                        </select>
+                        <select name="SelectedVehicleIds" class="form-control form-control-sm me-2 vehicleNameDropdown" required>
+                            <option value="">-- Select Vehicle Name --</option>
+                        </select>
+                        <button type="button" class="btn btn-danger btn-sm removeVehicleDropdown" title="Remove">
+                            <i class="bi bi-dash-lg"></i>
+                        </button>
+                    </div>
+                }
+
+                <!-- Add More Button -->
+                <div class="d-flex mb-2">
+                    <button type="button" class="btn btn-success btn-sm addVehicleDropdown" title="Add Vehicle">
+                        <i class="bi bi-plus-lg"></i> Add More
+                    </button>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="d-flex justify-content-end gap-2 border-top pt-3">
+        <button type="submit" class="btn btn-success btn-sm px-4">
+            <i class="bi bi-save"></i> Save
+        </button>
+        <button type="button" class="btn btn-danger btn-sm px-4" id="cancelBtn">
+            <i class="bi bi-x-circle"></i> Cancel
+        </button>
+    </div>
+</form>
+
+<script>
+    $(document).ready(function () {
+        // Status switch label
+        $("#ActiveSwitch").on("change", function () {
+            let label = $(this).is(":checked") ? "Active" : "Inactive";
+            $(this).siblings(".switch-label").attr("data-on", label);
+        });
+
+        // Cancel button closes modal
+        $(document).on("click", "#cancelBtn", function () {
+            $("#materialTypeModal").modal("hide");
+            $(".modal-backdrop").remove();
+            $("body").removeClass("modal-open").css("padding-right", "");
+        });
+
+        // Load VehicleName when VehicleType changes
+        $(document).on("change", ".vehicleTypeDropdown", function () {
+            var vehicleTypeKey = $(this).val();
+            var $vehicleNameDropdown = $(this).closest(".vehicle-dropdown-row").find(".vehicleNameDropdown");
+
+            if (vehicleTypeKey) {
+                $.getJSON("/Material/GetVehiclesByType", { vehicleTypeKey: vehicleTypeKey }, function (data) {
+                    $vehicleNameDropdown.empty().append('<option value="">-- Select Vehicle Name --</option>');
+                    $.each(data, function (i, item) {
+                        // 👇 Correctly bind text and value
+                        $vehicleNameDropdown.append(
+                            $("<option>", { value: item.value, text: item.text })
+                        );
+                    });
+                });
+            } else {
+                $vehicleNameDropdown.empty().append('<option value="">-- Select Vehicle Name --</option>');
+            }
+        });
+
+
+        // Add new VehicleType + VehicleName row
+        $(document).on("click", ".addVehicleDropdown", function () {
+            var vehicleOptions = `@Html.Raw(string.Join("", ((List<VehicleTypeModel>)ViewBag.VehicleList).Select(v => $"<option value='{v.RowKey}'>{v.VehicleTypeName}</option>")))`;
+
+            var newRow = `
+                <div class="d-flex mb-2 vehicle-dropdown-row">
+                    <select name="VehicleTypeKeys" class="form-control form-control-sm me-2 vehicleTypeDropdown" required>
+                        <option value="">-- Select Vehicle Type --</option>
+                        ${vehicleOptions}
+                    </select>
+
+                    <select name="SelectedVehicleIds" class="form-control form-control-sm me-2 vehicleNameDropdown" required>
+                        <option value="">-- Select Vehicle Name --</option>
+                    </select>
+
+                    <button type="button" class="btn btn-danger btn-sm removeVehicleDropdown" title="Remove">
+                        <i class="bi bi-dash-lg"></i>
+                    </button>
+                </div>`;
+            $(this).closest("div").before(newRow);
+        });
+
+        // Remove row
+        $(document).on("click", ".removeVehicleDropdown", function () {
+            $(this).closest(".vehicle-dropdown-row").remove();
+        });
+
+        // Submit form via AJAX
+        $("#materialTypeForm").on("submit", function (e) {
+            e.preventDefault();
+            $.post("/Material/Save", $(this).serialize(), function (res) {
+                if (res.success) {
+                    $("#materialTypeModal").modal("hide");
+                    location.reload();
+                } else {
+                    alert(res.message);
+                }
+            });
+        });
+    });
+</script>

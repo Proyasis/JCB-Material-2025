@@ -17,6 +17,7 @@ namespace Pros.RSM.Data.DBContext
         public bool ShowMeterReading { get; set; }
         public long? GstmasterKey { get; set; }
         public bool IsActive { get; set; }
+        public string VehicleCategory { get; set; }
         public DateTime CreatedDate { get; set; }
         public int CreatedBy { get; set; }
         public DateTime? ModifiedDate { get; set; }

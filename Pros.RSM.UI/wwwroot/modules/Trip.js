@@ -200,6 +200,8 @@ var Trip = (function () {
             }
         });
     }
+  
+
     var getSiteById = function () {
         var ddl = $("#SiteKey");
         var obj = {};
@@ -232,8 +234,13 @@ var Trip = (function () {
         var ddl = $("#VehicleKey");
         var obj = {};
         obj.VehicleTypeKey = $("#VehicleTypeKey").val();
+
         AppCommon.BindDropDownbyId(obj, $("#hdnFillVehicleById").val(), ddl, Resources.Vehicle);
-    }
+
+    };
+
+
+
     var getVehicleDetailById = function () {
         var obj = {};
         obj.id = $("#VehicleKey").val();
@@ -582,14 +589,21 @@ var Trip = (function () {
         var RoundOffCntrl = $("#RoundOff")[0];
         var IsAdvance = $("#IsAdvance").val();
         IsAdvance = IsAdvance ? JSON.parse(IsAdvance.toLowerCase()) : false;
+
         if (!IsAdvance) {
             var IsBattaIncluded = $("#IsBattaIncluded").prop("checked");
-            IsBattaIncluded = $("#IsBattaIncluded:checkbox")[0] ? IsBattaIncluded : ($("#IsBattaIncluded").val() ? JSON.parse($("#IsBattaIncluded").val().toLowerCase()) : false);
+            IsBattaIncluded = $("#IsBattaIncluded:checkbox")[0]
+                ? IsBattaIncluded
+                : ($("#IsBattaIncluded").val()
+                    ? JSON.parse($("#IsBattaIncluded").val().toLowerCase())
+                    : false);
+
             var TotalAmount = $(TotalAmountList).toArray().reduce(function (sum, item) {
                 var value = $(item).val();
                 value = parseFloat(value) ? parseFloat(value) : 0;
                 return sum + value;
             }, 0);
+
             var TotalBattaAmount = 0;
             if (!IsBattaIncluded) {
                 TotalBattaAmount = $("[data-batta-amount]").toArray().reduce(function (sum, item) {
@@ -598,11 +612,19 @@ var Trip = (function () {
                     return sum + value;
                 }, 0);
             }
-            TotalAmount = TotalAmount + TotalBattaAmount;
-            $("#TotalAmount").val(AppCommon.RoundTo(TotalAmount, GlobalResources.RoundToDecimalPoint));
 
+      
+
+            TotalAmount = TotalAmount + TotalBattaAmount;
+  
+            $("#TotalAmount").val(AppCommon.RoundTo(TotalAmount, GlobalResources.RoundToDecimalPoint));
+      
             var rounded = parseFloat(TotalAmount);
-            var roundOff = AppCommon.RoundTo(TotalAmount.toFixed(GlobalResources.RoundToDecimalPoint) - rounded.toFixed(GlobalResources.RoundToDecimalPoint), GlobalResources.RoundToDecimalPoint);
+            var roundOff = AppCommon.RoundTo(
+                TotalAmount.toFixed(GlobalResources.RoundToDecimalPoint) - rounded.toFixed(GlobalResources.RoundToDecimalPoint),
+                GlobalResources.RoundToDecimalPoint
+            );
+
             if (_this && _this.id == RoundOffCntrl.id) {
                 roundOff = $(RoundOffCntrl).val();
                 roundOff = parseFloat(roundOff) ? parseFloat(roundOff) : 0;
@@ -611,14 +633,32 @@ var Trip = (function () {
             } else {
                 $(RoundOffCntrl).val("");
             }
-            //var Discount = $("#Discount").val();
-            //Discount = parseFloat(Discount) ? parseFloat(Discount) : 0;
-            TotalAmount = TotalAmount - roundOff;
-            $("#DueAmount").val(AppCommon.RoundTo(TotalAmount, GlobalResources.RoundToDecimalPoint));
-        }
-        Trip.CalculateBalanceAmount(ev, _this);
 
+            // Apply round off
+            TotalAmount = TotalAmount - roundOff;
+
+            // 🔹 Calculate TotalMaterialAmount (Amount × Unit)
+            var amount = parseFloat($("#Amount").val()) || 0;
+            var unit = parseFloat($("#TotalUnit").val()) || 0;
+            var DriverBatta = parseFloat($("#DriverBatta").val()) || 0;
+            var CleanerBatta = parseFloat($("#CleanerBatta").val()) || 0;
+            var totalMaterialAmount = amount * unit;
+            $("#TotalMaterialAmount").val(totalMaterialAmount.toFixed(2));
+         
+            var totalBattaAmount = DriverBatta + CleanerBatta;
+            $("#BettaAmount").val(totalBattaAmount.toFixed(2)); // set total material
+            // 🔹 Add TotalMaterialAmount into DueAmount
+            var finalDue = TotalAmount + totalMaterialAmount + totalBattaAmount;
+            $("#DueAmount").val(AppCommon.RoundTo(finalDue, GlobalResources.RoundToDecimalPoint));
+            $("#BalanceAmount").val(AppCommon.RoundTo(finalDue, GlobalResources.RoundToDecimalPoint));
+            var amountReceived = parseFloat($("#AmountReceived").val()) || 0;
+            var totalReceived = finalDue - amountReceived;
+            $("#TotalReceived").val(AppCommon.RoundTo(totalReceived, GlobalResources.RoundToDecimalPoint));
+        }
+
+        Trip.CalculateBalanceAmount(ev, _this);
     }
+
 
 
     var rentTypeChange = function (_this) {
@@ -800,6 +840,7 @@ var Trip = (function () {
         var Discount = $("#Discount").val();
         Discount = parseFloat(Discount) ? parseFloat(Discount) : 0;
         DueAmount = DueAmount + CustomerOldBalance;
+      
         var BalanceAmount = DueAmount - Discount - AmountReceived - OldTotalReceived;
         if (!ev || ($(ev.currentTarget).data("discount"))) {
             if (BalanceAmount < 0) {
@@ -824,7 +865,7 @@ var Trip = (function () {
         if (OldTotalReceived > (DueAmount - Discount)) {
             OldTotalReceived = (DueAmount - Discount);
         }
-        $("#TotalReceived").val(AppCommon.RoundTo(OldTotalReceived, GlobalResources.RoundToDecimalPoint));
+      //  $("#TotalReceived").val(AppCommon.RoundTo(OldTotalReceived, GlobalResources.RoundToDecimalPoint));
         BalanceAmount = BalanceAmount < 0 ? 0 : BalanceAmount;
         $("#BalanceAmount").val(AppCommon.RoundTo(BalanceAmount, GlobalResources.RoundToDecimalPoint));
         Trip.ClearBattaAmount();

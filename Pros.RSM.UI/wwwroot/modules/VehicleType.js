@@ -11,10 +11,12 @@
                     return $('#txtsearch').val();
                 }
             },
-            colNames: [Resources.RowKey, Resources.VehicleTypeName, Resources.IsActive, Resources.Action],
-            colModel: [
+          colNames: ['RowKey', 'Vehicle Type Name', 'Vehicle Category', 'Is Active?', 'Action'],
+ colModel: [
                 { key: true, hidden: true, name: 'RowKey', index: 'RowKey', editable: true },
                 { key: false, name: 'VehicleTypeName', index: 'VehicleTypeName', editable: true, cellEdit: true, sortable: true, resizable: false },
+                { key: false, name: 'VehicleCategory', index: 'VehicleCategory', editable: true, cellEdit: true, sortable: true, resizable: false },
+
                 { key: false, name: 'IsActive', index: 'IsActive', editable: true, formatter: formatActive, cellEdit: true, sortable: true, resizable: false },
                 { name: 'edit', search: false, index: 'RowKey', sortable: false, formatter: editLink, resizable: false },
             ],
@@ -44,10 +46,13 @@
 
         //$("#grid").jqGrid("setLabel", "VehicleTypeName", "", "thVehicleTypeName");
     }
+  
     function editLink(cellValue, options, rowdata, action) {
         var temp = "'" + rowdata.RowKey + "'";
-        return (rowdata.CompanyKey ? ('<button type="button" class="btn btn-primary btn-sm mx-1" onclick="VehicleType.EditPopup(this)" data-href="' + $("#hdnAddEditVehicleType").val() + '/' + rowdata.RowKey + '"><i class="fa fa-pencil" aria-hidden="true"></i></button>'
-            + '<button type="button" class="btn btn-danger btn-sm mx-1" onclick="javascript:deleteVehicleType(' + temp + ');return false;" ><i class="fa fa-trash pointer" aria-hidden="true"></i></button>'):"");
+        // return '<div class="divEditDelete"><a data-modal="" class="btn btn-primary btn-sm mx-1" data-href="' + $("#hdnAddEditVehicle").val() + '/' + rowdata.RowKey + '"><i class="fa fa-pencil" aria-hidden="true"></i></a>' + '<a class="btn btn-danger btn-sm mx-1" href="#"   onclick="javascript:deleteVehicle(' + temp + ');return false;"><i class="fa fa-trash" aria-hidden="true"></i></a></div>';
+
+        return '<button type="button" class="btn btn-primary btn-sm mx-1" onclick="VehicleType.EditPopup(this)" data-href="' + $("#hdnAddEditVehicleType").val() + '/' + rowdata.RowKey + '"><i class="fa fa-pencil" aria-hidden="true"></i></button>'
+            + '<button type="button" class="btn btn-danger btn-sm mx-1" onclick="javascript:deleteVehicleType(' + temp + ');return false;" ><i class="fa fa-trash pointer" aria-hidden="true"></i></button>';
     }
     function formatActive(cellValue, options, rowdata, action) {
         return cellValue ? Resources.Active : Resources.Deactive;

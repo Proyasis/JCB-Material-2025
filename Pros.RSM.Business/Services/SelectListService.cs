@@ -46,7 +46,14 @@ namespace Pros.RSM.Business.Services
             }).ToList();
         }
 
-
+        public List<SelectListModel> FillMaterialTypes()
+        {
+            return dbContext.Material.OrderBy(row => row.MaterialTypeName).Select(row => new SelectListModel
+            {
+                RowKey = row.Id,
+                Text = row.MaterialTypeName
+            }).ToList();
+        }
         public List<SelectListModel> FillVehicleById(short VehicleTypeKey)
         {
             return dbContext.Vehicle.Where(row => row.CompanyKey == DbConstants.User.CompanyKey && row.IsActive && row.VehicleTypeKey == VehicleTypeKey).OrderBy(row => row.VehicleName + UIResources.BlankSpace + (row.RegistrationNumber ?? "")).Select(row => new SelectListModel
@@ -178,6 +185,20 @@ namespace Pros.RSM.Business.Services
 
             }).ToList();
         }
+        public List<SelectListModel> FillSiteById1(long? CustomerKey)
+        {
+            return dbContext.Site
+                
+                .OrderBy(row => row.SiteName)
+                .Select(row => new SelectListModel
+                {
+                    RowKey = row.RowKey,
+                    Text = row.SiteName
+                })
+                .ToList();
+        }
+
+
         public SiteModel FillSiteDetailById(long SiteKey)
         {
             return dbContext.Site.Where(row => row.RowKey == SiteKey).Select(row => new SiteModel

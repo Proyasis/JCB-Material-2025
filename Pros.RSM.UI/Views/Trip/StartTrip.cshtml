@@ -81,6 +81,15 @@
                         </span>
                     </div>
                 </div>
+                <script>
+                $(document).ready(function () {
+                    // StartDate
+                    $('#StartDate').datetimepicker({
+                        format: 'DD/MM/YYYY hh:mm:ss A'
+                    }).on("dp.change", function (e) {
+                        $(this).data("DateTimePicker").hide(); // value select pannumbodhu close aagum
+                    });
+</script>
                 <div class="col-lg-4 col-md-5 col-sm-6 d-none">
                     <div class="form-group">
                         @Html.LabelFor(m => m.RentTypeKey, htmlAttributes: new { @class = "form-label" })

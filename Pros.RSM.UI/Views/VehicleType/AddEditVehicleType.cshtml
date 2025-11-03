@@ -84,6 +84,26 @@
                         </span>
                     </div>
                 </div>
+                <div class="col-sm-4 col-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.VehicleCategory, new { @class = "form-label" })
+                        <div class="required-icon"><div class="text">*</div></div>
+                        @Html.DropDownListFor(m => m.VehicleCategory,
+                            new List<SelectListItem>
+                            {
+                                new SelectListItem { Text = "Please select", Value = "", Selected = string.IsNullOrEmpty(Model.VehicleCategory) },
+                                new SelectListItem { Text = "Loaded Vehicle", Value = "Loaded Vehicle", Selected = Model.VehicleCategory == "Loaded Vehicle" },
+                                new SelectListItem { Text = "Other Vehicle", Value = "Other Vehicle", Selected = Model.VehicleCategory == "Other Vehicle" }
+                            },
+                            new { @class = "input-control form-control form-control-sm" })
+                        <span class="form-control-error-text">
+                            @Html.ValidationMessageFor(m => m.VehicleCategory)
+                        </span>
+                    </div>
+                </div>
+
+
+
             </div>
 
 

@@ -27,10 +27,14 @@ namespace Pros.RSM.Business.Models.ViewModels
             OtherChargeTypes = new List<SelectListModel>();
             States = new List<SelectListModel>();
             GSTMasters = new List<SelectListModel>();
+            MaterialTypeDropdown = new List<SelectListModel>();  // Add this
+            MaterialUnitTypeDropdown = new List<SelectListModel>();  // Add this
+
         }
 
         public long RowKey { get; set; }
 
+        public List<CustomerAmountVM> CustomerAmounts { get; set; } = new List<CustomerAmountVM>();
 
         public byte? CompanyStateKey { get; set; }
         public string CompanyGSTIN { get; set; }
@@ -47,6 +51,8 @@ namespace Pros.RSM.Business.Models.ViewModels
         [Required(ErrorMessageResourceType = typeof(ModelResources), ErrorMessageResourceName = "RequiredErrorMessage")]
         [Display(Name = "VehicleType", ResourceType = typeof(UIResources))]
         public byte VehicleTypeKey { get; set; }
+
+        public byte MaterialTypeId { get; set; }
         //[Required(ErrorMessageResourceType = typeof(ModelResources), ErrorMessageResourceName = "RequiredErrorMessage")]
         //[Display(Name = "VehicleSubType", ResourceType = typeof(UIResources))]
         //public short VehicleSubTypeKey { get; set; }
@@ -54,7 +60,13 @@ namespace Pros.RSM.Business.Models.ViewModels
         [Display(Name = "Vehicle", ResourceType = typeof(UIResources))]
         public int VehicleKey { get; set; }
         public string VehicleName { get; set; }
+        public string CompanyName { get; set; }
+        public string Address { get; set; }
 
+        public string PhoneNumber1 { get; set; }
+        public string EmailId { get; set; }
+        public string CompanyLogo { get; set; }
+        public string VehicleTypeName { get; set; }
         [Required(ErrorMessageResourceType = typeof(ModelResources), ErrorMessageResourceName = "RequiredErrorMessage")]
         [Display(Name = "DriverOrOperator", ResourceType = typeof(UIResources))]
         public Int32 DriverKey { get; set; }
@@ -152,6 +164,9 @@ namespace Pros.RSM.Business.Models.ViewModels
         [RegularExpression(RegularExpressionConstants.Decimal2, ErrorMessageResourceType = typeof(ModelResources), ErrorMessageResourceName = "Decimal2ErrorMessage")]
         [Display(Name = "Unit", ResourceType = typeof(UIResources))]
         public decimal? RentTypeUnit { get; set; }
+        public decimal? RentWithGST { get; set; }
+
+        
 
         [Required(ErrorMessageResourceType = typeof(ModelResources), ErrorMessageResourceName = "RequiredErrorMessage")]
         [RegularExpression(RegularExpressionConstants.Decimal2, ErrorMessageResourceType = typeof(ModelResources), ErrorMessageResourceName = "Decimal2ErrorMessage")]
@@ -178,6 +193,8 @@ namespace Pros.RSM.Business.Models.ViewModels
         [Display(Name = "CGST", ResourceType = typeof(UIResources))]
         public decimal? CGSTAmount { get; set; }
         public decimal? CGSTPer { get; set; }
+
+  
 
         [Display(Name = "SGST", ResourceType = typeof(UIResources))]
         public decimal? SGSTAmount { get; set; }
@@ -209,8 +226,17 @@ namespace Pros.RSM.Business.Models.ViewModels
         [RegularExpression(RegularExpressionConstants.Decimal2, ErrorMessageResourceType = typeof(ModelResources), ErrorMessageResourceName = "Decimal2ErrorMessage")]
         [Display(Name = "AmountReceived", ResourceType = typeof(UIResources))]
         public decimal? AmountReceived { get; set; }
+        public long? MaterialTypeKey { get; set; } // selected value
 
+        public long? MaterialUnitTypeKey { get; set; } // selected value
 
+        public string MaterialTypeName { get; set; } // selected value
+
+        public string UnitName { get; set; } // selected value
+        public string Amount { get; set; }
+        public string TotalUnit { get; set; }
+        public List<SelectListModel> MaterialTypeDropdown { get; set; } // list of dropdown options
+        public List<SelectListModel> MaterialUnitTypeDropdown { get; set; } // list of dropdown options
         public decimal? TotalReceived { get; set; }
 
         [RegularExpression(RegularExpressionConstants.Decimal2, ErrorMessageResourceType = typeof(ModelResources), ErrorMessageResourceName = "Decimal2ErrorMessage")]
@@ -253,7 +279,9 @@ namespace Pros.RSM.Business.Models.ViewModels
         [Display(Name = "Remarks", ResourceType = typeof(UIResources))]
         public string Remarks { get; set; }
         public byte TripStatusKey { get; set; }
+     
 
+  public string TotalMaterialAmount { get; set; }
         public byte TaxRateTypeKey { get; set; }
 
         public byte TripScheduleStatusKey { get; set; }
@@ -275,7 +303,6 @@ namespace Pros.RSM.Business.Models.ViewModels
 
         public bool IsAllocated { get; set; }
         public long? ReceiptKey { get; set; }
-
         public bool IsDueOnly { get; set; }
         public List<SelectListModel> CustomerTypes { get; set; }
         public List<SelectListModel> Customers { get; set; }
@@ -283,6 +310,8 @@ namespace Pros.RSM.Business.Models.ViewModels
         public List<SelectListModel> Cleaners { get; set; }
         public List<SelectListModel> Vehicles { get; set; }
         public List<SelectListModel> VehicleTypes { get; set; }
+
+        public List<SelectListModel> MaterialTypes { get; set; }
         //public List<SelectListModel> VehicleSubTypes { get; set; }
         public List<SelectListModel> Sites { get; set; }
         public List<SelectListModel> TripStatuses { get; set; }
@@ -293,7 +322,7 @@ namespace Pros.RSM.Business.Models.ViewModels
         public List<ExpenseModel> TripExpenses { get; set; }
         public List<SelectListModel> States { get; set; }
         public List<SelectListModel> BattaTypes { get; set; }
-
+        public List<SelectListModel> Sitkey { get; set; }
         public List<SelectListModel> GSTMasters { get; set; }
 
         [Display(Name = "FromDate", ResourceType = typeof(UIResources))]
@@ -331,5 +360,19 @@ namespace Pros.RSM.Business.Models.ViewModels
         public decimal? OtherChargeAmount { get; set; }
     }
 
+    public class CustomerAmountVM
+    {
+        public string CustomerName { get; set; }
+        public string TotalMaterialAmount { get; set; }
 
+        public string UnitName { get; set; }
+
+        public string Amount { get; set; }
+        public DateTime? TripDate { get; set; }
+        public string MaterialTypeName { get; set; }
+        public string VehicleName { get; set; }
+        public string SiteName { get; set; }
+        public string VehicleTypeName { get; set; }
+        public string TotalUnit { get; set; }
+    }
 }

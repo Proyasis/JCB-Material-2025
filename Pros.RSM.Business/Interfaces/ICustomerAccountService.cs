@@ -9,7 +9,7 @@ namespace Pros.RSM.Business.Interfaces
         List<TripModel> GetCustomerAccountById(CustomerModel model,long? TripKey);
         List<CustomerPaymentModel> GetAllCustomerReceipt(CustomerModel model);
         List<CustomerPaymentModel> GetAllCustomerPayment(CustomerModel model);
-        CustomerModel GetCustomerDetailById(long? id);
+  
         #region CustomerPayment
         CustomerPaymentModel CreateCustomerPayment(CustomerPaymentModel model);
         CustomerPaymentModel UpdateCustomerPayment(CustomerPaymentModel model);

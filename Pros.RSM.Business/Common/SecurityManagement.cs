@@ -49,19 +49,22 @@ namespace Pros.RSM.Business.Common
 
         public static byte[] Encrypt(string clearText)
         {
-            //using (System.IO.StreamWriter writer = System.IO.File.AppendText("logfile.txt"))
-            //{
-            //    writer.WriteLine("Encrypt method start ");
-            //}
+            if (string.IsNullOrEmpty(clearText))
+                throw new ArgumentNullException(nameof(clearText), "clearText cannot be null or empty.");
 
-            byte[] retValue = null;
-            //string EncryptionKey = "MAKV2SPBNI99212";
+            if (string.IsNullOrEmpty(EncryptionKey))
+                throw new InvalidOperationException("EncryptionKey is not set.");
+
             byte[] clearBytes = Encoding.Unicode.GetBytes(clearText);
             using (Aes encryptor = Aes.Create())
             {
-                Rfc2898DeriveBytes pdb = new Rfc2898DeriveBytes(EncryptionKey, new byte[] { 0x49, 0x76, 0x61, 0x6e, 0x20, 0x4d, 0x65, 0x64, 0x76, 0x65, 0x64, 0x65, 0x76 });
+                Rfc2898DeriveBytes pdb = new Rfc2898DeriveBytes(
+                    EncryptionKey,
+                    new byte[] { 0x49, 0x76, 0x61, 0x6e, 0x20, 0x4d, 0x65, 0x64, 0x76, 0x65, 0x64, 0x65, 0x76 }
+                );
                 encryptor.Key = pdb.GetBytes(32);
                 encryptor.IV = pdb.GetBytes(16);
+
                 using (MemoryStream ms = new MemoryStream())
                 {
                     using (CryptoStream cs = new CryptoStream(ms, encryptor.CreateEncryptor(), CryptoStreamMode.Write))
@@ -69,17 +72,9 @@ namespace Pros.RSM.Business.Common
                         cs.Write(clearBytes, 0, clearBytes.Length);
                         cs.Close();
                     }
-                    clearText = Convert.ToBase64String(ms.ToArray());
-                    retValue = ms.ToArray();
+                    return ms.ToArray();
                 }
             }
-
-            //using (System.IO.StreamWriter writer = System.IO.File.AppendText("logfile.txt"))
-            //{
-            //    writer.WriteLine("Encrypt method end and retValue : " + retValue);
-            //}
-
-            return retValue;
         }
 
         public static byte[] Decrypt(string cipherText)

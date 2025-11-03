@@ -1,0 +1,362 @@
+﻿@model Pros.RSM.Business.Models.ViewModels.TripModel
+@using Pros.RSM.Business.Models.ViewModels
+
+<input type="hidden" id="hdnFillSiteById" value="@Url.Action("FillSiteById", "SelectList")" />
+<input type="hidden" id="hdnGetVehicleSummary" value="@Url.Action("GetWorkFlowReport", "Report")" />
+
+<!-- Pagination hidden fields -->
+<input type="hidden" id="PageIndex" value="@Model.PageIndex" />
+<input type="hidden" id="PageSize" value="@Model.PageSize" />
+<input type="hidden" id="hdnTotalRecords" value="@Model.TotalRecords" />
+
+<header class="section-header">
+    <div class="row justify-content-between px-1">
+        <div class="col-12">
+            <div class="tbl">
+                <div class="tbl-row px-1">
+                    <div class="tbl-cell">
+                        <h5 class="mb-2">Material Report</h5>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<section class="section-content mx-sm-3 mx-0 small">
+    <div class="form-master">
+        @using (Html.BeginForm("WorkReport", "Report", FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+            @Html.HiddenFor(m => m.RowKey)
+            @Html.ValidationSummary(true, "", new { @class = "text-danger small" })
+
+            <div class="form-row">
+                <div class="col-12">
+                    <div class="card card-inverse">
+                        <div class="card-block p-2">
+                            <div class="row">
+
+                                <!-- From Date -->
+                                <!-- From Date -->
+                                <div class="col-sm-3 col-6">
+                                    <div class="form-group">
+                                        @Html.LabelFor(m => m.FromDate, htmlAttributes: new { @class = "form-label" })
+                                        @Html.TextBoxFor(m => m.FromDate, "{0:dd/MM/yyyy}", new { @class = "form-control border-radius datetimepicker", @data_input_type = "date", @data_inputmask = "'alias': 'dd/mm/yyyy'", @onchange = "filterByVehicle(this.value)" })
+                                        <span class="form-control-error-text">
+                                            @Html.ValidationMessageFor(m => m.FromDate)
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-3 col-6">
+                                    <div class="form-group">
+                                        @Html.LabelFor(m => m.ToDate, htmlAttributes: new { @class = "form-label" })
+                                        @Html.TextBoxFor(m => m.ToDate, "{0:dd/MM/yyyy}", new { @class = "form-control border-radius datetimepicker", @data_input_type = "date", @data_inputmask = "'alias': 'dd/mm/yyyy'", @onchange = "filterByVehicle(this.value)" })
+                                        <span class="form-control-error-text">
+                                            @Html.ValidationMessageFor(m => m.ToDate)
+                                        </span>
+                                    </div>
+                                </div>
+
+
+                                <!-- Customer -->
+                                <div class="col-sm-3 col-6">
+                                    <div class="form-group mb-2">
+                                        @Html.LabelForModel(UIResources.Customer, htmlAttributes: new { @class = "form-label small" })
+                                        @Html.DropDownListFor(m => m.CustomerKey,
+                                            new SelectList(Model.Customers, "RowKey", "Text"),
+                                            UIResources.Select + UIResources.BlankSpace + UIResources.Customer,
+                                            new
+                                            {
+                                                @class = "form-control form-control-sm",
+                                                @data_live_search = true,
+                                                @onchange = "Trip.GetSiteById(this.value, $('#SiteKey').val()); filterByVehicle($('#VehicleKey').val());"
+                                            })
+                                    </div>
+                                </div>
+
+                                <!-- Site -->
+                                <div class="col-lg-2 col-sm-3 col-6">
+                                    <div class="form-group mb-2">
+                                        @Html.LabelFor(m => m.SiteKey, htmlAttributes: new { @class = "form-label small" })
+                                        <div class="required-icon"><div class="text">*</div></div>
+                                        @Html.DropDownListFor(m => m.SiteKey, new SelectList(Model.Sites, "RowKey", "Text"),
+                                            "-- Select Site --",
+                                            new { @id = "SiteKey", @class = "form-control form-control-sm", @onchange = "filterByVehicle(this.value)" })
+                                        <span class="form-control-error-text small">
+                                            @Html.ValidationMessageFor(m => m.SiteKey)
+                                        </span>
+                                    </div>
+                                </div>
+
+
+                                <div class="col-lg-2 col-sm-3 col-6">
+                                    <div class="form-group mb-2">
+                                        @Html.Label("VehicleTypeKey", "Vehicle Type", new { @class = "form-label small" })
+                                        @Html.DropDownList("VehicleTypeKey", new SelectList(Model.Vehicles, "RowKey", "Text"),
+                                            UIResources.Select + UIResources.BlankSpace + UIResources.Vehicle,
+                                            new
+                                            {
+                                                @class = "form-control form-control-sm",
+                                                @data_live_search = "true",
+                                                // VehicleType change → loadVehicles only
+                                                @onchange = "loadVehicles(this.value)"
+                                            })
+                                    </div>
+                                </div>
+
+                                <!-- Vehicle -->
+                                <div class="col-lg-2 col-sm-3 col-6">
+                                    <div class="form-group">
+                                        @Html.Label("VehicleKey", "Vehicle Name", new { @class = "form-label small" })
+                                        <select id="VehicleKey" name="VehicleKey"
+                                                class="form-control form-control-sm selectpicker"
+                                                data-live-search="true"
+                                                onchange="filterByVehicle(this.value)">
+                                            <option value="">Select Vehicle</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-lg-2 col-sm-3 col-6">
+                                    <div class="form-group">
+                                        @Html.Label("MaterialTypeKey", "Material", new { @class = "form-label small" })
+                                        @Html.DropDownList("MaterialTypeKey", new SelectList(Model.MaterialTypes, "RowKey", "Text"),
+                                         "Select Materials",
+                                            new
+                                            {
+                                                @class = "form-control form-control-sm",
+                                                @data_live_search = "true",
+                                                @onchange = "filterByVehicle(this.value)"
+                                            })
+                                    </div>
+                                </div>
+                            </div>
+
+                        
+                            <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-select/1.13.18/js/bootstrap-select.min.js"></script>
+
+                            <script>
+function loadVehicles(vehicleTypeKey) {
+    if (!vehicleTypeKey) {
+        $("#VehicleKey").html("<option value=''>Select Vehicle</option>");
+        return;
+    }
+
+    $.ajax({
+        url: '@Url.Action("GetVehiclesByType", "Report")',
+        type: "GET",
+        data: { vehicleTypeKey: vehicleTypeKey },
+        dataType: "json",
+        success: function (response) {
+            console.log("Vehicles:", response);
+
+            var ddl = $("#VehicleKey");
+            ddl.empty();
+            ddl.append($("<option></option>").val("").html("Select Vehicle"));
+
+            $.each(response, function (i, v) {
+                ddl.append($("<option></option>").val(v.RowKey).html(v.VehicleName));
+            });
+
+            // refresh if bootstrap-select used
+            if (ddl.hasClass("selectpicker")) {
+                ddl.selectpicker("refresh");
+            }
+        },
+        error: function (xhr) {
+            alert("Error loading vehicles: " + xhr.statusText);
+        }
+    });
+}
+
+function filterByVehicle(vehicleKey) {
+    var fromDate = $("#FromDate").val();
+    var toDate = $("#ToDate").val();
+    var customerKey = $("#CustomerKey").val();
+    var siteKey = $("#SiteKey").val();
+    var vehicleKey = $("#VehicleKey").val();
+    var materialTypeKey = $("#MaterialTypeKey").val();
+
+    // 🔑 Convert dd/MM/yyyy → yyyy-MM-dd
+    if (fromDate) {
+        var parts = fromDate.split("/");
+        fromDate = parts[2] + "-" + parts[1] + "-" + parts[0];
+    }
+    if (toDate) {
+        var parts = toDate.split("/");
+        toDate = parts[2] + "-" + parts[1] + "-" + parts[0];
+    }
+
+    $.ajax({
+        url: '@Url.Action("Material", "Report")',
+        type: "GET",
+        data: {
+            FromDate: fromDate,
+            ToDate: toDate,
+            CustomerKey: customerKey,
+            SiteKey: siteKey,
+            VehicleKey: vehicleKey,
+            MaterialTypeKey: materialTypeKey
+        },
+        success: function (response) {
+            var newTable = $(response).find("#dvMaterialFlow").html();
+            $("#dvMaterialFlow").html(newTable);
+        },
+        error: function () {
+            alert("Error while loading data!");
+        }
+    });
+}
+
+                            </script>
+
+                            <!-- Buttons -->
+                            <div class="form-row">
+                                <div class="col-12">
+                                    <div class="button-group float-right">
+                                        <button id="btnPrint" type="button" class="btn btn-primary btn-sm">
+                                            <i class="fa fa-print" aria-hidden="true"></i> Print
+                                        </button>
+                                        <button id="btnExport" type="button" class="btn btn-success btn-sm">
+                                            <i class="fa fa-file-excel-o" aria-hidden="true"></i> Export
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <div id="dvMaterialFlow" class="overflow-auto mt-2">
+                                @if (Model.CustomerAmounts != null && Model.CustomerAmounts.Any())
+                                {
+                                <table class="table table-bordered table-striped table-sm">
+                                    <thead style="background-color: #250461; color: #ffffff;">
+                                        <tr>
+                                            <th style="color:white;">Date</th>
+                                            <th style="color:white;">Customer Name</th>
+                                            <th style="color:white;">Vehicle Type</th>
+                                            <th style="color:white;">Vehicle Name</th>
+                                            <th style="color:white;">Site</th>
+                                            <th style="color:white;">Material</th>
+                                            <th style="color:white;">Unit</th>
+                                            <th class="text-right" style="color:white;">Amount</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var item in Model.CustomerAmounts)
+                                        {
+                                            if (decimal.TryParse(item.Amount, out var amt) && amt > 0)
+                                            {
+                                        <tr>
+                                            <td class="font-bold text-dark">
+                                                @(item.TripDate.HasValue ? item.TripDate.Value.ToString("dd/MM/yyyy") : "")
+                                            </td>
+
+                                            <td class="font-bold text-dark">@item.CustomerName</td>
+                                            <td class="font-bold text-dark">@item.VehicleTypeName</td>
+                                            <td class="font-bold text-dark">@item.VehicleName</td>
+                                            <td class="font-bold text-dark">@item.SiteName</td>
+                                            <td class="font-bold text-dark">@item.MaterialTypeName</td>
+                                            <td class="font-bold text-dark">@item.TotalUnit</td>
+                                            <td class="text-right font-bold text-dark">@item.TotalMaterialAmount</td>
+                                        </tr>
+                                            }
+                                        }
+                                    </tbody>
+                                </table>
+                                }
+                                else
+                                {
+                                    <p class="text-muted small">No records found.</p>
+                                }
+                            </div>
+
+                            <style>
+                                #dvMaterialFlow table th,
+                                #dvMaterialFlow table td {
+                                    font-size: 1rem; /* medium size */
+                                    color: #000; /* pure black text */
+                                    font-weight: 600; /* bold */
+                                }
+                            </style>
+
+
+
+                            <!-- Pagination -->
+                            <div class="row mt-2">
+                                <div class="col-12 text-center">
+                                    <div id="page-selection-up" class="pagination-sm"></div>
+                                    <div id="page-selection-down" class="pagination-sm mt-1"></div>
+                                </div>
+                            </div>
+
+                        </div>
+                            </div>
+                        </div>
+            </div>
+            
+
+
+        }
+    </div>
+</section>
+
+@section devscripts{
+    <script src="~/modules/Report.js" asp-append-version="true"></script>
+    <script src="~/modules/Trip.js" asp-append-version="true"></script>
+    <script src="~/modules/Expense.js" asp-append-version="true"></script>
+    <script src="~/modules/CustomerAccount.js" asp-append-version="true"></script>
+}
+
+@section scripts{
+
+    <script>
+        $(document).ready(function () {
+            AppCommon.FormatDateInput();
+            // ✅ Print button
+            $("#btnPrint").on("click", function () {
+                var divToPrint = document.getElementById("dvMaterialFlow");
+                var newWin = window.open("");
+                newWin.document.write("<html><head><title>Material Report</title>");
+                newWin.document.write("<style>");
+                newWin.document.write("table { width:100%; border-collapse: collapse; }");
+                newWin.document.write("th, td { border:1px solid #000; padding:6px; text-align:left; font-size:14px; font-weight:bold; color:#000; }");
+                newWin.document.write("</style></head><body>");
+                newWin.document.write(divToPrint.outerHTML);
+                newWin.document.write("</body></html>");
+                newWin.document.close();
+                newWin.focus();
+                newWin.print();
+            });
+
+            // ✅ Export to Excel button
+            $("#btnExport").on("click", function () {
+                var table = document.querySelector("#dvMaterialFlow table");
+                if (!table) {
+                    alert("No data available to export!");
+                    return;
+                }
+
+                // table as HTML
+                var tableHTML = "<table border='1'>" + table.innerHTML + "</table>";
+                var excelFile =
+                    "<html xmlns:o='urn:schemas-microsoft-com:office:office' " +
+                    "xmlns:x='urn:schemas-microsoft-com:office:excel' " +
+                    "xmlns='http://www.w3.org/TR/REC-html40'>" +
+                    "<head><meta charset='utf-8'></head><body>" +
+                    tableHTML +
+                    "</body></html>";
+
+                var blob = new Blob([excelFile], { type: "application/vnd.ms-excel" });
+                var url = URL.createObjectURL(blob);
+
+                var a = document.createElement("a");
+                a.href = url;
+                a.download = "MaterialReport.xls";
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+            });
+        });
+    </script>
+}

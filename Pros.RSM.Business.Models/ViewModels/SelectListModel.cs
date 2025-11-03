@@ -15,5 +15,6 @@ namespace Pros.RSM.Business.Models.ViewModels
         public string Text { get; set; }
         public bool Selected { get; set; }
         public int IntValue { get; set; }
+        public long? CustomerKey { get; set; }
     }
 }
